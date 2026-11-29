@@ -652,12 +652,15 @@ SEASON_GUIDES += [
       desc="Health, ecology, fairness and care: what each IFOAM principle says, what it can mean in your fields, and a simple four-question test for any new practice.",
       answer="The four principles of organic agriculture, set out by IFOAM, are health, ecology, fairness and care. Health means the wholeness of soil, plants, animals and people together. Ecology means working with living systems and cycles. Fairness means equity and respect for everyone involved. Care means acting with precaution and responsibility, using science and traditional knowledge together.",
       sections=[
+       ("Where the principles come from", [
+         "IFOAM calls the four principles the roots from which organic agriculture grows and develops. They are inter-connected ethical principles meant to inspire the whole organic movement, and they guide IFOAM's own positions, programs and standards. IFOAM's page notes that they build on Lady Eve Balfour's idea that the health of soils, plants, animals and humans is one and indivisible.",
+         "IFOAM also lists translations of the principles, including Hindi and Kannada, as PDFs on its website."]),
        ("Health", [
          "Healthy soils produce healthy crops, which support the health of animals and people. IFOAM describes health as the wholeness and integrity of living systems, not just the absence of illness. It includes physical, mental, social and ecological well-being, with immunity, resilience and regeneration as its key characteristics.",
          "Organic production should give high-quality, nutritious food, and for that reason should avoid fertilizers, pesticides, animal drugs and food additives that may have adverse health effects.",
          "On your farm: feed the soil life and not only the crop, keep records of what you apply, and think about the people who eat what you grow and the people who work in the field."]),
        ("Ecology", [
-         "Organic agriculture should be based on living ecological systems and cycles, work with them, imitate them and help sustain them. For crops, the source of nourishment is the living soil.",
+         "Organic agriculture should be based on living ecological systems and cycles, work with them, emulate them and help sustain them. For crops, the source of nourishment is the living soil.",
          "Natural cycles are universal, but how they work is specific to each place, so management has to fit local conditions, ecology, culture and scale. Inputs should be reduced through reuse, recycling and efficient use of materials and energy. Balance comes from designing the farming system, creating habitats and keeping genetic and farm diversity.",
          "On your farm: rotate crops, mulch and cover the soil, return crop residues, grow flowering borders for pollinators and for the natural enemies of pests, and protect water and trees."]),
        ("Fairness", [

@@ -771,7 +771,8 @@ DEEP.update({
   sources=[("IFOAM: Principle of Health", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-health"),
            ("IFOAM: Principle of Ecology", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-ecology"),
            ("IFOAM: Principle of Fairness", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-fairness"),
-           ("IFOAM: Principle of Care", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-care")]),
+           ("IFOAM: Principle of Care", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-care"),
+           ("IFOAM: Principles of Organic Agriculture in Hindi (PDF)", "https://www.ifoam.bio/sites/default/files/2020-05/poa_hindi_web.pdf")]),
 "/guides/organic-farming-myths": dict(
   hook="Half-true ideas about organic farming send farmers the wrong way, towards either giving up or cutting corners.",
   sources=[("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic"),
