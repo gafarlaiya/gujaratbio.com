@@ -1,0 +1,69 @@
+### /
+0	<a href="/guides/what-is-organic-farming">What is organic farming? The four principles, and what organic farming is not</a>
+1	Organic farming is more than 'no chemicals'. The IFOAM definition, the four principles, what India's NPOP standard says about inputs, and where to start.
+### /guides/what-is-organic-farming
+2	What Is Organic Farming? Principles and What It Is Not
+3	<a href="/">Home</a> / <a href="/guides">Guides</a> / What is organic farming? The four principles...
+4	What is organic farming? The four principles, and what organic farming is not
+5	Many farmers think organic means 'just stop spraying'. The definition asks for more: living soil, healthy people, fair dealings and care for the future, with records to prove it.
+6	Organic farming is a production system that sustains the health of soils, ecosystems and people. It works with ecological processes, biodiversity and local cycles instead of harmful inputs, and it combines tradition, innovation and science. It is not simply 'no chemicals': it is judged by four principles, health, ecology, fairness and care.
+7	The official definition
+8	IFOAM, the international organic movement, defines it this way: "Organic Agriculture is a production system that sustains the health of soils, ecosystems, and people." The rest of the definition says the system relies on ecological processes, biodiversity and cycles suited to local conditions rather than on inputs with harmful effects, and that it blends tradition, innovation and science for a shared environment, fair relationships and a good quality of life for everyone involved.
+9	That text was adopted by the IFOAM General Assembly in 2008. Notice what it puts at the centre: soil, ecosystems and people. A list of banned products is not the definition.
+10	The four principles, in farm terms
+11	Principle
+12	What it says
+13	What it can mean on your farm
+14	Health
+15	Sustain and enhance the health of soil, plant, animal, human and planet as one and indivisible.
+16	Feed soil life, not only the crop. Keep what you grow clean for the people who eat it and the people who work the field.
+17	Ecology
+18	Be based on living ecological systems and cycles.
+19	Rotate crops, keep soil covered, return crop residues, keep hedges and flowering strips for pollinators and natural enemies of pests.
+20	Fairness
+21	Build relationships marked by "equity, respect, justice and stewardship of the shared world".
+22	Treat workers fairly, price honestly, label truthfully, and think about the neighbours who share your water and land.
+23	Care
+24	Manage in a precautionary and responsible way to protect current and future generations and the environment.
+25	Test a new input on a small plot first. Avoid what you do not understand. Think about the soil your children will farm.
+26	What organic farming is not
+27	It is not only 'no chemicals'. A field left bare and unmanaged is not organic; the point is to build soil and a healthy farm system.
+28	It is not swapping a bag of chemical fertilizer for a bag of organic fertilizer and changing nothing else. That is input substitution, and it often fails because the soil has not changed.
+29	It is not the same as natural farming. The two share many practices but have different rules and markets. See <a href="/guides/organic-vs-natural-farming">organic farming vs natural farming</a>.
+30	It is not a label you can print. Certified organic produce meets a written standard, with records and inspection.
+31	It is not against science. Soil tests, microscopes and trials are part of good organic farming.
+32	What India's organic standard says about inputs
+33	Under the National Programme for Organic Production (NPOP, 8th edition 2024), all synthetic nitrogen fertilizers are prohibited, and synthetic herbicides, fungicides, insecticides and other pesticides are prohibited.
+34	Mineral fertilizers may be used only in a supporting role to carbon-based materials such as compost and manure, and permission is given only when other fertility management practices have been optimized or exhausted.
+35	A short list in the standard's Annex 3(1) marks some mineral inputs as "restricted", meaning conditions apply. It includes trace elements (boron, iron, manganese, molybdenum, zinc), low-chloride mineral potash such as sulphate of potash, rock phosphate and sulphur. Commercial products are evaluated by the certification body before they can be used.
+36	So the honest answer to 'can any mineral input be used in organic farming?' is: a few, under conditions, with your certifier's approval, and never as a shortcut. A soil or leaf test is the sensible way to show that a need is real; ask your certification body what evidence it wants.
+37	Conversion takes time. The standard asks for at least two years of organic management before sowing for annual crops, and three years of organic management before the first certified harvest for perennial crops. The certification body may lengthen or shorten this depending on the land's past use.
+38	Where to start on your farm
+39	Take a soil sample and test it. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>.
+40	Build organic matter: <a href="/guides/how-to-start-composting">start composting</a> and see <a href="/guides/compost-and-humic-acid">compost and humic acid</a>.
+41	Add biological pest control and prevention: <a href="/guides/biological-pest-and-disease-control">biological pest and disease control</a>.
+42	Change one plot first, not the whole farm, and keep a written record of every input, date and result.
+43	Decide your route early: certified organic (NPOP or PGS-India) if you plan to sell with a certified label, or natural farming practices if you mainly want to cut input cost.
+44	What we can and cannot tell you
+45	Gujarat Bio Organics has made organic fertilizers, biofertilizers and biostimulants in Shihor, Bhavnagar, and worked with farmers since 2006. Whether a particular bought input is accepted depends on your standard and your certification body, so ask them before you buy anything, including from us. We are happy to send composition details for any product we make. Call or WhatsApp <a href="tel:+919978791167">+91 99787 91167</a> or write to <a href="mailto:sales@gujaratbio.com">sales@gujaratbio.com</a>.
+46	<a href="https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic" rel="noopener" target="_blank">IFOAM: Definition of organic agriculture</a>
+47	<a href="https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic" rel="noopener" target="_blank">IFOAM: The four principles of organic agriculture</a>
+48	<a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener" target="_blank">NPOP Regulation, 8th edition 2024 (APEDA)</a>
+49	<a href="#the-official-definition">The official definition</a>
+50	<a href="#the-four-principles-in-farm-terms">The four principles, in farm terms</a>
+51	<a href="#what-organic-farming-is-not">What organic farming is not</a>
+52	<a href="#what-india-s-organic-standard-says-about-inputs">What India's organic standard says about inputs</a>
+53	<a href="#where-to-start-on-your-farm">Where to start on your farm</a>
+54	<a href="#what-we-can-and-cannot-tell-you">What we can and cannot tell you</a>
+55	What is organic farming in simple words?
+56	A way of farming that looks after soil, plants, animals, people and the environment together, using natural cycles, biodiversity and tested knowledge instead of harmful inputs.
+57	Is organic farming only about not using chemicals?
+58	No. Not using synthetic fertilizers and pesticides is part of it, but the definition is about the health of soils, ecosystems and people, and about fairness and care.
+59	What are the four principles of organic agriculture?
+60	Health, ecology, fairness and care, set out by IFOAM, the international organic movement.
+61	Can any chemicals be used in organic farming?
+62	Synthetic nitrogen fertilizers and synthetic pesticides are prohibited under India's NPOP standard. A short list of mineral inputs, such as some trace elements, low-chloride potash and rock phosphate, is marked restricted and can be used only under conditions set by the certification body.
+63	How long is the conversion period?
+64	NPOP asks for at least two years of organic management before sowing for annual crops and three years before the first certified harvest for perennial crops. The certification body may change this depending on the land's history.
+65	Is organic farming the same as natural farming?
+66	No. They share practices such as mulching and crop rotation, but the rules, certification and markets differ.

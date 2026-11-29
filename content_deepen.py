@@ -761,6 +761,11 @@ DEEP.update({
 "/guides/reduce-chemical-fertilizer-without-yield-loss": dict(
   hook="Many farms in Gujarat apply phosphorus every year to soil already rich in it. Cutting chemical fertilizer starts with cutting what the crop never uses, not what it needs.",
   sources=[("Soil Health Card, Government of India", "https://soilhealth.dac.gov.in/")]),
+"/guides/what-is-organic-farming": dict(
+  hook="Many farmers think organic means 'just stop spraying'. The definition asks for more: living soil, healthy people, fair dealings and care for the future, with records to prove it.",
+  sources=[("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic"),
+           ("IFOAM: The four principles of organic agriculture", "https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic"),
+           ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),
