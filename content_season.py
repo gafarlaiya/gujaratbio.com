@@ -635,7 +635,8 @@ SEASON_GUIDES += [
          "Build organic matter: <a href=\"/guides/how-to-start-composting\">start composting</a> and see <a href=\"/guides/compost-and-humic-acid\">compost and humic acid</a>.",
          "Add biological pest control and prevention: <a href=\"/guides/biological-pest-and-disease-control\">biological pest and disease control</a>.",
          "Change one plot first, not the whole farm, and keep a written record of every input, date and result.",
-         "Decide your route early: certified organic (NPOP or PGS-India) if you plan to sell with a certified label, or natural farming practices if you mainly want to cut input cost."]),
+         "Decide your route early: certified organic (NPOP or PGS-India) if you plan to sell with a certified label, or natural farming practices if you mainly want to cut input cost.",
+         "Keep reading: <a href=\"/articles/topic/organic\">organic and sustainable farming</a> and <a href=\"/articles/topic/soil\">soil health</a>, our start-here pages with guides and articles."]),
        ("What we can and cannot tell you", [
          ("html", '<p>Gujarat Bio Organics has made organic fertilizers, biofertilizers and biostimulants in Shihor, Bhavnagar, and worked with farmers since 2006. Whether a particular bought input is accepted depends on your standard and your certification body, so ask them before you buy anything, including from us. We are happy to send composition details for any product we make. Call or WhatsApp <a href="tel:+919978791167">+91 99787 91167</a> or write to <a href="mailto:sales@gujaratbio.com">sales@gujaratbio.com</a>.</p>')])],
       faq=[("What is organic farming in simple words?", "A way of farming that looks after soil, plants, animals, people and the environment together, using natural cycles, biodiversity and tested knowledge instead of harmful inputs."),

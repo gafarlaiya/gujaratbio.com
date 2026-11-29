@@ -725,6 +725,31 @@ def md_html(t):
         else: out.append(f"<p>{_inline(b)}</p>")
     if ul_open: out.append("</ul>")
     return "".join(out)
+TOPIC_HUB = {
+ "organic": dict(
+   title="Organic Farming: Start Here, Guides and Articles | GBO",
+   desc="Learn what organic farming is and is not: the IFOAM principles, India's NPOP standard, conversion, compost, soil and pest management, with articles and guides.",
+   h1="Organic and sustainable farming", lead="What organic farming is, what it is not, and how to move towards it step by step.",
+   intro_h="Organic farming is more than 'no chemicals'",
+   intro="Organic farming looks after the health of soil, plants, animals, people and the environment together. It combines tradition, innovation and science, and it is guided by four principles: health, ecology, fairness and care. Avoiding synthetic fertilizers and pesticides is part of it, but the aim is a living soil and a fair, healthy farm system. This section brings together our guides and articles on the meaning of organic farming, the rules, compost and soil, and the practical steps from one test plot to a whole farm.",
+   start=[("/guides/what-is-organic-farming", "What is organic farming?", "The definition, the four principles, what it is not and what India's standard says about inputs."),
+          ("/guides/organic-vs-natural-farming", "Organic vs natural farming", "Inputs, certification, conversion period and markets side by side."),
+          ("/guides/how-to-start-composting", "How to start composting", "The base of an organic farm: materials, moisture, turning and when compost is ready."),
+          ("/guides/biological-pest-and-disease-control", "Biological pest and disease control", "Prevention first, then the biological tools that fit it."),
+          ("/guides/reduce-chemical-fertilizer-without-yield-loss", "Reduce chemical fertilizer step by step", "Test, cut what is not needed, build organic matter, and change one plot first.")]),
+ "soil": dict(
+   title="Soil Health: Start Here, Guides and Articles | GBO",
+   desc="Soil health for Indian farmers: how to take a soil sample, organic matter, soil life, hard soil, locked phosphorus and compost, with guides and articles.",
+   h1="Soil health", lead="Healthy soil is the base of every crop and of organic farming. Start with a soil test, then build organic matter and soil life.",
+   intro_h="Why soil comes first",
+   intro="A crop can only use what the soil can hold, release and carry to the roots. Organic matter, soil life, structure and a balanced supply of nutrients decide that, which is why soil care is the first step in organic farming and in reducing chemical fertilizer. This section collects our guides and articles on soil sampling and testing, compost and humic substances, soil microbes, hard and compacted soil, and locked phosphorus.",
+   start=[("/guides/how-to-take-a-soil-sample", "How to take a soil sample", "A correct sample is the first step to a useful soil test."),
+          ("/guides/soil-microbial-activity", "Soil microbial activity", "The living side of soil and what keeps it active."),
+          ("/guides/compost-and-humic-acid", "Compost and humic acid", "How organic matter and humic substances work together."),
+          ("/guides/hard-compact-soil", "Hard and compact soil", "Why soil hardens and how to loosen it over time."),
+          ("/guides/free-locked-phosphorus-in-soil", "Free locked phosphorus in soil", "Why phosphorus applied year after year can stay locked in the soil."),
+          ("/guides/what-is-organic-farming", "What is organic farming?", "How soil health sits at the centre of the organic principles.")]),
+}
 start("/articles")
 ah = hero("Articles", f"{len(ARTICLES)} articles on soil, compost, crops and sustainable farming by Gafar Laiya and the Gujarat Bio Organics team, in English and Hindi.", [("Knowledge", "/knowledge"), ("Articles", None)])
 ah += sec('<div class="chips">' + "".join(f'<a href="#{c}">{esc(t)}</a>' for c, t in ACAT) + '</div>')
@@ -736,9 +761,14 @@ for i, (c, t) in enumerate(ACAT):
     ah += sec('<div class="grid">' + "".join(_acard(a) for a in items[:12]) + "</div>" + more, t, tint=(i % 2 == 0), id=c)
     if len(items) > 12:
         start(f"/articles/topic/{c}")
-        render(f"/articles/topic/{c}", f"{t} | Articles | GBO"[:66], f"All Gujarat Bio Organics articles on {t.lower()}, newest first.",
-               hero(t, f"{len(items)} articles, newest first.", [("Articles", "/articles"), (t, None)]) + sec('<div class="grid">' + "".join(_acard(a) for a in items) + "</div>"),
-               None, [("Articles", "/articles"), (t, None)], "0.5")
+        ti = TOPIC_HUB.get(c)
+        start_here = ""
+        if ti:
+            start_here = (sec("<p class=\"prose\">" + ti["intro"] + "</p>", ti["intro_h"]) +
+                          sec('<div class="grid">' + "".join(card(u, n, d, "Start here") for u, n, d in ti["start"]) + "</div>", "Start here", tint=True))
+        render(f"/articles/topic/{c}", ti["title"] if ti else f"{t} | Articles | GBO"[:66], ti["desc"] if ti else f"All Gujarat Bio Organics articles on {t.lower()}, newest first.",
+               hero(ti["h1"] if ti else t, ti["lead"] if ti else f"{len(items)} articles, newest first.", [("Articles", "/articles"), (t, None)]) + start_here + sec('<div class="grid">' + "".join(_acard(a) for a in items) + "</div>", f"All {len(items)} articles, newest first" if ti else None),
+               None, [("Articles", "/articles"), (t, None)], "0.7" if ti else "0.5")
         start("/articles")
 render("/articles", "Farming Articles: Soil, Compost, Crops, Organic | GBO", "Articles on soil health, composting, crop problems and sustainable farming from Gujarat Bio Organics, in English and Hindi.",
        ah, None, [("Knowledge", "/knowledge"), ("Articles", None)], "0.7")
