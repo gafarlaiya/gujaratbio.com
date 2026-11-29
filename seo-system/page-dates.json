@@ -2,7 +2,7 @@
 "/": [
 "2026-10-21",
 "2026-11-30",
-"0967a962259f"
+"4203cafe5a69"
 ],
 "/404": [
 "2026-11-13",
@@ -477,7 +477,7 @@
 "/guides": [
 "2026-10-21",
 "2026-11-30",
-"0cf16b2ff3f3"
+"28497d70ac3f"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
@@ -518,6 +518,11 @@
 "2026-11-18",
 "2026-11-21",
 "4113f6af06fb"
+],
+"/guides/four-principles-of-organic-agriculture": [
+"2026-11-30",
+"2026-11-30",
+"74eb58e6b142"
 ],
 "/guides/free-locked-phosphorus-in-soil": [
 "2026-11-22",
@@ -594,6 +599,11 @@
 "2026-11-23",
 "eac921ea55f2"
 ],
+"/guides/organic-farming-myths": [
+"2026-11-30",
+"2026-11-30",
+"dd7e57084e5f"
+],
 "/guides/organic-vs-natural-farming": [
 "2026-11-18",
 "2026-11-19",
@@ -667,7 +677,7 @@
 "/knowledge": [
 "2026-10-21",
 "2026-11-30",
-"23ef7f3f3ce9"
+"5f7f6ab315a9"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",

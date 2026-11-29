@@ -1,0 +1,83 @@
+### /
+0	<a href="/guides/organic-farming-myths">Eight organic farming myths, and what is actually true</a>
+1	Is organic farming just 'no chemicals'? Can biofertilizers, trace elements or natural sprays be used? Eight common myths checked against IFOAM and India's NPOP.
+2	<a href="/guides/four-principles-of-organic-agriculture">The four principles of organic agriculture, explained for Indian farmers</a>
+3	Health, ecology, fairness and care: what each IFOAM principle says, what it can mean in your fields, and a simple four-question test for any new practice.
+### /guides/four-principles-of-organic-agriculture
+4	The Four Principles of Organic Agriculture, Explained
+5	<a href="/">Home</a> / <a href="/guides">Guides</a> / The four principles of organic agriculture...
+6	The four principles of organic agriculture, explained for Indian farmers
+7	The principles are not slogans. They are four questions you can ask of any input, any practice and any buyer.
+8	The four principles of organic agriculture, set out by IFOAM, are health, ecology, fairness and care. Health means the wholeness of soil, plants, animals and people together. Ecology means working with living systems and cycles. Fairness means equity and respect for everyone involved. Care means acting with precaution and responsibility, using science and traditional knowledge together.
+9	Healthy soils produce healthy crops, which support the health of animals and people. IFOAM describes health as the wholeness and integrity of living systems, not just the absence of illness. It includes physical, mental, social and ecological well-being, with immunity, resilience and regeneration as its key characteristics.
+10	Organic production should give high-quality, nutritious food, and for that reason should avoid fertilizers, pesticides, animal drugs and food additives that may have adverse health effects.
+11	On your farm: feed the soil life and not only the crop, keep records of what you apply, and think about the people who eat what you grow and the people who work in the field.
+12	Organic agriculture should be based on living ecological systems and cycles, work with them, imitate them and help sustain them. For crops, the source of nourishment is the living soil.
+13	Natural cycles are universal, but how they work is specific to each place, so management has to fit local conditions, ecology, culture and scale. Inputs should be reduced through reuse, recycling and efficient use of materials and energy. Balance comes from designing the farming system, creating habitats and keeping genetic and farm diversity.
+14	On your farm: rotate crops, mulch and cover the soil, return crop residues, grow flowering borders for pollinators and for the natural enemies of pests, and protect water and trees.
+15	Fairness is described as equity, respect, justice and stewardship of the shared world, both among people and in relation to other living beings.
+16	It applies at every level and to every party: farmers, workers, processors, distributors, traders and consumers should all have a good quality of life. Animals should have conditions that suit their natural behaviour. Natural resources should be managed in a socially and ecologically fair way and held in trust for future generations. Trade should be open and should account for real environmental and social costs.
+17	On your farm: pay and treat workers fairly, price honestly, label truthfully, and share water, land and knowledge responsibly with your neighbours.
+18	Organic agriculture should be managed in a precautionary and responsible way to protect the health and well-being of current and future generations and the environment. It is a living and dynamic system that responds to changing conditions.
+19	Farmers can raise efficiency and productivity, but not at the risk of health and well-being. New technologies should be assessed and existing methods reviewed, because our understanding of ecosystems and agriculture is incomplete.
+20	Science is needed, but it is not enough alone. Practical experience, accumulated wisdom, and traditional and indigenous knowledge also offer valid, time-tested solutions. Decisions should be open and should reflect the needs and values of everyone who might be affected.
+21	On your farm: try a new input on a small plot first, avoid what you do not understand, and write down what you see.
+22	A four-question test for any new input or practice
+23	Health: could this harm soil life, my workers or the people who eat the crop?
+24	Ecology: does it work with the farm's natural cycles, or does it replace them with a purchase?
+25	Fairness: is it fair to workers, buyers and neighbours, and is the claim on the label honest?
+26	Care: do I understand it well enough, and have I tried it on a small plot first?
+27	For the standard that decides what certified farms may actually use, see <a href="/guides/what-is-organic-farming">what is organic farming</a>. For common wrong ideas, see <a href="/guides/organic-farming-myths">eight organic farming myths</a>.
+28	<a href="https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-health" rel="noopener" target="_blank">IFOAM: Principle of Health</a>
+29	<a href="https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-ecology" rel="noopener" target="_blank">IFOAM: Principle of Ecology</a>
+30	<a href="https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-fairness" rel="noopener" target="_blank">IFOAM: Principle of Fairness</a>
+31	<a href="https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-care" rel="noopener" target="_blank">IFOAM: Principle of Care</a>
+32	<a href="#health">Health</a>
+33	<a href="#ecology">Ecology</a>
+34	<a href="#fairness">Fairness</a>
+35	<a href="#care">Care</a>
+36	<a href="#a-four-question-test-for-any-new-input-or-practi">A four-question test for any new input or practice</a>
+37	Who wrote the principles of organic agriculture?
+38	They were developed through IFOAM, the international organic movement, which also publishes the definition of organic agriculture.
+39	Do the principles allow traditional knowledge?
+40	Yes. The principle of care says science alone is not enough and that practical experience and traditional and indigenous knowledge also offer valid, time-tested solutions.
+41	Are the principles the same as the certification rules?
+42	No. The principles are the values behind organic agriculture. Certification rules such as India's NPOP are written standards with lists of allowed and prohibited inputs.
+### /guides/organic-farming-myths
+43	8 Organic Farming Myths: What Is True and What Is Not
+44	<a href="/">Home</a> / <a href="/guides">Guides</a> / Eight organic farming myths, and what is...
+45	Eight organic farming myths, and what is actually true
+46	Half-true ideas about organic farming send farmers the wrong way, towards either giving up or cutting corners.
+47	Many ideas about organic farming are only half true. It is not simply 'no chemicals', it does not reject science, some mineral inputs are allowed under conditions, biofertilizers are permitted, and natural sprays are not automatically harmless. Here are eight common myths checked against the IFOAM definition and India's NPOP standard.
+48	Myth 1: Organic farming means no chemicals
+49	Synthetic nitrogen fertilizers and synthetic pesticides are prohibited under NPOP, so the avoidance is real. But IFOAM defines organic agriculture as a production system that sustains the health of soils, ecosystems and people. The goal is a living, healthy farm system; leaving out chemicals is one part of it.
+50	Myth 2: Organic and natural farming are the same
+51	They share practices such as mulching and crop rotation, but the rules, certification and markets differ. See <a href="/guides/organic-vs-natural-farming">organic farming vs natural farming</a>.
+52	Myth 3: Organic farming rejects science
+53	IFOAM's definition says organic agriculture combines tradition, innovation and science. The principle of care adds that science alone is not enough, and that practical experience and traditional and indigenous knowledge also offer valid, time-tested solutions. Soil tests, trials and careful records belong in an organic farm.
+54	Myth 4: No mineral input can ever be used
+55	NPOP's Annex 3(1) lists some mineral inputs as restricted, which means conditions apply. They include trace elements (boron, iron, manganese, molybdenum, zinc), low-chloride mineral potash, rock phosphate and sulphur. Mineral fertilizers may only support carbon-based materials such as compost, permission is given only when other fertility practices have been exhausted, and the certification body decides.
+56	Myth 5: Biofertilizers are not allowed
+57	Bacterial preparations, which means biofertilizers, appear in NPOP's list of permitted inputs for fertilizing and soil conditioning. Check any commercial product with your certification body, which evaluates commercial products before they can be used.
+58	Myth 6: Natural sprays are always harmless
+59	Not always. NPOP lists copper salts and sulphur as restricted, to be used under the supervision of the certification body. The principle of care asks you to act with precaution: read the label, use the smallest effective amount and keep records.
+60	Myth 7: You can switch the whole farm and sell as organic next season
+61	NPOP asks for at least two years of organic management before sowing for annual crops and three years before the first certified harvest for perennial crops, and the certification body may lengthen or shorten this. Many growers convert one plot first and expand what works.
+62	Myth 8: Organic farming is only about the field
+63	IFOAM's principle of fairness covers farmers, workers, processors, traders and consumers, and asks for fair relationships, honest trade and care for future generations. Worker conditions, fair prices and truthful labels are part of organic farming.
+64	Start with the <a href="/guides/what-is-organic-farming">meaning of organic farming</a> and the <a href="/guides/four-principles-of-organic-agriculture">four principles</a>.
+65	<a href="https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic" rel="noopener" target="_blank">IFOAM: The four principles</a>
+66	<a href="#myth-1-organic-farming-means-no-chemicals">Myth 1: Organic farming means no chemicals</a>
+67	<a href="#myth-2-organic-and-natural-farming-are-the-same">Myth 2: Organic and natural farming are the same</a>
+68	<a href="#myth-3-organic-farming-rejects-science">Myth 3: Organic farming rejects science</a>
+69	<a href="#myth-4-no-mineral-input-can-ever-be-used">Myth 4: No mineral input can ever be used</a>
+70	<a href="#myth-5-biofertilizers-are-not-allowed">Myth 5: Biofertilizers are not allowed</a>
+71	<a href="#myth-6-natural-sprays-are-always-harmless">Myth 6: Natural sprays are always harmless</a>
+72	<a href="#myth-7-you-can-switch-the-whole-farm-and-sell-as">Myth 7: You can switch the whole farm and sell as organic next season</a>
+73	<a href="#myth-8-organic-farming-is-only-about-the-field">Myth 8: Organic farming is only about the field</a>
+74	Is organic farming just not using chemicals?
+75	No. Synthetic fertilizers and pesticides are prohibited, but the definition is about the health of soils, ecosystems and people, with fairness and care.
+76	Can trace elements be used in organic farming?
+77	Under NPOP, trace elements such as boron, iron, manganese, molybdenum and zinc are marked restricted, so they can be used only under conditions and with the certification body's approval.
+78	Are biofertilizers allowed in organic farming?
+79	Yes. NPOP lists bacterial preparations (biofertilizers) as permitted. Commercial products are evaluated by the certification body before use.

@@ -766,6 +766,17 @@ DEEP.update({
   sources=[("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic"),
            ("IFOAM: The four principles of organic agriculture", "https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic"),
            ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
+"/guides/four-principles-of-organic-agriculture": dict(
+  hook="The principles are not slogans. They are four questions you can ask of any input, any practice and any buyer.",
+  sources=[("IFOAM: Principle of Health", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-health"),
+           ("IFOAM: Principle of Ecology", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-ecology"),
+           ("IFOAM: Principle of Fairness", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-fairness"),
+           ("IFOAM: Principle of Care", "https://www.ifoam.bio/why-organic/principles-organic-agriculture/principle-care")]),
+"/guides/organic-farming-myths": dict(
+  hook="Half-true ideas about organic farming send farmers the wrong way, towards either giving up or cutting corners.",
+  sources=[("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic"),
+           ("IFOAM: The four principles", "https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic"),
+           ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),
