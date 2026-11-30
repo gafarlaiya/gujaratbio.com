@@ -827,6 +827,9 @@ DEEP.update({
            ("FSSAI: Jaivik Bharat portal", "https://jaivikbharat.fssai.gov.in/"),
            ("FSSAI newsletter on PGS, Sept 2019", "https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf"),
            ("BusinessLine via FSSAI: certification norms for small producers, April 2019", "https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf")]),
+"/guides/organic-food-labels-india-fssai-rules": dict(
+  hook="What the law says about the word organic on a pack, the in-conversion wording, and small producers. Read from the regulation text itself.",
+  sources=[("FSSAI: Organic Foods Regulations compendium, 22 Oct 2021", "https://fssai.gov.in/upload/uploadfiles/files/Compendium_Organic_Food_26_10_2021.pdf")]),
 "/guides/hybrid-and-high-yield-crops-nutrient-demand": dict(
   hook="A hybrid has more grain to feed. But the trials say timing and balance matter more than simply adding more.",
   sources=[("Indian Journal of Agricultural Sciences 2010: scheduling nitrogen in single-cross maize", "https://epubs.icar.org.in/index.php/IJAgS/article/download/295/277/621"),
