@@ -1,0 +1,162 @@
+### /knowledge
+0	<a href="/guides/how-much-do-crops-remove-nutrients-per-tonne">How much nitrogen, phosphorus and potassium does a crop take out of the field?</a>
+1	Published nutrient uptake and removal per tonne of wheat, rice, maize, groundnut, mustard and soybean, with the basis for each number and what India's fertiliser use looks like beside it.
+2	<a href="/guides/organic-vs-conventional-yields-what-studies-find">Organic vs conventional yields: what the big studies find and where the gap shrinks</a>
+3	A fair reading of the major meta-analyses of organic and conventional yields, where the gap is smaller, what Indian reviews report, and what the studies cannot tell you.
+4	<a href="/guides/soil-degradation-in-india-how-much-and-what-kind">Soil degradation in India: how much land is degraded, what kinds, and why the estimates differ</a>
+5	Estimates of degraded land in India range from about 96 to over 147 million hectares. Here is who measured what, the breakdown by type, the cost estimates and what experts recommend.
+6	<a href="/guides/forest-vs-farm-nutrient-cycles">Forest vs farm: how nutrients cycle in a forest, and where they leave a harvested field</a>
+7	Measured figures from forest studies on litterfall return, nutrient stocks and harvest losses, set against what a harvested crop takes from a field.
+### /guides/how-much-do-crops-remove-nutrients-per-tonne
+8	How Much Nutrient Does a Crop Remove? Per Tonne Figures
+9	Published nutrient uptake and removal per tonne of wheat, rice, maize, groundnut, mustard and soybean, with the basis for each number and what India's...
+10	<a href="/">Home</a> / <a href="/guides">Guides</a> / How much nitrogen, phosphorus and potassium...
+11	How much nitrogen, phosphorus and potassium does a crop take out of the field?
+12	Every harvest takes nutrients out. Here is how much, per tonne, from published Indian and FAO sources, and why the basis matters.
+13	A tonne of wheat grain takes about 25 kg nitrogen, 9 kg phosphorus and 33 kg potassium out of the field, according to an ICAR paper. Rice takes up about 20 kg N, 11 kg P2O5 and 30 kg K2O per tonne of paddy, according to FAO. The numbers differ by crop, yield, variety and whether straw is counted, so always check the basis.
+14	Read the basis before the number
+15	Two different things are quoted as nutrient removal. Uptake is what the whole plant absorbs, grain and straw together. Removal is what leaves the field in the harvested product. A farm that returns the straw loses less than a farm that burns or sells it.
+16	Phosphorus and potassium are quoted either as the element (P, K) or as the oxide (P2O5, K2O). The two are not the same number. We copy each source's own unit.
+17	Per tonne figures from published sources
+18	<div class="tablewrap"><table class="packs"><thead><tr><th>Crop</th><th>kg per tonne</th><th>Basis and source</th></tr></thead><tbody><tr><td>Wheat, per tonne grain</td><td>25 N, 9 P, 33 K, 3.7 S</td><td>Removal in harvested grain (ICAR)</td></tr><tr><td>Wheat and maize, per tonne grain, Punjab trial</td><td>Maize 23 N, 6 P, 10 K; wheat 30.6 N, 5.2 P, 10 K</td><td>Total uptake, grain and straw (ICAR paper)</td></tr><tr><td>Rice, per tonne paddy</td><td>20 N, 11 P2O5, 30 K2O, 3 S</td><td>Total uptake (FAO)</td></tr><tr><td>Groundnut, north India, per tonne</td><td>58.1 N, 19.6 P2O5, 30.1 K2O, 7.9 S</td><td>Removal in economic produce (FAO)</td></tr><tr><td>Mustard, north India, per tonne seed</td><td>32.8 N, 16.4 P2O5, 41.8 K2O, 17.3 S</td><td>Removal in seed (FAO)</td></tr><tr><td>Soybean, per tonne grain</td><td>146 N, 25 P2O5, 53 K2O, 5 S</td><td>Total uptake (FAO)</td></tr></tbody></table></div>
+19	The sources: <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/34944/1/IJF%20April%2013%20-%20B%20Gangwar.pdf" rel="noopener">Gangwar and colleagues in the Indian Journal of Fertilisers</a>, <a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/94583/37935/243667" rel="noopener">a Punjab floodplain maize-wheat paper</a> and <a href="https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf" rel="noopener">FAO Plant nutrition for food security, chapter 8</a>. We found no verbatim values for banana or mango, so we give none.
+20	The same FAO chapter says nutrient uptake by rice <a href="https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf" rel="noopener">is influenced strongly by the variety, season and the yield level</a>. For wheat in subtropical India it gives, for 4.6 tonnes of grain and 6.9 tonnes of straw per hectare, <a href="https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf" rel="noopener">128 kg N, 46 kg P2O5 and 219 kg K2O absorbed</a>, with about 70 percent of the nitrogen and phosphorus ending up in the grain but only 20 to 25 percent of the potassium.
+21	Beside what is applied
+22	FAO reports average fertiliser use by Indian crops for 2003/04. For wheat it was <a href="https://www.fao.org/4/a0257e/a0257e05.htm" rel="noopener">99.6 kg N, 30.2 kg P2O5 and 6.9 kg K2O per hectare</a>. Set beside the 219 kg of potassium oxide absorbed in the example above, the potassium figures look far apart. This is our own comparison of two different sources, places and years, and much of the potassium sits in straw, so it is only a pointer.
+23	The Gangwar paper says N deficiency is now universal across Indian soils, phosphorus is deficient in 65 to 70 percent of soils and potassium is low or medium in more than 50 percent. A Punjab paper adds that harvested crops are <a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/94583/37935/243667" rel="noopener">removing an extra 9 to 10 million tonnes of N, P2O5 and K2O a year over what fertilisers add</a>, citing a 1995 source. We found no verbatim kilogram-per-hectare-per-year deficit for any region.
+24	What this means for an organic plan
+25	Every harvest takes nutrients away, organic or not. For what manures can return, see <a href="/guides/what-organic-manures-supply-fym-compost-vermicompost">what organic manures supply</a>. For micronutrients, see <a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">can farm inputs fix zinc, boron or molybdenum</a>. For high-yield crops, see <a href="/guides/hybrid-and-high-yield-crops-nutrient-demand">hybrid and high-yield crops</a>. A soil test shows what your field has, which these averages cannot.
+26	The Gujarat Bio Organics team read <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/34944/1/IJF%20April%2013%20-%20B%20Gangwar.pdf" rel="noopener">the Gangwar paper</a>, <a href="https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf" rel="noopener">FAO chapter 8</a>, <a href="https://www.fao.org/4/a0257e/a0257e05.htm" rel="noopener">FAO fertilizer use by crop in India</a> and <a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/94583/37935/243667" rel="noopener">the Punjab maize-wheat paper</a> on 30 November 2026. Part of the FAO chapter and the Gangwar paper were read only in summary, and we use only figures from the text we read in full. Sources do not agree on units, so each row names its own.
+27	<a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/34944/1/IJF%20April%2013%20-%20B%20Gangwar.pdf" rel="noopener" target="_blank">Gangwar et al., Indian Journal of Fertilisers 2013</a>
+28	<a href="https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf" rel="noopener" target="_blank">FAO: Plant nutrition for food security, chapter 8</a>
+29	<a href="https://www.fao.org/4/a0257e/a0257e05.htm" rel="noopener" target="_blank">FAO: Fertilizer use by crop in India</a>
+30	<a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/94583/37935/243667" rel="noopener" target="_blank">ICAR IJAgS 2019: nutrient management in maize-wheat, Punjab</a>
+31	<a href="#read-the-basis-before-the-number">Read the basis before the number</a>
+32	<a href="#per-tonne-figures-from-published-sources">Per tonne figures from published sources</a>
+33	<a href="#beside-what-is-applied">Beside what is applied</a>
+34	<a href="#what-this-means-for-an-organic-plan">What this means for an organic plan</a>
+35	How much nitrogen does wheat remove per tonne of grain?
+36	An ICAR paper gives 25 kg N, 9 kg P and 33 kg K removed per tonne of wheat grain. A Punjab paper gives about 30.6 kg N per tonne as total uptake including straw.
+37	How much does rice take up per tonne of paddy?
+38	FAO gives about 20 kg N, 11 kg P2O5 and 30 kg K2O per tonne, and says it depends strongly on variety, season and yield.
+39	What is the difference between uptake and removal?
+40	Uptake is what the whole plant absorbs. Removal is what leaves the field in the harvested product. Returning straw cuts the loss.
+41	Is Indian soil losing nutrients?
+42	ICAR papers say N deficiency is universal and phosphorus and potassium are short in many soils, and cite harvested crops removing more than fertilisers add. We found no region-wise annual deficit in the sources we read.
+43	Why do the numbers differ between sources?
+44	Crop, yield, variety, whether straw is counted and whether P and K are given as elements or oxides all change the number.
+### /guides/organic-vs-conventional-yields-what-studies-find
+45	Organic vs Conventional Yields: What the Studies Find
+46	A fair reading of the major meta-analyses of organic and conventional yields, where the gap is smaller, what Indian reviews report, and what the studies...
+47	<a href="/">Home</a> / <a href="/guides">Guides</a> / Organic vs conventional yields
+48	Organic vs conventional yields: what the big studies find and where the gap shrinks
+49	The biggest studies find organic yields lower on average, but the gap moves a lot with rotation, polyculture and nitrogen. Here is what each paper says.
+50	The largest meta-analysis found organic yields 19.2 percent lower on average than conventional, with a 95 percent credible interval of 15.5 to 22.9 percent. The gap was smaller with crop rotation, polyculture and similar nitrogen input. Another review found it ranged from 5 to 34 percent. Indian reviews report results that depend on irrigation and crop.
+51	The big picture
+52	Ponisio and colleagues combined <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener">115 studies and 1,071 comparisons from 38 countries</a>. They found <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener">organic yields were 19.2 percent lower than conventional yields, with a 95 percent credible interval of 15.5 to 22.9 percent</a>. A 2012 Nature meta-analysis by Seufert and colleagues found <a href="https://research.vu.nl/en/publications/comparing-the-yields-of-organic-and-conventional-agriculture/" rel="noopener">gaps from 5 percent lower to 34 percent lower</a>, depending on the comparison, with the smallest for rain-fed legumes and perennials.
+53	These are averages across many crops and countries. They are not a forecast for your field.
+54	Where the gap shrinks
+55	In the Ponisio analysis, the gap was <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener">about 9 percent for organic polyculture against conventional monoculture, about 8 percent where organic had more rotations, and about 9 percent where nitrogen input was similar</a>, against 20 percent where rotations were similar. When conventional used more nitrogen the gap was 30 percent. The authors note that polyculture and rotation overlap, so one practice may be driving most of the effect. They conclude that investment in agroecological research <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener">could greatly reduce or eliminate the yield gap for some crops or regions</a>.
+56	They also note limits. Cereals make up over half the comparisons, results may lean toward studies reporting higher conventional yields, and modern varieties are bred for conventional inputs. They found no significant difference between developed and developing countries, and the text gives no India-specific breakdown.
+57	Stability
+58	A 2018 Nature Communications analysis by Knapp and van der Heijden looked at year-to-year variation. It put the mean organic yield gap at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6128901" rel="noopener">16 percent in its subset</a> and found conventional yields were <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6128901" rel="noopener">15 percent higher in relative stability</a>. With similar nitrogen input the stability difference was not significant. The authors say their data are field-scale and many records are short, and call for long-term experiments.
+59	What Indian reviews say
+60	A UAS Dharwad review says organic yields may be <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865" rel="noopener">5 to 12 percent lower under irrigation and 7 to 15 percent higher in rainfed conditions</a>, and that long-term trial centres saw lower yields initially and comparable ones by the fourth or fifth year. An ICAR-IISS review reports a <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/94467/37896/243371" rel="noopener">6.7 percent average dip in the first year</a>. A ten-year ICAR-CRIDA trial in Telangana found pigeonpea <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10206170" rel="noopener">similar under organic and chemical systems from the first year</a>, while greengram declined from year four. See <a href="/guides/converting-to-organic-farming-transition-years">converting to organic farming</a>.
+61	What the studies cannot tell you
+62	None of them tells you what your soil, crop, water and management will give. Yield is also not the only measure: cost of inputs, price and soil health matter, and the studies we read do not settle those.
+63	We make inputs and we do not promise a yield. For what a soil needs first, see <a href="/guides/soil-microbial-activity">the five conditions soil microbes need</a>.
+64	The Gujarat Bio Organics team read <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener">Ponisio et al. 2015</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6128901" rel="noopener">Knapp and van der Heijden 2018</a>, the abstract of <a href="https://research.vu.nl/en/publications/comparing-the-yields-of-organic-and-conventional-agriculture/" rel="noopener">Seufert, Ramankutty and Foley 2012</a>, <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865" rel="noopener">the Dharwad review</a>, <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/94467/37896/243371" rel="noopener">the ICAR-IISS review</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10206170" rel="noopener">the CRIDA trial</a> on 30 November 2026. We read only the abstract of the Nature paper, and one further meta-analysis would not open. This topic is contested; we report what each paper says and give no verdict.
+65	<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" rel="noopener" target="_blank">Ponisio et al. 2015: diversification practices and the yield gap</a>
+66	<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6128901" rel="noopener" target="_blank">Knapp and van der Heijden 2018: yield stability</a>
+67	<a href="https://research.vu.nl/en/publications/comparing-the-yields-of-organic-and-conventional-agriculture/" rel="noopener" target="_blank">Seufert et al. 2012: comparing yields (abstract)</a>
+68	<a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865" rel="noopener" target="_blank">UAS Dharwad: organic farming and long-term trials</a>
+69	<a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/94467/37896/243371" rel="noopener" target="_blank">ICAR-IISS: constraints in organic farming</a>
+70	<a href="#the-big-picture">The big picture</a>
+71	<a href="#where-the-gap-shrinks">Where the gap shrinks</a>
+72	<a href="#stability">Stability</a>
+73	<a href="#what-indian-reviews-say">What Indian reviews say</a>
+74	<a href="#what-the-studies-cannot-tell-you">What the studies cannot tell you</a>
+75	Are organic yields lower than conventional?
+76	On average yes. A meta-analysis of 1,071 comparisons found 19.2 percent lower, with a 95 percent credible interval of 15.5 to 22.9 percent. The gap varies a great deal by crop and practice.
+77	When is the organic yield gap smaller?
+78	In that analysis the gap was about 8 to 9 percent for organic polyculture, organic systems with more rotations, or similar nitrogen input, against 20 percent where rotations were similar and 30 percent where conventional used more nitrogen.
+79	Do organic yields do better in dry-land farming?
+80	A Dharwad review reports organic yields 7 to 15 percent higher in rainfed, water-deficit conditions and 5 to 12 percent lower under irrigation.
+81	Do yields drop in the first years?
+82	Indian reviews report a dip in the first years with recovery after about four or five years, but a ten-year CRIDA trial found pigeonpea similar from the first year.
+83	Is there one study for India?
+84	We did not find an India-wide meta-analysis. The studies we read give no India-specific breakdown, and an ICAR-IISS review says there are no empirical Indian studies of the full economics.
+### /guides/soil-degradation-in-india-how-much-and-what-kind
+85	Soil Degradation in India: How Much Land and What Kind
+86	Estimates of degraded land in India range from about 96 to over 147 million hectares. Here is who measured what, the breakdown by type, the cost estimates...
+87	<a href="/">Home</a> / <a href="/guides">Guides</a> / Soil degradation in India
+88	Soil degradation in India: how much land is degraded, what kinds, and why the estimates differ
+89	From 96 to 147 million hectares: why estimates of India's degraded land differ, and what sits inside them.
+90	Estimates of degraded land in India run from about 96 million hectares (ISRO, 2011-13) to 147 million hectares (NBSS&LUP), and NAAS says estimates vary from 100 to 300 million hectares depending on method. A harmonised ICAR figure is about 120 million hectares, mostly water erosion. The differences come from definitions and methods, not only from the land.
+91	Why the numbers differ
+92	NAAS says <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">estimates of land degradation vary from 100 to 300 Mha, depending on the methodology and criteria employed</a>. An ICAR-NBSS&LUP book lists estimates from 53 to 188 million hectares over the years. Different bodies define degradation, scale and classes differently, and a 2019 TERI paper notes that ISRO's classes are not directly comparable with the older wasteland system.
+93	<div class="tablewrap"><table class="packs"><thead><tr><th>Source</th><th>Million hectares</th><th>Where we read it</th></tr></thead><tbody><tr><td>NBSS&LUP (revised 2004)</td><td>146.82</td><td>ICAR 2010 book</td></tr><tr><td>ICAR harmonised, preliminary</td><td>114.01 (text also says 120.4)</td><td>ICAR 2010 book</td></tr><tr><td>NAAS 2022, from a 2008 harmonisation</td><td>121 (105 arable, 16 open forest)</td><td>NAAS policy paper</td></tr><tr><td>ISRO Space Applications Centre, 2011-13</td><td>96.40</td><td>Cited by TERI and NAAS</td></tr></tbody></table></div>
+94	Sources: <a href="https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf" rel="noopener">ICAR Degraded and Wastelands of India (2010)</a>, <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">NAAS Policy Paper 117 (2022)</a> and <a href="https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf" rel="noopener">a TERI background paper (2019)</a>.
+95	What kind of degradation
+96	In the ICAR harmonised table (total 114.01 million hectares) the main items are <a href="https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf" rel="noopener">vegetal degradation with water erosion 40.16, water erosion 23.62, acidity 16.03, wind erosion 8.89, salt-affected soils 6.73 and waterlogging 6.41</a>, in million hectares. NAAS summarises the 147 million hectare NBSS&LUP figure as <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">83 Mha water erosion, 25 Mha chemical degradation, 12 Mha wind erosion, 1.1 Mha physical degradation and 7 Mha salinity or alkalinity</a>.
+97	For the salt-affected part, see <a href="/guides/saline-soil-white-crust-salt-affected">saline soil</a> and <a href="/guides/sodic-soil-gypsum-reclamation">sodic soil and gypsum</a>. For acidity and carbon, see <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>.
+98	Erosion and cost
+99	ICAR counts water erosion above 10 tonnes per hectare per year as degradation. TERI quotes that <a href="https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf" rel="noopener">5.3 billion tonnes of soil is eroded each year</a>, with no year given. On cost, the ICAR book cites a study putting the loss <a href="https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf" rel="noopener">above Rs 285,000 million, about 12 percent of the value of output</a>, and NAAS cites a 2018 news report of <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">Rs 3.17 lakh crore in 2014-15, 2.5 percent of GDP</a>. These are estimates with their own methods, and the two are about a decade apart.
+100	We did not find a verbatim national figure for soil organic carbon loss or nutrient depletion in the sources we opened, so we give none. NAAS and TERI both list loss of soil organic carbon as a problem without a number.
+101	What the experts recommend
+102	NAAS proposes restoring <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">26 Mha by 2030</a>, including 10 Mha of water-eroded land, 2 Mha of acid soils, 2 Mha of saline soils and 2 to 3 Mha for soil fertility and organic matter. It also suggests <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">incentivising and rewarding farmers who successfully build soil organic carbon</a>. TERI urges <a href="https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf" rel="noopener">agro-ecology based agricultural practices</a> and says perverse incentives such as free power for groundwater pumping and nitrogen subsidies can add to degradation.
+103	On your own farm, start with the soil: <a href="/guides/soil-health-card-how-to-read">read your Soil Health Card</a> and <a href="/guides/hard-compact-soil">check for hard soil</a>.
+104	The Gujarat Bio Organics team read <a href="https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf" rel="noopener">the ICAR 2010 book</a>, <a href="https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf" rel="noopener">the TERI paper</a> and <a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener">the NAAS policy paper</a> on 30 November 2026. The ICAR book is long and parts were read only in summary, so we use its numbers only where the text was read. An ICAR erosion map PDF would not open. Totals from different institutions are not directly comparable, so we show them side by side and do not pick one.
+105	<a href="https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf" rel="noopener" target="_blank">ICAR: Degraded and Wastelands of India (2010)</a>
+106	<a href="https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf" rel="noopener" target="_blank">TERI: Reversing land degradation (2019)</a>
+107	<a href="https://naas.org.in/Policy%20Papers/policy%20117.pdf" rel="noopener" target="_blank">NAAS Policy Paper 117: Rehabilitation of 26 Mha degraded lands (2022)</a>
+108	<a href="#why-the-numbers-differ">Why the numbers differ</a>
+109	<a href="#what-kind-of-degradation">What kind of degradation</a>
+110	<a href="#erosion-and-cost">Erosion and cost</a>
+111	<a href="#what-the-experts-recommend">What the experts recommend</a>
+112	How much land is degraded in India?
+113	Estimates range from about 96 million hectares (ISRO, 2011-13) to 147 million hectares (NBSS&LUP). A harmonised ICAR figure is about 114 to 120 million hectares.
+114	Why do the estimates differ so much?
+115	Institutions use different definitions, scales and methods. NAAS says estimates vary from 100 to 300 million hectares depending on method.
+116	What is the main type of land degradation in India?
+117	Water erosion. NAAS gives 83 of 147 million hectares to water erosion in the NBSS&LUP estimate.
+118	What does soil degradation cost India?
+119	An ICAR book cites over Rs 285,000 million, about 12 percent of output value, and NAAS cites Rs 3.17 lakh crore in 2014-15. Both are estimates from different methods.
+120	What does NAAS recommend?
+121	Restoring 26 million hectares by 2030 and rewarding farmers who build soil organic carbon, among other measures.
+### /guides/forest-vs-farm-nutrient-cycles
+122	Forest vs Farm: How Nutrients Cycle and Where They Leave
+123	<a href="/">Home</a> / <a href="/guides">Guides</a> / Forest vs farm
+124	Forest vs farm: how nutrients cycle in a forest, and where they leave a harvested field
+125	A forest returns most of the nitrogen it takes up through litter, and still loses some. A farm sends the harvest away every year.
+126	In forest studies, much of the nitrogen a stand needs each year comes back through litter. One table shows 57 of 70 kg N per hectare absorbed by a deciduous forest returned in litterfall. Forests lose nutrients too, through leaching and timber harvest. A farm differs because the harvested crop leaves each year, so what returns has to be planned.
+127	What a forest does
+128	A US Forest Service literature review says <a href="https://www.fs.usda.gov/eng/pubs/pdf/09201803.pdf" rel="noopener">the major route of plant nutrient return to the soil is through litterfall</a>, and that decomposition turns the nutrients back into inorganic forms that plants take in through roots and mycorrhizae. Its table, adapted from Cole and Rapp, gives per hectare per year for a deciduous forest: nitrogen requirement 94 kg, uptake 70 kg and return in litter 57 kg. For a coniferous forest the values are 39, 39 and 30 kg. By our arithmetic that is roughly 60 to 77 percent of the nitrogen requirement returned through litter.
+129	Those are US and temperate forest figures. We found no verbatim Indian forest values, so we do not give any.
+130	What a forest loses
+131	Forests are not closed loops. The same review notes that <a href="https://www.fs.usda.gov/eng/pubs/pdf/09201803.pdf" rel="noopener">soluble inorganic nutrients are easily leached</a>, in the order K, P, N, Ca. A Douglas-fir study found about <a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf" rel="noopener">1 kg of nitrogen per hectare per year arrives in rainfall</a>, and that harvesting boles and bark of an old stand would remove <a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf" rel="noopener">242 kg N per hectare, 4.9 percent of the nitrogen in the ecosystem</a>, because most of the nitrogen sits in the soil. Soil stocks in commercial forests, it says, range from <a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf" rel="noopener">2,000 to more than 20,000 kg N per hectare</a>.
+132	A model paper reports that a meta-analysis of 432 studies found harvesting <a href="https://core.ac.uk/download/213085622.pdf" rel="noopener">decreased forest floor carbon by 30 percent on average</a>, and that full recovery of carbon storage is common after several decades. The Douglas-fir study says nitrogen mineralisation in agricultural soils is less than 5 percent a year, against about 1 percent in the forest example it cites.
+133	What a farm changes
+134	On a farm the harvested crop leaves every year. The size of that loss is on <a href="/guides/how-much-do-crops-remove-nutrients-per-tonne">how much a crop removes per tonne</a>. What can be returned is on <a href="/guides/what-organic-manures-supply-fym-compost-vermicompost">what organic manures supply</a>. A forest returns its own litter without being asked; a farmer has to arrange the return, from crop residues, manure, green manure, mulch and the roots and soil life that hold it together.
+135	That is why our guides treat nutrients and soil conditions separately: see <a href="/guides/soil-microbial-activity">the five conditions soil microbes need</a>, <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a> and <a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">micronutrient balance</a>.
+136	What this does not show
+137	A forest is not a model to copy field by field. These studies are about timber forests in temperate climates, and they say nothing about how much a farm can recycle. They show the principle: return is large when the cycle is kept, and loss is real when material is taken out.
+138	We make no yield claim from them.
+139	The Gujarat Bio Organics team read <a href="https://www.fs.usda.gov/eng/pubs/pdf/09201803.pdf" rel="noopener">the US Forest Service review of whole-tree harvesting and soil productivity</a>, <a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf" rel="noopener">the Douglas-fir nutrient cycling report from Oregon State</a> and <a href="https://core.ac.uk/download/213085622.pdf" rel="noopener">a forest carbon and nitrogen modelling paper</a> on 30 November 2026. Parts of each were read only in summary, so we use only numbers from text we read in full. We found no source giving the share of a tree's requirement met by litter, so the 60 to 77 percent is our own arithmetic on one table.
+140	<a href="https://www.fs.usda.gov/eng/pubs/pdf/09201803.pdf" rel="noopener" target="_blank">US Forest Service: whole-tree harvesting and soil productivity review</a>
+141	<a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf" rel="noopener" target="_blank">Miller et al.: nutrient cycling in the Douglas-fir type</a>
+142	<a href="https://core.ac.uk/download/213085622.pdf" rel="noopener" target="_blank">Parolari and Porporato: forest soil carbon and nitrogen under harvest</a>
+143	<a href="#what-a-forest-does">What a forest does</a>
+144	<a href="#what-a-forest-loses">What a forest loses</a>
+145	<a href="#what-a-farm-changes">What a farm changes</a>
+146	<a href="#what-this-does-not-show">What this does not show</a>
+147	Do forests recycle most of their nutrients?
+148	In one US table, a deciduous forest returned 57 kg N per hectare in litterfall against 70 kg absorbed, and a coniferous forest returned 30 of 39 kg. These are temperate forest figures.
+149	Do forests lose nutrients?
+150	Yes, through leaching and timber harvest. In a Douglas-fir study, harvesting boles and bark of an old stand removed 242 kg N per hectare, 4.9 percent of the ecosystem's nitrogen.
+151	How is a farm different from a forest?
+152	On a farm the harvested crop leaves each year, so the return of nutrients has to be arranged through residues, manure, green manure and mulch.
+153	Are there Indian forest figures here?
+154	No. The sources we read gave no Indian forest values, so we give none.
+155	Does harvesting reduce forest soil carbon?
+156	A meta-analysis cited in a modelling paper found forest floor carbon fell by 30 percent on average after harvest, with recovery common after several decades.

@@ -839,6 +839,18 @@ DEEP.update({
            ("ICAR IJAgS: supplementary nutrient content tables", "https://epubs.icar.org.in/index.php/IJAgS/article/download/141500/61654/481141"),
            ("University of Nebraska CropWatch: N substitution values of organic materials", "https://cropwatch.unl.edu/2018/fertilizer-n-substitution-values-land-applied-organic-materials"),
            ("University of Maryland Extension: mineralization rates of organic sources", "https://extension.umd.edu/sites/extension.umd.edu/files/2021-04/Mineralization_rates_organic_sources_04_19%20update_final.pdf")]),
+"/guides/how-much-do-crops-remove-nutrients-per-tonne": dict(
+  hook='Every harvest takes nutrients out. Here is how much, per tonne, from published Indian and FAO sources, and why the basis matters.',
+  sources=[('Gangwar et al., Indian Journal of Fertilisers 2013', 'https://krishi.icar.gov.in/jspui/bitstream/123456789/34944/1/IJF%20April%2013%20-%20B%20Gangwar.pdf'), ('FAO: Plant nutrition for food security, chapter 8', 'https://fao.org/docrep/pdf/009/a0443e/a0443e04.pdf'), ('FAO: Fertilizer use by crop in India', 'https://www.fao.org/4/a0257e/a0257e05.htm'), ('ICAR IJAgS 2019: nutrient management in maize-wheat, Punjab', 'https://epubs.icar.org.in/index.php/IJAgS/article/download/94583/37935/243667')]),
+"/guides/organic-vs-conventional-yields-what-studies-find": dict(
+  hook='The biggest studies find organic yields lower on average, but the gap moves a lot with rotation, polyculture and nitrogen. Here is what each paper says.',
+  sources=[('Ponisio et al. 2015: diversification practices and the yield gap', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047'), ('Knapp and van der Heijden 2018: yield stability', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6128901'), ('Seufert et al. 2012: comparing yields (abstract)', 'https://research.vu.nl/en/publications/comparing-the-yields-of-organic-and-conventional-agriculture/'), ('UAS Dharwad: organic farming and long-term trials', 'https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865'), ('ICAR-IISS: constraints in organic farming', 'https://epubs.icar.org.in/index.php/IndFarm/article/download/94467/37896/243371')]),
+"/guides/soil-degradation-in-india-how-much-and-what-kind": dict(
+  hook="From 96 to 147 million hectares: why estimates of India's degraded land differ, and what sits inside them.",
+  sources=[('ICAR: Degraded and Wastelands of India (2010)', 'https://icar.org.in/sites/default/files/inline-files/Degraded-and-Wastelands.pdf'), ('TERI: Reversing land degradation (2019)', 'https://www.teriin.org/sites/default/files/2019-07/reversing-land-degradation-bg-paper.pdf'), ('NAAS Policy Paper 117: Rehabilitation of 26 Mha degraded lands (2022)', 'https://naas.org.in/Policy%20Papers/policy%20117.pdf')]),
+"/guides/forest-vs-farm-nutrient-cycles": dict(
+  hook='A forest returns most of the nitrogen it takes up through litter, and still loses some. A farm sends the harvest away every year.',
+  sources=[('US Forest Service: whole-tree harvesting and soil productivity review', 'https://www.fs.usda.gov/eng/pubs/pdf/09201803.pdf'), ('Miller et al.: nutrient cycling in the Douglas-fir type', 'https://andrewsforest.oregonstate.edu/pubs/pdf/pub1926.pdf'), ('Parolari and Porporato: forest soil carbon and nitrogen under harvest', 'https://core.ac.uk/download/213085622.pdf')]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
