@@ -1,0 +1,80 @@
+### /
+0	<a href="/guides/sodic-soil-gypsum-reclamation">Sodic soil and gypsum: how calcium pushes sodium off the clay</a>
+1	What sodic (alkali) soil is, why it turns hard and crusts, how gypsum works, why the amount must come from a soil test, and where organic matter helps.
+### /knowledge
+2	<a href="/guides/saline-soil-white-crust-salt-affected">Saline soil: why salt stops crops growing and how growers wash it out</a>
+3	What makes a soil saline, why salt keeps water from roots, how leaching and drainage remove it, and why gypsum is not the answer for every salty soil.
+### /guides/saline-soil-white-crust-salt-affected
+4	Saline Soil: Why Salt Stops Crops and How It Is Washed Out
+5	<a href="/">Home</a> / <a href="/guides">Guides</a> / Saline soil
+6	Saline soil: why salt stops crops growing and how growers wash it out
+7	A salty field can be wet and still leave the crop short of water. The fix is washing salt out, and that needs somewhere for the water to go.
+8	A saline soil has enough soluble salt in the root zone that plants struggle to take up water, even when the soil is wet. FAO says leaching with good water, backed by drainage, is the most effective way to remove it. Test electrical conductivity first, because salty soil and sodic soil need different treatment.
+9	What makes a soil saline
+10	FAO describes saline soils as those with <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">an electrical conductivity of the saturation extract above 4 dS/m</a> and a paste pH below 8.2, often near neutral. ICAR-CSSRI uses the same limits for India: ECe 4 dS/m or more, pH below 8.2 and exchangeable sodium below 15 percent. Some soil scientists now use 2 dS/m as the boundary, FAO notes.
+11	ICAR says about <a href="https://icar.org.in/node/4602" rel="noopener">6.73 million hectares, 2.1 percent of India</a> is salt affected. In the ICAR-CSSRI Bharuch manual, <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf" rel="noopener">Gujarat is listed with about 2.2 million hectares</a>, most of it saline.
+12	Why salt stops crops
+13	FAO explains that the main effect is <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">less water available to plants</a>: the more salt in the soil water, the harder the root must pull to take water in. A salty soil can be wet and still leave the crop short of water. Individual ions can also be toxic.
+14	So wilting in a wet field, a white crust on the surface, patchy germination and stunted patches can all point to salt. Only a test can tell salt from other causes.
+15	Salt also affects soil life. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a> and <a href="/guides/high-ph-soil-alkaline-calcareous">high pH soil</a>.
+16	How salt is removed
+17	FAO says <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">leaching, by ponding fresh water so it soaks through, is by far the most effective way</a> to remove salt from the root zone. As a rule of thumb it quotes that a depth of water equal to the soil depth removes nearly 80 percent of the salt. That is a general rule, not a prescription for your field.
+18	Leaching only works if the salty water can leave. FAO says <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">drainage is the only way to control the water table</a>, which should be kept below about 1.5 to 3 metres. ICAR-CSSRI describes <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">sub-surface drainage as an efficient answer to the twin problems of waterlogging and salinity</a>.
+19	FAO adds that an amendment such as gypsum <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">may not be needed</a> for saline soils, because the problem is salt, not sodium on the clay. If your test shows high sodium too, see <a href="/guides/sodic-soil-gypsum-reclamation">sodic soil and gypsum</a>.
+20	What you can do on your farm
+21	Get the soil and the irrigation water tested for electrical conductivity before spending money. Ask the lab for pH and sodium too.
+22	Add carbon steadily and keep the soil covered. See <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a> and <a href="/guides/soil-temperature-mulching">soil temperature and mulching</a>. These help soil life; they do not remove salt.
+23	Ask your local agriculture university or ICAR centre which crops and varieties tolerate salt in your district.
+24	As FAO says, leaching works only with drainage, so plan where the salty water will go before you flood a field.
+25	The Gujarat Bio Organics team read <a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener">FAO: Saline soils and their management</a>, <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf" rel="noopener">the ICAR-CSSRI Bharuch technical manual</a>, <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">the ICAR-CSSRI 2025 training manual</a> and <a href="https://icar.org.in/node/4602" rel="noopener">an ICAR news item</a> on 30 November 2026. FAO and CSSRI figures differ slightly in places; we give the source beside each number. We did not find a source for the crop-by-crop salt tolerance list, so we leave it to your agriculture university.
+26	<a href="https://www.fao.org/4/x5871e/x5871e04.htm" rel="noopener" target="_blank">FAO: Saline soils and their management</a>
+27	<a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf" rel="noopener" target="_blank">ICAR-CSSRI: Reclamation and management (Bharuch manual)</a>
+28	<a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener" target="_blank">ICAR-CSSRI: Training manual on problem soils, 2025</a>
+29	<a href="#what-makes-a-soil-saline">What makes a soil saline</a>
+30	<a href="#why-salt-stops-crops">Why salt stops crops</a>
+31	<a href="#how-salt-is-removed">How salt is removed</a>
+32	<a href="#what-you-can-do-on-your-farm">What you can do on your farm</a>
+33	What is saline soil?
+34	Soil with a saturation-extract electrical conductivity above 4 dS/m, a pH below 8.2 and low exchangeable sodium, according to FAO and ICAR-CSSRI.
+35	Why does salt stop plants growing in wet soil?
+36	Salt makes less water available to roots. FAO explains that the salty soil water holds on to water, so the crop can wilt even when the soil is wet.
+37	How is saline soil reclaimed?
+38	FAO calls leaching with good water, backed by drainage, the most effective method. Without drainage the salt can come back up.
+39	Does gypsum fix saline soil?
+40	Not by itself. FAO says an amendment may not be needed for saline soils; gypsum is for sodic soils where sodium sits on the clay.
+41	How much of India has salt-affected soil?
+42	ICAR says about 6.73 million hectares, 2.1 percent of the country's area.
+### /guides/sodic-soil-gypsum-reclamation
+43	Sodic Soil and Gypsum: How Calcium Replaces Sodium
+44	<a href="/">Home</a> / <a href="/guides">Guides</a> / Sodic soil and gypsum
+45	Sodic soil and gypsum: how calcium pushes sodium off the clay
+46	Sodic soil is not about visible salt. It is sodium on the clay, and gypsum works by swapping it for calcium.
+47	A sodic soil carries too much sodium on its clay, so it seals, crusts and drains badly. Gypsum supplies soluble calcium that replaces the sodium, and the sodium is then washed out. The amount depends on a soil test. Gypsum is listed as permitted under India's organic standard.
+48	What a sodic soil is
+49	FAO defines sodic soils by <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">an exchangeable sodium percentage above 15</a>, with a saturated-paste pH of 8.2 or more and in extreme cases above 10.5. Their electrical conductivity is often below 4 dS/m, so the soil may show no salt crust at all. ICAR-CSSRI says <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">pH 8.2 is a more realistic boundary than 8.5</a>.
+50	ICAR-CSSRI lists about <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf" rel="noopener">3.77 million hectares of India as sodic</a>. Another ICAR page gives a different figure, so treat the area numbers as approximate. For soil that is both salty and sodic, see <a href="/guides/saline-soil-white-crust-salt-affected">saline soil</a>.
+51	What it does to the field
+52	In sodic soil the harm comes mostly from poor soil structure: it <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">disperses, seals and drains slowly</a>. FAO also lists sodium, molybdenum and boron among elements that can be toxic in sodic soils. Hard, sealed ground also starves soil life of air. See <a href="/guides/hard-compact-soil">hard soil</a> and <a href="/guides/high-ph-soil-alkaline-calcareous">high pH soil</a>.
+53	How gypsum works
+54	FAO says reclaiming a sodic soil <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">requires removing part or most of the exchangeable sodium and replacing it with calcium</a>. Gypsum is <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">a direct source of soluble calcium</a> and the most widely used amendment because it is the cheapest and most abundant. The calcium takes the sodium's place on the clay and the sodium is then leached down with water.
+55	ICAR-CSSRI says gypsum is applied at <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">50 percent of the gypsum requirement</a> for traditional rice and wheat varieties, mixed into the top 15 cm. The requirement comes from a soil test. FAO's worked example gives about 1.96 tonnes per hectare for one set of numbers, which is only an example. Do not copy a rate from a page; get your soil tested.
+56	CSSRI also notes that gypsum is <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">used as an ameliorant and as a source of calcium and sulphur</a>. Sulphur and pyrite work too but, FAO says, more slowly.
+57	Where organic matter helps
+58	FAO says straw, farmyard manure and green manure help dissolve calcium compounds in the soil, <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">but this is a slow process</a>. In one barley trial it reports, gypsum gave 3.10 t/ha while farmyard manure alone gave 0.29 t/ha. CSSRI reports that <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">municipal solid waste compost together with gypsum can work better than either alone</a>. This is a result from published trials, not a promise for your field.
+59	For carbon, see <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>.
+60	Under India's organic standard, gypsum is listed as permitted and sulphur as restricted. Your certification body has the final word. See <a href="/guides/micronutrients-in-organic-farming">micronutrients in organic farming</a> and <a href="/guides/organic-farming-myths">the organic farming myths</a>.
+61	The Gujarat Bio Organics team read <a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener">FAO: Sodic soils and their management</a>, <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf" rel="noopener">the ICAR-CSSRI Bharuch manual</a>, <a href="https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf" rel="noopener">the ICAR-CSSRI 2025 training manual</a> and the NPOP 8th edition on 30 November 2026. The Bharuch manual itself gives pH 8.2 in one table and 8.5 in its text, so we quote the boundary the training manual prefers. We do not give a field rate.
+62	<a href="https://www.fao.org/4/x5871e/x5871e05.htm" rel="noopener" target="_blank">FAO: Sodic soils and their management</a>
+63	<a href="#what-a-sodic-soil-is">What a sodic soil is</a>
+64	<a href="#what-it-does-to-the-field">What it does to the field</a>
+65	<a href="#how-gypsum-works">How gypsum works</a>
+66	<a href="#where-organic-matter-helps">Where organic matter helps</a>
+67	What is sodic soil?
+68	Soil with an exchangeable sodium percentage above 15 and a pH of 8.2 or more, according to FAO and ICAR-CSSRI. It seals, crusts and drains slowly.
+69	How does gypsum fix sodic soil?
+70	Gypsum supplies soluble calcium that replaces sodium on the clay. The sodium is then washed down with water.
+71	How much gypsum should I use?
+72	The amount comes from a soil test (the gypsum requirement). ICAR-CSSRI suggests 50 percent of it for traditional rice and wheat varieties, mixed into the top 15 cm.
+73	Can manure alone reclaim sodic soil?
+74	FAO says organic matter helps but is slow. In one barley trial it reports, farmyard manure alone did far less than gypsum.
+75	Gypsum is listed as permitted in India's NPOP standard. Check with your certification body.

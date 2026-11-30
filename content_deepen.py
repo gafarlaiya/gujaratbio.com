@@ -800,6 +800,17 @@ DEEP.update({
   sources=[("FAO: Calcareous soils", "https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh"),
            ("University of Florida IFAS: Citrus fertilizer management on calcareous soils", "https://ask.ifas.ufl.edu/ch086"),
            ("University of Arizona Extension: Nutrient dynamics in desert soil", "https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil")]),
+"/guides/saline-soil-white-crust-salt-affected": dict(
+  hook="A salty field can be wet and still leave the crop short of water. The fix is washing salt out, and that needs somewhere for the water to go.",
+  sources=[("FAO: Saline soils and their management", "https://www.fao.org/4/x5871e/x5871e04.htm"),
+           ("ICAR-CSSRI: Reclamation and management (Bharuch manual)", "https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf"),
+           ("ICAR-CSSRI: Training manual on problem soils, 2025", "https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf")]),
+"/guides/sodic-soil-gypsum-reclamation": dict(
+  hook="Sodic soil is not about visible salt. It is sodium on the clay, and gypsum works by swapping it for calcium.",
+  sources=[("FAO: Sodic soils and their management", "https://www.fao.org/4/x5871e/x5871e05.htm"),
+           ("ICAR-CSSRI: Reclamation and management (Bharuch manual)", "https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf"),
+           ("ICAR-CSSRI: Training manual on problem soils, 2025", "https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf"),
+           ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
