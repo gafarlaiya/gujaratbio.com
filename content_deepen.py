@@ -827,6 +827,12 @@ DEEP.update({
            ("FSSAI: Jaivik Bharat portal", "https://jaivikbharat.fssai.gov.in/"),
            ("FSSAI newsletter on PGS, Sept 2019", "https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf"),
            ("BusinessLine via FSSAI: certification norms for small producers, April 2019", "https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf")]),
+"/guides/hybrid-and-high-yield-crops-nutrient-demand": dict(
+  hook="A hybrid has more grain to feed. But the trials say timing and balance matter more than simply adding more.",
+  sources=[("Indian Journal of Agricultural Sciences 2010: scheduling nitrogen in single-cross maize", "https://epubs.icar.org.in/index.php/IJAgS/article/download/295/277/621"),
+           ("Frontiers in Plant Science 2024: hybrid and inbred indica rice, post-heading uptake", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422115/"),
+           ("Scientific Reports 2020: inbred and hybrid rice under dense planting and reduced nitrogen", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7260172"),
+           ("Frontiers in Plant Science 2020: macronutrient management in hybrid maize", "https://www.frontiersin.org/articles/10.3389/fpls.2020.01307/full")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
