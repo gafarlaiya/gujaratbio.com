@@ -420,36 +420,50 @@ SEASON_GUIDES += [
          "Do not plough or drive on wet soil.",
          "Mulch or keep the soil covered, so rain does not crust it.",
          "Use gypsum only where a soil or water test shows sodium is the problem, on a lab's advice."]),
+       ("Why hard soil also starves soil life", [
+         ("html", f'<p>Packed or waterlogged soil has little air in its pores. Most soil microbes use oxygen, and <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">saturated soil drives air out of the pores</a>. FAO notes that <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">wet soil reduces oxygen diffusion, so anaerobic conditions can follow</a>. New Mexico State University also warns that standing water favours nitrogen loss by denitrification, and that <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">up to 20 percent of applied nitrogen can be lost</a> this way.</p>'),
+         ("html", '<p>So loosening the soil and keeping it open helps roots, water and the microbes that feed the crop. Air is the first of five conditions; see <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.</p>')]),
        ("Related", [
          ("html", '<p><a href="/guides/why-yields-fall-on-old-land">Why yields fall on old land</a>, <a href="/guides/soil-microbial-activity">soil microbial activity</a> and <a href="/knowledge/soil-health">soil health</a>.</p>')])],
       faq=[("Why is my soil becoming hard?", "Usually falling organic matter, ploughing or driving on wet soil, a plough pan from tilling the same depth every year, crusting from heavy rain, or sodium from irrigation water."),
            ("How do I know if I have a plough pan?", "Push a steel rod into moist soil. If it stops suddenly at about 15 to 25 cm, or roots turn sideways at one level in a pit, there is a hard layer."),
            ("Does gypsum soften hard soil?", "Only where sodium causes the hardness. On ordinary compact soil, organic matter and correct tillage help; gypsum does not."),
+           ("Does hard soil affect soil microbes?", "Yes. Packed or waterlogged soil has little oxygen, and most soil microbes need it, so activity slows."),
            ("How long does it take to improve compact soil?", "Breaking a plough pan works at once, but the soil packs again unless organic matter and good practice keep it open. Real improvement takes a few seasons.")]),
 
  dict(slug="soil-microbial-activity", date="2026-11-19",
-      title="How to Improve Soil Microbial Activity and Beneficial Bacteria",
-      h1="How to improve soil microbial activity: feeding the life that feeds your crop",
-      desc="What soil microbes do for crops, what feeds and what harms them, simple field signs of a living soil, and where biofertilizers fit.",
-      answer="Soil microbes need food (organic matter and living roots), water, air and cover. Feed them with compost, crop residues, green manure and living roots in the soil for as much of the year as possible. Avoid burning, bare soil, waterlogging and heavy tillage. Biofertilizers add useful microbes, but they survive only in a soil that feeds them.",
+      title="Why Soil Microbes Don't Grow: The Five Conditions",
+      h1="Why soil microbes do not grow well in your field: the five conditions",
+      desc="Soil microbes need air, food (carbon), the right pH, the right temperature and moisture. How to check each in your field and what to fix first.",
+      answer="Soil microbes need five things together: air (oxygen), food in the form of carbon, a suitable pH, a workable temperature and the right moisture. If one is missing, adding more microbes from a bag will not help. Check each condition in your field before you buy a biofertilizer.",
       sections=[
-       ("What microbes do for your crop", [
-         "Break down crop residues and manure into nutrients plants can use.",
-         "Free phosphorus, potash and zinc locked in the soil.",
-         "Fix nitrogen from the air, in legume roots and around other crops.",
-         "Make the glue that holds soil in crumbs, so water and roots move freely.",
-         "Compete with, and keep down, some disease-causing fungi."]),
-       ("What feeds them", [
-         "Organic matter: compost, farmyard manure, crop residues. See <a href=\"/guides/how-to-start-composting\">how to start composting</a>.",
-         "Living roots: roots release sugars that feed microbes. Avoid long bare fallows.",
-         "Variety: rotations and intercrops feed a wider range of microbes than one crop every year.",
-         "Moisture and air together: moist, crumbly soil, not dry dust and not waterlogged mud."]),
-       ("What harms them", [
-         "Burning residues, which removes their food and heats the surface.",
-         "Bare soil in summer sun.",
-         "Waterlogging, which drives out air.",
-         "Frequent deep tillage, which breaks fungal networks and burns organic matter.",
-         "Seed or soil treated with chemicals at the same time as live biofertilizers; apply them separately, as the label says."]),
+       ("The five conditions at a glance", [
+         ("html", _T([
+           ["1. Air (oxygen)", "Most soil microbes breathe oxygen. Packed or waterlogged soil has little.", "Loosen hard layers, avoid working wet soil, keep drainage open."],
+           ["2. Food (carbon)", "Microbes eat organic matter. Without it they stay few and slow.", "Return residues, add compost and manure, keep living roots in the soil."],
+           ["3. pH", "Each group of microbes has a pH range it prefers.", "Test pH. Correct sodic or acid soils on a lab's advice."],
+           ["4. Temperature", "Activity rises with warmth to a point, then falls.", "Mulch and cover the soil, especially in summer."],
+           ["5. Moisture", "Dry soil stops activity. Soaked soil stops oxygen.", "Irrigate to keep soil moist, not saturated."]],
+           ["Condition", "Why it matters", "What to do"])),
+         "Think of it as a house with five rooms that all need to be open at once. Adding microbes to a soil that fails on one of these is like moving a family into a house with no door."]),
+       ("1. Air: most soil microbes breathe oxygen", [
+         ("html", f'<p>An extension guide from New Mexico State University notes that most soil microbes use oxygen, and that aerobic microbes break down organic matter most efficiently. It also says <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">saturated soil drives air out of the pores</a>. FAO explains the same point from the other side: <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">wet soil reduces oxygen diffusion, so anaerobic conditions can follow</a>.</p>'),
+         ("html", '<p>That is why hard, packed or waterlogged soil is a biological problem as well as a physical one. See <a href="/guides/hard-compact-soil">why soil becomes hard and how to bring it back</a>.</p>')]),
+       ("2. Food: carbon is what microbes eat", [
+         ("html", f'<p>The US Natural Resources Conservation Service says that under favourable temperature and moisture, <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">microbial activity is generally limited by the supply of soil organic matter</a>. Soil with little organic matter has little to feed on.</p>'),
+         ("html", f'<p>What you add also matters. New Mexico State University lists carbon to nitrogen ratios of about <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">75:1 for straw and 20:1 for compost</a>, and notes that very high ratios make microbes lock up nitrogen while they break the material down. Well-made compost is a more balanced food than fresh straw ploughed in at the last minute.</p>'),
+         ("html", '<p>Start with <a href="/guides/how-to-start-composting">how to start composting</a> and <a href="/guides/compost-and-humic-acid">compost and humic acid</a>.</p>')]),
+       ("3. pH: different microbes prefer different pH", [
+         ("html", f'<p>One extension table lists bacteria as active from pH 5 to 9 with an optimum near 7, fungi from pH 2 to 7 with an optimum near 5, and actinomycetes from pH 6.5 to 9.5 with an optimum near 8 (<a href="https://stormwater.pca.state.mn.us/Soil_biologic_properties_and_processes" rel="noopener">Minnesota Stormwater Manual</a>, a page its authors say is under revision). So a strongly alkaline or strongly acid soil favours some groups and holds back others.</p>'),
+         ("html", f'<p>Indian research shows what high pH can do. In a long-term study by ICAR-CSSRI, irrigating a sandy loam with alkali water raised soil pH from 8.46 to 9.76, and bacterial counts fell by 18 to 51 percent, fungal counts by 38 to 59 percent and microbial biomass carbon by 16 to 36 percent (<a href="https://fao.org/fileadmin/user_upload/GSP/GSOIL4N/GSOIL4N-Posters/ID_144.pdf" rel="noopener">FAO poster ID 144</a>). The poster does not separate pH from salts as the cause, so read it as a warning, not a rule.</p>'),
+         ("html", '<p>Get your pH measured. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>. For iron problems on alkaline soil, see <a href="/micronutrients/iron/iron-chlorosis-calcareous-soil">iron chlorosis in calcareous soil</a>.</p>')]),
+       ("4. Temperature: warm, but not too hot", [
+         ("html", f'<p>New Mexico State University puts the best growth of fungi and bacteria at <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">about 25 to 30 degrees Celsius</a>, with growth falling quickly above 30. The NRCS says microbial respiration <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">more than doubles for every 10 degrees rise up to an optimum of about 35 to 40 degrees, and virtually stops below about 5 degrees</a>.</p>'),
+         "A bare soil surface in summer sun can be much hotter than the air above it, so covering the soil with a crop, mulch or residue helps keep it in a workable range. Hot spells and unusual weather make this more important."]),
+       ("5. Moisture: enough water, with air", [
+         ("html", f'<p>FAO says water is needed for the enzymes and metabolism of soil organisms, and that very dry soil limits them. The NRCS adds that activity rises with moisture <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">until low oxygen becomes the limit</a>, and reports an optimum of up to about 60 percent water-filled pore space at some sites. In plain words, the best soil is moist and crumbly, neither dust nor mud.</p>')]),
+       ("What I see in the field", [
+         "In my field visits, I find that roughly 75 to 80 percent of the soils I look at are hard and short of air, and that at least 70 to 80 percent are low in carbon. These are my own observations, not a survey, and your field may differ. Test yours before you act. - Gafar Laiya"]),
        ("Signs of a living soil", [
          "Earthworms and their casts after rain.",
          "A sweet, earthy smell when you dig.",
@@ -457,11 +471,14 @@ SEASON_GUIDES += [
          "Crop residues that disappear within a season instead of lying for a year.",
          "Water that soaks in quickly after irrigation."]),
        ("Where biofertilizers fit", [
-         ("html", '<p>Biofertilizers add specific useful microbes, such as nitrogen fixers or phosphate solubilisers. They work best in soil with organic matter and moisture. See <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a> and <a href="/products/immunity-consortia">Immunity Consortia</a>.</p>')])],
-      faq=[("How can I increase beneficial bacteria in my soil?", "Add compost and crop residues, keep living roots in the soil, rotate crops, avoid burning and waterlogging, and use biofertilizers in soil that has organic matter."),
-           ("Do chemical fertilizers kill soil microbes?", "Balanced fertilizer at normal doses does not kill soil life. Long-term use with no organic matter starves it. Some chemical seed treatments and fungicides can harm live biofertilizers applied at the same time."),
-           ("How do I know my soil is biologically active?", "Earthworms, an earthy smell, crumbly structure, residues that break down within a season, and water that soaks in quickly.")]),
-
+         ("html", '<p>Biofertilizers add specific useful microbes, such as nitrogen fixers or phosphate solubilisers. They can only work if the five conditions above are met, so fix those first. Under India\'s organic standard, bacterial biofertilizers are marked permitted (see <a href="/guides/organic-farming-myths">the organic farming myths</a>). See <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a> and <a href="/products/immunity-consortia">Immunity Consortia</a>. We make inputs. Test your soil before you buy anything, from us or anyone.</p>')]),
+       ("How we checked this", [
+         ("html", f'<p>The Gujarat Bio Organics team read the <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">New Mexico State University guide A-153</a>, the <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">FAO page on physical factors affecting soil organisms</a>, the <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">NRCS soil respiration note</a>, the <a href="https://stormwater.pca.state.mn.us/Soil_biologic_properties_and_processes" rel="noopener">Minnesota Stormwater Manual page</a> and the <a href="https://fao.org/fileadmin/user_upload/GSP/GSOIL4N/GSOIL4N-Posters/ID_144.pdf" rel="noopener">ICAR-CSSRI poster on FAO\'s site</a> on 30 November 2026. Temperatures and pH ranges differ by organism and soil, so treat them as guides.</p>')])],
+      faq=[("Why are microbes not growing in my soil?", "Usually one of five conditions is missing: air, carbon food, a suitable pH, a workable temperature or the right moisture. Check each before adding more microbes."),
+           ("What do soil microbes need to grow?", "Oxygen, organic matter as food, a suitable pH, a workable temperature and enough moisture, all at once."),
+           ("What temperature is best for soil microbes?", "An extension guide puts the best growth of bacteria and fungi at about 25 to 30 degrees Celsius. Activity falls sharply in cold soil and above about 35 to 40 degrees."),
+           ("Does high soil pH reduce microbial activity?", "It can. Different microbes prefer different pH, and an ICAR study found fewer bacteria and fungi in soil irrigated with alkali water, though salts also played a part."),
+           ("Will a biofertilizer fix a soil with few microbes?", "Not on its own. A biofertilizer survives only where air, food, pH, temperature and moisture suit it.")]),
  dict(slug="which-biofertilizers-to-use", date="2026-11-19",
       title="Which Biofertilizers to Use: A Crop-by-Crop Guide",
       h1="Which biofertilizers to use for your crop, and how to make them work",

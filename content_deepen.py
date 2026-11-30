@@ -750,11 +750,16 @@ DEEP.update({
   sources=[("ICAR-National Centre for Integrated Pest Management", "https://ncipm.icar.gov.in/")]),
 "/guides/hard-compact-soil": dict(
   hook="Your crop's roots may be stopping at the same depth your plough stops. Below that line sits a hard layer that no fertilizer can soften, and every season of ploughing at the same depth makes it harder.",
-  sources=[("ICAR-Indian Institute of Soil Science", "https://iiss.icar.gov.in/"),
+  sources=[("New Mexico State University: Soil Biological Processes (A-153)", "https://pubs.nmsu.edu/_a/A153/index.html"),
+           ("FAO: Physical factors affecting soil organisms", "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en"),
+           ("ICAR-Indian Institute of Soil Science", "https://iiss.icar.gov.in/"),
            ("ICAR-Central Soil Salinity Research Institute (sodic soils)", "https://cssri.res.in/")]),
 "/guides/soil-microbial-activity": dict(
-  hook="A handful of healthy soil holds more living organisms than there are people in India. They feed your crop every day, and they go hungry the moment the field is burnt, left bare or starved of organic matter.",
-  sources=[("ICAR-Indian Institute of Soil Science", "https://iiss.icar.gov.in/")]),
+  hook="A crop feeds on soil life only when that life has air, food, the right pH, a workable temperature and moisture. If one of the five is missing, the rest cannot make up for it.",
+  sources=[("New Mexico State University: Soil Biological Processes (A-153)", "https://pubs.nmsu.edu/_a/A153/index.html"),
+           ("FAO: Physical factors affecting soil organisms", "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en"),
+           ("NRCS: Soil respiration", "https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf"),
+           ("ICAR-IISS", "https://iiss.icar.gov.in/")]),
 "/guides/which-biofertilizers-to-use": dict(
   hook="A biofertilizer is alive. Leave it in a hot shop or mix it with fungicide-treated seed, and you are paying for a packet of dead microbes.",
   sources=[("National Centre for Organic and Natural Farming", "https://ncof.dacnet.nic.in/")]),

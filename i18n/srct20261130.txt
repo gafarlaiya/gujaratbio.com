@@ -1,0 +1,76 @@
+### /knowledge
+0	<a href="/guides/soil-microbial-activity">Why soil microbes do not grow well in your field: the five conditions</a>
+1	Soil microbes need air, food (carbon), the right pH, the right temperature and moisture. How to check each in your field and what to fix first.
+### /guides/hard-compact-soil
+2	Why hard soil also starves soil life
+3	Packed or waterlogged soil has little air in its pores. Most soil microbes use oxygen, and <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">saturated soil drives air out of the pores</a>. FAO notes that <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">wet soil reduces oxygen diffusion, so anaerobic conditions can follow</a>. New Mexico State University also warns that standing water favours nitrogen loss by denitrification, and that <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">up to 20 percent of applied nitrogen can be lost</a> this way.
+4	So loosening the soil and keeping it open helps roots, water and the microbes that feed the crop. Air is the first of five conditions; see <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.
+5	<a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener" target="_blank">New Mexico State University: Soil Biological Processes (A-153)</a>
+6	<a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener" target="_blank">FAO: Physical factors affecting soil organisms</a>
+7	<a href="#why-hard-soil-also-starves-soil-life">Why hard soil also starves soil life</a>
+8	Does hard soil affect soil microbes?
+9	Yes. Packed or waterlogged soil has little oxygen, and most soil microbes need it, so activity slows.
+### /guides/soil-microbial-activity
+10	Why Soil Microbes Don't Grow: The Five Conditions
+11	<a href="/">Home</a> / <a href="/guides">Guides</a> / Why soil microbes do not grow well in your field
+12	Why soil microbes do not grow well in your field: the five conditions
+13	A crop feeds on soil life only when that life has air, food, the right pH, a workable temperature and moisture. If one of the five is missing, the rest cannot make up for it.
+14	Soil microbes need five things together: air (oxygen), food in the form of carbon, a suitable pH, a workable temperature and the right moisture. If one is missing, adding more microbes from a bag will not help. Check each condition in your field before you buy a biofertilizer.
+15	The five conditions at a glance
+16	Condition
+17	Why it matters
+18	1. Air (oxygen)
+19	Most soil microbes breathe oxygen. Packed or waterlogged soil has little.
+20	Loosen hard layers, avoid working wet soil, keep drainage open.
+21	2. Food (carbon)
+22	Microbes eat organic matter. Without it they stay few and slow.
+23	Return residues, add compost and manure, keep living roots in the soil.
+24	3. pH
+25	Each group of microbes has a pH range it prefers.
+26	Test pH. Correct sodic or acid soils on a lab's advice.
+27	4. Temperature
+28	Activity rises with warmth to a point, then falls.
+29	Mulch and cover the soil, especially in summer.
+30	5. Moisture
+31	Dry soil stops activity. Soaked soil stops oxygen.
+32	Irrigate to keep soil moist, not saturated.
+33	Think of it as a house with five rooms that all need to be open at once. Adding microbes to a soil that fails on one of these is like moving a family into a house with no door.
+34	1. Air: most soil microbes breathe oxygen
+35	An extension guide from New Mexico State University notes that most soil microbes use oxygen, and that aerobic microbes break down organic matter most efficiently. It also says <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">saturated soil drives air out of the pores</a>. FAO explains the same point from the other side: <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">wet soil reduces oxygen diffusion, so anaerobic conditions can follow</a>.
+36	That is why hard, packed or waterlogged soil is a biological problem as well as a physical one. See <a href="/guides/hard-compact-soil">why soil becomes hard and how to bring it back</a>.
+37	2. Food: carbon is what microbes eat
+38	The US Natural Resources Conservation Service says that under favourable temperature and moisture, <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">microbial activity is generally limited by the supply of soil organic matter</a>. Soil with little organic matter has little to feed on.
+39	What you add also matters. New Mexico State University lists carbon to nitrogen ratios of about <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">75:1 for straw and 20:1 for compost</a>, and notes that very high ratios make microbes lock up nitrogen while they break the material down. Well-made compost is a more balanced food than fresh straw ploughed in at the last minute.
+40	Start with <a href="/guides/how-to-start-composting">how to start composting</a> and <a href="/guides/compost-and-humic-acid">compost and humic acid</a>.
+41	3. pH: different microbes prefer different pH
+42	One extension table lists bacteria as active from pH 5 to 9 with an optimum near 7, fungi from pH 2 to 7 with an optimum near 5, and actinomycetes from pH 6.5 to 9.5 with an optimum near 8 (<a href="https://stormwater.pca.state.mn.us/Soil_biologic_properties_and_processes" rel="noopener">Minnesota Stormwater Manual</a>, a page its authors say is under revision). So a strongly alkaline or strongly acid soil favours some groups and holds back others.
+43	Indian research shows what high pH can do. In a long-term study by ICAR-CSSRI, irrigating a sandy loam with alkali water raised soil pH from 8.46 to 9.76, and bacterial counts fell by 18 to 51 percent, fungal counts by 38 to 59 percent and microbial biomass carbon by 16 to 36 percent (<a href="https://fao.org/fileadmin/user_upload/GSP/GSOIL4N/GSOIL4N-Posters/ID_144.pdf" rel="noopener">FAO poster ID 144</a>). The poster does not separate pH from salts as the cause, so read it as a warning, not a rule.
+44	Get your pH measured. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>. For iron problems on alkaline soil, see <a href="/micronutrients/iron/iron-chlorosis-calcareous-soil">iron chlorosis in calcareous soil</a>.
+45	4. Temperature: warm, but not too hot
+46	New Mexico State University puts the best growth of fungi and bacteria at <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">about 25 to 30 degrees Celsius</a>, with growth falling quickly above 30. The NRCS says microbial respiration <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">more than doubles for every 10 degrees rise up to an optimum of about 35 to 40 degrees, and virtually stops below about 5 degrees</a>.
+47	A bare soil surface in summer sun can be much hotter than the air above it, so covering the soil with a crop, mulch or residue helps keep it in a workable range. Hot spells and unusual weather make this more important.
+48	5. Moisture: enough water, with air
+49	FAO says water is needed for the enzymes and metabolism of soil organisms, and that very dry soil limits them. The NRCS adds that activity rises with moisture <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">until low oxygen becomes the limit</a>, and reports an optimum of up to about 60 percent water-filled pore space at some sites. In plain words, the best soil is moist and crumbly, neither dust nor mud.
+50	What I see in the field
+51	In my field visits, I find that roughly 75 to 80 percent of the soils I look at are hard and short of air, and that at least 70 to 80 percent are low in carbon. These are my own observations, not a survey, and your field may differ. Test yours before you act. - Gafar Laiya
+52	Biofertilizers add specific useful microbes, such as nitrogen fixers or phosphate solubilisers. They can only work if the five conditions above are met, so fix those first. Under India's organic standard, bacterial biofertilizers are marked permitted (see <a href="/guides/organic-farming-myths">the organic farming myths</a>). See <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a> and <a href="/products/immunity-consortia">Immunity Consortia</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+53	The Gujarat Bio Organics team read the <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">New Mexico State University guide A-153</a>, the <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">FAO page on physical factors affecting soil organisms</a>, the <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">NRCS soil respiration note</a>, the <a href="https://stormwater.pca.state.mn.us/Soil_biologic_properties_and_processes" rel="noopener">Minnesota Stormwater Manual page</a> and the <a href="https://fao.org/fileadmin/user_upload/GSP/GSOIL4N/GSOIL4N-Posters/ID_144.pdf" rel="noopener">ICAR-CSSRI poster on FAO's site</a> on 30 November 2026. Temperatures and pH ranges differ by organism and soil, so treat them as guides.
+54	<a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener" target="_blank">NRCS: Soil respiration</a>
+55	<a href="https://iiss.icar.gov.in/" rel="noopener" target="_blank">ICAR-IISS</a>
+56	<a href="#the-five-conditions-at-a-glance">The five conditions at a glance</a>
+57	<a href="#1-air-most-soil-microbes-breathe-oxygen">1. Air: most soil microbes breathe oxygen</a>
+58	<a href="#2-food-carbon-is-what-microbes-eat">2. Food: carbon is what microbes eat</a>
+59	<a href="#3-ph-different-microbes-prefer-different-ph">3. pH: different microbes prefer different pH</a>
+60	<a href="#4-temperature-warm-but-not-too-hot">4. Temperature: warm, but not too hot</a>
+61	<a href="#5-moisture-enough-water-with-air">5. Moisture: enough water, with air</a>
+62	<a href="#what-i-see-in-the-field">What I see in the field</a>
+63	Why are microbes not growing in my soil?
+64	Usually one of five conditions is missing: air, carbon food, a suitable pH, a workable temperature or the right moisture. Check each before adding more microbes.
+65	What do soil microbes need to grow?
+66	Oxygen, organic matter as food, a suitable pH, a workable temperature and enough moisture, all at once.
+67	What temperature is best for soil microbes?
+68	An extension guide puts the best growth of bacteria and fungi at about 25 to 30 degrees Celsius. Activity falls sharply in cold soil and above about 35 to 40 degrees.
+69	Does high soil pH reduce microbial activity?
+70	It can. Different microbes prefer different pH, and an ICAR study found fewer bacteria and fungi in soil irrigated with alkali water, though salts also played a part.
+71	Will a biofertilizer fix a soil with few microbes?
+72	Not on its own. A biofertilizer survives only where air, food, pH, temperature and moisture suit it.
