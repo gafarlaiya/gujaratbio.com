@@ -71,7 +71,7 @@ for e in ELEMENTS:
             (f"Too much {low}", e["excess"])]
     if e["slug"] in ORG_STATUS:
         _st, _txt = ORG_STATUS[e["slug"]]
-        secs.append(("In organic farming", [("html", f'<p>Under India\'s organic standard (NPOP, 8th edition 2024, Annex 3(1)), {_txt} Approval rests with the certification body, and a soil or leaf test is the sensible way to show that a need is real. See <a href="/guides/what-is-organic-farming">what is organic farming</a> and <a href="/guides/organic-farming-myths">the myths about organic inputs</a>. We make inputs. Test your soil before you buy anything, from us or anyone.</p>')]))
+        secs.append(("In organic farming", [("html", f'<p>Under India\'s organic standard (NPOP, 8th edition 2024, Annex 3(1)), {_txt} Approval rests with the certification body, and a soil or leaf test is the sensible way to show that a need is real. See <a href="/guides/what-is-organic-farming">what is organic farming</a> and <a href="/guides/organic-farming-myths">the myths about organic inputs</a>. We make inputs. Test your soil before you buy anything, from us or anyone.</p>'), ("html", '<p>See the <a href="/guides/npop-allowed-restricted-prohibited-inputs">full list of allowed, restricted and prohibited inputs</a>.</p>')]))
     kind = e["kind"].lower()
     x = dict(title=f"{nm.split(' (')[0]} in Plants: Role, Deficiency Signs and Correction | GBO", h1=f"{nm} ({e['sym']}) in crops: role, deficiency signs and how to correct it",
              desc=f"What {low} does in crops, how a shortage looks in each crop, why it happens, what it costs if ignored, and how growers confirm and correct it.",

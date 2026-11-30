@@ -477,7 +477,7 @@
 "/guides": [
 "2026-10-21",
 "2026-11-30",
-"33f70799c56b"
+"8ffaa5553ad1"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
@@ -614,6 +614,11 @@
 "2026-11-30",
 "6283ea8a8c4d"
 ],
+"/guides/npop-allowed-restricted-prohibited-inputs": [
+"2026-11-30",
+"2026-11-30",
+"9f3f9ab11f6b"
+],
 "/guides/organic-alternative-to-dap": [
 "2026-11-22",
 "2026-11-23",
@@ -727,7 +732,7 @@
 "/knowledge": [
 "2026-10-21",
 "2026-11-30",
-"77cb4291c376"
+"444b61b4296e"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
@@ -757,7 +762,7 @@
 "/micronutrients/boron": [
 "2026-11-04",
 "2026-11-30",
-"4e74b0c6abd4"
+"a30785f995da"
 ],
 "/micronutrients/boron/boron-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -772,7 +777,7 @@
 "/micronutrients/calcium": [
 "2026-11-04",
 "2026-11-30",
-"5b5cf8f1cd0b"
+"7905396093f1"
 ],
 "/micronutrients/calcium/calcium-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -877,7 +882,7 @@
 "/micronutrients/iron": [
 "2026-11-04",
 "2026-11-30",
-"83b189253ab4"
+"18debc848704"
 ],
 "/micronutrients/iron/iron-chlorosis-calcareous-soil": [
 "2026-11-04",
@@ -892,7 +897,7 @@
 "/micronutrients/magnesium": [
 "2026-11-04",
 "2026-11-30",
-"79a457006ccc"
+"53cfb7742c2c"
 ],
 "/micronutrients/magnesium/magnesium-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -907,7 +912,7 @@
 "/micronutrients/manganese": [
 "2026-11-04",
 "2026-11-30",
-"6b3890808570"
+"8dd33315925f"
 ],
 "/micronutrients/manganese/manganese-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -922,7 +927,7 @@
 "/micronutrients/molybdenum": [
 "2026-11-04",
 "2026-11-30",
-"b52dfc4748b8"
+"b167b25d6f96"
 ],
 "/micronutrients/molybdenum/molybdenum-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -972,7 +977,7 @@
 "/micronutrients/sulphur": [
 "2026-11-04",
 "2026-11-30",
-"59b1cf1bdec6"
+"46bebe78f6da"
 ],
 "/micronutrients/sulphur/sulphur-deficiency-symptoms-in-crops": [
 "2026-11-04",
@@ -987,7 +992,7 @@
 "/micronutrients/zinc": [
 "2026-11-04",
 "2026-11-30",
-"59252aefce7c"
+"2d596360bd2f"
 ],
 "/micronutrients/zinc/zinc-and-phosphorus-dap": [
 "2026-11-04",

@@ -811,6 +811,9 @@ DEEP.update({
            ("ICAR-CSSRI: Reclamation and management (Bharuch manual)", "https://krishi.icar.gov.in/jspui/bitstream/123456789/10792/1/Reclamation%20and%20Management.pdf"),
            ("ICAR-CSSRI: Training manual on problem soils, 2025", "https://cssri.res.in/PSSU/Publications/Folder%20and%20Bulletins/2025/Training%20Manual%20-%20Reclamation%20and%20Management%20of%20Problem%20Soils.pdf"),
            ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
+"/guides/npop-allowed-restricted-prohibited-inputs": dict(
+  hook="Restricted does not mean banned. It means your certification body sets the conditions. Here is the whole list in two tables.",
+  sources=[("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),

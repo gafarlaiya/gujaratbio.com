@@ -897,6 +897,43 @@ SEASON_GUIDES += [
            ("How much gypsum should I use?", "The amount comes from a soil test (the gypsum requirement). ICAR-CSSRI suggests 50 percent of it for traditional rice and wheat varieties, mixed into the top 15 cm."),
            ("Can manure alone reclaim sodic soil?", "FAO says organic matter helps but is slow. In one barley trial it reports, farmyard manure alone did far less than gypsum."),
            ("Is gypsum allowed in organic farming?", "Gypsum is listed as permitted in India's NPOP standard. Check with your certification body.")]),
+ dict(slug="npop-allowed-restricted-prohibited-inputs", date="2026-11-30",
+      title="NPOP Inputs List: Permitted, Restricted and Prohibited",
+      h1="What inputs does India's organic standard allow, restrict or prohibit?",
+      desc="Annex 3 of India's NPOP organic standard explained as two tables: fertilisers and soil conditioners, and pest and disease control, with the rules that sit behind them.",
+      answer="India's NPOP standard (8th edition, 2024) sorts inputs into permitted, restricted and prohibited. Restricted does not mean banned: it means use only under conditions your certification body sets. Synthetic nitrogen fertilisers are prohibited. Trace elements, sulphur, rock phosphate and low-chloride potash are restricted. Gypsum and Epsom salt are permitted.",
+      sections=[
+       ("How to read the list", [
+         ("html", '<p>NPOP Annex 3 marks every input as permitted, restricted or prohibited. The annex defines restricted as meaning <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">the conditions and procedure for use are subject to conditions</a>. In practice your certification body decides whether, when and how much.</p>'),
+         ("html", '<p>Two rules sit behind the list. Section 3.1.9 says permission to use restricted fertilisers <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">shall only be given when other fertility management practices have been optimized or exhausted</a>. And the standard says all synthetic nitrogenous fertilizers are prohibited. This page is our reading of a long document, so check the annex itself before you act.</p>')]),
+       ("Fertilisers and soil conditioners (Annex 3(1))", [
+         ("html", '<p>Based on <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">Annex 3(1), Products for use in fertilising and soil conditioning</a>:</p>'),
+         _T([
+           ["Permitted", "Farm-made manure, poultry manure, slurry and cow urine (after controlled fermentation and dilution); crop residues and green manure; straw and other mulches; compost from plant residues; untreated sawdust and wood shavings; natural calcium carbonate (chalk, limestone); gypsum (calcium sulphate); Epsom salt (magnesium sulphate); clay (bentonite, perlite, zeolite); calcium chloride; sodium chloride; egg shells from the organic farm; bacterial preparations (biofertilizers); biochar; panchagavya; plant preparations and botanical extracts"],
+           ["Restricted", "Bought-in manure, slurry and cow urine (factory-farming sources not permitted); compost from carbon-based residues; blood, meat, bone, fish, feather and similar meals; vermicompost; seaweed and algae products; sewage sludge and urban compost from monitored sources; basic slag; rock phosphate and other natural phosphates; pulverised rock and stone meal; calcareous and magnesium rock; low-chloride potash and potassium sulphate; sulphur; the trace elements boron, iron, manganese, molybdenum and zinc; wood ash from untreated wood"],
+           ["Prohibited", "All synthetic nitrogenous fertilizers; human excrement"]],
+           ["Status", "Examples listed in the annex"]),
+         ("html", '<p>We left out peat because the table, as we could read it, gave two different statuses. Check it in the printed annex. See <a href="/guides/micronutrients-in-organic-farming">micronutrients in organic farming</a> and <a href="/guides/sodic-soil-gypsum-reclamation">sodic soil and gypsum</a> for how some of these items are used.</p>')]),
+       ("Pest and disease control (Annex 3(2))", [
+         ("html", '<p>Based on <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">Annex 3(2), Products for plant pest and disease control</a>, which says these products should only be used when absolutely necessary:</p>'),
+         _T([
+           ["Permitted", "Neem preparations; plant extracts such as garlic; soft soap (potassium soap); Trichoderma and Bacillus preparations; viral preparations; release of parasites, predators and sterilised insects; pheromones in traps; sticky and mechanical traps; homeopathic and Ayurvedic preparations; fatty acids and several plant oils (not for use as herbicides)"],
+           ["Restricted", "Neem oil; pyrethrins; copper salts such as Bordeaux mixture, as a fungicide under the certification body's supervision; sulphur and lime sulphur; diatomaceous earth; lecithin; vinegar; sodium and potassium bicarbonate; kaolin; carbon dioxide"],
+           ["Prohibited", "Tobacco tea and tobacco extracts; ethyl alcohol; mineral powders such as stone meal; all synthetic herbicides, fungicides, insecticides and other pesticides; ethylene oxide; genetically engineered organisms"]],
+           ["Status", "Examples listed in the annex"]),
+         "Notice that stone meal appears as restricted for fertilising but prohibited for pest control. The same material can have different status depending on the use."]),
+       ("Commercial products need approval", [
+         ("html", '<p>Section 3.1.10 says <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">commercial products used as inputs shall be evaluated by the certification body under Annex 3(3) before approval</a>. Annex 3(3) says an input must meet all six requirements: necessity, nature and way of production, environment, human health and quality, ethical aspects and socio-economic aspects. Producers must also keep documents showing why a pest-control product was needed.</p>')]),
+       ("What this means when you buy", [
+         "Being on the list does not make a particular bag acceptable. Ask your certification body, in writing, before you buy or apply any input, and keep the bill, label and your records.",
+         ("html", '<p>We make inputs. We do not claim any of our products is approved for NPOP use; that decision belongs to your certification body. Test your soil first: see <a href="/guides/soil-health-card-how-to-read">how to read your Soil Health Card</a>, and for the bigger picture <a href="/guides/organic-farming-myths">the organic farming myths</a>.</p>')]),
+       ("How we checked this", [
+         ("html", '<p>The Gujarat Bio Organics team read <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">the NPOP Regulation, 8th edition 2024</a>, covering sections 3.1.7 to 3.1.12 and Annexes 3(1) to 3(3), on 30 November 2026. The tables were read from a PDF text layer, so row groupings may be imperfect. Where the annex printed a condition we kept it; where it printed none we did not invent one.</p>')])],
+      faq=[("What does restricted mean in NPOP?", "The annex says restricted means the conditions and procedure for use are subject to conditions. In practice the certification body decides."),
+           ("Are synthetic nitrogen fertilisers allowed in organic farming in India?", "No. NPOP section 3.1.9 says all synthetic nitrogenous fertilizers are prohibited."),
+           ("Is gypsum permitted under NPOP?", "Yes, calcium sulphate (gypsum) and natural calcium carbonate are listed as permitted in Annex 3(1)."),
+           ("Are zinc and boron allowed in organic farming?", "They are listed as restricted trace elements, along with iron, manganese and molybdenum. Use needs the certification body's approval."),
+           ("Can I use any commercial product if it is on the list?", "No. NPOP says commercial products must be evaluated by the certification body under Annex 3(3) before use.")]),
  dict(slug="can-farm-inputs-fix-zinc-boron-molybdenum", date="2026-11-30",
       title="Can On-Farm Inputs Fix Zinc, Boron or Molybdenum?",
       h1="Can compost and manure alone fix a zinc, boron or molybdenum shortage?",
