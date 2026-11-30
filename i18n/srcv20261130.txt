@@ -1,0 +1,87 @@
+### /
+0	<a href="/guides/soil-organic-carbon-why-low-how-to-raise">Soil organic carbon: what it is, why Indian soils run low and how to raise it</a>
+1	What soil organic carbon and organic matter are, what the number on a soil test means, why fields lose it, and the practices that rebuild it.
+2	<a href="/guides/high-ph-soil-alkaline-calcareous">High pH soil: why alkaline and calcareous soils lock up nutrients and what to do</a>
+3	Why alkaline and calcareous soils make zinc, iron, manganese and phosphorus hard to reach, how it slows soil life, and what growers do about it.
+### /guides/soil-microbial-activity
+4	Start with <a href="/guides/how-to-start-composting">how to start composting</a> and <a href="/guides/compost-and-humic-acid">compost and humic acid</a>. For what the carbon number means, see <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>.
+5	Get your pH measured. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>. For alkaline soils, see <a href="/guides/high-ph-soil-alkaline-calcareous">high pH soil</a> and <a href="/micronutrients/iron/iron-chlorosis-calcareous-soil">iron chlorosis in calcareous soil</a>.
+### /guides/soil-organic-carbon-why-low-how-to-raise
+6	Soil Organic Carbon: Why It Is Low and How to Raise It
+7	<a href="/">Home</a> / <a href="/guides">Guides</a> / Soil organic carbon
+8	Soil organic carbon: what it is, why Indian soils run low and how to raise it
+9	Organic carbon is the number on a soil test that decides how much food your soil life gets. Most fields are short, and you cannot buy your way out of it in one season.
+10	Soil organic carbon is the carbon held in the living and dead organic material in soil. It feeds soil microbes, holds water and helps build crumb structure. Fields lose it through frequent tillage, burning or removing residues and hot, dry conditions. It is rebuilt by returning residues, adding compost or manure, keeping roots and cover in the soil, and reducing tillage.
+11	What soil organic carbon is
+12	Soil organic matter is the dead and living material in the soil, from roots and residues to microbes and humus. Soil organic carbon is the carbon inside it. A soil health portal at UC Davis gives a rough rule: <a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener">multiply the percent carbon by two to estimate percent organic matter</a>. That is an estimate, and labs may use other factors, so compare numbers from the same lab.
+13	On a Soil Health Card, ICAR-IISS lists organic carbon below 0.50 percent as low, 0.50 to 0.75 as medium and above 0.75 as high (<a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">critical limits</a>). See <a href="/guides/soil-health-card-how-to-read">how to read your Soil Health Card</a>.
+14	What carbon does in the soil
+15	UC Davis lists what organic matter does: <a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener">it raises water-holding capacity, nutrient-holding capacity, fertility, microbial diversity and soil structure, and it improves infiltration while reducing erosion and runoff</a>. For soil life it is food. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.
+16	Why fields lose carbon
+17	An ICAR technical review reported in the press says agricultural soils have lost <a href="https://www.tribuneindia.com/news/punjab/agri-soils-have-lost-30-75-inherent-organic-carbon-pool-icar-paper-479151" rel="noopener">about 30 to 75 percent of their inherent soil organic carbon pool</a>. It names frequent cultivation, residue removal, burning of biomass, low-biomass crop varieties, land degradation and deforestation as causes.
+18	UC Davis adds that tillage aerates soil and speeds decomposition, and that removing biomass after harvest, erosion and burning all lower soil carbon. A University of Arizona guide notes that <a href="https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil" rel="noopener">dry soils hold little organic matter because plants grow less and microbes break material down quickly in warm soil</a>. Rattan Lal's 2026 review of Indian soils says a large share of Indian agro-ecosystem soils are <a href="https://epubs.icar.org.in/index.php/JISSS/article/view/180202" rel="noopener">degraded and depleted of soil organic carbon</a>.
+19	In my field visits, at least 70 to 80 percent of the soils I look at are low in carbon. This is my own observation, not a survey, and your field may differ. A soil test is the way to know. - Gafar Laiya
+20	How carbon is rebuilt
+21	UC Davis lists the practices that raise organic matter: <a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener">adding manure or compost, returning crop residues instead of burning them, growing cover crops and perennial deep-rooted crops, reducing tillage, controlling erosion and rotating crops</a>. Lal's review also names ending in-field burning and controlled grazing.
+22	Start with the easiest: stop burning residues, return them to the field and keep roots or mulch on the soil for as much of the year as you can.
+23	Add compost or farmyard manure each season. See <a href="/guides/how-to-start-composting">how to start composting</a> and <a href="/guides/compost-and-humic-acid">compost and humic acid</a>.
+24	Do not overdo it. UC Davis warns that <a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener">too much manure in one year can cause nutrient loss and salt build-up</a>. The sources we read give no timescale for how fast carbon rises, so test every year at the same lab and watch the trend.
+25	Carbon and nutrients work together
+26	Carbon feeds the soil, but it does not replace a missing nutrient. A field can have good carbon and still be short of zinc or boron. See <a href="/micronutrients">the micronutrient guides</a> and <a href="/guides/organic-farming-myths">what organic standards allow</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+27	The Gujarat Bio Organics team read the <a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener">UC Davis Soil Health page on low organic matter</a>, the <a href="https://www.tribuneindia.com/news/punjab/agri-soils-have-lost-30-75-inherent-organic-carbon-pool-icar-paper-479151" rel="noopener">Tribune report on the ICAR review</a>, the <a href="https://epubs.icar.org.in/index.php/JISSS/article/view/180202" rel="noopener">abstract of Lal's review in the Journal of the Indian Society of Soil Science</a>, the <a href="https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil" rel="noopener">University of Arizona nutrient guide</a> and the <a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">ICAR-IISS article with Soil Health Card limits</a> on 30 November 2026. A Western Australia page we tried to read did not load, so we did not use it.
+28	<a href="https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter" rel="noopener" target="_blank">UC Davis Soil Health: Low organic matter</a>
+29	<a href="https://www.tribuneindia.com/news/punjab/agri-soils-have-lost-30-75-inherent-organic-carbon-pool-icar-paper-479151" rel="noopener" target="_blank">The Tribune: ICAR paper on loss of soil organic carbon</a>
+30	<a href="https://epubs.icar.org.in/index.php/JISSS/article/view/180202" rel="noopener" target="_blank">Journal of the Indian Society of Soil Science: Soil carbon in agro-ecosystems of India</a>
+31	<a href="https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil" rel="noopener" target="_blank">University of Arizona Extension: Nutrient dynamics in desert soil</a>
+32	<a href="#what-soil-organic-carbon-is">What soil organic carbon is</a>
+33	<a href="#what-carbon-does-in-the-soil">What carbon does in the soil</a>
+34	<a href="#why-fields-lose-carbon">Why fields lose carbon</a>
+35	<a href="#how-carbon-is-rebuilt">How carbon is rebuilt</a>
+36	<a href="#carbon-and-nutrients-work-together">Carbon and nutrients work together</a>
+37	What is soil organic carbon?
+38	The carbon held in the living and dead organic material in soil, such as roots, residues, microbes and humus.
+39	What is the difference between soil organic carbon and organic matter?
+40	Organic matter is the whole material; organic carbon is the carbon in it. UC Davis gives a rough estimate of multiplying percent carbon by two to get percent organic matter.
+41	ICAR-IISS lists Soil Health Card organic carbon above 0.75 percent as high, 0.50 to 0.75 as medium and below 0.50 as low.
+42	Why is organic carbon low in my soil?
+43	Common causes are frequent tillage, removing or burning residues, erosion, low-biomass crops and warm, dry conditions.
+44	How can I increase soil organic carbon?
+45	Return crop residues, add compost or manure, keep cover or living roots on the soil, rotate crops and reduce tillage, and test every year to track change.
+### /guides/high-ph-soil-alkaline-calcareous
+46	High pH Soil: Alkaline and Calcareous Soil Problems
+47	<a href="/">Home</a> / <a href="/guides">Guides</a> / High pH soil
+48	High pH soil: why alkaline and calcareous soils lock up nutrients and what to do
+49	On alkaline soil the nutrient may be in the ground and still out of the crop's reach. Adding more of it can make the problem worse.
+50	In alkaline and calcareous soils, zinc, iron, manganese and phosphorus become hard for crops to take up, and soil microbes can also be affected. The soil may hold the nutrient yet the crop cannot reach it. Test pH first, add organic matter, use the right form of each nutrient and ask a lab before trying to lower pH.
+51	What high pH soil is
+52	FAO describes calcareous soils as soils with <a href="https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh" rel="noopener">more than 15 percent calcium carbonate</a>. They are often low in organic matter and short of nitrogen, phosphorus, zinc and iron. A University of Arizona guide says calcite pushes pH to 8.2 or above in desert soils.
+53	On a Soil Health Card, ICAR-IISS treats pH above 7.0 as alkaline (<a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">limits</a>). See <a href="/guides/soil-health-card-how-to-read">how to read your card</a>.
+54	Which nutrients become hard to reach
+55	A Florida extension guide to calcareous soils explains the chemistry: <a href="https://ask.ifas.ufl.edu/ch086" rel="noopener">zinc and manganese form low-solubility compounds at high pH, iron is far less soluble at pH 8, bicarbonate disturbs iron uptake, and applied phosphorus fixes with calcium</a>. The University of Arizona guide lists copper, iron, zinc and manganese as hard to take up at high pH and phosphorus as bound by calcium and magnesium.
+56	FAO adds that <a href="https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh" rel="noopener">too much phosphorus can bring on zinc or iron deficiency</a>. So more phosphate is not the cure for a weak crop on alkaline soil.
+57	For crop signs and fixes, see <a href="/micronutrients/iron/iron-chlorosis-calcareous-soil">iron chlorosis in calcareous soil</a>, <a href="/micronutrients/zinc">zinc</a> and <a href="/micronutrients/manganese">manganese</a>.
+58	What it does to soil life
+59	Microbes prefer different pH ranges, and an ICAR-CSSRI study found fewer bacteria and fungi in soil whose pH was raised by alkali irrigation water. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.
+60	FAO says heavy manure helps prevent iron and zinc deficiency, zinc sulphate corrects zinc, and urea or ammonia should not be left on the surface because <a href="https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh" rel="noopener">ammonia can be lost to the air</a>. Phosphorus should be water-soluble and banded.
+61	The Florida guide recommends foliar zinc and manganese in place of soil application, chelated iron chosen for the pH (<a href="https://ask.ifas.ufl.edu/ch086" rel="noopener">DTPA at 7.5 or below, EDDHA above 7.5</a>), and notes that elemental sulphur is the most effective acidifying material pound for pound. How much a soil needs depends on its calcium carbonate, so take the amount from a lab, not from a rule of thumb.
+62	The Arizona guide stresses testing soil, plant tissue and irrigation water, using gypsum or elemental sulphur where sodium is the problem, and keeping organic matter because it <a href="https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil" rel="noopener">binds salts</a>. Boron can be short in low-organic-matter soils, while molybdenum is highly available at high pH. See <a href="/guides/hard-compact-soil">hard soil</a> and <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>.
+63	If you farm organically
+64	Under India's organic standard, zinc, iron, manganese and sulphur are listed as restricted inputs and gypsum as permitted, so your certification body decides what you may use. See <a href="/guides/organic-farming-myths">the organic farming myths</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+65	The Gujarat Bio Organics team read the <a href="https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh" rel="noopener">FAO page on calcareous soils</a>, the <a href="https://ask.ifas.ufl.edu/ch086" rel="noopener">University of Florida IFAS guide on calcareous soils</a>, the <a href="https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil" rel="noopener">University of Arizona desert soil guide</a> and the <a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">ICAR-IISS article with Soil Health Card limits</a> on 30 November 2026. The Florida guide is written for citrus, so use it for the chemistry, and ask your local lab or KVK for doses for your crop.
+66	<a href="https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh" rel="noopener" target="_blank">FAO: Calcareous soils</a>
+67	<a href="https://ask.ifas.ufl.edu/ch086" rel="noopener" target="_blank">University of Florida IFAS: Citrus fertilizer management on calcareous soils</a>
+68	<a href="#what-high-ph-soil-is">What high pH soil is</a>
+69	<a href="#which-nutrients-become-hard-to-reach">Which nutrients become hard to reach</a>
+70	<a href="#what-it-does-to-soil-life">What it does to soil life</a>
+71	<a href="#what-growers-do">What growers do</a>
+72	<a href="#if-you-farm-organically">If you farm organically</a>
+73	What is high pH soil?
+74	Soil with a pH above 7, called alkaline. Calcareous soils contain more than 15 percent calcium carbonate, according to FAO, and are usually alkaline.
+75	Which nutrients are hard to get in alkaline soil?
+76	Zinc, iron, manganese, copper and phosphorus are the main ones, because they form less soluble compounds at high pH.
+77	Does adding more phosphorus help alkaline soil?
+78	Not necessarily. Phosphorus fixes with calcium, and too much can bring on zinc or iron deficiency, according to FAO.
+79	How can I manage alkaline soil?
+80	Test pH, add organic matter, use the right form of each nutrient, consider foliar zinc or manganese, and ask a lab before trying to lower pH.
+81	Can sulphur lower soil pH?
+82	Elemental sulphur is described as the most effective acidifier pound for pound, but the amount depends on the soil's calcium carbonate, so use a lab recommendation.

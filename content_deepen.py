@@ -789,6 +789,17 @@ DEEP.update({
            ("PIB factsheet: Soil Health Card", "https://pib.gov.in/FactsheetDetails.aspx?Id=148602"),
            ("India.gov.in: Soil Health Card", "https://www.india.gov.in/spotlight/soil-health-card"),
            ("ICAR-IISS: Soil Health Card parameters and critical limits", "https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf")]),
+"/guides/soil-organic-carbon-why-low-how-to-raise": dict(
+  hook="Organic carbon is the number on a soil test that decides how much food your soil life gets. Most fields are short, and you cannot buy your way out of it in one season.",
+  sources=[("UC Davis Soil Health: Low organic matter", "https://soilhealth.ucdavis.edu/soil-challenges/low-organic-matter"),
+           ("The Tribune: ICAR paper on loss of soil organic carbon", "https://www.tribuneindia.com/news/punjab/agri-soils-have-lost-30-75-inherent-organic-carbon-pool-icar-paper-479151"),
+           ("Journal of the Indian Society of Soil Science: Soil carbon in agro-ecosystems of India", "https://epubs.icar.org.in/index.php/JISSS/article/view/180202"),
+           ("University of Arizona Extension: Nutrient dynamics in desert soil", "https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil")]),
+"/guides/high-ph-soil-alkaline-calcareous": dict(
+  hook="On alkaline soil the nutrient may be in the ground and still out of the crop's reach. Adding more of it can make the problem worse.",
+  sources=[("FAO: Calcareous soils", "https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh"),
+           ("University of Florida IFAS: Citrus fertilizer management on calcareous soils", "https://ask.ifas.ufl.edu/ch086"),
+           ("University of Arizona Extension: Nutrient dynamics in desert soil", "https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),
