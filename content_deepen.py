@@ -833,6 +833,12 @@ DEEP.update({
            ("Frontiers in Plant Science 2024: hybrid and inbred indica rice, post-heading uptake", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422115/"),
            ("Scientific Reports 2020: inbred and hybrid rice under dense planting and reduced nitrogen", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7260172"),
            ("Frontiers in Plant Science 2020: macronutrient management in hybrid maize", "https://www.frontiersin.org/articles/10.3389/fpls.2020.01307/full")]),
+"/guides/what-organic-manures-supply-fym-compost-vermicompost": dict(
+  hook="A tonne of manure carries a few kilograms of nitrogen, and only part of it reaches the first crop. Here are the published numbers and their limits.",
+  sources=[("TNAU: Organic manures", "https://agritech.tnau.ac.in/org_farm/orgfarm_manure.html"),
+           ("ICAR IJAgS: supplementary nutrient content tables", "https://epubs.icar.org.in/index.php/IJAgS/article/download/141500/61654/481141"),
+           ("University of Nebraska CropWatch: N substitution values of organic materials", "https://cropwatch.unl.edu/2018/fertilizer-n-substitution-values-land-applied-organic-materials"),
+           ("University of Maryland Extension: mineralization rates of organic sources", "https://extension.umd.edu/sites/extension.umd.edu/files/2021-04/Mineralization_rates_organic_sources_04_19%20update_final.pdf")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
