@@ -41,6 +41,16 @@ def micro_page(path, crumbs, x, extra="", schema_type="Article"):
 def _rel(items, title="Read next"):
     return sec('<div class="grid">' + "".join(card(u, t, d, m) for u, t, d, m in items) + "</div>", title)
 
+ORG_STATUS = {
+ "zinc": ("restricted", "zinc is listed as a restricted trace element, so it can be used only under the conditions the certification body sets."),
+ "boron": ("restricted", "boron is listed as a restricted trace element, so it can be used only under the conditions the certification body sets."),
+ "iron": ("restricted", "iron is listed as a restricted trace element, so it can be used only under the conditions the certification body sets."),
+ "manganese": ("restricted", "manganese is listed as a restricted trace element, so it can be used only under the conditions the certification body sets."),
+ "molybdenum": ("restricted", "molybdenum is listed as a restricted trace element, so it can be used only under the conditions the certification body sets."),
+ "sulphur": ("restricted", "sulphur is listed as restricted, so it can be used only under the conditions the certification body sets."),
+ "magnesium": ("permitted", "magnesium sulphate (Epsom salt) is listed as permitted."),
+ "calcium": ("permitted", "calcium sulphate (gypsum) and calcium carbonate of natural origin are listed as permitted."),
+}
 # ------------------------------------------------------------ element pages and their two blogs
 for e in ELEMENTS:
     ep = f"{MBASE}/{e['slug']}"
@@ -59,6 +69,9 @@ for e in ELEMENTS:
             ("How to confirm it", e["diagnose"]),
             ("How to correct it", e["correct"]),
             (f"Too much {low}", e["excess"])]
+    if e["slug"] in ORG_STATUS:
+        _st, _txt = ORG_STATUS[e["slug"]]
+        secs.append(("In organic farming", [("html", f'<p>Under India\'s organic standard (NPOP, 8th edition 2024, Annex 3(1)), {_txt} Approval rests with the certification body, and a soil or leaf test is the sensible way to show that a need is real. See <a href="/guides/what-is-organic-farming">what is organic farming</a> and <a href="/guides/organic-farming-myths">the myths about organic inputs</a>. We make inputs. Test your soil before you buy anything, from us or anyone.</p>')]))
     kind = e["kind"].lower()
     x = dict(title=f"{nm.split(' (')[0]} in Plants: Role, Deficiency Signs and Correction | GBO", h1=f"{nm} ({e['sym']}) in crops: role, deficiency signs and how to correct it",
              desc=f"What {low} does in crops, how a shortage looks in each crop, why it happens, what it costs if ignored, and how growers confirm and correct it.",
