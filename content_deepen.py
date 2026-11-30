@@ -814,6 +814,13 @@ DEEP.update({
 "/guides/npop-allowed-restricted-prohibited-inputs": dict(
   hook="Restricted does not mean banned. It means your certification body sets the conditions. Here is the whole list in two tables.",
   sources=[("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
+"/guides/converting-to-organic-farming-transition-years": dict(
+  hook="Two years before sowing, three for perennials, and no organic label meanwhile. What do Indian studies say about the yields and soil in those years?",
+  sources=[("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf"),
+           ("ICAR-IISS: Constraints in organic farming (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/94467/37896/243371"),
+           ("UAS Dharwad: Organic farming and long-term trials (Indian Farming 2021)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865"),
+           ("ICAR-CRIDA: ten-year organic and integrated trial, Frontiers in Nutrition 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206170"),
+           ("Nicolaysen: interview study of Indian organic farmers", "https://orgprints.org/24434/1/24434.pdf")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
