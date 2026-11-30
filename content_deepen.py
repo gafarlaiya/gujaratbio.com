@@ -800,6 +800,16 @@ DEEP.update({
   sources=[("FAO: Calcareous soils", "https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/calcareous-soils/zh"),
            ("University of Florida IFAS: Citrus fertilizer management on calcareous soils", "https://ask.ifas.ufl.edu/ch086"),
            ("University of Arizona Extension: Nutrient dynamics in desert soil", "https://extension.arizona.edu/publication/understanding-nutrient-dynamics-desert-soil")]),
+"/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
+  hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
+  sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),
+           ("Indian Journal of Agricultural Sciences 2025: zinc-enriched manures in maize", "https://epubs.icar.org.in/index.php/IJAgS/article/download/147887/62658/490071"),
+           ("Asian Journal of Soil Science 2017: zinc and boron in paddy", "https://krishi.icar.gov.in/jspui/bitstream/123456789/35692/1/AJSS%20paper.pdf"),
+           ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
+"/guides/micronutrients-in-organic-farming": dict(
+  hook="Organic farming does not ban trace elements. It asks you to show the need, use them last and get approval first.",
+  sources=[("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf"),
+           ("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),

@@ -1,0 +1,106 @@
+### /
+0	<a href="/guides/micronutrients-in-organic-farming">Micronutrients in organic farming: what India's standard allows and where to read more</a>
+1	Which micronutrients are restricted or permitted under NPOP, how to show a need, and links to every micronutrient guide on this site.
+### /knowledge
+2	<a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">Can compost and manure alone fix a zinc, boron or molybdenum shortage?</a>
+3	A balance-sheet look at micronutrients: what crops take, what manure carries, and why research on zinc, boron and molybdenum combines manure with the nutrient.
+### /guides/can-farm-inputs-fix-zinc-boron-molybdenum
+4	Can On-Farm Inputs Fix Zinc, Boron or Molybdenum?
+5	<a href="/">Home</a> / <a href="/guides">Guides</a> / Can compost and manure alone fix a zinc, boron...
+6	Can compost and manure alone fix a zinc, boron or molybdenum shortage?
+7	Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?
+8	Compost and manure help, and Indian research says regular farmyard manure eases micronutrient shortages over time. But a manure can only return what the feed and bedding carried in. On a soil short of zinc, boron or molybdenum, trials usually combine manure with the nutrient itself. Test the soil, then decide.
+9	Think of a balance sheet
+10	Every harvest takes nutrients out of the field. Whatever you sell does not come back. For the farm to stay healthy, something must put those nutrients back in.
+11	Manure and compost made from the farm's own residues return only part of what was taken. They move nutrients around the farm; they cannot create a nutrient the soil never had. Nutrients enter a farm from outside through rain, irrigation water, weathering of the soil's minerals, and bought or brought-in inputs.
+12	That is a matter of simple accounting. The rest of this page puts numbers on the question from published trials.
+13	What crops take up
+14	In a rice trial on a sandy loam soil, plots with no added zinc or boron took up about <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/35692/1/AJSS%20paper.pdf" rel="noopener">107 g zinc per hectare in the grain and 148 g in the straw, and about 12 g and 9.5 g of boron</a>. In a maize trial on a zinc-deficient calcareous soil, <a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/147887/62658/490071" rel="noopener">grain zinc uptake was 167 g per hectare with no added zinc, and about 407 g per hectare</a> where zinc sulphate and vermicompost were both applied.
+15	These are single trials on particular soils. Your crop, soil and yield will differ. They show the scale: grams per hectare, not kilograms.
+16	What manure carries
+17	One published table of manures used in trials from 2012 to 2016 lists <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7527329/table/Tab2" rel="noopener">72.8 mg of zinc per kg in farmyard manure and 384.2 mg per kg in vermicompost</a>. At that zinc content, 10 tonnes of farmyard manure would carry about 728 g of zinc, so manure can carry a useful amount. This is our own arithmetic on one set of values; manures vary widely.
+18	We found no published values for boron or molybdenum in manures in the sources we could open, so we cannot give you numbers for them.
+19	The question that matters is where the manure got its zinc. Manure from animals fed on fodder grown on your own soil can only return the zinc that fodder took up. This is reasoning, not a measured result: we did not find a study that measures manure zinc against the zinc status of the soil that grew the feed.
+20	What Indian research recommends
+21	An ICAR-IISS review says regular farmyard manure at 10 to 15 tonnes per hectare <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105" rel="noopener">helps mitigate deficiencies of all the micronutrients in the long run</a>, and that organic manures raise the efficiency of soil-applied zinc, which seldom exceeds 5 percent. In a Vertisol trial with soybean and wheat, <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105" rel="noopener">4 tonnes of farmyard manure plus 2.5 kg of zinc per hectare matched 5 kg of zinc alone</a>.
+22	Doses it gives for deficient soils include 5 kg zinc per hectare for cereals, 1.0 to 1.5 kg boron for cereals and 0.4 to 0.5 kg molybdenum in molybdenum-deficient red acid soils. Those are fertilizer rates for deficient soils, not removal figures, and your own soil test and agriculture officer should decide the dose.
+23	Availability also depends on the soil. According to an IPNI article, <a href="https://www.researchgate.net/profile/Sanjib-Kumar-Behera/publication/334193243_Importance_of_Micronutrients_in_Indian_Agriculture/links/5d1c4c97a6fdcc2462bae625/Importance-of-Micronutrients-in-Indian-Agriculture.pdf" rel="noopener">molybdenum is strongly adsorbed below soil pH 6</a> and boron availability depends on soil pH, calcium carbonate and organic matter. See <a href="/guides/high-ph-soil-alkaline-calcareous">high pH soil</a>.
+24	What this means for an organic farm
+25	Build carbon and keep returning residues: it improves how well every nutrient works. See the guide to soil organic carbon below.
+26	If a soil or leaf test shows a real shortage, a closed loop of on-farm material may not close the gap in a season or two. The sensible next step is a restricted mineral input, with your certification body's approval.
+27	NPOP Annex 3(1) marks <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">boron, iron, manganese, molybdenum and zinc as restricted</a> inputs. It also says brought-in minerals are <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">supplementary and not a replacement for nutrient recycling (section 3.1.9)</a>. See <a href="/guides/micronutrients-in-organic-farming">micronutrients in organic farming</a> and <a href="/guides/organic-farming-myths">the organic farming myths</a>.
+28	We make inputs. Test your soil before you buy anything, from us or anyone. See <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>, <a href="/micronutrients/zinc">zinc</a>, <a href="/micronutrients/boron">boron</a> and <a href="/micronutrients/molybdenum">molybdenum</a>.
+29	The Gujarat Bio Organics team read the <a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105" rel="noopener">ICAR-IISS review in Indian Farming (2019)</a>, the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7527329/table/Tab2" rel="noopener">manure composition table</a>, the <a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/147887/62658/490071" rel="noopener">2025 maize trial in the Indian Journal of Agricultural Sciences</a>, the <a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/35692/1/AJSS%20paper.pdf" rel="noopener">rice zinc and boron trial in the Asian Journal of Soil Science (2017)</a>, the <a href="https://www.researchgate.net/profile/Sanjib-Kumar-Behera/publication/334193243_Importance_of_Micronutrients_in_Indian_Agriculture/links/5d1c4c97a6fdcc2462bae625/Importance-of-Micronutrients-in-Indian-Agriculture.pdf" rel="noopener">IPNI micronutrient article</a> and the <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">NPOP 8th edition</a> on 30 November 2026. Values come from individual trials and vary with soil, crop and manure. The parent paper of the manure table could not be identified, so treat those values as indicative.
+30	<a href="https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105" rel="noopener" target="_blank">ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)</a>
+31	<a href="https://epubs.icar.org.in/index.php/IJAgS/article/download/147887/62658/490071" rel="noopener" target="_blank">Indian Journal of Agricultural Sciences 2025: zinc-enriched manures in maize</a>
+32	<a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/35692/1/AJSS%20paper.pdf" rel="noopener" target="_blank">Asian Journal of Soil Science 2017: zinc and boron in paddy</a>
+33	<a href="#think-of-a-balance-sheet">Think of a balance sheet</a>
+34	<a href="#what-crops-take-up">What crops take up</a>
+35	<a href="#what-manure-carries">What manure carries</a>
+36	<a href="#what-indian-research-recommends">What Indian research recommends</a>
+37	<a href="#what-this-means-for-an-organic-farm">What this means for an organic farm</a>
+38	Can compost fix zinc deficiency?
+39	Manure and compost help over time and raise the efficiency of zinc fertilizer, but on a soil short of zinc, ICAR-IISS trials usually combine manure with a zinc source.
+40	How much zinc is in farmyard manure?
+41	One published trial table lists 72.8 mg per kg in farmyard manure and 384.2 mg per kg in vermicompost. Values vary with the manure.
+42	How much zinc does a crop take from the soil?
+43	In one rice trial, about 107 g per hectare went into the grain and 148 g into the straw. Your crop, soil and yield will differ.
+44	Why not just add more manure?
+45	Too much manure in one year can cause nutrient loss and salt build-up, and manure can return only what the feed carried in.
+46	Is zinc allowed in organic farming?
+47	NPOP lists zinc, boron, iron, manganese and molybdenum as restricted inputs, so the certification body decides when they can be used.
+### /guides/micronutrients-in-organic-farming
+48	Micronutrients in Organic Farming: What Is Allowed
+49	<a href="/">Home</a> / <a href="/guides">Guides</a> / Micronutrients in organic farming
+50	Micronutrients in organic farming: what India's standard allows and where to read more
+51	Organic farming does not ban trace elements. It asks you to show the need, use them last and get approval first.
+52	Under India's NPOP standard, zinc, boron, iron, manganese, molybdenum and sulphur are restricted inputs, and magnesium sulphate, gypsum and natural calcium carbonate are permitted. Restricted means the certification body decides, usually after other fertility practices have been used. A soil or leaf test is the sensible way to show a need.
+53	The rule in one table
+54	NPOP Annex 3(1)
+55	Restricted
+56	Certification body approval
+57	Restricted
+58	Certification body approval
+59	Restricted
+60	Certification body approval
+61	Restricted
+62	Certification body approval
+63	Restricted
+64	Certification body approval
+65	Restricted
+66	Certification body approval
+67	<a href="/micronutrients/magnesium">Magnesium</a> (Epsom salt)
+68	Permitted
+69	Listed as permitted
+70	<a href="/micronutrients/calcium">Calcium</a> (gypsum, natural calcium carbonate)
+71	Permitted
+72	Listed as permitted
+73	These entries are in <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">NPOP Annex 3(1)</a>. We did not find copper in that fertilizer list; copper salts appear in Annex 3(2) as a restricted fungicide used under certification body supervision. Ask your certifier about any copper product.
+74	What restricted means
+75	NPOP says mineral fertilizers are used <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">only in a supplementary role to carbon-based materials, and only when other fertility practices are optimized or exhausted (section 3.1.9)</a>. Commercial products must be <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">evaluated by the certification body before approval (section 3.1.10)</a>.
+76	NPOP does not itself say a soil or leaf test is compulsory. A test is the sensible way to show that the need is real, so ask your certifier what evidence it wants.
+77	A simple order of work
+78	1. Test the soil and, for standing crops, the leaf. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a> and <a href="/guides/soil-health-card-how-to-read">how to read your Soil Health Card</a>.
+79	2. Fix the conditions that lock nutrients: pH, hard soil and low carbon. See <a href="/guides/high-ph-soil-alkaline-calcareous">high pH soil</a> and <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>.
+80	3. Use compost and manure. Then ask whether they close the gap: <a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">can compost and manure alone fix zinc, boron or molybdenum?</a>
+81	4. If the shortage is real, ask your certification body which restricted input and which product it will approve.
+82	5. Keep records of the test, the decision and the dose.
+83	Read more on this site
+84	<a href="/micronutrients/deficiency-symptoms">Deficiency symptoms</a> to read the leaves. <a href="/micronutrients/how-to-diagnose-and-correct">How to diagnose and correct</a> a shortage. <a href="/micronutrients/nutrient-interactions">Nutrient interactions</a>. <a href="/micronutrients/consequences-of-micronutrient-deficiency">What an unmanaged shortage costs</a>. <a href="/micronutrients/guides/types-of-micronutrient-fertilizers">Types of micronutrient fertilizers</a>. <a href="/micronutrients/guides/micronutrients-soil-health-sustainable-farming">Micronutrients, soil health and sustainable farming</a>.
+85	For the wider picture, start with <a href="/guides/what-is-organic-farming">what is organic farming</a> and the <a href="/guides/organic-farming-myths">organic farming myths</a>.
+86	We make inputs. Test your soil before you buy anything, from us or anyone. Call or WhatsApp <a href="tel:+919978791167">+91 99787 91167</a> or write to <a href="mailto:sales@gujaratbio.com">sales@gujaratbio.com</a>.
+87	The Gujarat Bio Organics team read the <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">NPOP Regulation, 8th edition 2024 (APEDA)</a>, sections 3.1.9 and 3.1.10 and Annexes 3(1) and 3(2), on 30 November 2026. Rules can change and differ between standards, so confirm with your certification body.
+88	<a href="#the-rule-in-one-table">The rule in one table</a>
+89	<a href="#what-restricted-means">What restricted means</a>
+90	<a href="#a-simple-order-of-work">A simple order of work</a>
+91	<a href="#read-more-on-this-site">Read more on this site</a>
+92	Can I use zinc in organic farming?
+93	Zinc is listed as a restricted input in NPOP Annex 3(1), so the certification body decides, normally when other fertility practices have been optimized or exhausted.
+94	Is Epsom salt allowed in organic farming?
+95	Magnesium sulphate (Epsom salt) is listed as permitted in NPOP Annex 3(1).
+96	Is gypsum allowed in organic farming?
+97	Calcium sulphate (gypsum) is listed as permitted in NPOP Annex 3(1).
+98	Do I need a soil test to use restricted inputs?
+99	NPOP does not state a test as compulsory, but a soil or leaf test is the sensible way to show the need. Ask your certification body what evidence it wants.
+100	Is sulphur allowed in organic farming?
+101	Sulphur is listed as restricted in NPOP Annex 3(1), and as a restricted fungicide in Annex 3(2).

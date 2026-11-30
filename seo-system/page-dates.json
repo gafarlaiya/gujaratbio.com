@@ -2,7 +2,7 @@
 "/": [
 "2026-10-21",
 "2026-11-30",
-"0429e5838d6f"
+"1ca1a50e81e1"
 ],
 "/404": [
 "2026-11-13",
@@ -477,7 +477,7 @@
 "/guides": [
 "2026-10-21",
 "2026-11-30",
-"6aa80738c118"
+"1c5cf01adc9e"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
@@ -493,6 +493,11 @@
 "2026-10-30",
 "2026-11-19",
 "35e846cabb84"
+],
+"/guides/can-farm-inputs-fix-zinc-boron-molybdenum": [
+"2026-11-30",
+"2026-11-30",
+"8fdf87973bda"
 ],
 "/guides/compost-and-humic-acid": [
 "2026-10-21",
@@ -599,6 +604,11 @@
 "2026-11-26",
 "1e6a20624a21"
 ],
+"/guides/micronutrients-in-organic-farming": [
+"2026-11-30",
+"2026-11-30",
+"6283ea8a8c4d"
+],
 "/guides/organic-alternative-to-dap": [
 "2026-11-22",
 "2026-11-23",
@@ -692,7 +702,7 @@
 "/knowledge": [
 "2026-10-21",
 "2026-11-30",
-"3608450262e8"
+"b83351e276a0"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
