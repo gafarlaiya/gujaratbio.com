@@ -733,4 +733,52 @@ SEASON_GUIDES += [
            ("Can trace elements be used in organic farming?", "Under NPOP, trace elements such as boron, iron, manganese, molybdenum and zinc are marked restricted, so they can be used only under conditions and with the certification body's approval."),
            ("Are biofertilizers allowed in organic farming?", "Yes. NPOP lists bacterial preparations (biofertilizers) as permitted. Commercial products are evaluated by the certification body before use."),
            ("Can I buy inputs from outside the farm in organic farming?", "Yes, within limits. NPOP treats brought-in inputs as supplementary to recycling on the farm, and Annex 3(1) lists which are permitted or restricted.")]),
+ dict(slug="soil-health-card-how-to-read", date="2026-11-30",
+      title="Soil Health Card: How to Read It and What to Do",
+      h1="Soil Health Card: what the 12 numbers mean and what to do with them",
+      desc="What a Soil Health Card reports, how to read each of the 12 values against ICAR limits, how to get one, and what to do when a value is low.",
+      answer="A Soil Health Card reports 12 values for your field: nitrogen, phosphorus, potash, sulphur, zinc, iron, copper, manganese, boron, pH, EC and organic carbon. Each is rated against a limit. A low or deficient value is a reason to act on that nutrient, not to buy more of everything.",
+      sections=[
+       ("What the Soil Health Card is", [
+         ("html", f'<p>The Soil Health Card scheme of the Government of India was <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2104403" rel="noopener">launched on 19 February 2015 at Suratgarh, Rajasthan</a>. It is run by the Department of Agriculture and Farmers Welfare and delivered through state agriculture departments. The card gives the nutrient status of your soil along with fertilizer recommendations and soil amendments.</p>'),
+         ("html", f'<p>It reports <a href="https://pib.gov.in/FactsheetDetails.aspx?Id=148602" rel="noopener">12 parameters</a>: nitrogen, phosphorus and potash (macronutrients), sulphur (secondary), zinc, iron, copper, manganese and boron (micronutrients), and pH, EC and organic carbon.</p>')]),
+       ("How to read the 12 values", [
+         ("html", f'<p>ICAR-IISS publishes the <a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">critical limits used for Soil Health Card parameters</a>. Check the limits printed on your own card, because states and labs can differ.</p>'),
+         ("html", _T([
+           ["pH (1:2)", "Below 6.5 acidic; 6.5 to 7.0 neutral; above 7.0 alkaline", "Sets which nutrients the crop can reach"],
+           ["EC (1:2)", "Below 4.0 normal; above 4.0 saline", "Salt level"],
+           ["Organic carbon (%)", "Below 0.50 low; 0.50 to 0.75 medium; above 0.75 high", "Food for soil life; read with the microbe guide"],
+           ["Nitrogen (kg/ha)", "Below 280 low; 280 to 560 medium; above 560 high", "Needed in large amounts"],
+           ["Phosphorus (kg/ha)", "Below 10 low; 10 to 25 medium; above 25 high", "Many fields already have enough"],
+           ["Potash (kg/ha)", "Below 120 low; 120 to 280 medium; above 280 high", "Fruit quality and water balance"],
+           ["Sulphur (mg/kg)", "Below 10 deficient", "Short in many Indian soils"],
+           ["Zinc (mg/kg)", "Below 0.6 deficient", "Often short in Indian soils"],
+           ["Copper (mg/kg)", "Below 0.2 deficient", "Less often short"],
+           ["Iron (mg/kg)", "Below 4.5 deficient", "Common on alkaline soils"],
+           ["Manganese (mg/kg)", "Below 2.0 deficient", "Often hidden"],
+           ["Boron (mg/kg)", "Below 0.5 deficient", "Flowering and fruit set"]],
+           ["Value", "Limit", "Why it matters"])),
+         "These limits come from one source; other agencies publish slightly different bands, so a value close to a limit is a reason to ask your agriculture officer, not to panic."]),
+       ("What to do with the card", [
+         "Start with pH and EC. A wrong pH or high salt changes what the crop can take up from every nutrient, so fix those first.",
+         ("html", '<p>Look at organic carbon next. Low carbon means little food for soil life. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a> and <a href="/guides/how-to-start-composting">how to start composting</a>.</p>'),
+         "Then read each nutrient marked low or deficient and act on that nutrient only. If phosphorus is already medium or high, more phosphorus is a waste.",
+         ("html", '<p>For micronutrients, see the <a href="/micronutrients/zinc">zinc</a>, <a href="/micronutrients/boron">boron</a>, <a href="/micronutrients/iron">iron</a> and <a href="/micronutrients/manganese">manganese</a> guides, and the <a href="/micronutrients/how-to-diagnose-and-correct">guide to diagnosing and correcting</a> a shortage.</p>'),
+         "Compare the card with the crop in the field. A card tells you what the soil holds. The leaves, roots and growth tell you whether the crop is getting it.",
+         ("html", '<p>Doses depend on the crop and soil; take them from the card, the product label or your local agriculture officer or KVK, not from this page. If you farm organically, see <a href="/guides/organic-farming-myths">what organic standards allow</a>.</p>')]),
+       ("How the card is made and how to get one", [
+         ("html", f'<p>Samples are generally taken <a href="https://www.india.gov.in/spotlight/soil-health-card" rel="noopener">twice a year, after the rabi and kharif harvests</a>, from a grid of 2.5 hectares for irrigated land and 10 hectares for rain-fed land, at 15 to 20 cm depth. How often a card is issued is not stated the same way everywhere: government pages say every two years in some places and every three years in others, so ask your block agriculture office.</p>'),
+         ("html", f'<p>The national portal is <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2104403" rel="noopener">soilhealth.dac.gov.in</a>, and a mobile app was rolled out in April 2023. For your own card, ask the agriculture office or KVK near you. If you want a test on your own schedule, see <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>.</p>')]),
+       ("What a card cannot tell you", [
+         "It is one sample taken at one time, usually for a grid area. It does not see a patch that differs from the rest of the field.",
+         "Soil life, structure and water movement are not on it. A soil can show enough nutrients and still grow a poor crop if it is hard, dry or waterlogged.",
+         ("html", '<p>We make inputs. Test your soil before you buy anything, from us or anyone. To discuss a card, call or WhatsApp <a href="tel:+919978791167">+91 99787 91167</a> or write to <a href="mailto:sales@gujaratbio.com">sales@gujaratbio.com</a>.</p>')]),
+       ("How we checked this", [
+         ("html", f'<p>The Gujarat Bio Organics team read the <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2104403" rel="noopener">PIB release on ten years of Soil Health Cards</a>, the <a href="https://pib.gov.in/FactsheetDetails.aspx?Id=148602" rel="noopener">PIB factsheet</a>, the <a href="https://www.india.gov.in/spotlight/soil-health-card" rel="noopener">India.gov.in Soil Health Card page</a> and the <a href="https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf" rel="noopener">ICAR-IISS article with critical limits</a> on 30 November 2026. The Soil Health Card portal itself would not open for us, so we did not copy anything from it.</p>')])],
+      faq=[("What is a Soil Health Card?", "A card issued under a Government of India scheme that reports the nutrient status of your soil on 12 parameters and gives fertilizer recommendations."),
+           ("What are the 12 parameters on a Soil Health Card?", "Nitrogen, phosphorus, potash, sulphur, zinc, iron, copper, manganese, boron, pH, EC and organic carbon."),
+           ("How often is a Soil Health Card issued?", "Government pages differ: some say every two years, others every three. Ask your block agriculture office."),
+           ("How do I get a Soil Health Card?", "Ask your local agriculture department or KVK. The national portal is soilhealth.dac.gov.in."),
+           ("What does low organic carbon on my card mean?", "ICAR-IISS lists organic carbon below 0.50 percent as low. It means little food for soil life, so adding compost and returning residues helps."),
+           ("Should I apply what the card recommends?", "Take doses from the card, product label or your agriculture officer. Act on nutrients marked low or deficient, and avoid adding nutrients already rated medium or high.")]),
 ]

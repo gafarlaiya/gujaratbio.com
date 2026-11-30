@@ -783,6 +783,12 @@ DEEP.update({
   sources=[("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic"),
            ("IFOAM: The four principles", "https://www.ifoam.bio/why-organic/shaping-agriculture/four-principles-organic"),
            ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
+"/guides/soil-health-card-how-to-read": dict(
+  hook="A Soil Health Card has twelve numbers. Most farmers look at the fertilizer advice at the bottom and skip the numbers that explain it.",
+  sources=[("PIB: Celebrating a decade of Soil Health Cards", "https://pib.gov.in/PressReleasePage.aspx?PRID=2104403"),
+           ("PIB factsheet: Soil Health Card", "https://pib.gov.in/FactsheetDetails.aspx?Id=148602"),
+           ("India.gov.in: Soil Health Card", "https://www.india.gov.in/spotlight/soil-health-card"),
+           ("ICAR-IISS: Soil Health Card parameters and critical limits", "https://iiss.icar.gov.in/eMagazine/v4i1/12.pdf")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),
