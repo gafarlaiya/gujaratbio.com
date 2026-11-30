@@ -821,6 +821,12 @@ DEEP.update({
            ("UAS Dharwad: Organic farming and long-term trials (Indian Farming 2021)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/118187/45622/308865"),
            ("ICAR-CRIDA: ten-year organic and integrated trial, Frontiers in Nutrition 2023", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10206170"),
            ("Nicolaysen: interview study of Indian organic farmers", "https://orgprints.org/24434/1/24434.pdf")]),
+"/guides/organic-certification-india-npop-pgs-jaivik-bharat": dict(
+  hook="Two routes, one logo, and some rules that have changed. Here is what the official pages say, and what we could not confirm.",
+  sources=[("PGS-India: Frequently asked questions", "https://pgsindia-ncof.gov.in/faqs"),
+           ("FSSAI: Jaivik Bharat portal", "https://jaivikbharat.fssai.gov.in/"),
+           ("FSSAI newsletter on PGS, Sept 2019", "https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf"),
+           ("BusinessLine via FSSAI: certification norms for small producers, April 2019", "https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf")]),
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": dict(
   hook="Manure can only return what the feed carried in. When the soil is short of zinc, boron or molybdenum, where does the missing nutrient come from?",
   sources=[("ICAR-IISS: Best micronutrient management practices (Indian Farming 2019)", "https://epubs.icar.org.in/index.php/IndFarm/article/download/90058/36760/231105"),

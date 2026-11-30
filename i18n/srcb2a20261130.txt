@@ -1,0 +1,47 @@
+### /knowledge
+0	<a href="/guides/organic-certification-india-npop-pgs-jaivik-bharat">Organic certification in India: NPOP, PGS-India and the Jaivik Bharat logo explained</a>
+1	The two routes to organic certification in India, how they differ, what the Jaivik Bharat logo and FSSAI rules say, and what we could not confirm.
+### /guides/organic-certification-india-npop-pgs-jaivik-bharat
+2	Organic Certification in India: NPOP, PGS-India and Jaivik Bharat
+3	<a href="/">Home</a> / <a href="/guides">Guides</a> / Organic certification in India
+4	Organic certification in India: NPOP, PGS-India and the Jaivik Bharat logo explained
+5	Two routes, one logo, and some rules that have changed. Here is what the official pages say, and what we could not confirm.
+6	India has two routes to certify organic food: NPOP, a third-party system run through accredited certification bodies, and PGS-India, a government peer-verification system for the local market. The FSSAI Organic Foods Regulations 2017 are based on both, and the Jaivik Bharat logo is the unified mark. Check the current FSSAI rules before you sell or label anything.
+7	Two routes
+8	The Jaivik Bharat portal says <a href="https://jaivikbharat.fssai.gov.in/" rel="noopener">organic foods may be certified under NPOP or PGS</a>. It lists 28 accredited certification bodies under NPOP. The Food Safety and Standards (Organic Foods) Regulations, 2017 are, the portal says, <a href="https://jaivikbharat.fssai.gov.in/" rel="noopener">based on the standards of NPOP and PGS-India</a>.
+9	<div class="tablewrap"><table class="packs"><thead><tr><th></th><th>NPOP (third-party)</th><th>PGS-India</th></tr></thead><tbody><tr><td>How it works</td><td>Third-party certification by an accredited certification body</td><td>Peer verification by a local group of farmers, run as a government programme</td></tr><tr><td>Market</td><td>The PGS-India FAQ describes third-party systems as meant for processed produce for international markets</td><td>The FAQ says PGS-India is applicable for the local and domestic market, and PGS products cannot be exported as organic</td></tr><tr><td>Who can join</td><td>Operators who apply to an accredited certification body</td><td>Groups of at least 5 farmers in the same or nearby villages; individuals only as an interim arrangement of up to 2 years</td></tr><tr><td>Cost</td><td>The FAQ calls third-party certification cost intensive</td><td>The FAQ says PGS needs no third party and is low cost, and gives no per-farmer fee</td></tr></tbody></table></div>
+10	Both rows about market and cost come from the <a href="https://pgsindia-ncof.gov.in/faqs" rel="noopener">PGS-India FAQ</a>, which is written by the PGS side, so check the NPOP side with an accredited certification body.
+11	How PGS-India verification works
+12	According to the <a href="https://pgsindia-ncof.gov.in/faqs" rel="noopener">PGS-India FAQ</a>, farmers in a similar area inspect and verify each other's practices. The local group meets at least six times a year, each member attends at least three of those meetings, and members cannot review each other in turn. A group's land should not be dominated by one member: no member may hold more than one third of the group's land. Regional Councils act as the appeal authority, and the government runs surveillance and random residue testing.
+13	PGS-Green is the status for land in its conversion period, <a href="https://pgsindia-ncof.gov.in/faqs" rel="noopener">not a diluted version of organic</a>. See <a href="/guides/converting-to-organic-farming-transition-years">converting to organic farming</a>.
+14	An FSSAI newsletter quoting its chairperson says PGS <a href="https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf" rel="noopener">ensures traceability until the product is in the custody of the group, which makes it ideal for local direct sales</a>.
+15	The Jaivik Bharat logo
+16	The portal describes the unified logo as <a href="https://jaivikbharat.fssai.gov.in/" rel="noopener">an identity mark to distinguish organic products from non-organic ones</a> and says every certified organic food container shall carry it. It also notes that use of the logo takes effect once it is notified in the Gazette of India. A news report says the regulations were notified in December 2017, with businesses given until 1 July 2018 to comply.
+17	NPOP separately says organic products still in conversion cannot be sold as organic and cannot carry the Indian organic logo.
+18	What we could not confirm
+19	A 2019 news report says FSSAI relaxed the rules until 1 April 2020 so that <a href="https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf" rel="noopener">small original producers with organic turnover up to Rs 12 lakh could sell directly to consumers without certification</a>, and aggregators up to Rs 50 lakh, but not under the logo. That date has passed and we could not find an extension in the pages we read. Do not rely on it. Check the current FSSAI rules.
+20	The FSSAI pages that give the exact labelling wording would not load for us, so this page does not say when the word organic can appear on a label. We also could not confirm whether PGS-India and NPOP products carry different logos.
+21	Questions to ask before you choose
+22	Where will you sell: your village and city, or other states and export? That decides the route more than anything else.
+23	Can you form or join a group of five or more nearby farmers, or do you need to certify alone?
+24	Which inputs will the body accept? See <a href="/guides/npop-allowed-restricted-prohibited-inputs">the list of allowed, restricted and prohibited inputs</a>, and plan <a href="/guides/converting-to-organic-farming-transition-years">your transition years</a>. We make inputs and do not certify anyone. Ask the certification body or your PGS regional council, in writing.
+25	The Gujarat Bio Organics team read <a href="https://pgsindia-ncof.gov.in/faqs" rel="noopener">the PGS-India FAQ</a>, <a href="https://jaivikbharat.fssai.gov.in/" rel="noopener">the Jaivik Bharat portal</a>, <a href="https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf" rel="noopener">an FSSAI newsletter on PGS</a> and <a href="https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf" rel="noopener">a 2019 BusinessLine report</a> on 30 November 2026. The two news items are secondary reports, not regulations. The FSSAI organic food pages returned no text to us, so the Organic Foods Regulations themselves were not read.
+26	<a href="https://pgsindia-ncof.gov.in/faqs" rel="noopener" target="_blank">PGS-India: Frequently asked questions</a>
+27	<a href="https://jaivikbharat.fssai.gov.in/" rel="noopener" target="_blank">FSSAI: Jaivik Bharat portal</a>
+28	<a href="https://www.fssai.gov.in/upload/media/FSSAI_NEws_PGS_Express_25_09_2019.pdf" rel="noopener" target="_blank">FSSAI newsletter on PGS, Sept 2019</a>
+29	<a href="https://fssai.gov.in/upload/media/FSSAI_News_Organic_BusinessLine_08_04_2019.pdf" rel="noopener" target="_blank">BusinessLine via FSSAI: certification norms for small producers, April 2019</a>
+30	<a href="#two-routes">Two routes</a>
+31	<a href="#how-pgs-india-verification-works">How PGS-India verification works</a>
+32	<a href="#the-jaivik-bharat-logo">The Jaivik Bharat logo</a>
+33	<a href="#what-we-could-not-confirm">What we could not confirm</a>
+34	<a href="#questions-to-ask-before-you-choose">Questions to ask before you choose</a>
+35	What are the routes to organic certification in India?
+36	NPOP, a third-party system run through accredited certification bodies, and PGS-India, a government peer-verification programme. The Jaivik Bharat portal says organic foods may be certified under either.
+37	Can PGS-India produce be exported as organic?
+38	No. The PGS-India FAQ says PGS products cannot be exported to other countries as organic; it is for the local and domestic market.
+39	How many farmers do you need for PGS-India?
+40	A group of at least five, in the same or nearby villages, according to the PGS-India FAQ. Individual registration is an interim arrangement.
+41	What is the Jaivik Bharat logo?
+42	The unified identity mark meant to distinguish organic from non-organic products under the FSSAI Organic Foods Regulations 2017.
+43	Can small farmers sell organic without certification?
+44	A 2019 report says FSSAI relaxed this until April 2020 for small producers selling directly. We could not confirm it still applies, so check the current FSSAI rules.
