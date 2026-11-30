@@ -810,6 +810,20 @@ DEEP.update({
   hook="Organic farming does not ban trace elements. It asks you to show the need, use them last and get approval first.",
   sources=[("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf"),
            ("IFOAM: Definition of organic agriculture", "https://www.ifoam.bio/why-organic/organic-landmarks/definition-organic")]),
+"/guides/soil-temperature-mulching": dict(
+  hook="Bare soil in summer sun is a hot, dry place for soil life. A layer of cover changes that, if you use the right amount.",
+  sources=[("University of Minnesota Extension: Mulching for soil and garden health", "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health"),
+           ("Unger 1978: Straw mulch effects on soil temperatures (FAO AGRIS)", "https://agris.fao.org/search/en/records/65de45b24c5aef494fdb5ba7"),
+           ("NRCS: Soil respiration", "https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf")]),
+"/guides/soil-moisture-and-soil-life": dict(
+  hook="Too little water stops soil life. Too much water stops it too. The skill is the water in between.",
+  sources=[("University of Minnesota Extension: Basics of irrigation scheduling", "https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling"),
+           ("Oregon State University Extension: Soil-plant-water relationships (EM 9544)", "https://extension.oregonstate.edu/catalog/em-9544-soil-plant-water-relationships"),
+           ("FAO: Physical factors affecting soil organisms", "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en")]),
+"/guides/biofertilizers-what-they-can-and-cannot-do": dict(
+  hook="A biofertilizer is only as good as the number of live cells left in the packet and the soil it lands in.",
+  sources=[("Fertiliser Control Order, Schedule III (biofertilizers)", "https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf"),
+           ("NPOP Regulation, 8th edition 2024 (APEDA)", "https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf")]),
 "/guides/organic-vs-natural-farming": dict(
   hook="Organic and natural farming both say no to chemicals, but they are not the same. One can earn a certified price premium; the other aims to cut what you buy. Choosing the wrong one for your market costs years.",
   sources=[("National Mission on Natural Farming", "https://naturalfarming.dac.gov.in/"),

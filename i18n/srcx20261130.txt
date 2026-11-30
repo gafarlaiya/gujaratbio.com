@@ -1,0 +1,120 @@
+### /
+0	<a href="/guides/soil-temperature-mulching">Soil temperature and mulching: how a covered soil keeps its microbes working</a>
+1	What temperature range soil microbes work in, what mulch does to soil temperature and moisture, and how to mulch without harming the crop.
+2	<a href="/guides/soil-moisture-and-soil-life">Soil moisture and soil life: how much water is right, and why waterlogging hurts</a>
+3	Why dry soil stops soil microbes and waterlogged soil starves them of air, what field capacity and available water mean, and how to decide when to irrigate.
+### /knowledge
+4	<a href="/guides/biofertilizers-what-they-can-and-cannot-do">Biofertilizers: what they can do, what they cannot do and how to check a packet</a>
+5	What Indian biofertilizer standards test for, why live counts matter, why a biofertilizer cannot fix a soil that fails the five conditions, and where it fits in organic farming.
+### /guides/soil-microbial-activity
+6	See <a href="/guides/soil-temperature-mulching">soil temperature and mulching</a>.
+7	FAO says water is needed for the enzymes and metabolism of soil organisms, and that very dry soil limits them. The NRCS adds that activity rises with moisture <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">until low oxygen becomes the limit</a>, and reports an optimum of up to about 60 percent water-filled pore space at some sites. In plain words, the best soil is moist and crumbly, neither dust nor mud. See <a href="/guides/soil-moisture-and-soil-life">soil moisture and soil life</a>.
+8	Biofertilizers add specific useful microbes, such as nitrogen fixers or phosphate solubilisers. They can only work if the five conditions above are met, so fix those first. See <a href="/guides/biofertilizers-what-they-can-and-cannot-do">what biofertilizers can and cannot do</a>. Under India's organic standard, bacterial biofertilizers are marked permitted (see <a href="/guides/organic-farming-myths">the organic farming myths</a>). See <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a> and <a href="/products/immunity-consortia">Immunity Consortia</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+### /guides/soil-temperature-mulching
+9	Soil Temperature and Mulching: Keep Soil Life Working
+10	<a href="/">Home</a> / <a href="/guides">Guides</a> / Soil temperature and mulching
+11	Soil temperature and mulching: how a covered soil keeps its microbes working
+12	Bare soil in summer sun is a hot, dry place for soil life. A layer of cover changes that, if you use the right amount.
+13	Soil microbes work best in a moderate range, roughly 25 to 30 degrees Celsius, and slow sharply in cold or very hot soil. Mulch insulates the soil surface, lowers peak summer soil temperature and reduces evaporation. Apply it at the right depth, keep it off stems, and use it with care at sowing time.
+14	The range soil life works in
+15	An extension guide puts the best growth of bacteria and fungi at <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">about 25 to 30 degrees Celsius</a>. The US NRCS says microbial respiration <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">more than doubles for every 10 degrees rise up to about 35 to 40 degrees, and virtually stops below about 5 degrees</a>. FAO notes that activity rises with temperature up to an optimum and then cell damage follows.
+16	This is the fourth of five conditions. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.
+17	What mulch does
+18	The University of Minnesota Extension says <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health" rel="noopener">mulch insulates the soil surface, reducing temperature fluctuations, and lowers peak warm-season soil temperatures</a>. It also reduces evaporation and helps soil hold water, and blocks light that weeds need.
+19	Field evidence agrees. In a 1978 study on a clay loam in the US Southern Great Plains, <a href="https://agris.fao.org/search/en/records/65de45b24c5aef494fdb5ba7" rel="noopener">more wheat straw on the surface lowered mean, maximum and minimum soil temperatures</a>. The effect per tonne was largest at the lowest rate, 1 tonne per hectare, and became smaller as the rate rose.
+20	When mulch can hurt
+21	The same study found that heavy straw rates <a href="https://agris.fao.org/search/en/records/65de45b24c5aef494fdb5ba7" rel="noopener">delayed the time when soil reached favourable temperatures and slowed early growth</a>, although later, when soil water limited growth, the heavily mulched plots grew better because they held more water. Germination itself was not affected.
+22	Minnesota Extension advises <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health" rel="noopener">a depth of 2 to 4 inches, mulch kept clear of stems and a 6-inch mulch-free ring around trees</a>. Straw should be weed-free, thick grass clippings can mat and restrict oxygen, and stone or gravel may increase soil temperature.
+23	In cool seasons, mulch can hold soil cooler for longer. If you sow in cold soil, keep mulch thin until the seedlings are up.
+24	A simple plan
+25	Keep the soil covered with a crop, residues or mulch, especially through summer.
+26	Put thicker mulch around established plants and thinner mulch where seed is germinating.
+27	Use mulch together with enough water; it saves water but does not replace irrigation.
+28	Mulch becomes organic matter as it breaks down. See <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a> and <a href="/guides/soil-moisture-and-soil-life">soil moisture and soil life</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+29	The Gujarat Bio Organics team read the <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health" rel="noopener">University of Minnesota Extension mulching guide</a>, the <a href="https://agris.fao.org/search/en/records/65de45b24c5aef494fdb5ba7" rel="noopener">1978 straw mulch study record (Unger, Agronomy Journal) on FAO AGRIS</a>, the <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">NRCS soil respiration note</a>, the <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">New Mexico State University guide</a> and the <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">FAO page on physical factors</a> on 30 November 2026. Mulch effects depend on the material, rate, climate and soil, so try it on one plot first. A third mulch paper we tried to read did not open, so we did not use it.
+30	<a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health" rel="noopener" target="_blank">University of Minnesota Extension: Mulching for soil and garden health</a>
+31	<a href="https://agris.fao.org/search/en/records/65de45b24c5aef494fdb5ba7" rel="noopener" target="_blank">Unger 1978: Straw mulch effects on soil temperatures (FAO AGRIS)</a>
+32	<a href="#the-range-soil-life-works-in">The range soil life works in</a>
+33	<a href="#what-mulch-does">What mulch does</a>
+34	<a href="#when-mulch-can-hurt">When mulch can hurt</a>
+35	<a href="#a-simple-plan">A simple plan</a>
+36	An extension guide puts it at about 25 to 30 degrees Celsius for bacteria and fungi, with activity falling quickly above 30.
+37	Does mulch lower soil temperature?
+38	Yes. Minnesota Extension says mulch lowers peak warm-season soil temperatures, and a straw mulch study found higher rates lowered mean, maximum and minimum soil temperatures.
+39	Does mulch save water?
+40	Mulch reduces evaporation and helps soil hold water, according to Minnesota Extension.
+41	How thick should mulch be?
+42	Minnesota Extension suggests 2 to 4 inches for garden beds, kept off stems and tree trunks. Field crops need lower rates, so try one plot first.
+43	Can mulch harm seedlings?
+44	Heavy straw rates delayed warming and slowed early growth in one study, so use thin mulch at sowing.
+### /guides/soil-moisture-and-soil-life
+45	Soil Moisture and Soil Life: Not Dry, Not Waterlogged
+46	<a href="/">Home</a> / <a href="/guides">Guides</a> / Soil moisture and soil life
+47	Soil moisture and soil life: how much water is right, and why waterlogging hurts
+48	Too little water stops soil life. Too much water stops it too. The skill is the water in between.
+49	Soil microbes need water for their enzymes and metabolism, so very dry soil stops them. But wet soil cuts oxygen, so waterlogging slows them too. The aim is moist, crumbly soil. Field capacity, available water and allowable depletion are the three ideas that tell you how much water the soil holds and when to irrigate.
+50	Two ways water goes wrong
+51	FAO says water is needed for the enzyme activity and metabolism of soil organisms and that very dry soil limits them, while <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">wet soil reduces oxygen diffusion, so anaerobic conditions can follow</a>. The NRCS adds that microbial respiration rises with moisture <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">until low oxygen becomes the limit</a>, and that extremely wet soils can produce methane or sulphides.
+52	New Mexico State University warns that standing water favours nitrogen loss by denitrification, and that <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">up to 20 percent of applied nitrogen can be lost</a>, so it is critical not to over-irrigate or compact the soil.
+53	Three ideas that make irrigation easier
+54	Field capacity is the water a soil holds after extra water has drained. The University of Minnesota Extension says <a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling" rel="noopener">sandy soils reach it about 24 hours after saturation and heavier soils take two to three days</a>.
+55	Available water is what a crop can use, the water between field capacity and the permanent wilting point. The same guide shows how much soils hold, in inches of water per foot of soil: <a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling" rel="noopener">about 0.1 to 0.4 for sand, 1.9 to 2.2 for loam, 2.3 to 2.5 for silt loam and clay loam, and 1.7 to 1.9 for clay</a> (about 8 to 33, 160 to 183, 190 to 208 and 142 to 158 millimetres per metre). An Oregon State guide gives somewhat different bands for some textures, so treat these as approximate.
+56	Allowable depletion is how much of that available water the crop can use before you irrigate. Minnesota Extension says <a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling" rel="noopener">irrigation has historically kept the deficit below 50 percent of available water</a> and suggests different limits by crop and stage, for example 30 to 40 percent for potato during tuber formation and bulking. It advises refilling to field capacity, leaving room for rain, and checking at least twice a week.
+57	What this means in your field
+58	A sandy soil holds little water, so it needs lighter and more frequent irrigation. A silt loam or clay loam holds much more.
+59	Do not irrigate to stand water on the surface. Standing water drives out air and can waste nitrogen.
+60	Keep the soil covered. See <a href="/guides/soil-temperature-mulching">soil temperature and mulching</a> and <a href="/guides/soil-organic-carbon-why-low-how-to-raise">soil organic carbon</a>, which raises water-holding capacity.
+61	Waterlogged soil is often also hard soil. See <a href="/guides/hard-compact-soil">why soil becomes hard and how to bring it back</a>. We make inputs. Test your soil before you buy anything, from us or anyone.
+62	The Gujarat Bio Organics team read the <a href="https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/soil-biodiversity/soil-organisms/physical-factors-affecting-soil-organisms/en" rel="noopener">FAO page on physical factors</a>, the <a href="https://www.nrcs.usda.gov/sites/default/files/2022-10/soil_respiration.pdf" rel="noopener">NRCS soil respiration note</a>, the <a href="https://pubs.nmsu.edu/_a/A153/index.html" rel="noopener">New Mexico State University guide</a>, the <a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling" rel="noopener">University of Minnesota Extension irrigation scheduling guide</a> and the <a href="https://extension.oregonstate.edu/catalog/em-9544-soil-plant-water-relationships" rel="noopener">Oregon State University guide on soil-plant-water relationships</a> on 30 November 2026. These guides come from the United States, so use their figures to understand the idea and ask your KVK for crop-wise irrigation advice for your region. Millimetre values are our conversions.
+63	<a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/basics-of-irrigation-scheduling" rel="noopener" target="_blank">University of Minnesota Extension: Basics of irrigation scheduling</a>
+64	<a href="https://extension.oregonstate.edu/catalog/em-9544-soil-plant-water-relationships" rel="noopener" target="_blank">Oregon State University Extension: Soil-plant-water relationships (EM 9544)</a>
+65	<a href="#two-ways-water-goes-wrong">Two ways water goes wrong</a>
+66	<a href="#three-ideas-that-make-irrigation-easier">Three ideas that make irrigation easier</a>
+67	<a href="#what-this-means-in-your-field">What this means in your field</a>
+68	Why does dry soil stop soil microbes?
+69	Water is needed for the enzymes and metabolism of soil organisms, so very dry soil limits their activity.
+70	Why does waterlogging harm soil life?
+71	Wet soil reduces oxygen diffusion, so air-breathing microbes slow down and anaerobic conditions can follow.
+72	What is field capacity?
+73	The water a soil holds after excess water has drained away. Sandy soils reach it in about a day and heavier soils in two to three days, according to Minnesota Extension.
+74	When should I irrigate?
+75	When the crop has used a set share of the available water. Minnesota Extension notes the share is often kept below 50 percent and varies by crop and stage.
+76	Does over-irrigation waste nitrogen?
+77	Standing water favours denitrification, and up to 20 percent of applied nitrogen can be lost, according to New Mexico State University.
+### /guides/biofertilizers-what-they-can-and-cannot-do
+78	Biofertilizers: What They Can and Cannot Do
+79	What Indian biofertilizer standards test for, why live counts matter, why a biofertilizer cannot fix a soil that fails the five conditions, and where it...
+80	<a href="/">Home</a> / <a href="/guides">Guides</a> / Biofertilizers
+81	Biofertilizers: what they can do, what they cannot do and how to check a packet
+82	A biofertilizer is only as good as the number of live cells left in the packet and the soil it lands in.
+83	A biofertilizer is a live product: Rhizobium, Azotobacter, phosphate-solubilizing bacteria and others. India's Fertiliser Control Order sets minimum live counts and lab efficacy tests. A biofertilizer cannot create air, carbon, the right pH, temperature or moisture, and it cannot supply a nutrient the soil lacks. It is permitted under NPOP.
+84	What the Indian standard tests
+85	Schedule III of the Fertiliser Control Order covers Rhizobium, Azotobacter, Azospirillum, phosphate-solubilizing, potassium-mobilizing and zinc-solubilizing bacteria and mycorrhiza. For most bacterial products it asks for a <a href="https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf" rel="noopener">minimum viable count of 5 x 10^7 cells per gram of carrier or 1 x 10^8 per millilitre of liquid</a> when made, with no contamination at a stated dilution.
+86	It sets lab tests for the job each does. Rhizobium must show <a href="https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf" rel="noopener">effective nodulation on the listed crops</a>, Azotobacter must fix at least 10 mg of nitrogen per gram of sucrose used, and phosphate-solubilizing bacteria must show at least 30 percent solubilisation or a clear zone of at least 5 mm. These are lab tests, not field guarantees.
+87	The standard's tolerance limit asks for a total viable count of at least <a href="https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf" rel="noopener">10^7 cells per gram of carrier or 5 x 10^7 per millilitre of liquid during the entire shelf life</a>. Samples are to be drawn from packets kept away from dampness, air, light and dust.
+88	What that means when you buy
+89	A live product loses count with heat, sun and age. Buy from a shop that stores packets cool and shaded, and check the manufacture and expiry dates.
+90	Ask the supplier for the batch number and the viable count printed on the packet.
+91	Apply as the label says, and keep live products away from chemical seed or soil treatments unless the label says it is safe.
+92	For crop-wise choices, see <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a>.
+93	What a biofertilizer cannot do
+94	It cannot create the conditions microbes need. Air, food, pH, temperature and moisture decide whether the microbes live. See <a href="/guides/soil-microbial-activity">why soil microbes do not grow: the five conditions</a>.
+95	It cannot supply a nutrient the soil does not have. A phosphate-solubilizing bacterium can release phosphorus that is in the soil; it cannot add zinc, boron or molybdenum that are missing. See <a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">can compost and manure alone fix a zinc, boron or molybdenum shortage?</a>
+96	It does not replace a soil test. A product that works in one field may do little in another, and the lab tests above say nothing about your soil.
+97	Bacterial preparations (biofertilizers) are marked permitted in <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">NPOP Annex 3(1)</a>, but commercial products are <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">evaluated by the certification body before approval (section 3.1.10)</a>. See <a href="/guides/organic-farming-myths">the organic farming myths</a>.
+98	We make biofertilizers, including <a href="/products/immunity-consortia">Immunity Consortia</a>. Test your soil before you buy anything, from us or anyone.
+99	The Gujarat Bio Organics team read <a href="https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf" rel="noopener">Schedule III of the Fertiliser Control Order (biofertilizer standards)</a> and the <a href="https://npop.apeda.gov.in/sites/default/files/2024-10/NPOP_Eight_Edition_2024.pdf" rel="noopener">NPOP 8th edition</a> on 30 November 2026. The schedule does not state shelf life in months in the text we read, and a PGS-India biofertilizer guide we tried to open did not load, so we did not use it.
+100	<a href="https://www.agri.goa.gov.in/Upload/Acts%20And%20Rules/Schedule%20III%20of%20FCO.pdf" rel="noopener" target="_blank">Fertiliser Control Order, Schedule III (biofertilizers)</a>
+101	<a href="#what-the-indian-standard-tests">What the Indian standard tests</a>
+102	<a href="#what-that-means-when-you-buy">What that means when you buy</a>
+103	<a href="#what-a-biofertilizer-cannot-do">What a biofertilizer cannot do</a>
+104	<a href="#in-organic-farming">In organic farming</a>
+105	What is a biofertilizer?
+106	A live product containing useful microbes, such as Rhizobium, Azotobacter or phosphate-solubilizing bacteria, that supports crop nutrition.
+107	How many live bacteria should a biofertilizer have?
+108	The Fertiliser Control Order asks for at least 5 x 10^7 cells per gram of carrier at manufacture and at least 10^7 per gram during shelf life for most bacterial products.
+109	Yes. NPOP lists bacterial preparations as permitted, and the certification body evaluates commercial products.
+110	Can a biofertilizer replace fertilizer?
+111	No. It can make better use of nutrients that are in the soil but cannot supply a nutrient the soil lacks.
+112	Why did my biofertilizer not work?
+113	Common reasons are dead or old stock and a soil that fails on air, carbon, pH, temperature or moisture. Check dates and the five conditions.
