@@ -1,0 +1,200 @@
+diff --git a/.github/workflows/gemini-autopub.yml b/.github/workflows/gemini-autopub.yml
+index 661ba68..0016aa2 100644
+--- a/.github/workflows/gemini-autopub.yml
++++ b/.github/workflows/gemini-autopub.yml
+@@ -1,12 +1,14 @@
+ name: Gemini auto-publish
+ on:
+-  schedule:
+-    - cron: "53 21 * * *"   # daily (UTC); see AUTOPUBLISH.md
++  # Daily schedule switched off (Phase 1, Nov 2026): nothing goes live without the owner's approval.
++  # Run by hand: GitHub -> Actions -> "Gemini auto-publish" -> Run workflow. Output lands on a drafts/ branch, never on main.
++  # schedule:
++  #   - cron: "53 21 * * *"
+   workflow_dispatch:
+     inputs:
+       count:
+-        description: "Max new pieces this run"
+-        default: "10"
++        description: "Max new pieces this run (owner rule: 3 per day)"
++        default: "3"
+ permissions:
+   contents: write
+ concurrency:
+@@ -27,14 +29,16 @@ jobs:
+       - name: Write, check, illustrate, translate and build
+         env:
+           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+-          COUNT: ${{ github.event.inputs.count || '10' }}
++          COUNT: ${{ github.event.inputs.count || '3' }}
+         run: python3 gemini/autopub.py www
+-      - name: Publish
++      - name: Save as drafts (owner reviews, QA checks, then merges to main to publish)
+         run: |
+           git config user.name "GBO auto-publisher"
+           git config user.email "sales@gujaratbio.com"
++          BR="drafts/autopub-$(date -u +%F-%H%M)"
++          git switch -c "$BR"
+           git add -A
+           git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+-          git commit -m "Auto-publish (Gemini) $(date -u +%F)"
+-          git pull --rebase --autostash
+-          git push
++          git commit -m "Draft (Gemini) $(date -u +%F): for review, not live"
++          git push -u origin "$BR"
++          echo "Drafts saved on branch $BR. Nothing was published." >> "$GITHUB_STEP_SUMMARY"
+diff --git a/build.py b/build.py
+index 0880ae5..da75e5d 100644
+--- a/build.py
++++ b/build.py
+@@ -2,7 +2,7 @@
+ """Builds agriculture.gujaratbio.com (later www.gujaratbio.com): plain HTML, no dependencies.
+ Edit the content_*.py files, then run: python3 build.py
+ Photos/videos: put files with the exact names listed in MEDIA_LIST.csv into assets/media/ and rebuild."""
+-import os, json, html as H, re, csv, subprocess
++import os, json, html as H, re, csv, subprocess, hashlib
+ from seo_overrides import SEO
+ from content_deepen import DEEP
+ from urllib.parse import quote
+@@ -203,6 +203,28 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE +
+        "brand": {"@type": "Brand", "name": "Immunity", "logo": SITE + "/assets/img/brand/immunity-logo.webp"}}
+ 
+ PAGES = []
++# Page dates for Article schema (and later a visible "Last updated" line). Stored in a small ledger so a date only moves
++# when the page content really changes; first seen dates come from git history. See seo-system/CLAUDE.md.
++DATES_FILE = os.path.join(ROOT, "seo-system", "page-dates.json")
++try: DATES = json.load(open(DATES_FILE, encoding="utf-8"))
++except Exception: DATES = {}
++def page_date(path, content):
++    h = hashlib.sha1(content.encode("utf-8")).hexdigest()[:12]
++    d = DATES.get(path)
++    if d is None:
++        f = "index.html" if path == "/" else path.strip("/") + "/index.html"
++        log = subprocess.run(["git", "log", "--format=%cs", "--", f], cwd=ROOT, capture_output=True, text=True).stdout.split()
++        d = DATES[path] = [log[-1] if log else TODAY, log[0] if log else TODAY, h]
++    elif d[2] != h:
++        d[1], d[2] = TODAY, h
++    return d[0], d[1]
++# Pages held out of Google until their claims pass QA (SEO_AUDIT.md H2). Remove a path once its text is fixed.
++HOLD = {"/articles/unlocking-profitability-the-power-of-compost-and-humic-acid",
++        "/articles/sugarcane-production-in-india-current-scenario-and-way-ahead",
++        "/articles/india-s-organic-market-is-growing-20-per-year",
++        "/articles/inside-the-lab-breakthroughs-in-biofertilizers-and-bio-pesticides",
++        "/articles/eye-opening-statistics-on-organic-farming-in-india-you",
++        "/articles/maximizing-potato-tuber-production-understanding-causes-and-solutions"}
+ _VDATE = {}
+ def video_ld(body):
+     """VideoObject markup for every self-hosted MP4 on the page (helps video results in Google)."""
+@@ -225,16 +247,20 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
+     if path in DEEP and 'class="hook"' not in body:  # deeper content for pages that were thin (content_deepen.py)
+         body, schemas = deep_inject(path, body, list(schemas or []))
+     url = SITE + path
+-    ld = [ORG] if path == "/" else []
++    ld = [ORG]  # company facts on every page, so AI answer engines see them wherever they land (SEO_AUDIT.md H4)
+     if crumbs:
+         items = [("Home", "/")] + crumbs
+         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + (u or path)} for i, (n, u) in enumerate(items)]})
+     ld += schemas or []
++    _pub, _mod = page_date(path, title + desc + body)
++    for x in ld:
++        if x.get("@type") == "Article" and "datePublished" not in x:
++            x["datePublished"], x["dateModified"] = _pub, _mod  # SEO_AUDIT.md H3
+     ld += video_ld(body)
+     ldh = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+     if len(desc) > 160: desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+-    robots = "noindex,follow" if TRIAL else "index,follow,max-image-preview:large"
++    robots = "noindex,follow" if TRIAL or path in HOLD else "index,follow,max-image-preview:large"
+     assert len(title) <= 66, (path, len(title), title)
+     out = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">{tracking()}<meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
+@@ -250,7 +276,7 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
+     d = ROOT if path == "/" else os.path.join(ROOT, path.strip("/"))
+     os.makedirs(d, exist_ok=True)
+     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
+-    if path != "/404": PAGES.append((path, prio))
++    if path != "/404" and path not in HOLD: PAGES.append((path, prio))
+ 
+ def start(path): _CUR["page"] = path
+ 
+@@ -970,6 +996,8 @@ for old in ("how-to-buy",):  # remove pages from the first build
+ 
+ open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+     "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for p, pr in PAGES) + "</urlset>\n")
++os.makedirs(os.path.dirname(DATES_FILE), exist_ok=True)
++json.dump(DATES, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+ BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot-Extended", "CCBot"]
+ open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
+@@ -979,7 +1007,10 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
+ - Phone / WhatsApp: {PHONE}; email: {MAIL}
+ - Approvals: NOCs from the Directorate of Agriculture, Government of Gujarat for 36 Schedule VI biostimulant grades and 11 biofertilizer types.
+ - Prices are shared on enquiry.
++- Founder and main author of the guides: Gafar Laiya (https://www.gujaratbio.com/about).
++- Farmer results quoted on this site are individual farmers' own experiences, not promises; results vary with soil, water, weather and management.
+ - {OWNER_LINE}
++- This file was last generated on {TODAY}.
+ - Related websites of the same company: https://b2b.gujaratbio.com (bulk, OEM, export), https://ganna.in (sugarcane, Gujarati).
+ 
+ ## Immunity products
+diff --git a/seo_overrides.py b/seo_overrides.py
+index 436245a..7267467 100644
+--- a/seo_overrides.py
++++ b/seo_overrides.py
+@@ -29,4 +29,56 @@ SEO = {
+        "What causes root rot in apple trees: the soil fungi involved, waterlogging and poor drainage, early signs on roots and collar, and what growers can check."),
+  "/articles/mastering-neem-optimal-dosage-timing-and-application-techniques-for": ("Neem Spray for Crops: Dose, Timing and How to Apply",
+        "How much neem to use, the best time of day and crop stage to spray or drench, and simple mixing tips farmers use for natural pest control."),
++
++# Legacy imported articles whose titles were cut off with '...' (SEO_AUDIT.md H5). Plain, question-led, no promises.
++ "/articles/traditional-wisdom-meets-modern-science-rediscovering-ancient-organic-practices": ("Old Indian Farming Practices: What Modern Science Says",
++       "Traditional Indian farming methods like crop rotation, mulching and natural inputs, and what modern agronomy research now says about why they work."),
++ "/articles/the-silent-revolution-how-organic-farming-is-reshaping-global": ("Can Organic Farming Help Feed the World? Food Security Explained",
++       "How organic farming could help feed more people while restoring soil and ecosystems, and what it will take to scale it up around the world."),
++ "/articles/the-failings-of-organic-policy-a-closer-look-at": ("India's Organic Farming Policy: Gaps Farmers Face",
++       "A look at gaps in India's organic farming policy, from certification costs to subsidies and market access, and what would help farmers scale up."),
++ "/articles/india-s-organic-market-is-growing-20-per-year": ("India's Organic Market: Is Demand Growing, Are Farmers Ready?",
++       "India's organic food market is growing about 20% a year. What is driving demand, and what farmers need to supply it: certification, inputs, buyers."),
++ "/articles/maximizing-potato-tuber-production-understanding-causes-and-solutions": ("Potato Tuber Formation: Soil, Nutrition and Temperature",
++       "Why potatoes set few or small tubers, from soil and nutrition gaps to temperature stress, and practical steps farmers use to improve tuber formation."),
++ "/articles/the-cost-of-yield-how-chemical-farming-is-bankrupting": ("How Heavy Chemical Use Raises Farm Costs Over Time",
++       "How heavy use of synthetic fertilizer and pesticide raises costs and weakens soil over time, and the economic case for balanced organic inputs."),
++ "/articles/the-end-of-an-era-composting-as-your-only": ("Why More Farmers Are Turning to Compost on Tired Soil",
++       "Why rising chemical costs and tired soils are pushing farmers toward compost, and how to build a profitable, resilient farm on living soil."),
++ "/articles/soil-detox-slow-poison-hindi": ("मिट्टी में जमा रासायनिक अवशेष: असर और मिट्टी का Detox",
++       "रासायनिक अवशेष मिट्टी में धीमे ज़हर की तरह जमा होते हैं। जानें इससे मिट्टी और पैदावार पर क्या असर पड़ता है और मिट्टी का Detox कैसे शुरू करें।"),
++ "/articles/the-adverse-effects-of-root-rot-in-apple-orchards": ("What Apple Root Rot Costs Orchard Families and Villages",
++       "How root rot spreads in apple orchards, the losses it causes for orchard families and local economies, and why early prevention matters most."),
++ "/articles/unlocking-plant-potential-the-role-of-bio-stimulants-in": ("Biostimulants in a Crop Nutrition Plan: Seaweed and Humic",
++       "What bio stimulants are, how seaweed and humic inputs support roots and stress tolerance, and where they fit in a practical crop nutrition plan."),
++ "/articles/understanding-the-factors-affecting-banana-yield-nutrition-gaps-and": ("Low Banana Yield: Nutrition Gaps and Other Common Causes",
++       "The main factors behind low banana yield, from nutrition gaps and poor soil to water and pest stress, with practical steps farmers use to close them."),
++ "/articles/cotton-5-mistakes-hindi": ("कपास की खेती में 5 आम गलतियाँ जो पैदावार घटाती हैं",
++       "कपास की खेती में 5 आम गलतियाँ जो पैदावार घटाती हैं: मिट्टी, जड़, पोषण और फूल-फल गिरने की समस्या। जानें इनसे कैसे बचें और फसल को कैसे संभालें।"),
++ "/articles/unlocking-profitability-the-power-of-compost-and-humic-acid": ("Compost and Humic Acid Together: How They Work in Soil",
++       "How compost and humic acid work together in soil to hold nutrients and water, and how farmers can use them alongside a balanced fertilizer plan."),
++ "/articles/debunking-the-myth-organic-farming-and-yields-the-truth": ("Organic vs Chemical Farming Yields: What Long-Term Trials Show",
++       "What long-term trials say about organic versus chemical yields, why organic soils can hold up better in drought, and what it means for Gujarat farmers."),
++ "/articles/soil-first-food-later-the-overlooked-link-between-soil": ("Soil Health and Human Health: How They Are Linked",
++       "How declining soil life affects the nutrition in our food, and why healthy, biologically active soil matters for both crops and human health."),
++ "/articles/right-fertilizer-not-more-hindi": ("ज़्यादा नहीं, सही उर्वरक: संतुलित पोषण क्यों ज़रूरी है",
++       "ज़्यादा उर्वरक डालने से पैदावार नहीं बढ़ती, सही समय पर सही पोषण से बढ़ती है। जानें संतुलित पोषण कैसे लागत घटाता है और फसल व मिट्टी दोनों को मजबूत करता है।"),
++ "/articles/ai-meets-agriculture-can-data-driven-organic-farming-increase": ("AI and Sensors in Organic Farming: What Farmers Can Use Today",
++       "How sensors, data and AI tools help organic farmers decide when and how much to irrigate, feed and spray, and where the technology is heading."),
++ "/articles/eye-opening-statistics-on-organic-farming-in-india-you": ("Organic Farming in India: Key Numbers on Area, Farmers, Market",
++       "Key numbers on organic farming in India, from area and farmer count to yields and market demand, that challenge the idea organic cannot scale."),
++ "/articles/the-great-fertilizer-fallacy-rethinking-sustainable-farming-practices": ("Why More Fertilizer Is Not the Answer for Tired Soil",
++       "Why piling on more fertilizer is not the answer, what degraded soils need instead, and how farmers can move step by step toward balanced, sustainable inputs."),
++ "/articles/the-hidden-universe-beneath-our-feet-the-importance-of": ("Soil Microbes: What They Are and Why Your Crop Needs Them",
++       "What soil microbes are, what bacteria and fungi do around roots, and simple farm practices that keep soil life active."),
++ "/articles/the-black-gold-masterclass-a-farmer-s-no-nonsense": ("How to Make Good Compost on the Farm: Step-by-Step Guide",
++       "A farmer's step-by-step guide to making high-quality compost: the right materials, moisture, turning schedule, and how to tell when it is ready."),
++ "/articles/the-crucial-role-of-soil-in-agriculture-building-a": ("Why Soil Health Is the Base of Farming and Food Security",
++       "Why healthy soil is the base of farming and food security, how soil degrades, and how regenerative practices restore soil health over time."),
++ "/articles/npk-junk-food-compost-thali-hindi": ("सिर्फ N-P-K काफी नहीं: कम्पोस्ट और संतुलित पोषण क्यों ज़रूरी",
++       "सिर्फ N-P-K पर निर्भर खेती फसल को अधूरा भोजन देती है। जानें कम्पोस्ट और जैविक पोषण क्यों पूरी थाली की तरह मिट्टी और फसल दोनों को पोषण देते हैं।"),
++ "/articles/the-drought-proof-farm-how-your-compost-is-a": ("How Compost Helps Farm Soil Hold More Water in Drought",
++       "How compost raises the water-holding capacity of farm soil, roughly how much water an acre of rich soil can store, and how to build drought resilience."),
++ "/articles/stop-creating-dead-zones-how-bio-stimulants-like-humic": ("Fertilizer Runoff and Dead Zones: How Better Inputs Help",
++       "How fertilizer runoff creates dead zones in rivers and seas, and how humic acid and seaweed inputs help crops use nutrients so less washes away."),
+ }

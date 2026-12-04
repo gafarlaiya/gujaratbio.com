@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{H1 — max 110 chars}}",
+  "description": "{{meta description — max 155 chars}}",
+  "mainEntityOfPage": "https://www.gujaratbio.com/{{path}}",
+  "image": "https://www.gujaratbio.com/assets/img/brand/gbo-logo.png",
+  "datePublished": "{{YYYY-MM-DD}}",
+  "dateModified": "{{YYYY-MM-DD}}",
+  "author": {
+    "@type": "Person",
+    "name": "Gafar Laiya",
+    "jobTitle": "Founder, Gujarat Bio Organics",
+    "url": "https://www.gujaratbio.com/about"
+  },
+  "publisher": {"@id": "https://www.gujaratbio.com/#org"},
+  "inLanguage": "{{en-IN | gu-IN | hi-IN}}"
+}
