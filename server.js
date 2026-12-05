@@ -51,7 +51,7 @@ function send(res, code, file, extra, req) {
 }
 let HOST = {};  // live build only: {"canonical": "...", "redirect_hosts": [...]}
 try { HOST = JSON.parse(fs.readFileSync(path.join(__dirname, 'host.json'), 'utf8')); } catch (e) {}
-// ---- Meta Conversions API forwarder (server-side Contact / Lead, deduplicated with the browser pixel by event_id) ----
+// ---- Meta Conversions API forwarder (server-side Contact only; Lead is already sent server-side by the CRM, deduplicated with the browser pixel by event_id) ----
 // Needs env META_CAPI_TOKEN (Events Manager > pixel > Settings > Conversions API > Generate access token). Without it the route just returns 204.
 // Optional: META_PIXEL_ID, META_API_VERSION, META_TEST_EVENT_CODE (shows events under Events Manager > Test events).
 const https = require('https'), crypto = require('crypto');
@@ -73,7 +73,7 @@ function capiHandle(req, res) {
     const token = process.env.META_CAPI_TOKEN; if (!token) return;
     let d; try { d = JSON.parse(body); } catch (e) { return; }
     const ua = String(req.headers['user-agent'] || '');
-    if (!d || !['Contact', 'Lead'].includes(d.event_name) || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
+    if (!d || !d.event_name === 'Contact' || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
     const ud = {client_ip_address: ip, client_user_agent: ua, country: [sha('in')]};
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbp || '')) ud.fbp = d.fbp;
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbc || '')) ud.fbc = d.fbc;
@@ -83,7 +83,6 @@ function capiHandle(req, res) {
     const payload = {data: [{event_name: d.event_name, event_time: Math.floor(now / 1000), event_id: d.event_id, action_source: 'website',
       event_source_url: 'https://' + ((req.headers.host || 'www.gujaratbio.com').split(':')[0]) + String(d.path || '/').replace(/[^\w\-\/.%]/g, '').slice(0, 200), user_data: ud}]};
     if (d.event_name === 'Contact' && /^(whatsapp|phone|email)$/.test(d.channel || '')) payload.data[0].custom_data = {contact_channel: d.channel};
-    if (d.event_name === 'Lead') payload.data[0].custom_data = {lead_channel: 'whatsapp'};
     if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
     const out = JSON.stringify(payload);
     const r = https.request({hostname: 'graph.facebook.com', path: `/${CAPI_VER}/${CAPI_PIXEL}/events?access_token=${encodeURIComponent(token)}`, method: 'POST', headers: {'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(out)}, timeout: 8000}, resp => {
