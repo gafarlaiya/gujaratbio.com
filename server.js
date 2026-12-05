@@ -73,7 +73,7 @@ function capiHandle(req, res) {
     const token = process.env.META_CAPI_TOKEN; if (!token) return;
     let d; try { d = JSON.parse(body); } catch (e) { return; }
     const ua = String(req.headers['user-agent'] || '');
-    if (!d || !d.event_name === 'Contact' || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
+    if (!d || d.event_name !== 'Contact' || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
     const ud = {client_ip_address: ip, client_user_agent: ua, country: [sha('in')]};
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbp || '')) ud.fbp = d.fbp;
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbc || '')) ud.fbc = d.fbc;
