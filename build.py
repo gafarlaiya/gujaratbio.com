@@ -261,6 +261,20 @@ def video_ld(body):
                     "publisher": {"@id": SITE + "/#org"}})
     return out
 
+# Visible author and last-updated line under the H1 of reading pages (GEO: AI engines and Google look for who wrote
+# a page and when; SEO_AUDIT.md H6). Two fixed strings, translated once in i18n/gu.json and hi.json; the date is
+# digits only, so it needs no translation and Hindi/Gujarati pages do not drop out.
+BYLINE_PREFIXES = ("/products/", "/crops/", "/guides/", "/crop-problems/", "/knowledge/", "/micronutrients/", "/plant-science-series/")
+BYLINE_PAGES = {"/organic-fertilizer-manufacturer-gujarat", "/quality", "/factory-and-rd", "/our-story"}
+BY_TXT = f'By <a href="/about">Gafar Laiya</a>, founder of {SHORT}'
+UPD_TXT = "Last updated"
+def byline(path, body, mod):
+    if not (path.startswith(BYLINE_PREFIXES) or path in BYLINE_PAGES) or 'class="note byline"' in body: return body
+    m = re.search(r'<p class="lead">.*?</p>', body, re.S)
+    if not m: return body
+    bl = f'<p class="note byline"><span>{BY_TXT}</span> &middot; <span>{UPD_TXT}</span> <time datetime="{mod}">{mod}</time></p>'
+    return body[:m.end()] + bl + body[m.end():]
+
 def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang="en", og=None):
     if path in SEO: title, desc = SEO[path]
     body, _vld = enhance(path, body)
@@ -274,6 +288,7 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + (u or path)} for i, (n, u) in enumerate(items)]})
     ld += schemas or []
     _pub, _mod = page_date(path, title + desc + body)
+    body = byline(path, body, _mod)  # after page_date, so adding the line does not move every page's date
     for x in ld:
         if x.get("@type") == "Article" and "datePublished" not in x:
             x["datePublished"], x["dateModified"] = _pub, _mod  # SEO_AUDIT.md H3
