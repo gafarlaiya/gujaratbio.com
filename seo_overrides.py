@@ -29,4 +29,10 @@ SEO = {
        "What causes root rot in apple trees: the soil fungi involved, waterlogging and poor drainage, early signs on roots and collar, and what growers can check."),
  "/articles/mastering-neem-optimal-dosage-timing-and-application-techniques-for": ("Neem Spray for Crops: Dose, Timing and How to Apply",
        "How much neem to use, the best time of day and crop stage to spray or drench, and simple mixing tips farmers use for natural pest control."),
+ "/knowledge/potato-fertilizer-schedule": ("Potato Fertilizer Schedule: What to Apply at Each Stage",
+       "Potato fertilizer schedule by stage: what to apply before planting, at earthing up, tuber initiation and bulking, plus when to stop irrigation."),
+ "/tools/fertilizer-dose-calculator": ("Fertilizer Calculator: Urea, DAP, MOP Bags per Acre (Free)",
+       "Enter your soil test N, P and K per acre and get kilos and bags of urea, DAP or SSP and MOP. Free fertilizer dose calculator for Indian farmers."),
+ "/crop-problems/citrus-dieback": ("Citrus Dieback: Why Lemon & Orange Branches Dry From the Tip",
+       "Lemon, lime and orange branches drying from the tip back: the common causes, what to check in the orchard first, and how growers save declining trees."),
 }
