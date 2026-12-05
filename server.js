@@ -6,7 +6,7 @@ const MIME = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8
 // Meta pixel upgrade for pages built before it (visitor id, ViewContent, click event ids). Rebuilt pages already
 // contain it, so these edits then find nothing to change. Safe to delete px-patch.json after the next full rebuild.
 let PXP = []; try { PXP = JSON.parse(fs.readFileSync(path.join(__dirname, 'px-patch.json'), 'utf8')); } catch (e) {}
-function patchHtml(buf) { if (!PXP.length) return buf; let s = buf.toString('utf8'), ch = false; for (const [a, b] of PXP) if (s.includes(a)) { s = s.split(a).join(b); ch = true; } return ch ? Buffer.from(s, 'utf8') : buf; }
+function patchHtml(buf) { if (!PXP.length) return buf; let s = buf.toString('utf8'), ch = false; for (const [a, b] of PXP) if (s.includes(a) && !s.includes(b)) { s = s.split(a).join(b); ch = true; } return ch ? Buffer.from(s, 'utf8') : buf; }
 let REDIRECTS = {};  // old www.gujaratbio.com URLs -> new pages; filled from redirects.json at launch
 try { REDIRECTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'redirects.json'), 'utf8')); } catch (e) {}
 function redirectFor(p) {
@@ -51,11 +51,53 @@ function send(res, code, file, extra, req) {
 }
 let HOST = {};  // live build only: {"canonical": "...", "redirect_hosts": [...]}
 try { HOST = JSON.parse(fs.readFileSync(path.join(__dirname, 'host.json'), 'utf8')); } catch (e) {}
+// ---- Meta Conversions API forwarder (server-side Contact / Lead, deduplicated with the browser pixel by event_id) ----
+// Needs env META_CAPI_TOKEN (Events Manager > pixel > Settings > Conversions API > Generate access token). Without it the route just returns 204.
+// Optional: META_PIXEL_ID, META_API_VERSION, META_TEST_EVENT_CODE (shows events under Events Manager > Test events).
+const https = require('https'), crypto = require('crypto');
+const CAPI_PIXEL = process.env.META_PIXEL_ID || '262993145477487', CAPI_VER = process.env.META_API_VERSION || 'v21.0';
+const sha = v => crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
+const HITS = new Map();   // ip -> [count, windowStart]
+function capiHandle(req, res) {
+  const done = c => { res.writeHead(c, {'Cache-Control': 'no-store'}); res.end(); };
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const now = Date.now(), h = HITS.get(ip) || [0, now];
+  if (now - h[1] > 60000) { h[0] = 0; h[1] = now; } h[0]++; HITS.set(ip, h);
+  if (HITS.size > 5000) HITS.clear();
+  if (h[0] > 30) return done(429);
+  let body = '', big = false;
+  req.on('data', c => { body += c; if (body.length > 4096) { big = true; req.destroy(); } });
+  req.on('end', () => {
+    if (big) return;
+    done(204);                                    // always answer fast; the forward below is fire-and-forget
+    const token = process.env.META_CAPI_TOKEN; if (!token) return;
+    let d; try { d = JSON.parse(body); } catch (e) { return; }
+    const ua = String(req.headers['user-agent'] || '');
+    if (!d || !['Contact', 'Lead'].includes(d.event_name) || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
+    const ud = {client_ip_address: ip, client_user_agent: ua, country: [sha('in')]};
+    if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbp || '')) ud.fbp = d.fbp;
+    if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbc || '')) ud.fbc = d.fbc;
+    if (/^[\w.\-]{4,80}$/.test(d.vid || '')) ud.external_id = [sha(d.vid)];
+    let ph = String(d.phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '91' + ph;
+    if (ph.length >= 11 && ph.length <= 15) ud.ph = [sha(ph)];
+    const payload = {data: [{event_name: d.event_name, event_time: Math.floor(now / 1000), event_id: d.event_id, action_source: 'website',
+      event_source_url: 'https://' + ((req.headers.host || 'www.gujaratbio.com').split(':')[0]) + String(d.path || '/').replace(/[^\w\-\/.%]/g, '').slice(0, 200), user_data: ud}]};
+    if (d.event_name === 'Contact' && /^(whatsapp|phone|email)$/.test(d.channel || '')) payload.data[0].custom_data = {contact_channel: d.channel};
+    if (d.event_name === 'Lead') payload.data[0].custom_data = {lead_channel: 'whatsapp'};
+    if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
+    const out = JSON.stringify(payload);
+    const r = https.request({hostname: 'graph.facebook.com', path: `/${CAPI_VER}/${CAPI_PIXEL}/events?access_token=${encodeURIComponent(token)}`, method: 'POST', headers: {'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(out)}, timeout: 8000}, resp => {
+      let t = ''; resp.on('data', c => t += c); resp.on('end', () => { if (resp.statusCode !== 200) console.log('capi error', resp.statusCode, t.slice(0, 300)); else if (process.env.META_TEST_EVENT_CODE) console.log('capi ok', d.event_name, t.slice(0, 200)); });
+    });
+    r.on('error', e => console.log('capi error', e.message)); r.on('timeout', () => r.destroy()); r.end(out);
+  });
+}
 http.createServer((req, res) => {
   const host = (req.headers.host || '').toLowerCase().split(':')[0];
   // gujaratbio.com (no www) -> https://www.gujaratbio.com, same path. Only the exact bare host; never cached, so the CDN cannot serve it to www.
   if (host === 'gujaratbio.com') { res.writeHead(301, {Location: 'https://www.gujaratbio.com' + req.url, 'Cache-Control': 'no-store', 'Vary': 'Host'}); return res.end(); }
   if (HOST.canonical && (HOST.redirect_hosts || []).includes(host)) { res.writeHead(301, {Location: 'https://' + HOST.canonical + req.url}); return res.end(); }
+  if (req.method === 'POST' && req.url.split('?')[0] === '/api/meta-event') return capiHandle(req, res);
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (e) { res.writeHead(400); return res.end('Bad request'); }
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   const to = redirectFor(p); if (to && to !== p) { const q = req.url.indexOf('?'); res.writeHead(301, {Location: to + (q > -1 && !to.includes('?') ? req.url.slice(q) : '')}); return res.end(); }
