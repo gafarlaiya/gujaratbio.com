@@ -30,13 +30,19 @@ SEO = {
  "/articles/mastering-neem-optimal-dosage-timing-and-application-techniques-for": ("Neem Oil Spray: How Often and What Time of Day to Use It",
        "How often to spray neem oil, the best time of day, how long it takes to show effect, and the dose farmers use for common crops."),
 
-"/knowledge/potato-fertilizer-schedule": ("Potato Fertilizer Schedule: What to Apply and When",
-       "When to apply fertilizer to potato: basal dose at planting, nitrogen at earthing up, potash through tuber initiation and bulking, and when to stop irrigation."),
-"/tools/fertilizer-dose-calculator": ("Fertilizer Dose Calculator per Acre: Urea, DAP, SSP, MOP",
-       "Free calculator: enter N, P and K per acre from your soil test and get kilos and bags of urea, DAP or SSP, and MOP (potash) for your area."),
+"/knowledge/potato-fertilizer-schedule": ("Potato Fertilizer Schedule by Days: Planting to Harvest",
+       "Potato fertilizer by days after planting: basal dose at sowing, nitrogen at earthing up (25-30 days), potash at tuber initiation (35-50) and bulking (50-80)."),
+"/tools/fertilizer-dose-calculator": ("Fertilizer Dose per Acre Calculator: DAP, Urea, SSP, MOP Bags",
+       "Enter the N, P and K your crop needs per acre and get kilos and bags of DAP or SSP, urea and MOP. Uses DAP 18-46-0, urea 46% N and MOP 60% K2O."),
 
-"/crop-problems/citrus-dieback": ("Citrus Dieback in Lemon and Orange: Causes, Signs, Care",
-       "What causes dieback in citrus and lemon trees: Colletotrichum twig blight, Phytophthora root rot, greening, zinc and iron shortage. Signs and a rescue plan."),
+"/crop-problems/citrus-dieback": ("Dieback of Citrus: Causal Organism, Symptoms, What to Do",
+       "Dieback of citrus and lemon: causal organism Colletotrichum gloeosporioides, Phytophthora root rot, greening, zinc/iron deficiency. Signs and a rescue plan."),
+
+ "/articles/cumin-sowing-seed-rate-spacing-first-irrigation": ("Jeera (Cumin) Sowing Time, Seed Rate per Hectare, Spacing",
+       "Cumin seed rate of 10-12 kg per hectare (ICAR-NRCSS), 25 cm rows, sowing in early November in Gujarat, seed treatment and the first two irrigations."),
+
+ "/products/immunity-banana-special": ("Banana Special Fertilizer: Immunity Banana Special | GBO",
+       "Immunity Banana Special is our organic banana special fertilizer for plant losses, weak growth and low bunch weight. How farmers use it, pack sizes, ordering."),
 
 # Legacy imported articles whose titles were cut off with '...' (SEO_AUDIT.md H5). Plain, question-led, no promises.
  "/articles/traditional-wisdom-meets-modern-science-rediscovering-ancient-organic-practices": ("Old Indian Farming Practices: What Modern Science Says",
