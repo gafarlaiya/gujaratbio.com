@@ -64,7 +64,7 @@ function capiHandle(req, res) {
   const now = Date.now(), h = HITS.get(ip) || [0, now];
   if (now - h[1] > 60000) { h[0] = 0; h[1] = now; } h[0]++; HITS.set(ip, h);
   if (HITS.size > 5000) HITS.clear();
-  if (h[0] > 30) return done(429);
+  if (h[0] > 90) return done(429);
   let body = '', big = false;
   req.on('data', c => { body += c; if (body.length > 4096) { big = true; req.destroy(); } });
   req.on('end', () => {
@@ -73,7 +73,7 @@ function capiHandle(req, res) {
     const token = process.env.META_CAPI_TOKEN; if (!token) return;
     let d; try { d = JSON.parse(body); } catch (e) { return; }
     const ua = String(req.headers['user-agent'] || '');
-    if (!d || d.event_name !== 'Contact' || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
+    if (!d || !/^(Contact|PageView|ViewContent)$/.test(d.event_name || '') || !/^[\w.\-]{6,80}$/.test(d.event_id || '') || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
     const ud = {client_ip_address: ip, client_user_agent: ua, country: [sha('in')]};
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbp || '')) ud.fbp = d.fbp;
     if (/^fb\.\d\.\d+\.[\w.\-]+$/.test(d.fbc || '')) ud.fbc = d.fbc;
@@ -83,6 +83,7 @@ function capiHandle(req, res) {
     const payload = {data: [{event_name: d.event_name, event_time: Math.floor(now / 1000), event_id: d.event_id, action_source: 'website',
       event_source_url: 'https://' + ((req.headers.host || 'www.gujaratbio.com').split(':')[0]) + String(d.path || '/').replace(/[^\w\-\/.%]/g, '').slice(0, 200), user_data: ud}]};
     if (d.event_name === 'Contact' && /^(whatsapp|phone|email)$/.test(d.channel || '')) payload.data[0].custom_data = {contact_channel: d.channel};
+    if (d.event_name === 'ViewContent' && /^[a-z0-9-]{1,80}$/.test(d.cid || '')) payload.data[0].custom_data = {content_type: 'product', content_ids: [d.cid], content_category: d.cc === 'crop' ? 'crop' : 'product', content_name: String(d.cn || '').replace(/[^\w .,&()\-]/g, '').slice(0, 100)};
     if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
     const out = JSON.stringify(payload);
     const r = https.request({hostname: 'graph.facebook.com', path: `/${CAPI_VER}/${CAPI_PIXEL}/events?access_token=${encodeURIComponent(token)}`, method: 'POST', headers: {'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(out)}, timeout: 8000}, resp => {
