@@ -28,6 +28,10 @@ ELEM = {"zinc": ("Zn", 30, "Zinc"), "boron": ("B", 5, "Boron"), "iron": ("Fe", 2
         "silicon": ("Si", 14, "Silicon"), "calcium": ("Ca", 20, "Calcium"), "magnesium": ("Mg", 12, "Magnesium"), "sulphur": ("S", 16, "Sulphur")}
 _READ = ("/guides/", "/articles/", "/crop-problems/", "/knowledge/", "/micronutrients/")
 
+# Pages whose hero picture is chosen by hand: path -> (source image, alt text, output name)
+_HERO_PIC = {"/guides/what-are-biostimulants": ("assets/media/biostimulant-granules-range.webp",
+             "Humic acid, seaweed, amino acid and blended biostimulant granules in pouches and jute bags on a factory table", "biostimulant-granules-hero")}
+
 def _crop_of(path, h1):
     if path.startswith("/articles/"):
         a = next((a for a in ARTICLES if a["slug"] == path.split("/")[2]), None)
@@ -41,7 +45,9 @@ def side_visual(path, h1):
         s, n, name = ELEM[seg[1]]
         return f'<div class="el"><span class="el-n">{n}</span><span class="el-s">{s}</span><span class="el-name">{name}</span></div>'
     c = _crop_of(path, h1)
-    if c:
+    if path in _HERO_PIC and os.path.exists(os.path.join(ROOT, _HERO_PIC[path][0])):
+        src, alt = _side_img(_HERO_PIC[path][0], _HERO_PIC[path][2]), _HERO_PIC[path][1]
+    elif c:
         src, alt = _side_img(f"assets/media/crop-{c}-hero.webp", c), f"{_CROP_PHOTO[c]} crop in the field"
     elif _FIELD:
         f = _FIELD[sum(map(ord, path)) % len(_FIELD)]
