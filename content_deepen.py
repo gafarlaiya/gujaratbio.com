@@ -193,27 +193,14 @@ GUIDE_DEEP = {
   sources=[NITI, CSE]),
 
 "/guides/what-are-biostimulants": dict(
-  hook="Until 2021, there was no legal category for biostimulants in India, and almost anything could be sold under that name. Today a biostimulant has to be listed in Schedule VI of the Fertiliser (Control) Order to be sold legally. Many farmers still do not know to check.",
-  add=[("The main types of biostimulants", [
-         "<strong>Seaweed extracts:</strong> from species such as Ascophyllum, Kappaphycus and Sargassum. Used for stress tolerance, flowering and fruit set.",
-         "<strong>Humic and fulvic substances:</strong> support the root zone and nutrient holding in soil.",
-         "<strong>Protein hydrolysates and amino acids:</strong> building blocks that the plant can use during stress and fast growth.",
-         "<strong>Botanical extracts:</strong> plant-derived extracts listed under the Schedule.",
-         "Biofertilisers (living bacteria and fungi) are a separate category under the same order, with their own standards."]),
-       ("What a biostimulant is not", [
-         "Not a fertilizer: it does not replace NPK and micronutrients the soil lacks.",
-         "Not a pesticide or fungicide: it does not kill pests or cure disease.",
-         "Not magic: results depend on soil, water, weather and timing, and on fixing the main problem first."]),
-       ("How to check a product before you buy", [
-         "Look for the FCO Schedule VI grade name on the label, and the manufacturer's registration details.",
-         "Read the composition: the active content should be stated as a percentage.",
-         "Prefer products with clear use instructions for your crop and stage.",
-         "Be careful of labels that promise a fixed yield increase. Honest suppliers talk about farmer experiences and conditions."]),
-       ("When biostimulants are worth using", [
-         ("html", "<p>They earn their place at stress points: transplanting, flowering and fruit set, heat or cold spells, salty water, and recovery after a disease or pest attack. Growers who use them at these stages, on a crop that is already fed properly, are the ones who most often tell us they saw a difference. That is their experience; your soil and season decide yours.</p>")])],
-  faq=[("Are biostimulants legal in India?", "Yes, when the product matches a grade listed in Schedule VI of the Fertiliser (Control) Order and the seller meets registration rules."),
-       ("Can I use a biostimulant instead of fertilizer?", "No. Biostimulants help the plant use nutrients and handle stress; they do not supply the bulk nutrients a crop needs.")],
-  sources=[("Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order", "https://agriwelfare.gov.in/")]),
+  hook="Until 2021, there was no legal category for biostimulants in India, and about 30,000 products were on the market under that name. Today a biostimulant has to be listed in Schedule VI of the Fertiliser (Control) Order to be sold legally. Many farmers still do not know to check.",
+  stats=[("2021", "biostimulants brought under the Fertiliser Control Order"), ("9", "product categories in Schedule VI"), ("17 June 2025", "provisional registrations ended")],
+  sources=[("Ministry of Agriculture and Farmers Welfare (PIB): Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081"),
+           ("Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order", "https://agriwelfare.gov.in/"),
+           ("du Jardin P. (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf"),
+           ("Yakhin et al. (2017), Biostimulants in plant science: a global perspective. Frontiers in Plant Science", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5266735"),
+           ("AHDB: Biostimulants basics for growers", "https://ahdb.org.uk/news/ahdb-outlines-biostimulants-basics"),
+           ("AgroSpectrum India: From thirty thousand to 146, who still sells biostimulants", "https://agrospectrumindia.com/features/43/35172/from-thirty-thousand-to-146-who-still-sells-biostimulants.html")]),
 }
 
 DEEP = {k: v for k, v in DEEP.items() if v}
@@ -722,15 +709,6 @@ _addsec("/guides/seaweed-extracts-and-plant-physiology", ("Seaweed extract benef
     "More even crop growth, when used on a crop that is fed and watered well.",
     "Benefits depend on the seaweed source, how it is extracted, the dose and the crop. It is not a fertilizer and does not replace one."]),
   [("What are the benefits of seaweed extract for crops?", "Studies most often report stronger roots and better tolerance of heat, cold, salt and drought stress, with support at flowering and fruit set. Results depend on the product, dose and crop.")])
-_addsec("/guides/what-are-biostimulants", ("Biostimulant vs fertilizer: the difference in one table", [
-    ("html", _T([
-      ["What it does", "Supplies nutrients the crop is short of", "Helps the plant use nutrients and handle stress"],
-      ["Amount used", "Kilograms per acre", "Small amounts, often grams or millilitres"],
-      ["If skipped", "The crop goes hungry", "The crop can grow, but copes less well with stress"],
-      ["Rules in India", "Fertiliser Control Order", "Schedule VI of the Fertiliser Control Order"],
-      ["Examples", "Urea, DAP, SSP, MOP, NPK grades", "Seaweed extract, humic acid, amino acids"]],
-      ["", "Fertilizer", "Biostimulant"]))]),
-  [("What is the difference between a biostimulant and a fertilizer?", "A fertilizer supplies nutrients. A biostimulant helps the plant use nutrients better and cope with stress. A crop needs fertilizer; a biostimulant works alongside it.")])
 _addsec("/guides/why-yields-fall-on-old-land", ("Why is yield decreasing every year in the same field?", [
     "Organic carbon has fallen, so the soil holds less water and fewer nutrients.",
     "A hidden shortage, often zinc, sulphur or boron, that NPK alone never fixes.",

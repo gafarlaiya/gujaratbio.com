@@ -52,6 +52,31 @@ PROBLEMS = [
       faq=[("Should I cut the dry branches?", "Yes, prune back to healthy wood, but also find the cause, or the dieback will return.")]),
 ]
 
+# Photo grid of the Immunity biostimulant formulas (crop specials and all-crop formulas that have a product photo), used on /guides/what-are-biostimulants
+def _bio_range_tiles():
+    from PIL import Image as _PI
+    out = ""
+    for _p in PRODUCTS:
+        if _p["group"] not in ("specials", "allcrops"): continue
+        _f = os.path.join(ROOT, "assets", "img", "products", "thumb", _p["slug"] + ".webp")
+        if not os.path.exists(_f): continue
+        _w, _h = _PI.open(_f).size
+        _n = _p["name"].replace("Immunity ", "")
+        out += (f'<a href="/products/{_p["slug"]}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-align:center;text-decoration:none;color:inherit;font-size:.9rem;line-height:1.25">'
+                f'<img src="/assets/img/products/thumb/{_p["slug"]}.webp" alt="{_p["name"]} bottle" loading="lazy" decoding="async" width="{_w}" height="{_h}" style="height:150px;width:auto;max-width:100%;object-fit:contain"><span>{_n}</span></a>')
+    return out
+BIO_RANGE_TILES = _bio_range_tiles()
+
+def _bio_granules_fig():
+    from PIL import Image as _PI
+    _f = os.path.join(ROOT, "assets", "media", "biostimulant-granules-range.webp")
+    if not os.path.exists(_f): return ""
+    _w, _h = _PI.open(_f).size
+    return ('<div class="media"><img src="/assets/media/biostimulant-granules-range.webp" alt="Humic acid, seaweed, amino acid and blended biostimulant granules in pouches and jute bags on a factory table" '
+            f'loading="lazy" decoding="async" width="{_w}" height="{_h}"></div>'
+            '<p class="note">Illustration of the main granule forms: humic, seaweed, amino acid and blended biostimulants. It is not a specific product pack.</p>')
+BIO_GRANULES_FIG = _bio_granules_fig()
+
 GUIDES = [
  dict(slug="gravitropism-and-root-growth", title="Gravitropism and Roots: How Biostimulants Support Root Growth",
       h1="Gravitropism and root growth: how roots find their way, and how biostimulants can help",
@@ -122,16 +147,116 @@ GUIDES = [
            ("How can I tell if my crop has a root problem?", "Dig up a few weak plants and a few healthy ones and compare the roots. Short, brown, slimy or shallow roots, or roots that stop at a hard layer, show a problem."),
            ("Can biostimulants replace fertilizer?", "No. They help the crop use nutrients better, but the crop still needs balanced nutrition."),
            ("How do I know a biostimulant can be sold in India?", "Only products listed in Schedule VI of the Fertiliser Control Order are allowed. Ask the supplier for proof of listing.")]),
- dict(slug="what-are-biostimulants", title="What Are Biostimulants? A Plain Guide for Farmers",
-      h1="What are biostimulants? A plain guide for farmers",
-      desc="What biostimulants are, how they differ from fertilizers and pesticides, the main types, and how farmers use them.",
-      answer="A biostimulant helps a plant use nutrients better and cope with stress such as heat, drought or salty soil. It is not a fertilizer and not a pesticide. Common types are humic acid, seaweed extract, amino acids and botanical extracts.",
-      sections=[("How a biostimulant differs", ["A fertilizer supplies nutrients such as nitrogen, phosphorus and potash.", "A pesticide kills or controls pests and diseases.", "A biostimulant helps the plant and the soil work better, so the plant uses nutrients well and handles stress."]),
-                ("The main types", ["Humic and fulvic acid: improve soil structure and help roots take up nutrients.", "Seaweed extract: natural growth substances that support roots, flowering and stress tolerance.", "Amino acids and protein hydrolysates: building blocks that help plants recover from stress.", "Botanical extracts: plant-based materials with specific effects."]),
-                ("Are biostimulants regulated in India?", ["Yes. Since June 2025 only biostimulants listed in Schedule VI of the Fertiliser Control Order can be sold in India. Ask your supplier for proof that a product is listed."]),
-                ("How farmers use them", ["Biostimulants work alongside balanced nutrition, not instead of it.", "They are applied to the soil, through drip, or as a spray, at the stages where stress is likely.", "Results depend on crop, soil, weather and how the crop is managed."])],
-      faq=[("Can biostimulants replace fertilizers?", "No. They help the crop use fertilizers better, so many growers can use fertilizers more efficiently, but the crop still needs nutrients."),
-           ("Is a biostimulant organic?", "Many are made from natural materials such as seaweed, humus or plant protein, but check the label and certification.")]),
+ dict(slug="what-are-biostimulants", title="Biostimulants: What They Are, Types, Uses and Rules in India",
+      h1="What are biostimulants? Meaning, types, uses and rules in India",
+      desc="Biostimulants explained: meaning, the nine types in India's Schedule VI, how they differ from fertilizers, how to use them and how to check a product.",
+      answer="Biostimulants are substances or microorganisms applied to seeds, plants or soil that help a crop use nutrients better, grow stronger roots and cope with stress such as heat, drought or salty soil. They are not fertilizers and not pesticides. In India they are regulated under Schedule VI of the Fertiliser (Control) Order.",
+      sections=[
+        ("Biostimulant meaning: what the word covers", [
+          ("html", '<p>The word joins "bio" (of biological origin) and "stimulant" (something that stimulates the plant\'s own processes). You will also see it written as <em>bio stimulant</em> or <em>bio-stimulant</em>; it is the same thing. A biostimulant is defined by what it does for the plant, not by what it contains. A fertilizer is judged by the nutrients it supplies. A biostimulant is judged by whether the plant takes up nutrients more efficiently, tolerates stress better or produces better quality, even if the product itself carries little or no nutrient.</p>'
+                   '<p>This is the definition most researchers use. It comes from a much-cited 2015 review by Patrick du Jardin: a plant biostimulant is any substance or microorganism applied to plants to improve nutrient-use efficiency, tolerance to non-living stress or crop quality, whatever its own nutrient content. The EU and India have formal legal definitions; countries such as the USA, China, Brazil and Mexico still classify biostimulants under broader headings such as soil amendments or plant growth regulators.</p>')]),
+        ("How biostimulants work", [
+          ("html", '<p>Biostimulants do not feed the crop. They act on the plant\'s own processes, and the effect depends on the product, the crop and the conditions. In general they are used to support four things:</p>'
+                   '<h3>Stronger, deeper roots</h3><p>Seaweed extracts, humic substances and amino acids are the products most often used to support early root growth and a larger root system. See how this works in our guides on <a href="/guides/humic-acid-and-root-zone-development">humic acid and the root zone</a> and <a href="/guides/seaweed-extracts-and-plant-physiology">seaweed extracts and plant physiology</a>.</p>'
+                   '<h3>Better use of the nutrients already there</h3><p>Some biostimulants help roots take up nutrients, and some hold nutrients near the roots so they are not washed away. This is why many growers use them to get more from the fertilizer they already apply, not to replace it. See <a href="/guides/protein-hydrolysates-and-nutrient-use-efficiency">protein hydrolysates and nutrient use efficiency</a> and <a href="/guides/reduce-chemical-fertilizer-without-yield-loss">reducing chemical fertilizer without yield loss</a>.</p>'
+                   '<h3>Tolerance of stress</h3><p>Heat, cold, drought and salt put a crop under strain. Several types of biostimulant are used to help the plant protect itself and recover faster. Read more in <a href="/guides/biostimulants-for-salinity-and-drought-stress">biostimulants for salinity and drought stress</a>.</p>'
+                   '<h3>Crop quality</h3><p>Growers also use them at flowering and fruit stages for even fruit set and better colour, size or sugar. How much difference you see depends on the crop, variety and season.</p>'
+                   '<p class="note">An honest caution: results in trials vary. Biostimulants usually show most when the crop is under stress and is otherwise well fed and watered. They cannot fix poor soil, a nutrient shortage or a pest problem on their own.</p>')]),
+        ("Biostimulant vs fertilizer, pesticide and biofertilizer", [
+          ("html", '<p>These four are often confused. The table shows how they differ.</p>'
+                   '<div class="tablewrap"><table class="packs"><thead><tr><th></th><th>Fertilizer</th><th>Biostimulant</th><th>Biofertilizer</th><th>Pesticide</th></tr></thead><tbody>'
+                   '<tr><td>What it does</td><td>Supplies nutrients the crop is short of</td><td>Helps the plant use nutrients and handle stress</td><td>Living microbes that make nutrients available (for example nitrogen fixers, phosphate solubilisers)</td><td>Controls pests, diseases or weeds</td></tr>'
+                   '<tr><td>Amount used</td><td>Kilograms per acre</td><td>Small amounts: grams or millilitres</td><td>Small amounts, often with seed or compost</td><td>As per label</td></tr>'
+                   '<tr><td>If you skip it</td><td>The crop goes hungry</td><td>The crop can grow, but copes less well with stress</td><td>Soil may supply less nitrogen or phosphorus from biological sources</td><td>Pests or disease may damage the crop</td></tr>'
+                   '<tr><td>Rules in India</td><td>Fertiliser Control Order</td><td>Schedule VI of the Fertiliser Control Order</td><td>Fertiliser Control Order, with its own standards</td><td>Insecticides Act, 1968</td></tr>'
+                   '<tr><td>Examples</td><td>Urea, DAP, SSP, MOP, NPK grades</td><td>Seaweed extract, humic acid, amino acids</td><td>Azotobacter, Azospirillum, PSB, KMB</td><td>Fungicides, insecticides, herbicides</td></tr>'
+                   '</tbody></table></div>'
+                   '<p>For the biological products, see <a href="/guides/biofertilizers-what-they-can-and-cannot-do">what biofertilizers can and cannot do</a> and <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a>.</p>')]),
+        ("Types of biostimulants: the nine categories in India", [
+          ("html", '<p>India\'s Fertiliser (Control) Order groups biostimulants into nine categories. Scientists sometimes sort them into two broad groups: those made from non-living material and those that contain living microorganisms.</p>'
+                   '<div class="tablewrap"><table class="packs"><thead><tr><th>Category</th><th>What it is</th><th>Often used for</th></tr></thead><tbody>'
+                   '<tr><td>Botanical extracts, including seaweed extracts</td><td>Extracts of plants or algae. Common seaweeds are Ascophyllum, Kappaphycus and Sargassum</td><td>Roots, flowering, fruit set and stress tolerance</td></tr>'
+                   '<tr><td>Bio-chemicals</td><td>Defined compounds or molecules with a specific action on the plant</td><td>Targeted effects on growth or stress response</td></tr>'
+                   '<tr><td>Protein hydrolysates and amino acids</td><td>Proteins broken into small peptides and amino acids</td><td>Recovery from stress and fast growth</td></tr>'
+                   '<tr><td>Vitamins</td><td>Vitamins applied in small amounts</td><td>Listed in the Schedule as a category of their own</td></tr>'
+                   '<tr><td>Cell-free microbial products</td><td>What microbes make, such as the compounds from fermentation, with the living cells removed</td><td>Plant effects without relying on live microbes surviving in the soil</td></tr>'
+                   '<tr><td>Antioxidants</td><td>Compounds that help the plant handle stress-related cell damage</td><td>Heat, cold and other stress periods</td></tr>'
+                   '<tr><td>Anti-transpirants</td><td>Products that reduce water loss through leaves</td><td>Dry spells and heat</td></tr>'
+                   '<tr><td>Humic and fulvic acids and their derivatives</td><td>Compounds from decayed organic matter</td><td>Root zone, nutrient holding and uptake</td></tr>'
+                   '<tr><td>Live micro-organisms (not biofertilisers or biopesticides)</td><td>Beneficial bacteria or fungi used for plant effects outside the biofertiliser and biopesticide classes</td><td>Root zone support; always check the label for the organism and crop</td></tr>'
+                   '</tbody></table></div>'
+                   + BIO_GRANULES_FIG +
+                   '<p>Go deeper on the most common ones: <a href="/guides/seaweed-extracts-and-plant-physiology">seaweed extracts</a>, <a href="/guides/humic-acid-and-root-zone-development">humic acid</a>, <a href="/guides/compost-and-humic-acid">compost and humic acid</a> and <a href="/guides/protein-hydrolysates-and-nutrient-use-efficiency">protein hydrolysates and amino acids</a>.</p>')]),
+        ("What biostimulants can and cannot do", [
+          ("html", '<h3>What they can do</h3>'),
+          "Support root growth and early establishment, especially in a crop that is otherwise well managed.",
+          "Help the plant use fertilizer and soil nutrients more efficiently.",
+          "Help the crop cope with and recover from heat, cold, drought, salt and other stress.",
+          "Support flowering, fruit set and crop quality at the right stages.",
+          ("html", '<h3>What they cannot do</h3>'),
+          "Replace fertilizer: the crop still needs balanced nutrition.",
+          "Kill pests or cure disease: they are not pesticides or fungicides.",
+          "Fix a hard layer, bad drainage, salty water or a missing micronutrient on their own. Find the cause first; a soil test helps (<a href=\"/guides/how-to-take-a-soil-sample\">how to take a soil sample</a>).",
+          "Give a guaranteed result. Outcomes depend on soil, water, weather, timing and the product. Farmers who use them tell us about their own experience; yours will depend on your field."]),
+        ("Biostimulants in India: the rules farmers should know", [
+          ("html", '<p>Until 2021 biostimulants had no legal category in India. According to the Ministry of Agriculture, about 30,000 products were on the market before they were brought under the law. Here is how it changed:</p>'
+                   '<div class="tablewrap"><table class="packs"><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody>'
+                   '<tr><td>23 February 2021</td><td>Notification S.O. 882(E) brought biostimulants under the Fertiliser (Control) Order, 1985. Clause 20C lets the government regulate their quality, and Schedule VI became the list of approved products.</td></tr>'
+                   '<tr><td>2021 to June 2025</td><td>Products could sell on provisional registration while they completed approval. The deadline was extended several times, finally to 16 June 2025. More than 8,000 products received provisional certificates.</td></tr>'
+                   '<tr><td>17 June 2025</td><td>All provisional registrations became invalid, with no further extension.</td></tr>'
+                   '<tr><td>September 2025</td><td>The government reported 146 biostimulant products included in Schedule VI.</td></tr>'
+                   '<tr><td>Since then</td><td>Schedule VI has been amended further, according to trade reports, so the count changes. Check the current list rather than a number in an article.</td></tr>'
+                   '</tbody></table></div>'
+                   '<p><strong>What this means for you:</strong> only buy a biostimulant that matches a grade listed in Schedule VI, from a seller who can show you the listing. The current list is published by the <a href="https://agriwelfare.gov.in/" rel="noopener" target="_blank">Department of Agriculture and Farmers Welfare</a>. If a seller cannot show the listing, do not buy.</p>')]),
+        ("How to use biostimulants on your farm", [
+          ("html", '<h3>When to use them</h3><p>They earn their place at stress points, on a crop that is already fed and watered properly.</p>'
+                   '<div class="tablewrap"><table class="packs"><thead><tr><th>Stage or situation</th><th>Check first</th><th>Types growers commonly use</th></tr></thead><tbody>'
+                   '<tr><td>Sowing, transplanting, early growth</td><td>Seed quality, moisture, soil</td><td>Humic substances, seaweed extract, amino acids</td></tr>'
+                   '<tr><td>Flowering and fruit set</td><td>Water, heat, pests (see <a href="/guides/flower-drop-before-fruit-set">flower drop before fruit set</a>)</td><td>Seaweed extract, amino acids</td></tr>'
+                   '<tr><td>Heat, cold or dry spell</td><td>Irrigation schedule, mulch</td><td>Seaweed extract, antioxidants, anti-transpirants</td></tr>'
+                   '<tr><td>Salty soil or water</td><td>Water quality, drainage (see <a href="/guides/salty-borewell-water-for-crops">salty borewell water</a>)</td><td>Humic substances, seaweed extract, as support after fixing the water</td></tr>'
+                   '<tr><td>Recovery after disease or pest damage</td><td>Control the pest or disease first</td><td>Amino acids, seaweed extract</td></tr>'
+                   '<tr><td>Fertilizer not giving results</td><td>Soil test, balance of nutrients</td><td>Humic substances, suitable microbial products</td></tr>'
+                   '</tbody></table></div>'
+                   '<h3>How to apply them</h3><p>Depending on the product, you apply a biostimulant to the soil, through drip irrigation, as a leaf spray, or as a seed or seedling treatment. Always follow the label for dose, timing and crop.</p>'),
+          "Keep balanced fertilizer and soil care going. A biostimulant works alongside nutrition, not instead of it.",
+          "Check that the product can be mixed with what you spray. Do a small jar test first if the label does not say.",
+          "Spray in the cooler part of the day and follow the label's guidance for rain and irrigation.",
+          "Test on a small strip first and leave a strip untreated. Compare roots and plants after two to three weeks.",
+          "Write down what you applied and when, so you can judge the result honestly."]),
+        ("Biostimulants for major crops", [
+          ("html", '<p>The stress points differ by crop. Our crop guides cover them in detail:</p><ul>'
+                   '<li><a href="/crops/mango">Mango</a>: flowering and fruit set (<a href="/guides/mango-flowering-care">mango flowering care</a>)</li>'
+                   '<li><a href="/crops/sugarcane">Sugarcane</a>: tillering and ratoon crops (<a href="/guides/how-to-increase-sugarcane-tillers">how to increase tillers</a>, <a href="/guides/sugarcane-ratoon-management">ratoon management</a>)</li>'
+                   '<li><a href="/crops/banana">Banana</a>, <a href="/crops/citrus">citrus</a> and <a href="/crops/coconut">coconut</a>: root health, flowering and fruit quality</li>'
+                   '<li><a href="/crops/apple">Apple</a>: fruit set, size and finish</li>'
+                   '<li><a href="/crops/potato">Potato</a> and <a href="/crops/cotton">cotton</a>: early growth and stress periods</li></ul>'
+                   '<p>Tell us your crop, stage and what you see, and we will suggest a programme through the <a href="/enquiry">enquiry form</a>.</p>')]),
+        ("The Immunity biostimulant range: one formula for each crop", [
+          ("html", '<p>Gujarat Bio Organics makes the Immunity range of biostimulants at its own factory in Shihor, Bhavnagar. The "Special" formulas are each made for one crop; Immunity Gold is a general formula for any crop. Tap a pack to see what it is made for.</p>'
+                   '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin:1.2rem 0">' + BIO_RANGE_TILES + '</div>'
+                   '<p class="note">Before you buy any pack, ask for its Schedule VI grade name. See the <a href="/products">full Immunity range</a>, or <a href="/where-to-buy">where to buy</a>.</p>')]),
+        ("How to check a biostimulant before you buy", [
+          "Ask for the Schedule VI grade name and check it against the label and the manufacturer's registration details.",
+          "Read the composition: the active content should be stated as a percentage, not just a brand name.",
+          "Look for clear use instructions for your crop and stage, and a batch number and date.",
+          "For humic products, ask what the humic salt is, potassium or sodium, and how much sodium the product carries.",
+          "Be careful of labels that promise a fixed yield increase or claim to cure pests and diseases. Honest suppliers talk about farmer experiences and conditions.",
+          "Compare the price per useful dose, not per litre: a cheap product with a low active content can cost more per acre."]),
+        ("For manufacturers, importers and brand owners", [
+          ("html", '<p>If you are looking for a biostimulant manufacturer, private-label or export supply, see our business site: <a href="https://b2b.gujaratbio.com/biostimulants-manufacturer-india">biostimulants manufacturer in India</a>, <a href="https://b2b.gujaratbio.com/fco-schedule-vi-biostimulants">FCO Schedule VI biostimulants</a> and <a href="https://b2b.gujaratbio.com/resources/what-is-a-biostimulant">what is a biostimulant (technical note)</a>.</p>')])],
+      faq=[("What are biostimulants in simple words?", "Biostimulants are products that help the plant, not feed it. They help the crop grow roots, use nutrients better and cope with stress such as heat, drought or salty soil."),
+           ("What are examples of biostimulants?", "Seaweed extracts, humic and fulvic acids, amino acids and protein hydrolysates, and plant extracts are the most common examples in India. Some products also contain beneficial microorganisms."),
+           ("Are biostimulants fertilizers?", "No. A fertilizer supplies nutrients. A biostimulant helps the plant use nutrients and handle stress. In India they fall under different parts of the Fertiliser (Control) Order."),
+           ("Can biostimulants replace fertilizers?", "No. They help the crop use fertilizers better, so many growers use fertilizers more efficiently, but the crop still needs nutrients."),
+           ("Are biostimulants organic?", "Many are made from natural materials such as seaweed, humus or plant protein, but not all. Check the label and the certification if you farm organically; see our guide to <a href=\"/guides/npop-allowed-restricted-prohibited-inputs\">NPOP allowed, restricted and prohibited inputs</a>."),
+           ("Are biostimulants legal in India?", "Yes, when the product matches a grade listed in Schedule VI of the Fertiliser (Control) Order and the seller meets registration rules. Since 17 June 2025, provisional registrations are no longer valid."),
+           ("How do I know if a biostimulant is approved?", "Ask the seller for the Schedule VI listing for that grade and check it on the Department of Agriculture and Farmers Welfare website."),
+           ("When should I apply a biostimulant?", "At stress points: transplanting and early growth, flowering and fruit set, heat or cold spells, salty water, and recovery after disease or pest damage. Follow the label for each crop."),
+           ("Do biostimulants really work?", "Results depend on the product, dose, crop, soil and weather. Trials show the clearest effects when a well-fed crop is under stress. Test on a small strip and leave an untreated strip to see for yourself."),
+           ("What is the difference between a biostimulant and a biofertilizer?", "A biofertilizer is living microbes that help supply nutrients such as nitrogen or phosphorus. A biostimulant helps the plant use nutrients and handle stress. In India they have separate standards under the same order."),
+           ("Can I mix biostimulants with pesticides or fertilizers?", "Many can be mixed, but not all. Follow the label, and do a small jar test before mixing a full tank."),
+           ("Which is the best biostimulant?", "No single product is best. Choose by crop, stage and the problem you are trying to support, and make sure it is listed in Schedule VI.")]),
  dict(slug="why-yields-fall-on-old-land", title="Why Yields Fall on Old Farm Land, and How to Rebuild Soil",
       h1="Why yields fall on old land, and how to rebuild the soil",
       desc="Why the same land gives less every year even with more fertilizer, what tired soil looks like, and practical steps to rebuild soil health.",
