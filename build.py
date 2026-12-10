@@ -104,7 +104,7 @@ def mango_box():
 <div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" rel="noopener">Free orchard check</a><a class="btn btn-line" href="{MANGO}/calendar/{u}" rel="noopener">Mango calendar</a></div></div>''', tint=True)
 # Mango guides: free orchard check card (links to mangofarming.in/check, problem pre-selected, tracked)
 _MCTA = {"/guides/mango-farming-in-india": None, "/guides/mango-diseases-and-pests": "pest", "/guides/mango-powdery-mildew": "pest",
-         "/guides/mango-flowering-care": "flowering", "/crop-problems/mango-fruit-drop": "drop", "/crop-problems/mango-alternate-bearing": "alternate"}
+         "/guides/mango-flowering-care": "flowering", "/guides/mango-uneven-flowering": "flowering", "/crop-problems/mango-fruit-drop": "drop", "/crop-problems/mango-alternate-bearing": "alternate"}
 def mango_cta(path, pos):
     pr = _MCTA[path]; slug = path.rsplit("/", 1)[1]
     u = f"?lang=en{'&amp;p=' + pr if pr else ''}&amp;utm_source=gujaratbio_www&amp;utm_medium=guide&amp;utm_campaign=mango_guide&amp;utm_content={slug}_{pos}"
@@ -498,7 +498,7 @@ for c in CROPS:
                     '<tr><td>December to February</td><td>Panicles and flowers</td><td>Protect panicles at emergence; no spray at full bloom</td></tr>'
                     '<tr><td>February to March</td><td>Fruit set</td><td>Restart light irrigation; watch for hoppers and fruit drop</td></tr>'
                     '</tbody></table></div><p class="note">Timing shifts with location and weather. South Gujarat often flowers earlier than Saurashtra and Kutch.</p>'
-                    '<ul><li><a href="/guides/mango-farming-in-india">Mango farming in India: the complete guide</a></li><li><a href="/guides/mango-flowering-care">Mango flowering care and spray schedule</a></li>'
+                    '<ul><li><a href="/guides/mango-farming-in-india">Mango farming in India: the complete guide</a></li><li><a href="/guides/mango-flowering-care">Mango flowering care and spray schedule</a></li><li><a href="/guides/mango-uneven-flowering">Uneven mango flowering: why it happens and what to do</a></li>'
                     '<li><a href="/guides/mango-powdery-mildew">Mango powdery mildew</a></li><li><a href="/guides/mango-diseases-and-pests">Mango diseases and pests</a></li>'
                     '<li><a href="/crop-problems/mango-fruit-drop">Mango fruit drop</a></li><li><a href="/crop-problems/mango-alternate-bearing">Alternate bearing in mango</a></li></ul>', "Mango care calendar and guides")
         body += mango_box()

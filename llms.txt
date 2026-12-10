@@ -8,7 +8,7 @@
 - Founder and main author of the guides: Gafar Laiya (https://www.gujaratbio.com/about).
 - Farmer results quoted on this site are individual farmers' own experiences, not promises; results vary with soil, water, weather and management.
 - This website is owned and maintained by Gujarat Bio Organics Private Limited (CIN U24123GJ2009PTC058701), Bhavnagar, Gujarat, India.
-- This file was last generated on 2026-11-30.
+- This file was last generated on 2026-12-10.
 - Related websites of the same company: https://b2b.gujaratbio.com (bulk, OEM, export), https://ganna.in (sugarcane, Gujarati), https://mangofarming.in (mango growers: free orchard check).
 
 ## Immunity products
@@ -93,6 +93,7 @@
 - [Mango Farming in India: Complete Guide to Cultivation and Care](https://www.gujaratbio.com/guides/mango-farming-in-india)
 - [Mango Diseases and Pests: Symptoms, Causes and Control](https://www.gujaratbio.com/guides/mango-diseases-and-pests)
 - [Mango Powdery Mildew: Symptoms, Timing and Control](https://www.gujaratbio.com/guides/mango-powdery-mildew)
+- [Mango Flowering Uneven in the Orchard? Causes and Fix | GBO](https://www.gujaratbio.com/guides/mango-uneven-flowering)
 - [DAP Token and Booking App 2026: Book DAP and Urea Online](https://www.gujaratbio.com/guides/dap-token-booking-online)
 - [Farming Without DAP: Farmers Who Stopped Using DAP](https://www.gujaratbio.com/guides/farming-without-dap)
 - [Organic Alternative to DAP: Granules, Crop Specials, Gold](https://www.gujaratbio.com/guides/organic-alternative-to-dap)
@@ -136,7 +137,7 @@
 - [Soil Temperature and Mulching: Keep Soil Life Working](https://www.gujaratbio.com/guides/soil-temperature-mulching)
 - [Soil Moisture and Soil Life: Not Dry, Not Waterlogged](https://www.gujaratbio.com/guides/soil-moisture-and-soil-life)
 - [Biofertilizers: What They Can and Cannot Do](https://www.gujaratbio.com/guides/biofertilizers-what-they-can-and-cannot-do)
-- [What Are Biostimulants? A Plain Guide for Farmers](https://www.gujaratbio.com/guides/what-are-biostimulants)
+- [Biostimulants: What They Are, Types, Uses and Rules in India](https://www.gujaratbio.com/guides/what-are-biostimulants)
 - [Why Yields Fall on Old Farm Land, and How to Rebuild Soil](https://www.gujaratbio.com/guides/why-yields-fall-on-old-land)
 - [Compost and Humic Acid: Why They Work Better Together](https://www.gujaratbio.com/guides/compost-and-humic-acid)
 - [How to Take a Soil Sample for Testing: Step by Step](https://www.gujaratbio.com/guides/how-to-take-a-soil-sample)

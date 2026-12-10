@@ -1,8 +1,8 @@
 {
 "/": [
 "2026-10-21",
-"2026-11-30",
-"e7ae030cf588"
+"2026-12-10",
+"701965f2b838"
 ],
 "/404": [
 "2026-11-13",
@@ -406,8 +406,8 @@
 ],
 "/crops/mango": [
 "2026-10-21",
-"2026-11-24",
-"d750fe6794dc"
+"2026-12-10",
+"8080a3dff0b0"
 ],
 "/crops/onion": [
 "2026-10-21",
@@ -476,8 +476,8 @@
 ],
 "/guides": [
 "2026-10-21",
-"2026-11-30",
-"eed2c6a0dd15"
+"2026-12-10",
+"8d7e72b402c7"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
@@ -611,8 +611,8 @@
 ],
 "/guides/mango-flowering-care": [
 "2026-11-18",
-"2026-11-26",
-"e72f969403fc"
+"2026-12-10",
+"47af89eec5da"
 ],
 "/guides/mango-fruit-set-and-fruit-drop": [
 "2026-11-14",
@@ -628,6 +628,11 @@
 "2026-11-23",
 "2026-11-26",
 "1e6a20624a21"
+],
+"/guides/mango-uneven-flowering": [
+"2026-12-10",
+"2026-12-10",
+"1094ae7584cd"
 ],
 "/guides/micronutrients-in-organic-farming": [
 "2026-11-30",
@@ -746,8 +751,8 @@
 ],
 "/guides/what-are-biostimulants": [
 "2026-10-21",
-"2026-11-19",
-"5a4a6b763db6"
+"2026-12-10",
+"a5627946d2ee"
 ],
 "/guides/what-is-organic-farming": [
 "2026-11-30",
@@ -776,8 +781,8 @@
 ],
 "/knowledge": [
 "2026-10-21",
-"2026-11-30",
-"9d178289e3ec"
+"2026-12-10",
+"9f092acb032f"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
