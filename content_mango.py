@@ -196,6 +196,16 @@ MANGO_GUIDES.append(
            ["Heavy crop on some trees last year", "Exhausted trees recover slowly and flush late; see <a href=\"/crop-problems/mango-alternate-bearing\">alternate bearing</a>"],
            ["Unseasonal rain or a warm spell", "Part of the orchard answers with new leaves instead of flowers"]],
            ["What you see in the orchard", "What it does to flowering"]))]),
+       ('How temperature, water and shoot age set the timing', [
+         'Three things decide when a mango shoot flowers: how cool the nights are, how much dry stress the tree feels before flowering, and how old its latest shoots are. When these differ from tree to tree or block to block, flowering becomes staggered.',
+         ("html", _TM([
+           ['Cool nights and warm days', 'Low night temperatures promote mango flowering and high day temperatures can hold it back (CSIRO). Shoots whose growth matured before winter tend to make flowers, while those that mature later tend to make leaves.', 'In a warm winter, some trees flower and others wait. Blocks that are cooler at night (open, low-lying) and blocks that stay warm (sheltered, shaded) can flower at different times, so watch them separately.'],
+           ['Dry stress before flowering', 'ICAR-CISH describes water stress as part of the signal that induces flowering, and NHB advises avoiding frequent irrigation for 2 to 3 months before the flowering season. In a trial in northern Australia, withholding irrigation increased the number of shoot tips that flowered.', 'Trees in a wet corner or on a leaking line keep making leaves while the rest go to flower. Stop irrigation on the whole block together, and fix leaks.'],
+           ['Winter rain and temperature swings', 'A study of mango varieties in South Gujarat found that extended rainfall delayed flower bud differentiation, and temperature swings during panicle initiation hurt it.', 'Late rain can set back the trees that were about to flower and leave others ahead. After rain, check each block separately.'],
+           ['Age of the last shoot', 'ICAR work on Dashehari notes that shoots need to be about 4 months old before they flower. Researchers also report that uneven vegetative growth inside a tree canopy leads to uneven, irregular flowering.', 'A tree that flushed in September and one that flushed in July are not ready on the same day. One uniform flush after harvest is the best protection.'],
+           ['Pruning and growth regulators', 'In ICAR trials on Dashehari, post-harvest pruning together with a growth regulator gave more uniform flowering, and tip pruning is the usual way researchers synchronise flushes.', 'Prune all trees together after harvest. Ask your KVK before using any growth regulator. We do not give doses.']],
+           ['Factor', 'What research and advisories report', 'What it means in your orchard'])),
+         ("html", '<p class="note">Timing differs by variety and region, and most of this research is on varieties other than Kesar, so use it as a guide and match it to what your own orchard does.</p>')]),
        ("Why uneven flowering is expensive", [
          ("html", "<p>Protecting one stage can hurt another, because one spray or one watering cannot fit three stages at once:</p>" + _TM([
            ["Flowering (panicles out)", "Protect from hoppers and powdery mildew; no irrigation until fruit set; no sprays at full bloom so bees and flies can pollinate"],
@@ -219,7 +229,9 @@ MANGO_GUIDES.append(
            ("Can I make all my mango trees flower together?", "You can get closer by pruning all trees together after harvest, feeding them alike, fixing uneven irrigation, and stopping water and nitrogen together before flowering. Many growers also report that Immunity Mango Special and Immunity Gold sprays helped their whole orchard flower together, but these are individual experiences, not a guarantee."),
            ("What if some trees are in flower and others have already set fruit?", "Treat them as separate blocks. Protect the flowering block from hoppers and mildew without spraying at full bloom, and give the fruit-set block light, regular irrigation. Do not water the whole orchard on one schedule."),
            ("Does uneven flowering reduce the crop?", "It can. Sprays and irrigation timed for one stage can harm another, and harvest becomes harder because fruit matures at different times. How much you lose depends on the orchard and the season."),
-           ("When should I ask an expert about uneven flowering?", "If more than a few trees are behind, if shoots are still pushing leaves in December, or if trees are in flower and fruit set together, send a photo of the trees to our team on WhatsApp and also ask your KVK or state horticulture department.")]))
+           ("When should I ask an expert about uneven flowering?", "If more than a few trees are behind, if shoots are still pushing leaves in December, or if trees are in flower and fruit set together, send a photo of the trees to our team on WhatsApp and also ask your KVK or state horticulture department."),
+           ('Does temperature affect when mango flowers?', 'Yes. Cool nights promote flowering and high day temperatures can hold it back, so a warm winter can delay flowering and leave an orchard staggered. Blocks that differ in shade, slope or shelter can also flower at different times.'),
+           ('Does holding back water help mango flower evenly?', 'A dry spell before flowering helps, which is why NHB advises avoiding frequent irrigation for 2 to 3 months before the flowering season. It only helps evenness if the whole block is stopped together and wet corners and leaks are fixed. On very sandy soil or weak trees, ask your KVK.')]))
 # add a short 'more on mango' link block to the existing flowering guide so equity flows to the new pillar
 for _g in SEASON_GUIDES:
     if _g["slug"] == "mango-flowering-care":
@@ -240,4 +252,11 @@ DEEP.update({
   hook="By the time the white powder is visible, the flowers are already losing. The week that matters is the week the panicle comes out.",
   stats=[("Panicle emergence", "the moment to protect, before the powder appears"), ("0", "sprays at full bloom")],
   sources=[("NIPHM: IPM package for mango", "https://niphm.gov.in/IPMPackages/Mango.pdf")]),
+"/guides/mango-uneven-flowering": dict(
+  sources=[("NHB: Mango irrigation", "https://www.nhb.gov.in/pdf/fruits/mango/man006.pdf"),
+           ('ICAR-CISH: Water relation traits in mango (Indian Journal of Horticulture)', 'https://indianjournals.com/article/ijh-74-4-001'),
+           ('ICAR: Post-harvest pruning and uniform flowering in Dashehari mango', 'https://epubs.icar.org.in/index.php/IJAgS/article/download/79137/33199/353261'),
+           ('CSIRO: The role of temperature in mango flowering', 'https://www.csiro.au/en/news/all/articles/2020/april/climate-change-nt-mangoes'),
+           ('Weather parameters and phenology of mango cultivars in South Gujarat', 'https://indianjournals.com/api/article-view/jkv-11-suppl-002'),
+           ('Bally et al.: Effect of water stress on flowering and yield of Kensington Pride mango', 'https://ishs.org/ishs-article/509_30/')]),
 })
