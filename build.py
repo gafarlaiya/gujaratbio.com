@@ -571,12 +571,13 @@ for p in PRODUCTS:
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
     story = f'<div class="prose"><h3>How it was developed</h3><p>{esc(p["story"])}</p></div>' if p["story"] else f'<div class="prose"><h3>Ask us</h3><p>Send your crop, its stage and your location, and our team will tell you how {esc(p["name"])} fits your programme.</p></div>'
     body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
+    if p.get("extra"): body += sec(f'<div class="prose">{p["extra"]}</div>', "Specifications and details")
     body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
     body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
-    pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
+    pfaq = [(f"What is {p['name']}?", p['line'] if p.get("extra") else f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
             (f"What pack sizes does {p['name']} come in?", packs + "."),
             (f"What is the price of {p['name']}?", "Prices are shared on enquiry, together with the nearest place to buy. Send an enquiry or WhatsApp us."),
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
@@ -588,7 +589,7 @@ for p in PRODUCTS:
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
                "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME[p["group"]]}
     if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): prod_ld["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
-    kind = "Biofertilizer" if p["group"] == "bio" else "Organic Fertilizer"
+    kind = p.get("kind") or ("Biofertilizer" if p["group"] == "bio" else "Organic Fertilizer")
     t = f"{p['name']} {kind} | Gujarat Bio Organics"
     # Keep titles short enough that Google and SEO tools do not flag them (max 65).
     if len(t) > 65: t = f"{p['name']} {kind} | GBO"
