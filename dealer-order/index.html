@@ -9,262 +9,517 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical, trustworthy, quick to use on a phone at a shop counter
-   IDEA: the dealer rate card turned into a live order book
-   PICTURE: the price box with the dealer's own net price, large
-   COLOUR and TYPE: leaf green field, white sheet, marigold accent; Baloo Bhai 2 + Hind Vadodara (Gujarati ready)
-   LAYOUT: green band with price box, rate card list, sticky cart bar, review sheet */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#10231a,#e6f2ea);--mut:light-dark(#5b6f62,#9db5a6);--line:light-dark(#dfe8e1,#244233);--g:#14532d;--g2:#1f7a45;--acc:#f2a516;--accInk:#3b2600;--bad:#b42318}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   COLOUR and TYPE: leaf green field, white sheet, marigold accent; Baloo Bhai 2 + Hind Vadodara (Gujarati ready) */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#10231a,#e6f2ea);--mut:light-dark(#5b6f62,#9db5a6);--line:light-dark(#dfe8e1,#244233);--g:#14532d;--g2:light-dark(#1f7a45,#6fdc9a);--acc:#f2a516;--accInk:#3b2600;--bad:light-dark(#b42318,#ff8a80);--sch:light-dark(#fff4db,#3a2c0a);--schInk:light-dark(#7a4b00,#ffd27a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Vadodara",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Vadodara",system-ui,sans-serif;overflow-x:clip}
+body.has-bar{padding-bottom:150px}
 h1,h2,h3{font-family:"Baloo Bhai 2","Hind Vadodara",sans-serif;line-height:1.1;margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
-header{background:var(--g);color:#fff;padding:22px 0 26px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--g);color:#fff;padding:18px 0 22px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .brand{font-size:14px;opacity:.85}
-header h1{font-size:clamp(28px,5vw,42px);margin:4px 0 6px}
-header p{margin:0;opacity:.9;max-width:60ch}
-.pricebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:12px;margin-top:18px;background:#0e3d21;border-radius:16px;padding:14px}
+.who{font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who button{background:none;border:1px solid #fff8;color:#fff;border-radius:999px;padding:4px 12px;font:500 14px "Hind Vadodara";cursor:pointer;min-height:34px}
+header h1{font-size:clamp(28px,5vw,40px);margin:6px 0 4px}
+header p{margin:0;opacity:.9;max-width:62ch}
+.pricebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:12px;margin-top:16px;background:#0e3d21;border-radius:16px;padding:14px}
 .pricebox label{display:block;font-size:14px;opacity:.9}
 .pricebox input{width:100%;font:600 24px "Hind Vadodara";padding:8px 12px;border-radius:10px;border:2px solid #2f8a55;background:#fff;color:#10231a;min-height:52px}
-.pricebox input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.pricebox input:disabled{background:#dfeee4;color:#10231a;opacity:1}
+.lock{font-size:12px;opacity:.85}
 .result{background:var(--acc);color:var(--accInk);border-radius:12px;padding:10px 14px}
-.result b{display:block;font:700 30px/1.1 "Baloo Bhai 2"}
+.result b{display:block;font:700 26px/1.15 "Baloo Bhai 2"}
 .result small{font-size:13px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
-.tools input{flex:1 1 240px;font:16px "Hind Vadodara";padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px "Hind Vadodara";min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 8px}
+.tools input{flex:1 1 240px;font:16px "Hind Vadodara";padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
-.prod h3{font-size:20px;padding:12px 14px 4px}
-.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
+.prod h3{font-size:20px;padding:12px 14px 2px}
+.row{display:grid;grid-template-columns:5em minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.prod h3+.row{border-top:0}
 .pk{font-weight:600}.pk small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lab{display:block;font-size:12px;color:var(--mut)}
-.mrp{text-decoration:line-through;color:var(--mut)}
-.net{font-weight:700;color:var(--g2);font-size:18px}
-:root[data-theme=dark] .net{color:#6fdc9a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .net{color:#6fdc9a}}
+.mrp{display:block;font-size:13px;color:var(--mut)}
+.sp{display:block;font-weight:700;font-size:18px}
+.badge{display:inline-block;margin-top:3px;background:var(--sch);color:var(--schInk);border-radius:8px;padding:2px 8px;font-size:13px;font-weight:600}
+.net{font-weight:700;color:var(--g2);font-size:20px}
+.ctl{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.unit{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.unit button{border:0;background:var(--bg);color:var(--ink);font:500 14px "Hind Vadodara";padding:4px 12px;min-height:34px;cursor:pointer}
+.unit button[aria-pressed=true]{background:var(--g);color:#fff}
 .qty{display:flex;align-items:center;gap:4px}
 .qty button{width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px "Hind Vadodara";cursor:pointer}
-.qty input{width:62px;height:44px;text-align:center;font:600 16px "Hind Vadodara";border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.case{font-size:12px;border:0;background:none;color:var(--g2);text-decoration:underline;cursor:pointer;padding:2px 0;min-height:24px}
+.qty input{width:64px;height:44px;text-align:center;font:600 16px "Hind Vadodara";border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.amts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.amts b{color:var(--ink)}
+.amts .dp b{color:var(--g2)}
 .row.on{background:light-dark(#eef8f1,#173322)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--g);color:#fff;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px #0003;z-index:5}
-.bar b{font:700 22px "Baloo Bhai 2"}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--g);color:#fff;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;z-index:5}
+.bar .in{max-width:1080px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.totals{display:grid;grid-template-columns:repeat(4,auto);gap:2px 18px;font-variant-numeric:tabular-nums}
+.totals small{display:block;font-size:12px;opacity:.85}
+.totals span{font-weight:600;font-size:16px}
+.totals .fin span{font:700 22px "Baloo Bhai 2";color:#ffd27a}
 .btn{background:var(--acc);color:var(--accInk);border:0;border-radius:12px;padding:12px 18px;font:700 17px "Hind Vadodara";min-height:48px;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.small{padding:8px 14px;font-size:15px;min-height:40px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sheet{position:fixed;inset:0;background:#0008;display:none;z-index:10;overflow:auto;padding:16px}
 .sheet.open{display:block}
-.panel{background:var(--card);color:var(--ink);max-width:720px;margin:0 auto;border-radius:18px;padding:18px}
-.panel h2{font-size:26px;margin-bottom:8px}
+.panel{background:var(--card);color:var(--ink);max-width:860px;margin:0 auto;border-radius:18px;padding:18px}
+.panel h2,.card h2{font-size:26px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.narrow{max-width:640px;margin:18px auto}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.form label{font-size:14px;color:var(--mut)}
-.form input,.form textarea{width:100%;font:16px "Hind Vadodara";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.form label{font-size:14px;color:var(--mut);display:block}
+.form input,.form textarea,.form select{width:100%;font:16px "Hind Vadodara";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.form textarea{min-height:70px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;min-height:0}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;color:var(--ink);cursor:pointer;background:var(--bg)}
+.radios input{width:18px;height:18px;min-height:0}
 .full{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:13px;color:var(--mut);font-weight:500}
+.req::after{content:" *";color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:500}
 td.num,th.num{text-align:right}
 .tot td{font-weight:700;border-bottom:0}
 .err{color:var(--bad);font-weight:600;min-height:1.5em}
 .note{font-size:14px;color:var(--mut)}
 .ok{text-align:center}
 .ok b{display:block;font:700 30px "Baloo Bhai 2";color:var(--g2);margin:6px 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:26px 0}
-.track .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
-.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.steps span{padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.steps span{padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px}
 .steps span.done{background:var(--g);color:#fff;border-color:var(--g)}
+.order{border-top:1px solid var(--line);padding:12px 0}
+.order:first-child{border-top:0}
+.order .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .empty{padding:30px;text-align:center;color:var(--mut)}
-@media(max-width:640px){
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:700px){
  .pricebox{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-column:1/-1}
- .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;row-gap:4px}
+ .row{grid-template-columns:minmax(0,1fr) auto}
  .row .pk{grid-column:1/-1}
- .row .spc{display:none}
- .form,.track .form{grid-template-columns:minmax(0,1fr)}
+ .row .ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .form{grid-template-columns:minmax(0,1fr)}
+ .totals{grid-template-columns:repeat(2,auto);gap:0 14px}
+ .totals span{font-size:14px}.totals .fin span{font-size:19px}
+ body.has-bar{padding-bottom:170px}
 }
-@media(prefers-reduced-motion:no-preference){.row{transition:background .2s}}
+@media print{header,.tabs,.tools,.bar,.ctl,.actions,.who{display:none!important}.sheet{position:static;background:none;padding:0}.panel{max-width:none}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <div class="brand">Gujarat Bio Organics Pvt. Ltd.</div>
+  <div class="top"><div class="brand">Gujarat Bio Organics Pvt. Ltd.</div>
+   <div class="who" id="who" hidden><span id="whoName"></span><button id="logout" type="button">Log out</button></div></div>
   <h1>Immunity dealer order</h1>
-  <p>Enter the margin % and CD % that our team has given you. Every price below changes to your own net price. Then pick quantities and send the order.</p>
-  <div class="pricebox" role="group" aria-label="Your discount">
-   <div><label for="m">Margin % <span lang="gu">(માર્જિન)</span></label><input id="m" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-   <div><label for="cd">CD % <span lang="gu">(કેશ ડિસ્કાઉન્ટ)</span></label><input id="cd" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-   <div class="result" aria-live="polite"><small>You pay</small><b id="pct">100% of SP</b><small id="eg">Example: Immunity Gold 1 L</small></div>
+  <p id="intro">Log in with your mobile number to see your prices and place orders. New dealers can ask for an account below.</p>
+  <div class="pricebox" id="pricebox" role="group" aria-label="Your discount" hidden>
+   <div><label for="m">Margin % <span lang="gu">(માર્જિન)</span></label><input id="m" inputmode="decimal" autocomplete="off" placeholder="0"><span class="lock" id="mLock"></span></div>
+   <div><label for="cd">CD % <span lang="gu">(કેશ ડિસ્કાઉન્ટ)</span></label><input id="cd" inputmode="decimal" autocomplete="off" placeholder="0"><span class="lock" id="cdLock"></span></div>
+   <div class="result" aria-live="polite"><small>Your price (DP)</small><b id="pct">SP</b><small id="eg"></small></div>
   </div>
  </div>
 </header>
 
 <main class="wrap">
- <div class="tools">
-  <input id="q" type="search" placeholder="Search product or crop" aria-label="Search products">
-  <button class="chip" id="onlyCart" aria-pressed="false">Only my items</button>
- </div>
- <div id="list"><div class="empty" id="loading">Loading the price list…</div></div>
+ <!-- Log in / sign up / forgot -->
+ <section id="auth" hidden>
+  <div class="tabs" role="tablist">
+   <button class="chip" role="tab" data-a="login" aria-selected="true">Log in</button>
+   <button class="chip" role="tab" data-a="signup" aria-selected="false">New dealer sign-up</button>
+   <button class="chip" role="tab" data-a="forgot" aria-selected="false">Forgot PIN</button>
+  </div>
 
- <section class="track" aria-labelledby="th">
-  <h2 id="th" style="font-size:22px">Track an order</h2>
-  <form class="form" id="trackForm">
-   <div><label for="tno">Order number</label><input id="tno" placeholder="GBO-…" autocomplete="off"></div>
-   <div><label for="tph">Your mobile</label><input id="tph" inputmode="tel" autocomplete="tel"></div>
-   <button class="btn" type="submit">Check</button>
-  </form>
-  <div id="trackOut"></div>
+  <div class="card narrow" id="a-login">
+   <h2>Log in</h2>
+   <form class="form" id="loginForm">
+    <div class="full"><label for="lm">Mobile number</label><input id="lm" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+    <div class="full"><label for="lp">PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Your 4 to 6 digit PIN"></div>
+    <p class="err full" id="lErr" role="alert"></p>
+    <div class="full actions"><button class="btn" type="submit">Log in</button><button class="btn ghost small" type="button" data-go="forgot">Forgot PIN?</button></div>
+   </form>
+   <p class="note">WhatsApp and email OTP login is coming soon. For now, please use the PIN you chose when you signed up.</p>
+  </div>
+
+  <div class="card" id="a-signup" hidden>
+   <h2>New dealer sign-up</h2>
+   <p class="note">Fill this in once. Our team checks it and approves your account, then you can log in and order.</p>
+   <form class="form" id="signForm">
+    <div class="full"><label for="sFirm" class="req">Company or shop name</label><input id="sFirm" autocomplete="organization"></div>
+    <div><label for="sName" class="req">Contact person</label><input id="sName" autocomplete="name"></div>
+    <div><label for="sGst">GST number</label><input id="sGst" autocomplete="off" placeholder="If you have one" style="text-transform:uppercase"></div>
+    <div><label for="sMob" class="req">Mobile number</label><input id="sMob" inputmode="tel" autocomplete="tel"></div>
+    <div><label for="sWa">WhatsApp number</label><input id="sWa" inputmode="tel" placeholder="Same as mobile" autocomplete="off"></div>
+    <div class="full"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" placeholder="If you have one"></div>
+    <div class="full"><label for="sAddr" class="req">Shop address</label><textarea id="sAddr" autocomplete="street-address"></textarea></div>
+    <div><label for="sCity" class="req">City or village</label><input id="sCity" autocomplete="address-level2"></div>
+    <div><label for="sState">State</label><input id="sState" autocomplete="address-level1" value="Gujarat"></div>
+    <div><label for="sPin">Pincode</label><input id="sPin" inputmode="numeric" autocomplete="postal-code"></div>
+    <div class="full"><label class="chk"><input type="checkbox" id="sSame" checked> Deliver to the shop address</label></div>
+    <div class="full" id="sDelWrap" hidden><label for="sDel">Delivery address</label><textarea id="sDel"></textarea></div>
+    <div><label for="sTr">Preferred transporter</label><input id="sTr" autocomplete="off"></div>
+    <div class="full"><label for="sIns">Special instructions</label><textarea id="sIns" placeholder="For example: deliver after 10 am, call before unloading"></textarea></div>
+    <div class="full"><label>How would you like to log in?</label>
+     <div class="radios"><label><input type="radio" name="sMeth" value="whatsapp" checked> WhatsApp OTP</label><label><input type="radio" name="sMeth" value="email"> Email OTP</label></div>
+     <p class="note">OTP is being set up. Until then you log in with the PIN you choose here.</p></div>
+    <div><label for="sP1" class="req">Choose a PIN (4 to 6 digits)</label><input id="sP1" type="password" inputmode="numeric" autocomplete="new-password"></div>
+    <div><label for="sP2" class="req">Type the PIN again</label><input id="sP2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+    <p class="err full" id="sErr" role="alert"></p>
+    <div class="full actions"><button class="btn" type="submit">Send sign-up request</button></div>
+   </form>
+  </div>
+
+  <div class="card narrow" id="a-forgot" hidden>
+   <h2>Forgot PIN</h2>
+   <p class="note">Enter your registered mobile. Our team will send you a temporary code on WhatsApp. Log in with it, then choose a new PIN.</p>
+   <form class="form" id="forgotForm">
+    <div class="full"><label for="fm">Mobile number</label><input id="fm" inputmode="tel" autocomplete="tel"></div>
+    <p class="err full" id="fErr" role="alert"></p>
+    <div class="full actions"><button class="btn" type="submit">Ask for a new PIN</button></div>
+   </form>
+  </div>
+
+  <div class="card narrow ok" id="a-done" hidden>
+   <h2 id="doneH">Request sent</h2>
+   <p id="doneP"></p>
+   <div class="actions" style="justify-content:center"><button class="btn" type="button" data-go="login">Go to log in</button></div>
+  </div>
  </section>
- <p class="note">Prices are per pack, before GST. GST and transport are extra as per the price list terms. Your net price = SP × (1 − margin %) × (1 − CD %), rounded to the nearest rupee.</p>
+
+ <!-- New PIN after a reset -->
+ <section class="card narrow" id="setpin" hidden>
+  <h2>Choose a new PIN</h2>
+  <p class="note">You logged in with a temporary code. Please choose your own PIN to continue.</p>
+  <form class="form" id="newPinForm">
+   <div><label for="np1">New PIN (4 to 6 digits)</label><input id="np1" type="password" inputmode="numeric" autocomplete="new-password"></div>
+   <div><label for="np2">Type it again</label><input id="np2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+   <p class="err full" id="npErr" role="alert"></p>
+   <div class="full actions"><button class="btn" type="submit">Save PIN</button></div>
+  </form>
+ </section>
+
+ <!-- Logged in -->
+ <section id="app" hidden>
+  <div class="tabs" role="tablist">
+   <button class="chip" role="tab" data-t="order" aria-selected="true">Order</button>
+   <button class="chip" role="tab" data-t="orders" aria-selected="false">My orders</button>
+   <button class="chip" role="tab" data-t="me" aria-selected="false">My details</button>
+  </div>
+
+  <div id="t-order">
+   <div class="tools">
+    <input id="q" type="search" placeholder="Search product" aria-label="Search products">
+    <button class="chip" id="onlyCart" aria-pressed="false">Only my items</button>
+    <button class="chip" id="onlyScheme" aria-pressed="false">Schemes</button>
+   </div>
+   <div id="list"><div class="empty">Loading the price list…</div></div>
+  </div>
+
+  <div id="t-orders" hidden><div class="card" id="ordersBox"><div class="empty">Loading your orders…</div></div></div>
+
+  <div id="t-me" hidden>
+   <div class="card">
+    <h2>My details</h2>
+    <div id="meFixed" class="note"></div>
+    <form class="form" id="meForm" style="margin-top:12px">
+     <div><label for="eWa">WhatsApp number</label><input id="eWa" inputmode="tel"></div>
+     <div><label for="eEmail">Email</label><input id="eEmail" type="email"></div>
+     <div class="full"><label for="eDel">Delivery address</label><textarea id="eDel"></textarea></div>
+     <div><label for="eTr">Preferred transporter</label><input id="eTr"></div>
+     <div class="full"><label for="eIns">Special instructions</label><textarea id="eIns"></textarea></div>
+     <p class="err full" id="eErr" role="alert"></p>
+     <div class="full actions"><button class="btn" type="submit">Save details</button><span class="note" id="eOk" aria-live="polite"></span></div>
+    </form>
+    <p class="note">To change your shop name, GST or mobile number, please call the GBO office.</p>
+   </div>
+   <div class="card">
+    <h2>Change PIN</h2>
+    <form class="form" id="pinForm">
+     <div class="full"><label for="cp0">Current PIN</label><input id="cp0" type="password" inputmode="numeric" autocomplete="current-password"></div>
+     <div><label for="cp1">New PIN</label><input id="cp1" type="password" inputmode="numeric" autocomplete="new-password"></div>
+     <div><label for="cp2">Type it again</label><input id="cp2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+     <p class="err full" id="cpErr" role="alert"></p>
+     <div class="full actions"><button class="btn" type="submit">Change PIN</button><span class="note" id="cpOk" aria-live="polite"></span></div>
+    </form>
+   </div>
+  </div>
+ </section>
 </main>
 
-<div class="bar" id="bar">
- <div><span id="cnt">0 items</span><br><b id="tot">₹0</b></div>
- <button class="btn" id="review" disabled>Review order</button>
+<div class="bar" id="bar" hidden>
+ <div class="in">
+  <div class="totals" aria-live="polite">
+   <div><small>At MRP</small><span id="tMrp">₹0</span></div>
+   <div><small>At SP</small><span id="tSp">₹0</span></div>
+   <div><small>Scheme / margin</small><span id="tSch">₹0</span></div>
+   <div class="fin"><small>Final DP · <span id="cnt" style="font:inherit;color:inherit">0 items</span></small><span id="tNet">₹0</span></div>
+  </div>
+  <button class="btn" id="review" disabled>Review order</button>
+ </div>
 </div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="rh">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
  <div class="panel" id="panel"></div>
 </div>
 
 <script>
-{
 const API='https://filbmvtclfcrrvxckema.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_qbndsVEhemxGLYZa6P3PyQ_iDNmsmmT';
 async function rpc(fn,body){
   const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
-  if(!r.ok)throw new Error((d&&d.message)||'Could not reach the server. Please try again.');
+  if(!r.ok){const msg=(d&&d.message)||'Could not reach the server. Please try again.';if(/log in again|not active/i.test(msg)&&token){setTimeout(()=>signOut(msg),0)}throw new Error(msg)}
   return d;
 }
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const store={get(k,d){try{const v=localStorage.getItem('gbo_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gbo_'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('gbo_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gbo_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('gbo_'+k)}catch(e){}}};
+const STAGES=[['placed','Placed'],['approved','Approved'],['dispatched','Dispatched'],['closed','Closed']];
+const LABEL={placed:'Placed',approved:'Approved',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
+const fmtD=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
 
-let cat=[];let cart=store.get('cart',{});let only=false;
-const pct=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
-const M=()=>Math.min(60,Math.max(0,pct($('#m').value)));
-const CD=()=>Math.min(25,Math.max(0,pct($('#cd').value)));
-const net=sp=>Math.round(sp*(1-M()/100)*(1-CD()/100));
+let token=store.get('tok',null),me=null,cat=[],cart=store.get('cart2',{}),only=false,onlyS=false,lastPin='';
 
-$('#m').value=store.get('m','');$('#cd').value=store.get('cd','');
-const d0=store.get('dealer',{});
-
-function head(){
-  const f=(1-M()/100)*(1-CD()/100);
-  $('#pct').textContent=(Math.round(f*10000)/100)+'% of SP';
-  const g=cat.find(p=>p.name==='Immunity Gold'&&p.pack==='1 L');
-  $('#eg').textContent=g?`Example: Immunity Gold 1 L, SP ${inr(g.sp)} → ${inr(net(g.sp))}`:'';
+/* ---------- views ---------- */
+function show(view){
+  $('#auth').hidden=view!=='auth';$('#setpin').hidden=view!=='setpin';$('#app').hidden=view!=='app';
+  $('#pricebox').hidden=view!=='app';$('#who').hidden=view==='auth';
+  $('#intro').textContent=view==='app'?'Your own prices are shown below. Pick cases or packs, check the totals at the bottom and send the order.':
+    view==='setpin'?'Almost there.':'Log in with your mobile number to see your prices and place orders. New dealers can ask for an account below.';
+  updateBar();
 }
-function render(){
-  head();
+function authTab(a){$$('#auth [data-a]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.a===a)));
+  for(const k of ['login','signup','forgot','done'])$('#a-'+k).hidden=k!==a;}
+$$('#auth [data-a]').forEach(b=>b.onclick=()=>authTab(b.dataset.a));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)authTab(g.dataset.go)});
+function appTab(t){$$('#app [data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  for(const k of ['order','orders','me'])$('#t-'+k).hidden=k!==t;
+  if(t==='orders')loadOrders();if(t==='me')fillMe();updateBar();}
+$$('#app [data-t]').forEach(b=>b.onclick=()=>appTab(b.dataset.t));
+
+function signOut(msg){
+  if(token)rpc('dealer_logout',{p_token:token}).catch(()=>{});
+  token=null;me=null;store.del('tok');authTab('login');show('auth');
+  if(msg)$('#lErr').textContent=msg;
+}
+$('#logout').onclick=()=>signOut();
+
+function afterLogin(acc){
+  me=acc;$('#whoName').textContent=acc.firm+' · '+acc.contact_name;
+  if(acc.must_change_pin){show('setpin');return}
+  setupTerms();show('app');appTab('order');if(!cat.length)loadCat();else render();
+}
+
+/* ---------- auth forms ---------- */
+$('#loginForm').onsubmit=async e=>{e.preventDefault();$('#lErr').textContent='';const b=e.submitter;b&&(b.disabled=true);
+  try{const r=await rpc('dealer_login',{p_mobile:$('#lm').value,p_pin:$('#lp').value});
+    token=r.token;store.set('tok',token);store.set('mob',$('#lm').value);lastPin=$('#lp').value;$('#lp').value='';afterLogin(r.account)}
+  catch(err){$('#lErr').textContent=err.message}finally{b&&(b.disabled=false)}};
+$('#sSame').onchange=()=>{$('#sDelWrap').hidden=$('#sSame').checked};
+$('#signForm').onsubmit=async e=>{e.preventDefault();const er=$('#sErr');er.textContent='';
+  if($('#sP1').value!==$('#sP2').value){er.textContent='The two PINs are not the same';return}
+  const b=e.submitter;b&&(b.disabled=true);
+  try{await rpc('dealer_signup',{p:{firm:$('#sFirm').value,contact_name:$('#sName').value,gst:$('#sGst').value,mobile:$('#sMob').value,
+      whatsapp:$('#sWa').value||$('#sMob').value,email:$('#sEmail').value,address:$('#sAddr').value,city:$('#sCity').value,state:$('#sState').value,
+      pincode:$('#sPin').value,delivery_address:$('#sSame').checked?'':$('#sDel').value,transporter:$('#sTr').value,instructions:$('#sIns').value,
+      login_method:(document.querySelector('[name=sMeth]:checked')||{}).value,pin:$('#sP1').value}});
+    $('#lm').value=$('#sMob').value;$('#signForm').reset();$('#sDelWrap').hidden=true;
+    $('#doneH').textContent='Thank you, your request is sent';
+    $('#doneP').textContent='The GBO team will check your details and approve your account. We will message you on WhatsApp once it is ready. Then log in with your mobile number and PIN.';
+    authTab('done')}
+  catch(err){er.textContent=err.message}finally{b&&(b.disabled=false)}};
+$('#forgotForm').onsubmit=async e=>{e.preventDefault();$('#fErr').textContent='';const b=e.submitter;b&&(b.disabled=true);
+  try{await rpc('dealer_forgot',{p_mobile:$('#fm').value});$('#lm').value=$('#fm').value;
+    $('#doneH').textContent='We have told our team';
+    $('#doneP').textContent='If this number is registered, the GBO team will send you a temporary code on WhatsApp. Log in with that code as your PIN, then choose a new one.';
+    authTab('done')}
+  catch(err){$('#fErr').textContent=err.message}finally{b&&(b.disabled=false)}};
+$('#newPinForm').onsubmit=async e=>{e.preventDefault();const er=$('#npErr');er.textContent='';
+  if($('#np1').value!==$('#np2').value){er.textContent='The two PINs are not the same';return}
+  try{await rpc('dealer_set_pin',{p_token:token,p_old:lastPin,p_new:$('#np1').value});lastPin='';$('#newPinForm').reset();
+    afterLogin(await rpc('dealer_me',{p_token:token}))}catch(err){er.textContent=err.message}};
+
+/* ---------- pricing ---------- */
+const termsLocked=()=>me&&(me.margin_pct!=null||me.cd_pct!=null);
+function pctVal(id,max){let v=parseFloat(String($(id).value).replace(',','.'));if(!isFinite(v)||v<0)v=0;return Math.min(v,max)}
+function M(){return me&&me.margin_pct!=null?Number(me.margin_pct):pctVal('#m',60)}
+function CD(){return me&&me.cd_pct!=null?Number(me.cd_pct):pctVal('#cd',25)}
+function setupTerms(){
+  const lm=me.margin_pct!=null,lc=me.cd_pct!=null;
+  $('#m').disabled=lm;$('#cd').disabled=lc;
+  $('#m').value=lm?Number(me.margin_pct):store.get('m','');$('#cd').value=lc?Number(me.cd_pct):store.get('cd','');
+  $('#mLock').textContent=lm?'Set by GBO for your account':'';$('#cdLock').textContent=lc?'Set by GBO for your account':'';
+  showPct();
+}
+function line(p,unit,n){
+  const q=unit==='case'?n*p.per_case:n,m=M(),cd=CD(),afterM=p.sp*(1-m/100);
+  const bcd=p.special_price!=null?Math.min(afterM,Number(p.special_price)):afterM;
+  const net=Math.round(bcd*(1-cd/100));
+  const free=(p.scheme_buy>0&&p.scheme_free>0)?Math.floor(q/p.scheme_buy)*p.scheme_free:0;
+  return {q,bcd,net,free,amt_mrp:p.mrp*q,amt_sp:p.sp*q,amt_sch:Math.round(bcd*q*100)/100,amount:net*q};
+}
+function showPct(){const m=M(),cd=CD();
+  $('#pct').textContent=(m||cd)?`SP less ${m}%${cd?` less ${cd}%`:''}`:'Same as SP';
+  const g=cat.find(p=>/gold/i.test(p.name)&&/^1\s*l/i.test(p.pack))||cat[0];
+  $('#eg').textContent=g?`Example: ${g.name} ${g.pack}, SP ${inr(g.sp)} → ${inr(line(g,'pack',1).net)}`:'';}
+for(const id of ['#m','#cd'])$(id).addEventListener('input',()=>{store.set('m',$('#m').value);store.set('cd',$('#cd').value);showPct();render(true)});
+
+/* ---------- catalogue ---------- */
+async function loadCat(){
+  try{cat=await rpc('dealer_catalogue',{});
+    for(const id of Object.keys(cart))if(!cat.some(p=>String(p.id)===id))delete cart[id];
+    store.set('cart2',cart);showPct();render()}
+  catch(e){$('#list').innerHTML=`<div class="empty">${esc(e.message)} <button class="btn small" onclick="loadCat()">Try again</button></div>`}
+}
+function schemeText(p){const parts=[];
+  if(p.special_price!=null)parts.push(`Special price ${inr(p.special_price)}`);
+  if(p.scheme_buy>0&&p.scheme_free>0)parts.push(`Buy ${p.scheme_buy} get ${p.scheme_free} free`);
+  return `${p.scheme_name?esc(p.scheme_name)+': ':''}${parts.join(', ')} till ${fmtD(p.scheme_till)}`;}
+function rowAmts(p,c){if(!c)return '';const l=line(p,c.unit,c.n);
+  return `<span>${l.q} packs${l.free?` + <b>${l.free} free</b>`:''}</span><span>MRP <b>${inr(l.amt_mrp)}</b></span><span>SP <b>${inr(l.amt_sp)}</b></span><span>Scheme / margin <b>${inr(l.amt_sch)}</b></span><span class="dp">DP <b>${inr(l.amount)}</b></span>`;}
+function render(pricesOnly){
+  if(!cat.length)return;
   const q=$('#q').value.trim().toLowerCase();
+  if(pricesOnly){for(const r of $$('.row')){const p=cat.find(x=>String(x.id)===r.dataset.id);r.querySelector('.net').textContent=inr(line(p,'pack',1).net);r.querySelector('.amts').innerHTML=rowAmts(p,cart[r.dataset.id])}updateBar();return}
   const groups=new Map();
-  for(const p of cat){
+  for(const p of cat){const c=cart[p.id];
+    if(only&&!c)continue;if(onlyS&&!p.scheme_till)continue;
     if(q&&!(p.name+' '+p.pack).toLowerCase().includes(q))continue;
-    if(only&&!cart[p.id])continue;
-    if(!groups.has(p.name))groups.set(p.name,[]);groups.get(p.name).push(p);
-  }
-  if(!groups.size){$('#list').innerHTML=`<div class="empty">${only?'No items in your order yet.':'No product matches your search.'}</div>`;return bar()}
-  $('#list').innerHTML=[...groups].map(([n,ps])=>`<article class="prod"><h3>${esc(n)}</h3>${ps.map(p=>`
-   <div class="row${cart[p.id]?' on':''}" data-id="${p.id}">
-    <div class="pk">${esc(p.pack)}<small>${p.per_case} per case</small></div>
-    <div class="num spc"><span class="lab">MRP / SP</span><span class="mrp">${inr(p.mrp)}</span> ${inr(p.sp)}</div>
-    <div class="num"><span class="lab">Your price</span><span class="net">${inr(net(p.sp))}</span></div>
-    <div class="num"><span class="lab">Amount</span><span class="amt">${cart[p.id]?inr(net(p.sp)*cart[p.id]):'–'}</span></div>
-    <div><div class="qty"><button type="button" data-a="-" aria-label="Less ${esc(n)} ${esc(p.pack)}">−</button><input inputmode="numeric" value="${cart[p.id]||''}" placeholder="0" aria-label="Quantity of ${esc(n)} ${esc(p.pack)} in packs"><button type="button" data-a="+" aria-label="More ${esc(n)} ${esc(p.pack)}">+</button></div>
-    <button type="button" class="case" data-a="c">+1 case (${p.per_case})</button></div>
-   </div>`).join('')}</article>`).join('');
-  bar();
+    if(!groups.has(p.name))groups.set(p.name,[]);groups.get(p.name).push(p)}
+  if(!groups.size){$('#list').innerHTML=`<div class="empty">${only?'No items in your order yet.':onlyS?'No schemes running right now.':'No product matches your search.'}</div>`;updateBar();return}
+  let h='';
+  for(const [name,ps] of groups){h+=`<div class="prod"><h3>${esc(name)}</h3>`;
+    for(const p of ps){const c=cart[p.id],unit=c?c.unit:(store.get('unit_'+p.id,'case'));
+      h+=`<div class="row${c?' on':''}" data-id="${p.id}">
+       <div class="pk">${esc(p.pack)}<small>${p.per_case} per case</small></div>
+       <div><span class="mrp">MRP ${inr(p.mrp)}</span><span class="sp">SP ${inr(p.sp)}</span>${p.scheme_till?`<span class="badge">${schemeText(p)}</span>`:''}</div>
+       <div class="num"><span class="lab">Your price / pack</span><span class="net">${inr(line(p,'pack',1).net)}</span></div>
+       <div class="ctl"><div class="unit" role="group" aria-label="Order by"><button type="button" data-u="case" aria-pressed="${unit==='case'}">Case</button><button type="button" data-u="pack" aria-pressed="${unit==='pack'}">Pack</button></div>
+        <div class="qty"><button type="button" data-d="-1" aria-label="Less ${esc(p.name+' '+p.pack)}">−</button><input inputmode="numeric" value="${c?c.n:''}" placeholder="0" aria-label="${esc(p.name+' '+p.pack)} quantity in ${unit}s"><button type="button" data-d="1" aria-label="More ${esc(p.name+' '+p.pack)}">+</button></div></div>
+       <div class="amts">${rowAmts(p,c)}</div></div>`}
+    h+='</div>'}
+  $('#list').innerHTML=h;updateBar();
 }
-function setQty(id,v){
-  v=Math.max(0,Math.min(100000,Math.floor(v)||0));
-  if(v)cart[id]=v;else delete cart[id];store.set('cart',cart);
-  const row=document.querySelector(`.row[data-id="${id}"]`);
-  if(row){const p=cat.find(x=>x.id==id);row.classList.toggle('on',!!v);const inp=row.querySelector('input');if(document.activeElement!==inp)inp.value=v||'';row.querySelector('.amt').textContent=v?inr(net(p.sp)*v):'–'}
-  bar();
-}
-function lines(){return cat.filter(p=>cart[p.id]).map(p=>({...p,qty:cart[p.id],net:net(p.sp),amount:net(p.sp)*cart[p.id]}))}
-function bar(){
-  const L=lines();const n=L.reduce((a,l)=>a+l.qty,0);
-  $('#cnt').textContent=`${L.length} line${L.length==1?'':'s'}, ${n} pack${n==1?'':'s'}`;
-  $('#tot').textContent=inr(L.reduce((a,l)=>a+l.amount,0));
-  $('#review').disabled=!L.length;
-}
-$('#list').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');if(!b)return;
-  const id=b.closest('.row').dataset.id;const p=cat.find(x=>x.id==id);const c=cart[id]||0;
-  setQty(id,b.dataset.a==='+'?c+1:b.dataset.a==='-'?c-1:c+p.per_case);
-});
-$('#list').addEventListener('input',e=>{if(e.target.matches('.qty input'))setQty(e.target.closest('.row').dataset.id,parseInt(e.target.value,10))});
-for(const id of ['#m','#cd'])$(id).addEventListener('input',()=>{store.set('m',$('#m').value);store.set('cd',$('#cd').value);
-  head();for(const r of document.querySelectorAll('.row')){const p=cat.find(x=>x.id==r.dataset.id);r.querySelector('.net').textContent=inr(net(p.sp));r.querySelector('.amt').textContent=cart[p.id]?inr(net(p.sp)*cart[p.id]):'–'}bar()});
-$('#q').addEventListener('input',render);
-$('#onlyCart').addEventListener('click',e=>{only=!only;e.currentTarget.setAttribute('aria-pressed',only);render()});
+function setQty(id,unit,n){n=Math.max(0,Math.min(100000,Math.floor(Number(n)||0)));
+  if(n)cart[id]={unit,n};else delete cart[id];store.set('cart2',cart);
+  const r=document.querySelector(`.row[data-id="${id}"]`);
+  if(r){const p=cat.find(x=>String(x.id)===String(id));r.classList.toggle('on',!!n);r.querySelector('.qty input').value=n||'';r.querySelector('.amts').innerHTML=rowAmts(p,cart[id])}
+  updateBar();}
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id,p=cat.find(x=>String(x.id)===id);
+  const cur=cart[id],unit=r.querySelector('.unit [aria-pressed=true]').dataset.u;
+  const u=e.target.closest('[data-u]');
+  if(u){const nu=u.dataset.u;if(nu===unit)return;store.set('unit_'+id,nu);
+    r.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===nu)));
+    r.querySelector('.qty input').setAttribute('aria-label',`${p.name} ${p.pack} quantity in ${nu}s`);
+    if(cur){const n=nu==='pack'?cur.n*p.per_case:Math.max(1,Math.ceil(cur.n/p.per_case));setQty(id,nu,n)}return}
+  const d=e.target.closest('[data-d]');if(d)setQty(id,unit,(cur?cur.n:0)+Number(d.dataset.d));});
+$('#list').addEventListener('input',e=>{if(!e.target.matches('.qty input'))return;const r=e.target.closest('.row');
+  setQty(r.dataset.id,r.querySelector('.unit [aria-pressed=true]').dataset.u,e.target.value.replace(/\D/g,''))});
+$('#q').addEventListener('input',()=>render());
+$('#onlyCart').onclick=()=>{only=!only;$('#onlyCart').setAttribute('aria-pressed',String(only));render()};
+$('#onlyScheme').onclick=()=>{onlyS=!onlyS;$('#onlyScheme').setAttribute('aria-pressed',String(onlyS));render()};
 
-const sheet=$('#sheet'),panel=$('#panel');
-function close(){sheet.classList.remove('open');$('#review').focus()}
-sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
-function table(L,tot){return `<table><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l.name)} ${esc(l.pack)}</td><td class="num">${l.qty}</td><td class="num">${inr(l.net)}</td><td class="num">${inr(l.amount)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">Net total (GST extra)</td><td class="num">${inr(tot)}</td></tr></tbody></table>`}
-$('#review').addEventListener('click',()=>{
-  const L=lines();const tot=L.reduce((a,l)=>a+l.amount,0);const sp=L.reduce((a,l)=>a+l.sp*l.qty,0);
-  panel.innerHTML=`<h2 id="rh">Review your order</h2>
-   <p class="note">Margin ${M()}% and CD ${CD()}% on SP. SP value ${inr(sp)}, you save ${inr(sp-tot)}. Our accounts team checks your margin and CD before approving.</p>
-   ${table(L,tot)}
-   <form class="form" id="of">
-    <div><label for="dn">Your name *</label><input id="dn" required autocomplete="name" value="${esc(d0.dealer_name)}"></div>
-    <div><label for="ph">Mobile *</label><input id="ph" required inputmode="tel" autocomplete="tel" value="${esc(d0.phone)}"></div>
-    <div><label for="fm">Firm / shop name</label><input id="fm" autocomplete="organization" value="${esc(d0.firm)}"></div>
-    <div><label for="ct">City / village</label><input id="ct" value="${esc(d0.city)}"></div>
-    <div class="full"><label for="gs">GST number (if any)</label><input id="gs" value="${esc(d0.gst)}"></div>
-    <div class="full"><label for="nt">Note for our team</label><textarea id="nt" rows="2"></textarea></div>
-    <div class="full err" id="oe" role="alert"></div>
-    <div class="full actions"><button class="btn" type="submit" id="send">Place order <span lang="gu">(ઓર્ડર મોકલો)</span></button><button class="btn ghost" type="button" id="back">Back</button></div>
-   </form>`;
-  sheet.classList.add('open');$('#dn').focus();
-  $('#back').onclick=close;
-  $('#of').onsubmit=async e=>{
-    e.preventDefault();const s=$('#send');s.disabled=true;s.textContent='Sending…';$('#oe').textContent='';
-    const dealer={dealer_name:$('#dn').value,phone:$('#ph').value,firm:$('#fm').value,city:$('#ct').value,gst:$('#gs').value};
-    store.set('dealer',dealer);Object.assign(d0,dealer);
-    try{
-      const r=await rpc('dealer_place_order',{p:{...dealer,notes:$('#nt').value,margin_pct:String(M()),cd_pct:String(CD()),items:L.map(l=>({id:l.id,qty:l.qty}))}});
-      cart={};store.set('cart',cart);render();
-      const txt=`Immunity order ${r.order_no}\n${dealer.dealer_name}${dealer.firm?', '+dealer.firm:''}\n`+r.items.map(i=>`${i.name} ${i.pack} x ${i.qty} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+`\nNet total ${inr(r.total_net)} (GST extra)`;
-      panel.innerHTML=`<div class="ok"><p>Order received. Please keep this number.</p><b>${esc(r.order_no)}</b><p class="note">Net total ${inr(r.total_net)} plus GST. Our accounts team will confirm payment, then dispatch.</p></div>
-       <div class="actions" style="justify-content:center"><a class="btn" id="wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="text-decoration:none">Share on WhatsApp</a><button class="btn ghost" id="cp">Copy order</button><button class="btn ghost" id="dn2">Done</button></div>`;
-      $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}};
-      $('#dn2').onclick=close;$('#tno').value=r.order_no;$('#tph').value=dealer.phone;
-    }catch(err){$('#oe').textContent=err.message;s.disabled=false;s.textContent='Place order'}
-  };
-});
+function cartLines(){const out=[];for(const p of cat){const c=cart[p.id];if(c)out.push({p,c,l:line(p,c.unit,c.n)})}return out}
+function sums(ls){return ls.reduce((s,x)=>({mrp:s.mrp+x.l.amt_mrp,sp:s.sp+x.l.amt_sp,sch:s.sch+x.l.amt_sch,net:s.net+x.l.amount,packs:s.packs+x.l.q,free:s.free+x.l.free}),{mrp:0,sp:0,sch:0,net:0,packs:0,free:0})}
+function updateBar(){
+  const on=!$('#app').hidden&&!$('#t-order').hidden&&cat.length>0;$('#bar').hidden=!on;document.body.classList.toggle('has-bar',on);
+  if(!on)return;const ls=cartLines(),t=sums(ls);
+  $('#tMrp').textContent=inr(t.mrp);$('#tSp').textContent=inr(t.sp);$('#tSch').textContent=inr(t.sch);$('#tNet').textContent=inr(t.net);
+  $('#cnt').textContent=ls.length===1?'1 item':ls.length+' items';$('#review').disabled=!ls.length;}
 
-const ST=['placed','approved','dispatched','closed'];const SL={placed:'Order placed',approved:'Payment confirmed',dispatched:'Dispatched',closed:'Delivered and closed',hold:'On hold, our team will call you',cancelled:'Cancelled'};
-$('#tph').value=d0.phone||'';
-$('#trackForm').addEventListener('submit',async e=>{
-  e.preventDefault();const o=$('#trackOut');o.innerHTML='<p class="note">Checking…</p>';
-  try{
-    const r=await rpc('dealer_track',{p_order_no:$('#tno').value,p_phone:$('#tph').value});
-    if(!r){o.innerHTML='<p class="err">No order found for this number and mobile.</p>';return}
-    const i=ST.indexOf(r.status);
-    o.innerHTML=`<p><b>${esc(r.order_no)}</b>: ${esc(SL[r.status]||r.status)}. Net total ${inr(r.total_net)}.</p>
-     ${i>=0?`<div class="steps">${ST.map((s,k)=>`<span class="${k<=i?'done':''}">${SL[s]}</span>`).join('')}</div>`:''}
-     ${r.lr_no?`<p>Transporter ${esc(r.transporter)}, LR ${esc(r.lr_no)}${r.lr_date?' dated '+esc(r.lr_date):''}${r.invoice_no?', invoice '+esc(r.invoice_no):''}${r.cases?', '+esc(r.cases)+' cases':''}.</p>`:''}`;
-  }catch(err){o.innerHTML=`<p class="err">${esc(err.message)}</p>`}
-});
+/* ---------- review and place ---------- */
+function openSheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden';const f=$('#panel').querySelector('h2');f&&f.setAttribute('tabindex','-1');f&&f.focus()}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow=''}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function itemsTable(rows,t,caption){
+  return `<div class="scroll"><table><caption class="note" style="text-align:left">${esc(caption||'')}</caption><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">MRP</th><th class="num">SP</th><th class="num">Scheme / margin</th><th class="num">Final DP</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.name)} ${esc(r.pack)}${r.scheme?`<br><small class="note">${esc(r.scheme)}</small>`:''}</td><td class="num">${r.unit==='case'?`${r.n} case${r.n>1?'s':''}<br><small class="note">${r.qty} packs</small>`:`${r.qty} packs`}${r.free?`<br><small class="note">+${r.free} free</small>`:''}</td><td class="num">${inr(r.amt_mrp)}</td><td class="num">${inr(r.amt_sp)}</td><td class="num">${inr(r.amt_scheme)}</td><td class="num"><b>${inr(r.amount)}</b><br><small class="note">${inr(r.net)} / pack</small></td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="num">${t.packs} packs${t.free?`<br><small class="note">+${t.free} free</small>`:''}</td><td class="num">${inr(t.mrp)}</td><td class="num">${inr(t.sp)}</td><td class="num">${inr(t.sch)}</td><td class="num">${inr(t.net)}</td></tr></tbody></table></div>`;}
+$('#review').onclick=()=>{
+  const ls=cartLines(),t=sums(ls);if(!ls.length)return;
+  const rows=ls.map(({p,c,l})=>({name:p.name,pack:p.pack,unit:c.unit,n:c.n,qty:l.q,free:l.free,scheme:p.scheme_till?(p.scheme_name||'Scheme'):'',amt_mrp:l.amt_mrp,amt_sp:l.amt_sp,amt_scheme:l.amt_sch,amount:l.amount,net:l.net}));
+  openSheet(`<h2 id="sheetH">Check your order</h2>
+   <p class="note">${esc(me.firm)} · Margin ${M()}% · CD ${CD()}%. Prices are checked again by our system when you send.</p>
+   ${itemsTable(rows,t)}
+   <form class="form" id="placeForm">
+    <div class="full"><label for="oDel">Deliver to</label><textarea id="oDel">${esc(me.delivery_address||me.address||'')}</textarea></div>
+    <div><label for="oTr">Transporter</label><input id="oTr" value="${esc(me.transporter||'')}"></div>
+    <div><label for="oNt">Note for this order</label><input id="oNt" placeholder="Optional" value="${esc(me.instructions||'')}"></div>
+    <p class="err full" id="oErr" role="alert"></p>
+    <div class="full actions"><button class="btn" type="submit" id="placeBtn">Send order · ${inr(t.net)}</button><button class="btn ghost" type="button" data-close>Back</button></div>
+   </form>`);
+  $('#placeForm').onsubmit=placeOrder;};
+async function placeOrder(e){e.preventDefault();const b=$('#placeBtn');b.disabled=true;$('#oErr').textContent='';
+  const items=Object.entries(cart).map(([id,c])=>({id:Number(id),unit:c.unit,n:c.n}));
+  try{const r=await rpc('dealer_place_order2',{p_token:token,p:{margin_pct:M(),cd_pct:CD(),items,delivery_address:$('#oDel').value,transporter:$('#oTr').value,notes:$('#oNt').value}});
+    cart={};store.set('cart2',cart);render();
+    const txt=`Immunity order ${r.order_no}\n${me.firm}\n`+r.items.map(i=>`${i.name} ${i.pack} × ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty+' packs'}${i.free?' + '+i.free+' free':''} = ${inr(i.amount)}`).join('\n')+`\nTotal DP ${inr(r.total_net)}`;
+    $('#panel').innerHTML=`<div class="ok"><h2 id="sheetH" tabindex="-1">Order sent</h2><b>${esc(r.order_no)}</b>
+      <p>Total at final DP: <strong>${inr(r.total_net)}</strong>. Our team will check it and confirm. You can follow it under My orders.</p></div>
+      <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button class="btn ghost" type="button" id="prt">Print</button><button class="btn ghost" type="button" data-close>Done</button></div>`;
+    $('#prt').onclick=()=>window.print();$('#panel h2').focus()}
+  catch(err){$('#oErr').textContent=err.message;b.disabled=false}}
 
-const timer=setTimeout(()=>{if(!cat.length)$('#loading').textContent='The price list is slow to load. Please check your internet and refresh.'},10000);
-rpc('dealer_catalogue').then(d=>{clearTimeout(timer);cat=(d||[]).map(p=>({...p,mrp:+p.mrp,sp:+p.sp}));
-  for(const id of Object.keys(cart))if(!cat.find(p=>p.id==id))delete cart[id];render()})
- .catch(e=>{clearTimeout(timer);$('#list').innerHTML=`<div class="empty">${esc(e.message)}</div>`});
-}
+/* ---------- my orders ---------- */
+let myOrders=[];
+async function loadOrders(){const box=$('#ordersBox');
+  try{myOrders=await rpc('dealer_my_orders',{p_token:token});
+    if(!myOrders.length){box.innerHTML='<h2>My orders</h2><div class="empty">No orders yet.</div>';return}
+    box.innerHTML='<h2>My orders</h2>'+myOrders.map((o,i)=>{const idx=STAGES.findIndex(s=>s[0]===o.status);
+      return `<div class="order"><div class="hd"><div><b>${esc(o.order_no)}</b> <span class="note">${fmtD(o.created_at)}</span></div><div><b>${inr(o.total_net)}</b></div></div>
+       ${idx>=0?`<div class="steps">${STAGES.map((s,j)=>`<span class="${j<=idx?'done':''}">${s[1]}</span>`).join('')}</div>`:`<div class="steps"><span class="pill">${LABEL[o.status]||esc(o.status)}</span></div>`}
+       <p class="note" style="margin:6px 0">${o.items.map(it=>`${esc(it.name)} ${esc(it.pack)} × ${it.unit==='case'?it.n+' case':it.qty+' packs'}`).join(', ')}</p>
+       ${o.lr_no?`<p class="note" style="margin:4px 0">Sent by ${esc(o.transporter)} · LR ${esc(o.lr_no)}${o.lr_date?' · '+fmtD(o.lr_date):''}${o.invoice_no?' · Invoice '+esc(o.invoice_no):''}${o.cases?' · '+o.cases+' cases':''}</p>`:''}
+       <div class="actions" style="margin-top:6px"><button class="btn small ghost" data-view="${i}">View</button><button class="btn small" data-again="${i}">Order again</button></div></div>`}).join('')}
+  catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+$('#ordersBox').addEventListener('click',e=>{
+  const a=e.target.closest('[data-again]'),v=e.target.closest('[data-view]');
+  if(a){const o=myOrders[a.dataset.again];let miss=0;cart={};
+    for(const it of o.items){if(cat.some(p=>p.id===it.id))cart[it.id]={unit:it.unit==='case'?'case':'pack',n:it.unit==='case'?it.n:it.qty};else miss++}
+    store.set('cart2',cart);appTab('order');only=true;$('#onlyCart').setAttribute('aria-pressed','true');render();
+    if(miss)alertNote(`${miss} item${miss>1?'s are':' is'} no longer in the price list and ${miss>1?'were':'was'} left out.`);}
+  if(v){const o=myOrders[v.dataset.view];
+    const rows=o.items.map(it=>({...it,amt_mrp:it.amt_mrp??it.mrp*it.qty,amt_sp:it.amt_sp??it.sp*it.qty,amt_scheme:it.amt_scheme??it.amount,n:it.n??it.qty,unit:it.unit||'pack'}));
+    const t=rows.reduce((s,r)=>({mrp:s.mrp+Number(r.amt_mrp),sp:s.sp+Number(r.amt_sp),sch:s.sch+Number(r.amt_scheme),net:s.net+Number(r.amount),packs:s.packs+r.qty,free:s.free+(r.free||0)}),{mrp:0,sp:0,sch:0,net:0,packs:0,free:0});
+    openSheet(`<h2 id="sheetH">${esc(o.order_no)}</h2><p class="note">${fmtD(o.created_at)} · ${LABEL[o.status]||esc(o.status)} · Margin ${Number(o.margin_pct)}% · CD ${Number(o.cd_pct)}%</p>
+      ${itemsTable(rows,t)}${o.delivery_address?`<p class="note">Deliver to: ${esc(o.delivery_address)}</p>`:''}
+      <div class="actions"><button class="btn ghost" type="button" onclick="window.print()">Print</button><button class="btn" type="button" data-close>Close</button></div>`)}});
+function alertNote(t){const d=document.createElement('div');d.className='card';d.setAttribute('role','status');d.textContent=t;$('#t-order').prepend(d);setTimeout(()=>d.remove(),8000)}
+
+/* ---------- my details ---------- */
+function fillMe(){if(!me)return;
+  $('#meFixed').innerHTML=`<b>${esc(me.firm)}</b> · ${esc(me.contact_name)}<br>Mobile ${esc(me.mobile)}${me.gst?' · GST '+esc(me.gst):''}<br>${esc(me.address||'')}${me.city?', '+esc(me.city):''}${me.state?', '+esc(me.state):''} ${esc(me.pincode||'')}<br>Login method you asked for: ${me.login_method==='email'?'Email OTP':'WhatsApp OTP'}`;
+  $('#eWa').value=me.whatsapp||'';$('#eEmail').value=me.email||'';$('#eDel').value=me.delivery_address||'';$('#eTr').value=me.transporter||'';$('#eIns').value=me.instructions||'';}
+$('#meForm').onsubmit=async e=>{e.preventDefault();$('#eErr').textContent='';$('#eOk').textContent='';
+  try{me=await rpc('dealer_update_profile',{p_token:token,p:{whatsapp:$('#eWa').value,email:$('#eEmail').value,delivery_address:$('#eDel').value,transporter:$('#eTr').value,instructions:$('#eIns').value}});fillMe();$('#eOk').textContent='Saved'}
+  catch(err){$('#eErr').textContent=err.message}};
+$('#pinForm').onsubmit=async e=>{e.preventDefault();$('#cpErr').textContent='';$('#cpOk').textContent='';
+  if($('#cp1').value!==$('#cp2').value){$('#cpErr').textContent='The two new PINs are not the same';return}
+  try{await rpc('dealer_set_pin',{p_token:token,p_old:$('#cp0').value,p_new:$('#cp1').value});$('#pinForm').reset();$('#cpOk').textContent='PIN changed'}
+  catch(err){$('#cpErr').textContent=err.message}};
+
+/* ---------- start ---------- */
+(async()=>{
+  $('#lm').value=store.get('mob','');
+  if(!token){authTab('login');show('auth');return}
+  try{afterLogin(await rpc('dealer_me',{p_token:token}))}catch(e){signOut(/log in again/i.test(e.message)?'':e.message)}
+})();
 </script>
 </body>
 </html>
