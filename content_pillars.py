@@ -245,6 +245,62 @@ PILLAR_GUIDES = [
            ("Which seaweed is best: Ascophyllum, Sargassum or Kappaphycus?", "No species is best on paper. Choose by crop, stage, purpose and extraction method, and test on your farm."),
            ("Can I mix seaweed extract with other sprays?", "Often yes, but not always. Check the label and test a small amount in a bucket first."),
            ("Is seaweed extract allowed in India?", "Seaweed extracts are in the botanical extracts category of Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof of listing, and check with your state agriculture department for any state rule.")]),
+ dict(slug="organic-fertilizer", date="2026-12-11",
+      title="Organic Fertilizer for Plants: Types, Uses and How to Choose",
+      h1="Organic fertilizer for plants: types, uses and how to choose",
+      desc="Organic fertilizer explained for farmers: manure, compost, vermicompost, oilcakes and green manure, how they differ from biofertilizers and biostimulants, and how to choose.",
+      answer="Organic fertilizer is plant or animal material that feeds the soil and the crop as it breaks down. Manure, compost, vermicompost, oilcakes and green manure are common types. They release nutrients slowly and improve soil structure, but they hold fewer nutrients per kilo than chemical fertilizer, so quality and quantity matter.",
+      sections=[
+       ("What is organic fertilizer?", [
+         _p("Organic fertilizer comes from living things: animal dung, crop residue, kitchen and farm waste, oil-seed cake, or plants grown to be ploughed in. Soil microbes break it down and release the nutrients over weeks or months. As it breaks down it also adds organic matter, which helps the soil hold water and nutrients."),
+         _p("Many farmers use the word for several different things. This guide separates them so you can see what each one is for.")]),
+       ("Types of organic fertilizer", [
+         _tb(["Type", "What it is", "Good to know"],
+             [["Farmyard manure (FYM)", "Cattle dung and urine mixed with bedding, rotted", "Use well-rotted manure; fresh manure can burn roots and carry weed seed"],
+              ["Compost", "Farm and crop waste decomposed under controlled conditions", "See <a href=\"/guides/how-to-start-composting\">how to start composting</a>"],
+              ["Vermicompost", "Waste digested by earthworms", "Usually finer and more even than FYM"],
+              ["Oilcakes (neem, castor, groundnut)", "Press residue left after oil is taken out", "Add nutrients; neem cake may also help against some soil pests"],
+              ["Poultry manure", "Droppings from poultry", "Strong; must be composted first"],
+              ["Green manure", "Dhaincha, sunhemp or similar grown and ploughed in", "Adds organic matter and, for legumes, some nitrogen"],
+              ["Bone meal and rock phosphate based products", "Phosphorus-rich organic sources", "Slow to release; work better in acid soil"]]),
+         _p("Another group is sold as \"organic fertilizer\" in bags and bottles. These can be enriched manures, compost granules or liquid products. Check the label and the FCO approval; see below.")]),
+       ("Organic fertilizer vs biofertilizer vs biostimulant", [
+         _tb(["", "Organic fertilizer", "Biofertilizer", "Biostimulant"],
+             [["What it is", "Manure, compost and similar material", "Live microbes", "Seaweed extract, humic acid, amino acids and similar"],
+              ["What it does", "Feeds the soil and the crop; adds organic matter", "Helps the crop get nitrogen, phosphorus, potash or zinc", "Supports roots, uptake and stress tolerance"],
+              ["How much is used", "Tonnes or large bags per acre", "Small packets", "Small amounts"],
+              ["Read more", "This page", "<a href=\"/guides/biofertilizers\">Biofertilizers guide</a>", "<a href=\"/guides/what-are-biostimulants\">What are biostimulants</a>"]]),
+         _p("They work best together: organic matter gives microbes food, microbes release nutrients, and biostimulants help the roots use them.")]),
+       ("Benefits of organic fertilizer", [
+         "It adds organic matter, which helps the soil hold water and nutrients and stay loose.",
+         "It feeds soil life, which is part of how nutrients become available to the crop.",
+         "It releases nutrients slowly, so there is less loss than from a single heavy dose of soluble fertilizer.",
+         "It can help rebuild tired soil over several seasons. See <a href=\"/guides/soil-organic-carbon-why-low-how-to-raise\">why soil organic carbon is low and how to raise it</a>."]),
+       ("Limits of organic fertilizer", [
+         "Low nutrient content per kilo. Manure and compost carry far fewer nutrients than chemical fertilizer, so large quantities are needed for the same nutrient supply.",
+         "Slow release. A crop with a short, heavy demand may still need a fast nutrient source at key stages.",
+         "Variable quality. Raw or half-rotted material can harm seedlings and bring weeds, pests or disease.",
+         "Not a complete answer. A specific shortage such as zinc or boron may need a targeted fix; see <a href=\"/guides/can-farm-inputs-fix-zinc-boron-molybdenum\">can compost and manure fix zinc, boron or molybdenum shortage?</a>"]),
+       ("How to choose and use organic fertilizer", [
+         "Use well-rotted material. Fresh dung is not ready.",
+         "Mix it into the soil before sowing or planting, as part of land preparation.",
+         "For packed products, ask for the FCO approval or registration number, the batch number and a lab report for nutrients and moisture.",
+         "Compare cost per kilo of the nutrient you need, not price per bag.",
+         "Do not use only organic fertilizer on a high-demand crop without checking the soil. Get a soil test first; see <a href=\"/guides/how-to-take-a-soil-sample\">how to take a soil sample</a>.",
+         "If you want to cut chemical fertilizer, do it step by step; see <a href=\"/guides/reduce-chemical-fertilizer-without-yield-loss\">reduce chemical fertilizer without yield loss</a>."]),
+       ("Organic fertilizer and organic certification", [
+         _p("Products used on a certified organic farm must be allowed under India's organic standards, and a certification body decides on commercial products. Read <a href=\"/guides/npop-allowed-restricted-prohibited-inputs\">NPOP allowed, restricted and prohibited inputs</a> and <a href=\"/guides/organic-certification-india-npop-pgs-jaivik-bharat\">organic certification in India</a> before you buy.")]),
+       ("Organic fertilizer for your crop", [
+         _p("See crop-wise pages for <a href=\"/crops/vegetables\">vegetables</a>, <a href=\"/crops/mango\">mango</a>, <a href=\"/crops/sugarcane\">sugarcane</a> and <a href=\"/crops/cotton\">cotton</a>. For advice on your soil and crop, <a href=\"/enquiry\">send us your crop, stage and soil</a>. If you are looking for a bulk or contract manufacturer of organic fertilizer, see our business site: <a href=\"https://b2b.gujaratbio.com/\">b2b.gujaratbio.com</a>.")]),
+      ],
+      faq=[("What is organic fertilizer in simple words?", "It is plant or animal material, such as manure, compost, vermicompost or oilcake, that feeds the soil and the crop as it breaks down."),
+           ("What are the types of organic fertilizer?", "Farmyard manure, compost, vermicompost, oilcakes, poultry manure, green manure, and bone meal or rock phosphate based products."),
+           ("Is organic fertilizer better than chemical fertilizer?", "They do different things. Organic fertilizer builds the soil and releases nutrients slowly but carries fewer nutrients per kilo. Chemical fertilizer supplies nutrients quickly. Many growers use both and cut chemical fertilizer step by step."),
+           ("Are organic fertilizer and biofertilizer the same?", "No. Organic fertilizer is material such as manure and compost. A biofertilizer is a packet of live microbes."),
+           ("When should I apply organic fertilizer?", "Usually before sowing or planting, mixed into the soil as part of land preparation. Use well-rotted material."),
+           ("Can fresh cow dung be used directly on crops?", "It is better not to. Fresh dung can burn roots and carry weed seed and disease. Let it rot or compost it first."),
+           ("Can organic fertilizer replace NPK completely?", "On some crops and soils over several seasons it can cover much of the need, but the low nutrient content and slow release mean many crops still need extra nutrients at key stages. Test your soil."),
+           ("How do I check an organic fertilizer product?", "Ask for the FCO approval or registration, the batch number and a lab report for nutrient content and moisture, and compare the cost per kilo of the nutrient.")]),
 ]
 
 DEEP["/guides/humic-acid"] = dict(sources=[
@@ -267,3 +323,8 @@ DEEP["/guides/seaweed-extract-for-crops"] = dict(sources=[
     ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081"),
     ("du Jardin (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae 196:3-14", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf"),
     ("Yakhin et al. (2017), Biostimulants in plant science: a global perspective. Frontiers in Plant Science", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5266735")])
+
+DEEP["/guides/organic-fertilizer"] = dict(sources=[
+    ("Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order", "https://agriwelfare.gov.in/"),
+    ("National Centre for Organic and Natural Farming", "https://ncof.dacnet.nic.in/"),
+    ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081")])
