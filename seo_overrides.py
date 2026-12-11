@@ -95,4 +95,12 @@ SEO = {
        "How compost raises the water-holding capacity of farm soil, roughly how much water an acre of rich soil can store, and how to build drought resilience."),
  "/articles/stop-creating-dead-zones-how-bio-stimulants-like-humic": ("Fertilizer Runoff and Dead Zones: How Better Inputs Help",
        "How fertilizer runoff creates dead zones in rivers and seas, and how humic acid and seaweed inputs help crops use nutrients so less washes away."),
+ "/crop-problems/mango-fruit-drop": ("Mango Fruit Drop After Flowering: Causes and What to Check",
+       "Why mango flowers and small fruits fall: heat, water stress, hoppers and nutrition. A grower's checklist for each stage from flowering to marble-size fruit."),
+ "/crop-problems/mango-alternate-bearing": ("Mango Alternate Bearing: Why Trees Skip a Year and How to Fix It",
+       "Why mango trees crop heavily one year and little the next, and what orchard owners do after harvest to steady flowering year after year."),
+ "/guides/mango-diseases-and-pests": ("Mango Diseases and Pests: Powdery Mildew, Hoppers, Anthracnose",
+       "Mango disease and pest guide: symptoms of powdery mildew, anthracnose, malformation, sooty mould, hoppers, mealybugs and fruit fly, and when each strikes."),
+ "/guides/mango-powdery-mildew": ("Mango Powdery Mildew: White Powder on Flowers, Timing and Control",
+       "White powder on mango panicles: the weather that triggers powdery mildew, when to protect flowers, and common spray mistakes to avoid."),
 }
