@@ -132,6 +132,59 @@ PILLAR_GUIDES = [
            ("Can biofertilizers replace chemical fertilizers?", "Not fully and not at once. They help the crop use nutrients and can let many growers reduce chemical fertilizer step by step."),
            ("Why did my biofertilizer not work?", "Common reasons are an old or badly stored packet, mixing with fungicide, dry soil, soil with very little organic matter, or the wrong organism for the crop."),
            ("How should I store biofertilizers?", "Keep packets in a cool, shaded place, never in the sun or a hot vehicle, and use before the expiry date.")]),
+ dict(slug="fulvic-acid", date="2026-12-11",
+      title="Fulvic Acid for Plants: Humic vs Fulvic, Uses and Benefits",
+      h1="Fulvic acid for plants: humic vs fulvic acid, uses and benefits",
+      desc="Fulvic acid explained for farmers: how it differs from humic acid, where it is used (drip and leaf spray), what it can and cannot do, and how to choose.",
+      answer="Fulvic acid is the smallest part of the humic family. It dissolves in water at any pH, so it moves easily through drip lines and into leaves. Growers use it to support roots and nutrient uptake. It is not a fertilizer, and results depend on the product, crop and soil.",
+      sections=[
+       ("What is fulvic acid?", [
+         _p("Fulvic acid forms together with humic acid when organic matter decays in soil for a very long time. Scientists call the whole family <em>humic substances</em>. Fulvic acid is the part with the smallest molecules. Because it stays dissolved in water whether the water is acidic or alkaline, it is easy to put through a drip system or a sprayer."),
+         _p("Fulvic acid is part of the humic and fulvic category in Schedule VI of India's Fertiliser (Control) Order. It is not a fertilizer, and it does not supply meaningful nitrogen, phosphorus or potash. See <a href=\"/guides/what-are-biostimulants\">what are biostimulants</a>.")]),
+       ("Humic acid vs fulvic acid: the difference", [
+         _tb(["", "Humic acid", "Fulvic acid"],
+             [["Molecule size", "Larger", "Smaller"],
+              ["Dissolves in", "Alkaline water; not in strong acid", "Water at any pH"],
+              ["Mostly works", "In the soil, as a soil conditioner", "Moves easily; suits drip and leaf use"],
+              ["Common use", "Basal: mixed in soil before or at sowing", "Drip, drench or foliar spray during the crop"],
+              ["Speed", "Builds over seasons", "Faster to move, but not a quick fix"]]),
+         _p("Many products contain both. Read the label to see how much of each. For the humic side, see <a href=\"/guides/humic-acid\">humic acid for plants</a> and <a href=\"/guides/humic-acid-and-root-zone-development\">humic acid and root-zone development</a>.")]),
+       ("What does fulvic acid do for plants?", [
+         "It can help roots take up nutrients, because its small molecules move easily to the root surface.",
+         "Growers use it with micronutrients such as zinc and iron, because it can help keep them in a form the plant can use. Check the product label for what it is mixed with.",
+         "It is used after transplanting or a stress period to support root recovery.",
+         _p("An honest caution: studies report mixed results. It helps most when the crop is otherwise well fed and watered, and it cannot fix a pest problem, a missing nutrient or a waterlogged field.")]),
+       ("Where growers use fulvic acid", [
+         _tb(["Situation", "How it is usually used", "Note"],
+             [["Drip-irrigated orchards and vegetables", "Through the drip line, as the label says", "Flush the line after use; follow the label"],
+              ["Leaf spray", "In the sprayer tank, as the label says", "Test on a few plants first"],
+              ["After transplanting", "Drench or drip", "To support root recovery"],
+              ["With micronutrients", "As the product label says", "Do not mix extra products into the tank without a bucket test"]]),
+         _p("Follow the label for the amount and timing. We do not give a dose here because it depends on the product's strength, the crop and the soil.")]),
+       ("How to choose a fulvic acid product", [
+         "Ask for the percentage of fulvic acid and of humic acid separately, and the test method used.",
+         "Ask for the source and how it was extracted. Harsh extraction can damage the active compounds.",
+         "Ask for pH, solubility and a recent lab report for the batch.",
+         "Ask whether the product is listed under Schedule VI of the Fertiliser (Control) Order, and for proof.",
+         "Compare cost per acre of active material, not price per litre or kilo.",
+         "Beware of claims such as \"cures\" or \"doubles the yield\". No biostimulant can promise that."]),
+       ("Limits of fulvic acid", [
+         "It is not a fertilizer and does not replace NPK or micronutrients.",
+         "Quality varies a lot between products.",
+         "More is not better; extra product only adds cost.",
+         "It is not a medicine. Fulvic acid sold as a human supplement is a separate matter and not covered here."]),
+       ("Humic or fulvic acid: which should you use?", [
+         _p("If you are applying to the soil before sowing or planting, humic acid is the usual choice. If you use drip or want a leaf spray, fulvic acid is easier to use. Many growers use a product with both. If your soil is tired and low in organic matter, add compost first; see <a href=\"/guides/compost-and-humic-acid\">compost and humic acid</a>."),
+         _p("For a suggestion for your crop, <a href=\"/enquiry\">send us your crop, stage and soil</a>. For bulk material, see our business site: <a href=\"https://b2b.gujaratbio.com/humic-acid-manufacturer-india\">humic and fulvic acid manufacturer in India</a>.")]),
+      ],
+      faq=[("What is the difference between humic and fulvic acid?", "Both come from decayed organic matter. Humic acid has larger molecules and works mainly in the soil. Fulvic acid has smaller molecules, dissolves at any pH and moves easily, so it suits drip and leaf use."),
+           ("What are the benefits of fulvic acid for plants?", "Growers use it to support root growth and nutrient uptake, and with micronutrients. Results vary with the product, crop and soil."),
+           ("Can I use fulvic acid through drip?", "Yes, many fulvic products are made for drip. Follow the label, and test a small amount in a bucket with your water first."),
+           ("Can I spray fulvic acid on leaves?", "Many products allow it. Follow the label and test on a few plants first."),
+           ("Is fulvic acid a fertilizer?", "No. It does not supply meaningful nitrogen, phosphorus or potash. It is used with fertilizer, not in place of it."),
+           ("Which is better, humic acid or fulvic acid?", "Neither is better in every case. Humic acid suits soil use before sowing. Fulvic acid suits drip and leaf use. Many products combine both."),
+           ("What is the best source of fulvic acid?", "No source is best on paper. Leonardite, lignite and compost are common sources. Ask for a lab report and the extraction method, not only the source name."),
+           ("Is fulvic acid allowed in India?", "Humic and fulvic acids are a listed biostimulant category in Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof of listing, and check with your state agriculture department for any state rule.")]),
 ]
 
 DEEP["/guides/humic-acid"] = dict(sources=[
@@ -144,3 +197,8 @@ DEEP["/guides/biofertilizers"] = dict(sources=[
     ("Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order (Schedule III, biofertilizer standards)", "https://agriwelfare.gov.in/"),
     ("National Centre for Organic and Natural Farming, biofertilizers", "https://ncof.dacnet.nic.in/"),
     ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081")])
+
+DEEP["/guides/fulvic-acid"] = dict(sources=[
+    ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081"),
+    ("Canellas et al. (2015), Humic and fulvic acids as biostimulants in horticulture. Scientia Horticulturae 196:15-27", "https://doi.org/10.1016/j.scienta.2015.09.013"),
+    ("du Jardin (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae 196:3-14", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf")])
