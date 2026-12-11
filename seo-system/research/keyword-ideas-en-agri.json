@@ -1,0 +1,3290 @@
+[
+{
+"kw": "organic",
+"vol": 40500,
+"kd": 56,
+"core": "organic",
+"intent": "informational",
+"cpc": 0.32
+},
+{
+"kw": "soil health card",
+"vol": 40500,
+"kd": 9,
+"core": "soil health card",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "medicinal plants",
+"vol": 40500,
+"kd": 14,
+"core": "medicinal plants",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "npk fertilizer",
+"vol": 33100,
+"kd": 13,
+"core": "npk fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "phosphoric acid",
+"vol": 27100,
+"kd": 13,
+"core": "phosphoric acid",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "benefits of mango",
+"vol": 27100,
+"kd": 13,
+"core": "benefits of mango",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "affordable organic store",
+"vol": 27100,
+"kd": 6,
+"core": "affordable organic store",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "urea fertilizer",
+"vol": 22200,
+"kd": 0,
+"core": "urea fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "boron",
+"vol": 22200,
+"kd": 38,
+"core": "boron",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "organic bazaar",
+"vol": 22200,
+"kd": 27,
+"core": "organic bazaar",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "biofertilizers",
+"vol": 18100,
+"kd": 4,
+"core": "biofertilizers",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "herbs plants",
+"vol": 18100,
+"kd": 8,
+"core": "herbs plants",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "neem oil for plants",
+"vol": 14800,
+"kd": 6,
+"core": "neem oil for plants",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "epsom salt for plants",
+"vol": 12100,
+"kd": 4,
+"core": "epsom salt for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "humic acid for plants",
+"vol": 12100,
+"kd": 0,
+"core": "humic acid for plants",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "ssp fertilizer",
+"vol": 12100,
+"kd": 0,
+"core": "ssp fertilizer",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic tattva",
+"vol": 12100,
+"kd": 0,
+"core": "organic tattva",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "leguminous plants",
+"vol": 12100,
+"kd": 1,
+"core": "leguminous plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tsp fertilizer",
+"vol": 12100,
+"kd": 0,
+"core": "tsp fertilizer",
+"intent": "transactional",
+"cpc": 0.3
+},
+{
+"kw": "organic india green tea",
+"vol": 9900,
+"kd": 2,
+"core": "organic india green tea",
+"intent": "commercial",
+"cpc": 0.18
+},
+{
+"kw": "organic fertilizer for plants",
+"vol": 9900,
+"kd": 29,
+"core": "organic fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "air purifier plants",
+"vol": 9900,
+"kd": 10,
+"core": "air purifier plants",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "best vegetable fertilizer",
+"vol": 9900,
+"kd": 0,
+"core": "best vegetable fertilizer",
+"intent": "commercial",
+"cpc": 0.06
+},
+{
+"kw": "best veg fertilizer",
+"vol": 9900,
+"kd": 0,
+"core": "best veg fertilizer",
+"intent": "commercial",
+"cpc": 0.06
+},
+{
+"kw": "organic honey",
+"vol": 9900,
+"kd": 0,
+"core": "organic honey",
+"intent": "transactional",
+"cpc": 0.31
+},
+{
+"kw": "best fertilizer for vegetables",
+"vol": 9900,
+"kd": 2,
+"core": "best fertilizer for vegetables",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "best fertilizer vegetables",
+"vol": 9900,
+"kd": 3,
+"core": "best fertilizer vegetables",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic moringa powder",
+"vol": 8100,
+"kd": 0,
+"core": "organic moringa powder",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "boron supplement",
+"vol": 8100,
+"kd": 4,
+"core": "boron supplement",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "organic food",
+"vol": 8100,
+"kd": 48,
+"core": "organic food",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "water soluble fertilizer",
+"vol": 8100,
+"kd": 0,
+"core": "water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "micronutrients for plants",
+"vol": 8100,
+"kd": 3,
+"core": "micronutrients for plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "orthophosphoric acid",
+"vol": 8100,
+"kd": 9,
+"core": "orthophosphoric acid",
+"intent": "informational",
+"cpc": 1.19
+},
+{
+"kw": "calcium nitrate fertilizer",
+"vol": 8100,
+"kd": 0,
+"core": "calcium nitrate fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic turmeric powder",
+"vol": 6600,
+"kd": 0,
+"core": "organic turmeric powder",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "vanaura organic",
+"vol": 6600,
+"kd": 0,
+"core": "vanaura organic",
+"intent": "transactional",
+"cpc": 0.32
+},
+{
+"kw": "sk organic",
+"vol": 6600,
+"kd": 0,
+"core": "sk organic",
+"intent": "navigational",
+"cpc": 0.29
+},
+{
+"kw": "organic letters",
+"vol": 6600,
+"kd": 9,
+"core": "organic letters",
+"intent": "informational",
+"cpc": 1.52
+},
+{
+"kw": "humic acid fertilizer",
+"vol": 6600,
+"kd": 0,
+"core": "humic acid fertilizer",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic jaggery",
+"vol": 6600,
+"kd": 0,
+"core": "organic jaggery",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "organic chia seeds",
+"vol": 6600,
+"kd": 0,
+"core": "organic chia seeds",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "hypophosphoric acid",
+"vol": 5400,
+"kd": 0,
+"core": "hypophosphoric acid",
+"intent": "informational",
+"cpc": 0.78
+},
+{
+"kw": "organic india quinoa",
+"vol": 5400,
+"kd": 0,
+"core": "organic india quinoa",
+"intent": "commercial",
+"cpc": 0.12
+},
+{
+"kw": "organic smokes",
+"vol": 5400,
+"kd": 0,
+"core": "organic smokes",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "medicinal plants name",
+"vol": 5400,
+"kd": 7,
+"core": "medicinal plants name",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "things we get from plants",
+"vol": 5400,
+"kd": 0,
+"core": "things we get from plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mango nutrition",
+"vol": 5400,
+"kd": 20,
+"core": "mango nutrition",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "24 mantra organic",
+"vol": 5400,
+"kd": 14,
+"core": "24 mantra organic",
+"intent": "informational",
+"cpc": 0.21
+},
+{
+"kw": "organic harvest",
+"vol": 5400,
+"kd": 0,
+"core": "organic harvest",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "uses of plants",
+"vol": 4400,
+"kd": 0,
+"core": "uses of plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "herbs plants names",
+"vol": 4400,
+"kd": 10,
+"core": "herbs plants names",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "natural fertilizer",
+"vol": 4400,
+"kd": 28,
+"core": "natural fertilizer",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "raw mango benefits",
+"vol": 4400,
+"kd": 0,
+"core": "raw mango benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic green tea",
+"vol": 4400,
+"kd": 3,
+"core": "organic green tea",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "manure organic",
+"vol": 4400,
+"kd": 1,
+"core": "manure organic",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "liquid fertilizer for plants",
+"vol": 4400,
+"kd": 4,
+"core": "liquid fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic jaggery powder",
+"vol": 4400,
+"kd": 0,
+"core": "organic jaggery powder",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "organic apple cider vinegar",
+"vol": 4400,
+"kd": 0,
+"core": "organic apple cider vinegar",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "dbt fertilizer",
+"vol": 4400,
+"kd": 0,
+"core": "dbt fertilizer",
+"intent": "transactional",
+"cpc": 1.62
+},
+{
+"kw": "organic coconut oil",
+"vol": 4400,
+"kd": 0,
+"core": "organic coconut oil",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic castor oil",
+"vol": 4400,
+"kd": 5,
+"core": "organic castor oil",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "food of plants",
+"vol": 4400,
+"kd": 0,
+"core": "food of plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic ghee",
+"vol": 3600,
+"kd": 4,
+"core": "organic ghee",
+"intent": "transactional",
+"cpc": 0.33
+},
+{
+"kw": "organic mehndi cone",
+"vol": 3600,
+"kd": 0,
+"core": "organic mehndi cone",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "medicinal plants images",
+"vol": 3600,
+"kd": 0,
+"core": "medicinal plants images",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "marijuana's plants uses",
+"vol": 3600,
+"kd": 74,
+"core": "marijuana's plants uses",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india tulsi green tea",
+"vol": 3600,
+"kd": 0,
+"core": "organic india tulsi green tea",
+"intent": "commercial",
+"cpc": 0.15
+},
+{
+"kw": "bone meal for plants",
+"vol": 3600,
+"kd": 5,
+"core": "bone meal for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "mango vitamins",
+"vol": 3600,
+"kd": 20,
+"core": "mango vitamins",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "mycorrhiza fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "mycorrhiza fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "orthophosphoric acid formula",
+"vol": 3600,
+"kd": 8,
+"core": "orthophosphoric acid formula",
+"intent": "informational",
+"cpc": 0.89
+},
+{
+"kw": "framework for fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "framework for fertilizer",
+"intent": "transactional",
+"cpc": 0.67
+},
+{
+"kw": "sop fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "sop fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "liquid fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "sulphur fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "sulphur fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "potassium dihydrogen phosphate",
+"vol": 3600,
+"kd": 6,
+"core": "potassium dihydrogen phosphate",
+"intent": "informational",
+"cpc": 1.05
+},
+{
+"kw": "organic store",
+"vol": 3600,
+"kd": 38,
+"core": "organic store",
+"intent": "navigational",
+"cpc": 0.05
+},
+{
+"kw": "top 10 medicinal plants",
+"vol": 3600,
+"kd": 0,
+"core": "top 10 medicinal plants",
+"intent": "informational",
+"cpc": 2.84
+},
+{
+"kw": "humic acid 98",
+"vol": 3600,
+"kd": 0,
+"core": "humic acid 98",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "pyrophosphoric acid",
+"vol": 3600,
+"kd": 8,
+"core": "pyrophosphoric acid",
+"intent": "informational",
+"cpc": 0.34
+},
+{
+"kw": "medicinal plants image",
+"vol": 3600,
+"kd": 0,
+"core": "medicinal plants image",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic chia seeds better body foods",
+"vol": 3600,
+"kd": 3,
+"core": "organic chia seeds better body foods",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "organic bistro",
+"vol": 3600,
+"kd": 0,
+"core": "organic bistro",
+"intent": "commercial",
+"cpc": 0.27
+},
+{
+"kw": "organic shampoo",
+"vol": 3600,
+"kd": 0,
+"core": "organic shampoo",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "organic products",
+"vol": 3600,
+"kd": 47,
+"core": "organic products",
+"intent": "commercial",
+"cpc": 0.25
+},
+{
+"kw": "organic soap",
+"vol": 2900,
+"kd": 0,
+"core": "organic soap",
+"intent": "transactional",
+"cpc": 0.18
+},
+{
+"kw": "organic india ghee",
+"vol": 2900,
+"kd": 0,
+"core": "organic india ghee",
+"intent": "commercial",
+"cpc": 0.27
+},
+{
+"kw": "organic cotton",
+"vol": 2900,
+"kd": 26,
+"core": "organic cotton",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "how do plants get nutrients",
+"vol": 2900,
+"kd": 2,
+"core": "how do plants get nutrients",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic vegetables",
+"vol": 2900,
+"kd": 2,
+"core": "organic vegetables",
+"intent": "informational",
+"cpc": 0.36
+},
+{
+"kw": "biovita fertilizer",
+"vol": 2900,
+"kd": 0,
+"core": "biovita fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "bone meal fertilizer",
+"vol": 2900,
+"kd": 1,
+"core": "bone meal fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic india moringa powder",
+"vol": 2900,
+"kd": 0,
+"core": "organic india moringa powder",
+"intent": "commercial",
+"cpc": 0.17
+},
+{
+"kw": "nutiva organic virgin coconut oil",
+"vol": 2900,
+"kd": 1,
+"core": "nutiva organic virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "soil conditioner",
+"vol": 2900,
+"kd": 2,
+"core": "soil conditioner",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "potassium fertilizer",
+"vol": 2900,
+"kd": 6,
+"core": "potassium fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "fine organic",
+"vol": 2900,
+"kd": 0,
+"core": "fine organic",
+"intent": "commercial",
+"cpc": 0.76
+},
+{
+"kw": "fertilizer for bougainvillea",
+"vol": 2900,
+"kd": 0,
+"core": "fertilizer for bougainvillea",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "boron 20",
+"vol": 2900,
+"kd": 0,
+"core": "boron 20",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "medicinal plants chart",
+"vol": 2900,
+"kd": 0,
+"core": "medicinal plants chart",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic acids",
+"vol": 2900,
+"kd": 4,
+"core": "organic acids",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "katyayani humic acid",
+"vol": 2900,
+"kd": 0,
+"core": "katyayani humic acid",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "medicinal plants and their uses",
+"vol": 2900,
+"kd": 8,
+"core": "medicinal plants and their uses",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "fortune sunflower oil 1 ltr price",
+"vol": 2900,
+"kd": 0,
+"core": "fortune sunflower oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "compost for plants",
+"vol": 2900,
+"kd": 29,
+"core": "compost for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic amla powder",
+"vol": 2900,
+"kd": 0,
+"core": "organic amla powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "mango tree leaf benefits",
+"vol": 2400,
+"kd": 2,
+"core": "mango tree leaf benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "humic fulvic acid",
+"vol": 2400,
+"kd": 7,
+"core": "humic fulvic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "benefits mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefits mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic basil seeds",
+"vol": 2400,
+"kd": 0,
+"core": "organic basil seeds",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "good value vermicompost",
+"vol": 2400,
+"kd": 0,
+"core": "good value vermicompost",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "guaranteed analysis fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "guaranteed analysis fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "kumar organic products limited",
+"vol": 2400,
+"kd": 1,
+"core": "kumar organic products limited",
+"intent": "navigational",
+"cpc": 0.09
+},
+{
+"kw": "root and soil almond oil",
+"vol": 2400,
+"kd": 0,
+"core": "root and soil almond oil",
+"intent": "informational",
+"cpc": 0.22
+},
+{
+"kw": "benefits of mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "natural fertilizer for plants",
+"vol": 2400,
+"kd": 28,
+"core": "natural fertilizer for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "coconut tree fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "coconut tree fertilizer",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "organic sugar",
+"vol": 2400,
+"kd": 0,
+"core": "organic sugar",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "polysulphate fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "polysulphate fertilizer",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "ueir organic foods",
+"vol": 2400,
+"kd": 0,
+"core": "ueir organic foods",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "organic tofu",
+"vol": 2400,
+"kd": 0,
+"core": "organic tofu",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "uses of mango leaves",
+"vol": 2400,
+"kd": 0,
+"core": "uses of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "dap fertilizer full form",
+"vol": 2400,
+"kd": 4,
+"core": "dap fertilizer full form",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "benefits of mango leaf",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of mango leaf",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "suminter india organics",
+"vol": 2400,
+"kd": 0,
+"core": "suminter india organics",
+"intent": "navigational",
+"cpc": 0.89
+},
+{
+"kw": "mango leaves benefits",
+"vol": 2400,
+"kd": 2,
+"core": "mango leaves benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "benefits of mango tree leaves",
+"vol": 2400,
+"kd": 4,
+"core": "benefits of mango tree leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "mom home organic",
+"vol": 2400,
+"kd": 0,
+"core": "mom home organic",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "suminter india organics pvt ltd",
+"vol": 2400,
+"kd": 6,
+"core": "suminter india organics pvt ltd",
+"intent": "navigational",
+"cpc": 0.89
+},
+{
+"kw": "macro nutrients in plants",
+"vol": 2400,
+"kd": 2,
+"core": "macro nutrients in plants",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "benefits of leaves of mango",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of leaves of mango",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic food products",
+"vol": 2400,
+"kd": 47,
+"core": "organic food products",
+"intent": "commercial",
+"cpc": 0.2
+},
+{
+"kw": "mango leaf benefits",
+"vol": 2400,
+"kd": 1,
+"core": "mango leaf benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "uses of mango leaf",
+"vol": 2400,
+"kd": 1,
+"core": "uses of mango leaf",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "biovita seaweed",
+"vol": 2400,
+"kd": 0,
+"core": "biovita seaweed",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "humic",
+"vol": 2400,
+"kd": 4,
+"core": "humic",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "navitas organics organic cacao powder",
+"vol": 2400,
+"kd": 14,
+"core": "navitas organics organic cacao powder",
+"intent": "commercial",
+"cpc": 0.11
+},
+{
+"kw": "single super phosphate fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "single super phosphate fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "benefit of mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefit of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "full form of dap fertilizer",
+"vol": 2400,
+"kd": 3,
+"core": "full form of dap fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic tea",
+"vol": 2400,
+"kd": 0,
+"core": "organic tea",
+"intent": "transactional",
+"cpc": 0.26
+},
+{
+"kw": "fortune sunflower oil 5 ltr price",
+"vol": 2400,
+"kd": 0,
+"core": "fortune sunflower oil 5 ltr price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "define biofertilizers",
+"vol": 2400,
+"kd": 0,
+"core": "define biofertilizers",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic seeds",
+"vol": 2400,
+"kd": 15,
+"core": "organic seeds",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "organic rosemary oil",
+"vol": 2400,
+"kd": 0,
+"core": "organic rosemary oil",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "cocopeat for plants",
+"vol": 2400,
+"kd": 0,
+"core": "cocopeat for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "potassium phosphate",
+"vol": 2400,
+"kd": 7,
+"core": "potassium phosphate",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "coconut fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "coconut fertilizer",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "balanced fertilizer",
+"vol": 2400,
+"kd": 14,
+"core": "balanced fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "organic carbon",
+"vol": 2400,
+"kd": 0,
+"core": "organic carbon",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "organic sanitary pads",
+"vol": 1900,
+"kd": 0,
+"core": "organic sanitary pads",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "ueir organic store",
+"vol": 1900,
+"kd": 0,
+"core": "ueir organic store",
+"intent": "navigational",
+"cpc": 0.12
+},
+{
+"kw": "pure organic rosemary essential oil",
+"vol": 1900,
+"kd": 0,
+"core": "pure organic rosemary essential oil",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "spirulina farming",
+"vol": 1900,
+"kd": 0,
+"core": "spirulina farming",
+"intent": "informational",
+"cpc": 0.75
+},
+{
+"kw": "patanjali fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "patanjali fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic mustard oil",
+"vol": 1900,
+"kd": 0,
+"core": "organic mustard oil",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "fine organic industries",
+"vol": 1900,
+"kd": 0,
+"core": "fine organic industries",
+"intent": "navigational",
+"cpc": 8.89
+},
+{
+"kw": "dap fertilizer content",
+"vol": 1900,
+"kd": 0,
+"core": "dap fertilizer content",
+"intent": "informational",
+"cpc": 0.55
+},
+{
+"kw": "simply organic fennel seed",
+"vol": 1900,
+"kd": 0,
+"core": "simply organic fennel seed",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "biozyme fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "biozyme fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "ayurvedic plants",
+"vol": 1900,
+"kd": 19,
+"core": "ayurvedic plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic solvents",
+"vol": 1900,
+"kd": 18,
+"core": "organic solvents",
+"intent": "informational",
+"cpc": 9.47
+},
+{
+"kw": "affordable organic",
+"vol": 1900,
+"kd": 18,
+"core": "affordable organic",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "best organic soap bars",
+"vol": 1900,
+"kd": 0,
+"core": "best organic soap bars",
+"intent": "commercial",
+"cpc": 0.08
+},
+{
+"kw": "5 medicinal plants",
+"vol": 1900,
+"kd": 0,
+"core": "5 medicinal plants",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "5 medicinal plants and their uses",
+"vol": 1900,
+"kd": 0,
+"core": "5 medicinal plants and their uses",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "neralu organic orchards",
+"vol": 1900,
+"kd": 0,
+"core": "neralu organic orchards",
+"intent": "navigational",
+"cpc": 0.63
+},
+{
+"kw": "himalaya organic ashwagandha",
+"vol": 1900,
+"kd": 0,
+"core": "himalaya organic ashwagandha",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic mango",
+"vol": 1900,
+"kd": 0,
+"core": "organic mango",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic harvest shampoo ingredients",
+"vol": 1900,
+"kd": 0,
+"core": "organic harvest shampoo ingredients",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "20 medicinal plants and their uses",
+"vol": 1900,
+"kd": 1,
+"core": "20 medicinal plants and their uses",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "orgain organic plant based protein powders",
+"vol": 1900,
+"kd": 16,
+"core": "orgain organic plant based protein powders",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic ashwagandha powder",
+"vol": 1900,
+"kd": 0,
+"core": "organic ashwagandha powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic sindoor",
+"vol": 1900,
+"kd": 0,
+"core": "organic sindoor",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "phosphinic acid",
+"vol": 1900,
+"kd": 1,
+"core": "phosphinic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic herbal tea",
+"vol": 1900,
+"kd": 0,
+"core": "organic herbal tea",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "metaphosphoric acid",
+"vol": 1900,
+"kd": 0,
+"core": "metaphosphoric acid",
+"intent": "informational",
+"cpc": 1.07
+},
+{
+"kw": "seaweed benefits",
+"vol": 1900,
+"kd": 41,
+"core": "seaweed benefits",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "vermicompost for plants",
+"vol": 1900,
+"kd": 4,
+"core": "vermicompost for plants",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "24 mantra organic jaggery powder",
+"vol": 1900,
+"kd": 0,
+"core": "24 mantra organic jaggery powder",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "aaruvita organic blends",
+"vol": 1900,
+"kd": 0,
+"core": "aaruvita organic blends",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "orgain organic protein plant-based powder",
+"vol": 1900,
+"kd": 24,
+"core": "orgain organic protein plant-based powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic potash fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "organic potash fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic pads",
+"vol": 1900,
+"kd": 0,
+"core": "organic pads",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "phosphonic acid",
+"vol": 1900,
+"kd": 15,
+"core": "phosphonic acid",
+"intent": "informational",
+"cpc": 4.97
+},
+{
+"kw": "simply organic fennel seeds",
+"vol": 1900,
+"kd": 4,
+"core": "simply organic fennel seeds",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "fulvic acid benefits",
+"vol": 1900,
+"kd": 13,
+"core": "fulvic acid benefits",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "traditional medicinals organic spearmint tea",
+"vol": 1900,
+"kd": 0,
+"core": "traditional medicinals organic spearmint tea",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "aravi organic rosemary essential oil",
+"vol": 1900,
+"kd": 0,
+"core": "aravi organic rosemary essential oil",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "orgain organic protein plant based powder",
+"vol": 1900,
+"kd": 21,
+"core": "orgain organic protein plant based powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic shop",
+"vol": 1900,
+"kd": 44,
+"core": "organic shop",
+"intent": "navigational",
+"cpc": 0.16
+},
+{
+"kw": "amino acids fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "amino acids fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "human urine for plants",
+"vol": 1600,
+"kd": 3,
+"core": "human urine for plants",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "dabur organic honey",
+"vol": 1600,
+"kd": 0,
+"core": "dabur organic honey",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "green gujarat fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "green gujarat fertilizer",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "indoor plants fertilizer",
+"vol": 1600,
+"kd": 3,
+"core": "indoor plants fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "humic acid liquid",
+"vol": 1600,
+"kd": 0,
+"core": "humic acid liquid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic compost for garden",
+"vol": 1600,
+"kd": 8,
+"core": "organic compost for garden",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic kajal",
+"vol": 1600,
+"kd": 0,
+"core": "organic kajal",
+"intent": "transactional",
+"cpc": 0.23
+},
+{
+"kw": "organic garden compost",
+"vol": 1600,
+"kd": 15,
+"core": "organic garden compost",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "organic gardening compost",
+"vol": 1600,
+"kd": 16,
+"core": "organic gardening compost",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "viva naturals organic extra virgin coconut oil",
+"vol": 1600,
+"kd": 4,
+"core": "viva naturals organic extra virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "gujarat fertilizer",
+"vol": 1600,
+"kd": 9,
+"core": "gujarat fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "iffco nano urea",
+"vol": 1600,
+"kd": 0,
+"core": "iffco nano urea",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "mkp fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "mkp fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "nano fertilizer",
+"vol": 1600,
+"kd": 5,
+"core": "nano fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "garden organic compost",
+"vol": 1600,
+"kd": 12,
+"core": "garden organic compost",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic india psyllium husk",
+"vol": 1600,
+"kd": 0,
+"core": "organic india psyllium husk",
+"intent": "transactional",
+"cpc": 0.18
+},
+{
+"kw": "organic sea buckthorn juice",
+"vol": 1600,
+"kd": 0,
+"core": "organic sea buckthorn juice",
+"intent": "transactional",
+"cpc": 0.28
+},
+{
+"kw": "organic tattva cinnamon",
+"vol": 1600,
+"kd": 0,
+"core": "organic tattva cinnamon",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "cms fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "cms fertilizer",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "compost for organic gardening",
+"vol": 1600,
+"kd": 7,
+"core": "compost for organic gardening",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "organic world",
+"vol": 1600,
+"kd": 0,
+"core": "organic world",
+"intent": "informational",
+"cpc": 0.22
+},
+{
+"kw": "shriram fertilizer",
+"vol": 1600,
+"kd": 6,
+"core": "shriram fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "bio potash fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "bio potash fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic henna cones",
+"vol": 1600,
+"kd": 0,
+"core": "organic henna cones",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic india ashwagandha",
+"vol": 1600,
+"kd": 0,
+"core": "organic india ashwagandha",
+"intent": "informational",
+"cpc": 0.21
+},
+{
+"kw": "mycoraja fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "mycoraja fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "compost for organic garden",
+"vol": 1600,
+"kd": 9,
+"core": "compost for organic garden",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "organic virgin coconut oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "purely organic",
+"vol": 1600,
+"kd": 0,
+"core": "purely organic",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "organic rosemary essential oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic rosemary essential oil",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic fruits",
+"vol": 1600,
+"kd": 0,
+"core": "organic fruits",
+"intent": "transactional",
+"cpc": 0.32
+},
+{
+"kw": "organic liquid fertilizer",
+"vol": 1600,
+"kd": 3,
+"core": "organic liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "viva natural organic extra virgin coconut oil",
+"vol": 1600,
+"kd": 3,
+"core": "viva natural organic extra virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "mango juice benefits",
+"vol": 1600,
+"kd": 6,
+"core": "mango juice benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "single super phosphate fertilizer content",
+"vol": 1600,
+"kd": 0,
+"core": "single super phosphate fertilizer content",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic cold pressed castor oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic cold pressed castor oil",
+"intent": "transactional",
+"cpc": 0.22
+},
+{
+"kw": "ayurvedic medicinal plants",
+"vol": 1600,
+"kd": 0,
+"core": "ayurvedic medicinal plants",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "oxygen plants for home",
+"vol": 1600,
+"kd": 0,
+"core": "oxygen plants for home",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic india products",
+"vol": 1600,
+"kd": 12,
+"core": "organic india products",
+"intent": "commercial",
+"cpc": 0.36
+},
+{
+"kw": "five medicinal plants",
+"vol": 1600,
+"kd": 0,
+"core": "five medicinal plants",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic tattva mustard oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic tattva mustard oil",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "organic mehandi cone",
+"vol": 1600,
+"kd": 0,
+"core": "organic mehandi cone",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "bio organic",
+"vol": 1600,
+"kd": 13,
+"core": "bio organic",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "organic atta",
+"vol": 1600,
+"kd": 0,
+"core": "organic atta",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "humic liquid",
+"vol": 1600,
+"kd": 0,
+"core": "humic liquid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "ssp fertilizer content",
+"vol": 1600,
+"kd": 0,
+"core": "ssp fertilizer content",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "spices plants",
+"vol": 1600,
+"kd": 0,
+"core": "spices plants",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "nubra organic retreat",
+"vol": 1600,
+"kd": 0,
+"core": "nubra organic retreat",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "benefit of mango juice",
+"vol": 1600,
+"kd": 5,
+"core": "benefit of mango juice",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tannins in plants",
+"vol": 1600,
+"kd": 19,
+"core": "tannins in plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic mehandi cones",
+"vol": 1600,
+"kd": null,
+"core": "organic mehandi cones",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "heritage store organic castor oil",
+"vol": 1300,
+"kd": 0,
+"core": "heritage store organic castor oil",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic farming benefits",
+"vol": 1300,
+"kd": 7,
+"core": "organic farming benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sesame seeds organic",
+"vol": 1300,
+"kd": 0,
+"core": "sesame seeds organic",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "zinc deficiency supplements",
+"vol": 1300,
+"kd": 63,
+"core": "zinc deficiency supplements",
+"intent": "commercial",
+"cpc": 0.19
+},
+{
+"kw": "polyhalite fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "polyhalite fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "boron benefits",
+"vol": 1300,
+"kd": 15,
+"core": "boron benefits",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "organic oil",
+"vol": 1300,
+"kd": 0,
+"core": "organic oil",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "organic npk fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "organic npk fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "best indoor plants for oxygen",
+"vol": 1300,
+"kd": 0,
+"core": "best indoor plants for oxygen",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "fnp plants",
+"vol": 1300,
+"kd": 0,
+"core": "fnp plants",
+"intent": "navigational",
+"cpc": 0.11
+},
+{
+"kw": "supplements for zinc deficiency",
+"vol": 1300,
+"kd": 63,
+"core": "supplements for zinc deficiency",
+"intent": "commercial",
+"cpc": 0.07
+},
+{
+"kw": "ifms fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "ifms fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "simply organic ceylon cinnamon",
+"vol": 1300,
+"kd": 4,
+"core": "simply organic ceylon cinnamon",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "soil activator for plants",
+"vol": 1300,
+"kd": 0,
+"core": "soil activator for plants",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "super fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "super fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "medicinal plants names with pictures",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants names with pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic glow oil",
+"vol": 1300,
+"kd": 0,
+"core": "organic glow oil",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "20 things we get from plants",
+"vol": 1300,
+"kd": 0,
+"core": "20 things we get from plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "benefits to organic farming",
+"vol": 1300,
+"kd": 4,
+"core": "benefits to organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic fenugreek seeds",
+"vol": 1300,
+"kd": 0,
+"core": "organic fenugreek seeds",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "harmless harvest organic coconut water",
+"vol": 1300,
+"kd": 6,
+"core": "harmless harvest organic coconut water",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "iffco urea",
+"vol": 1300,
+"kd": 5,
+"core": "iffco urea",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "organic certification",
+"vol": 1300,
+"kd": 24,
+"core": "organic certification",
+"intent": "informational",
+"cpc": 0.93
+},
+{
+"kw": "organic cocoa powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic cocoa powder",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "techno-z fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "techno-z fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "organic plant growth promoter",
+"vol": 1300,
+"kd": 0,
+"core": "organic plant growth promoter",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic india triphala powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic india triphala powder",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "mango shake benefits",
+"vol": 1300,
+"kd": 0,
+"core": "mango shake benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "information about neem plants",
+"vol": 1300,
+"kd": 15,
+"core": "information about neem plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "pros of organic farming",
+"vol": 1300,
+"kd": 2,
+"core": "pros of organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "nitrogen fertilizer for plants",
+"vol": 1300,
+"kd": 7,
+"core": "nitrogen fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "plants used as medicine",
+"vol": 1300,
+"kd": 15,
+"core": "plants used as medicine",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india stevia",
+"vol": 1300,
+"kd": 0,
+"core": "organic india stevia",
+"intent": "commercial",
+"cpc": 0.14
+},
+{
+"kw": "organic brown sugar",
+"vol": 1300,
+"kd": 0,
+"core": "organic brown sugar",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "indorama fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "indorama fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "basavanagudi ayurveda and organic bhavan",
+"vol": 1300,
+"kd": 0,
+"core": "basavanagudi ayurveda and organic bhavan",
+"intent": "navigational",
+"cpc": 0.24
+},
+{
+"kw": "organic toothpaste",
+"vol": 1300,
+"kd": 0,
+"core": "organic toothpaste",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic almonds",
+"vol": 1300,
+"kd": 0,
+"core": "organic almonds",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "pro nature organic foods",
+"vol": 1300,
+"kd": 0,
+"core": "pro nature organic foods",
+"intent": "commercial",
+"cpc": 0.19
+},
+{
+"kw": "medicinal plants images and names",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants images and names",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "dap for plants",
+"vol": 1300,
+"kd": 0,
+"core": "dap for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "millet mania organic",
+"vol": 1300,
+"kd": 10,
+"core": "millet mania organic",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "klj organic limited",
+"vol": 1300,
+"kd": 0,
+"core": "klj organic limited",
+"intent": "navigational",
+"cpc": null
+},
+{
+"kw": "medicinal plants projects",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants projects",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic fruits and vegetables",
+"vol": 1300,
+"kd": 21,
+"core": "organic fruits and vegetables",
+"intent": "informational",
+"cpc": 0.41
+},
+{
+"kw": "herbal plants project",
+"vol": 1300,
+"kd": 0,
+"core": "herbal plants project",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic oats",
+"vol": 1300,
+"kd": 0,
+"core": "organic oats",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "benefits of organic agriculture",
+"vol": 1300,
+"kd": 13,
+"core": "benefits of organic agriculture",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "project medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "zinc chelate fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "zinc chelate fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "iffco humic acid",
+"vol": 1300,
+"kd": 0,
+"core": "iffco humic acid",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic beetroot powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic beetroot powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "fertilizer on plant growth",
+"vol": 1300,
+"kd": 48,
+"core": "fertilizer on plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "project on medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project on medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "super phosphate fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "super phosphate fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic era",
+"vol": 1300,
+"kd": 0,
+"core": "organic era",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sardar biochem fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "sardar biochem fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic farming fertilizer",
+"vol": 1300,
+"kd": 27,
+"core": "organic farming fertilizer",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "phosphorous acid",
+"vol": 1300,
+"kd": 0,
+"core": "phosphorous acid",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "shree organic millet world",
+"vol": 1300,
+"kd": 0,
+"core": "shree organic millet world",
+"intent": "navigational",
+"cpc": 0.33
+},
+{
+"kw": "yaramila complex fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "yaramila complex fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic pads for women",
+"vol": 1300,
+"kd": 1,
+"core": "organic pads for women",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "plant growth fertilizer",
+"vol": 1300,
+"kd": 4,
+"core": "plant growth fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic supplements",
+"vol": 1300,
+"kd": 11,
+"core": "organic supplements",
+"intent": "commercial",
+"cpc": 0.17
+},
+{
+"kw": "plant growth and fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "plant growth and fertilizer",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "ohms organic garden durgapur",
+"vol": 1300,
+"kd": 0,
+"core": "ohms organic garden durgapur",
+"intent": "navigational",
+"cpc": null
+},
+{
+"kw": "organic triphala powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic triphala powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "pros for organic farming",
+"vol": 1300,
+"kd": 0,
+"core": "pros for organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "biofertilizers examples",
+"vol": 1300,
+"kd": 0,
+"core": "biofertilizers examples",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "benefits of organic farming",
+"vol": 1300,
+"kd": 2,
+"core": "benefits of organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ipl fertilizer",
+"vol": 1300,
+"kd": 8,
+"core": "ipl fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "fertilizer and plant growth",
+"vol": 1300,
+"kd": 3,
+"core": "fertilizer and plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "plant fertilizer for growth",
+"vol": 1300,
+"kd": 11,
+"core": "plant fertilizer for growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic compost",
+"vol": 1300,
+"kd": 16,
+"core": "organic compost",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "usda organic",
+"vol": 1300,
+"kd": 63,
+"core": "usda organic",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "organic herbs",
+"vol": 1300,
+"kd": 7,
+"core": "organic herbs",
+"intent": "transactional",
+"cpc": 0.25
+},
+{
+"kw": "medicinal plants names and pictures",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants names and pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "epsom salt uses in plants",
+"vol": 1300,
+"kd": 14,
+"core": "epsom salt uses in plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic millet",
+"vol": 1300,
+"kd": 0,
+"core": "organic millet",
+"intent": "transactional",
+"cpc": 0.25
+},
+{
+"kw": "supplement for zinc deficiency",
+"vol": 1300,
+"kd": 51,
+"core": "supplement for zinc deficiency",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "bio 20 fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "bio 20 fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "medicinal plants project",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants project",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india jaggery powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic india jaggery powder",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "kribhco dap fertilizer",
+"vol": 1300,
+"kd": null,
+"core": "kribhco dap fertilizer",
+"intent": "navigational",
+"cpc": 0.61
+},
+{
+"kw": "dyo organic village resort",
+"vol": 1300,
+"kd": 0,
+"core": "dyo organic village resort",
+"intent": "navigational",
+"cpc": 0.18
+},
+{
+"kw": "shiva organic",
+"vol": 1300,
+"kd": 6,
+"core": "shiva organic",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "hydrogel for plants",
+"vol": 1300,
+"kd": 0,
+"core": "hydrogel for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "calcium fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "calcium fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "project for medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project for medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "humic acid benefits for plants",
+"vol": 1300,
+"kd": 0,
+"core": "humic acid benefits for plants",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "homemade fertilizer for tulsi plant",
+"vol": 1300,
+"kd": 0,
+"core": "homemade fertilizer for tulsi plant",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "plants give us",
+"vol": 1300,
+"kd": 0,
+"core": "plants give us",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "medicinal plants with names and pictures",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants with names and pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "fertilizer for plant growth",
+"vol": 1300,
+"kd": 14,
+"core": "fertilizer for plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic cigarette",
+"vol": 1300,
+"kd": 0,
+"core": "organic cigarette",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic tulsi green tea",
+"vol": 1300,
+"kd": 0,
+"core": "organic tulsi green tea",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "organic spices",
+"vol": 1300,
+"kd": 0,
+"core": "organic spices",
+"intent": "commercial",
+"cpc": 0.28
+},
+{
+"kw": "sodium acid phosphate",
+"vol": 1300,
+"kd": 0,
+"core": "sodium acid phosphate",
+"intent": "informational",
+"cpc": 0.77
+},
+{
+"kw": "lignin in plants",
+"vol": 1300,
+"kd": 14,
+"core": "lignin in plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic cotton sanitary pads",
+"vol": 1000,
+"kd": 0,
+"core": "organic cotton sanitary pads",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "name 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "name 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "best fertilizer for plants",
+"vol": 1000,
+"kd": 5,
+"core": "best fertilizer for plants",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "organic plants",
+"vol": 1000,
+"kd": 46,
+"core": "organic plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "fennel seeds organic",
+"vol": 1000,
+"kd": 0,
+"core": "fennel seeds organic",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "neem oil spray for plants",
+"vol": 1000,
+"kd": 0,
+"core": "neem oil spray for plants",
+"intent": "commercial",
+"cpc": 0.07
+},
+{
+"kw": "auxins in plants",
+"vol": 1000,
+"kd": 11,
+"core": "auxins in plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "biobizz light mix npk",
+"vol": 1000,
+"kd": 0,
+"core": "biobizz light mix npk",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "nano dap fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "nano dap fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "transparent labs organic plant-based protein",
+"vol": 1000,
+"kd": 13,
+"core": "transparent labs organic plant-based protein",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "organic era vape",
+"vol": 1000,
+"kd": 0,
+"core": "organic era vape",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "utkarsh fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "utkarsh fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "sardar urea fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "sardar urea fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "fertilizer with high phosphorus",
+"vol": 1000,
+"kd": 9,
+"core": "fertilizer with high phosphorus",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "mango seed powder benefits",
+"vol": 1000,
+"kd": 0,
+"core": "mango seed powder benefits",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "bio stimulant fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "bio stimulant fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "kashmir organic nuts",
+"vol": 1000,
+"kd": 0,
+"core": "kashmir organic nuts",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic fungicide",
+"vol": 1000,
+"kd": 17,
+"core": "organic fungicide",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "oziva organic plant protein",
+"vol": 1000,
+"kd": 0,
+"core": "oziva organic plant protein",
+"intent": "transactional",
+"cpc": 0.45
+},
+{
+"kw": "nitrogen for plants",
+"vol": 1000,
+"kd": 2,
+"core": "nitrogen for plants",
+"intent": "informational",
+"cpc": 0.46
+},
+{
+"kw": "air purifier plants for home",
+"vol": 1000,
+"kd": 13,
+"core": "air purifier plants for home",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "seaweed liquid fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "seaweed liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "gir organic ghee",
+"vol": 1000,
+"kd": 0,
+"core": "gir organic ghee",
+"intent": "transactional",
+"cpc": 0.69
+},
+{
+"kw": "organic soil conditioner",
+"vol": 1000,
+"kd": 0,
+"core": "organic soil conditioner",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "npk water soluble fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "npk water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "the affordable organic store reviews",
+"vol": 1000,
+"kd": 9,
+"core": "the affordable organic store reviews",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "rael organic cotton pads",
+"vol": 1000,
+"kd": 14,
+"core": "rael organic cotton pads",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "organic market complex",
+"vol": 1000,
+"kd": 0,
+"core": "organic market complex",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "planofix fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "planofix fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic smoking",
+"vol": 1000,
+"kd": 0,
+"core": "organic smoking",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic ragi flour",
+"vol": 1000,
+"kd": 0,
+"core": "organic ragi flour",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "nitrogen fixing plants",
+"vol": 1000,
+"kd": 21,
+"core": "nitrogen fixing plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic carbon fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "organic carbon fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic quinoa",
+"vol": 1000,
+"kd": 0,
+"core": "organic quinoa",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "highest phosphorus fertilizer",
+"vol": 1000,
+"kd": 1,
+"core": "highest phosphorus fertilizer",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "organic cafe",
+"vol": 1000,
+"kd": 0,
+"core": "organic cafe",
+"intent": "navigational",
+"cpc": 0.11
+},
+{
+"kw": "organic cotton pads",
+"vol": 1000,
+"kd": 3,
+"core": "organic cotton pads",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "psb fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "psb fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "herbal plants examples",
+"vol": 1000,
+"kd": 10,
+"core": "herbal plants examples",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic cold pressed sunflower oil",
+"vol": 1000,
+"kd": 0,
+"core": "organic cold pressed sunflower oil",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic green moong",
+"vol": 1000,
+"kd": 0,
+"core": "organic green moong",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "6-ba fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "6-ba fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic agriculture",
+"vol": 1000,
+"kd": 40,
+"core": "organic agriculture",
+"intent": "informational",
+"cpc": 2.66
+},
+{
+"kw": "organic letters asap",
+"vol": 1000,
+"kd": 16,
+"core": "organic letters asap",
+"intent": "commercial",
+"cpc": 1.39
+},
+{
+"kw": "mango ginger benefits",
+"vol": 1000,
+"kd": 0,
+"core": "mango ginger benefits",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "importance of herbal plants",
+"vol": 1000,
+"kd": 13,
+"core": "importance of herbal plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "biostimulant fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "biostimulant fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic soya chunks",
+"vol": 1000,
+"kd": 0,
+"core": "organic soya chunks",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "mahafeed fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mahafeed fertilizer",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "medicinal plants 10",
+"vol": 1000,
+"kd": 0,
+"core": "medicinal plants 10",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "name of 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "name of 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tomato fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "tomato fertilizer",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic spirulina powder",
+"vol": 1000,
+"kd": 0,
+"core": "organic spirulina powder",
+"intent": "transactional",
+"cpc": 0.21
+},
+{
+"kw": "names of 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "names of 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "humic acid kya hota hai",
+"vol": 1000,
+"kd": 0,
+"core": "humic acid kya hota hai",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "leguminous plants meaning",
+"vol": 1000,
+"kd": 0,
+"core": "leguminous plants meaning",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "phosphoenolpyruvic acid",
+"vol": 1000,
+"kd": 15,
+"core": "phosphoenolpyruvic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "herbs plants examples",
+"vol": 1000,
+"kd": 12,
+"core": "herbs plants examples",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mycorrhiza biofertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mycorrhiza biofertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "village organic",
+"vol": 1000,
+"kd": 0,
+"core": "village organic",
+"intent": "navigational",
+"cpc": 0.29
+},
+{
+"kw": "multiplex fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "multiplex fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic indigo powder",
+"vol": 1000,
+"kd": 0,
+"core": "organic indigo powder",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "jeeva organic",
+"vol": 1000,
+"kd": 16,
+"core": "jeeva organic",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "nitrobenzene fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "nitrobenzene fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "organic cold pressed coconut oil",
+"vol": 1000,
+"kd": 0,
+"core": "organic cold pressed coconut oil",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "zyme fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "zyme fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic gud",
+"vol": 1000,
+"kd": 0,
+"core": "organic gud",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "mahadhan water soluble fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mahadhan water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+}
+]

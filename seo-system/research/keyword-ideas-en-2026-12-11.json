@@ -1,0 +1,8002 @@
+[
+{
+"kw": "azelaic acid",
+"vol": 135000,
+"kd": 47,
+"core": "azelaic acid",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "glycolic acid",
+"vol": 135000,
+"kd": 12,
+"core": "glycolic acid",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "tranexamic acid",
+"vol": 90500,
+"kd": 48,
+"core": "tranexamic acid",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "potassium",
+"vol": 90500,
+"kd": 69,
+"core": "potassium",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "potassium permanganate",
+"vol": 74000,
+"kd": 15,
+"core": "potassium permanganate",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "acid",
+"vol": 74000,
+"kd": 32,
+"core": "acid",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "kojic acid",
+"vol": 74000,
+"kd": 16,
+"core": "kojic acid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "citric acid",
+"vol": 60500,
+"kd": 43,
+"core": "citric acid",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "acetic acid",
+"vol": 60500,
+"kd": 42,
+"core": "acetic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "omega 3 fatty acid",
+"vol": 49500,
+"kd": 73,
+"core": "omega 3 fatty acid",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "conjugated linoleic acid",
+"vol": 49500,
+"kd": 40,
+"core": "conjugated linoleic acid",
+"intent": "informational",
+"cpc": 0.25
+},
+{
+"kw": "kojic acid soap",
+"vol": 49500,
+"kd": 1,
+"core": "kojic acid soap",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "lactic acid",
+"vol": 49500,
+"kd": 49,
+"core": "lactic acid",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "oxalic acid",
+"vol": 49500,
+"kd": 29,
+"core": "oxalic acid",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "nitric acid",
+"vol": 40500,
+"kd": 21,
+"core": "nitric acid",
+"intent": "informational",
+"cpc": 0.46
+},
+{
+"kw": "ascorbic acid",
+"vol": 40500,
+"kd": 58,
+"core": "ascorbic acid",
+"intent": "informational",
+"cpc": 0.26
+},
+{
+"kw": "ordinary glycolic acid",
+"vol": 40500,
+"kd": 0,
+"core": "ordinary glycolic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "organic",
+"vol": 40500,
+"kd": 56,
+"core": "organic",
+"intent": "informational",
+"cpc": 0.32
+},
+{
+"kw": "soil health card",
+"vol": 40500,
+"kd": 9,
+"core": "soil health card",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "medicinal plants",
+"vol": 40500,
+"kd": 14,
+"core": "medicinal plants",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "carboxylic acid",
+"vol": 40500,
+"kd": 26,
+"core": "carboxylic acid",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "hydrochloric acid",
+"vol": 33100,
+"kd": 32,
+"core": "hydrochloric acid",
+"intent": "informational",
+"cpc": 0.27
+},
+{
+"kw": "boric acid powder",
+"vol": 33100,
+"kd": 0,
+"core": "boric acid powder",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "sulphuric acid",
+"vol": 33100,
+"kd": 20,
+"core": "sulphuric acid",
+"intent": "informational",
+"cpc": 0.56
+},
+{
+"kw": "oxalic acid formula",
+"vol": 33100,
+"kd": 14,
+"core": "oxalic acid formula",
+"intent": "informational",
+"cpc": 1.64
+},
+{
+"kw": "npk fertilizer",
+"vol": 33100,
+"kd": 13,
+"core": "npk fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "acetic acid formula",
+"vol": 33100,
+"kd": 14,
+"core": "acetic acid formula",
+"intent": "informational",
+"cpc": 1.34
+},
+{
+"kw": "lasilactone 50",
+"vol": 33100,
+"kd": 0,
+"core": "lasilactone 50",
+"intent": "transactional",
+"cpc": 0.41
+},
+{
+"kw": "mustard oil price",
+"vol": 33100,
+"kd": 0,
+"core": "mustard oil price",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "sulfuric acid",
+"vol": 27100,
+"kd": 19,
+"core": "sulfuric acid",
+"intent": "informational",
+"cpc": 0.33
+},
+{
+"kw": "azelaic acid 10",
+"vol": 27100,
+"kd": 0,
+"core": "azelaic acid 10",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "benzoic acid",
+"vol": 27100,
+"kd": 28,
+"core": "benzoic acid",
+"intent": "informational",
+"cpc": 1.16
+},
+{
+"kw": "ursodeoxycholic acid",
+"vol": 27100,
+"kd": 13,
+"core": "ursodeoxycholic acid",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "phosphoric acid",
+"vol": 27100,
+"kd": 13,
+"core": "phosphoric acid",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "the ordinary glycolic acid",
+"vol": 27100,
+"kd": 0,
+"core": "the ordinary glycolic acid",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "benefits of mango",
+"vol": 27100,
+"kd": 13,
+"core": "benefits of mango",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sulphuric acid formula",
+"vol": 27100,
+"kd": 13,
+"core": "sulphuric acid formula",
+"intent": "informational",
+"cpc": 1.73
+},
+{
+"kw": "olive oil price",
+"vol": 27100,
+"kd": 0,
+"core": "olive oil price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "affordable organic store",
+"vol": 27100,
+"kd": 6,
+"core": "affordable organic store",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "boric acid",
+"vol": 27100,
+"kd": 26,
+"core": "boric acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "potassium chloride",
+"vol": 22200,
+"kd": 38,
+"core": "potassium chloride",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "urea fertilizer",
+"vol": 22200,
+"kd": 0,
+"core": "urea fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "pyrrolidone carboxylic acid",
+"vol": 22200,
+"kd": 7,
+"core": "pyrrolidone carboxylic acid",
+"intent": "informational",
+"cpc": 3.31
+},
+{
+"kw": "alpha lipoic acid",
+"vol": 22200,
+"kd": 44,
+"core": "alpha lipoic acid",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "boron",
+"vol": 22200,
+"kd": 38,
+"core": "boron",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "menthaoil price",
+"vol": 22200,
+"kd": 0,
+"core": "menthaoil price",
+"intent": "commercial",
+"cpc": 0.3
+},
+{
+"kw": "organic bazaar",
+"vol": 22200,
+"kd": 27,
+"core": "organic bazaar",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "tartaric acid",
+"vol": 22200,
+"kd": 7,
+"core": "tartaric acid",
+"intent": "informational",
+"cpc": 0.42
+},
+{
+"kw": "formic acid",
+"vol": 22200,
+"kd": 13,
+"core": "formic acid",
+"intent": "informational",
+"cpc": 0.98
+},
+{
+"kw": "biofertilizers",
+"vol": 18100,
+"kd": 4,
+"core": "biofertilizers",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "lewis acid",
+"vol": 18100,
+"kd": 9,
+"core": "lewis acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "picric acid",
+"vol": 18100,
+"kd": 6,
+"core": "picric acid",
+"intent": "informational",
+"cpc": 1.83
+},
+{
+"kw": "herbs plants",
+"vol": 18100,
+"kd": 8,
+"core": "herbs plants",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "nitric acid formula",
+"vol": 18100,
+"kd": 21,
+"core": "nitric acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium nitrate",
+"vol": 18100,
+"kd": 14,
+"core": "potassium nitrate",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "structure of acetylsalicylic acid",
+"vol": 18100,
+"kd": 15,
+"core": "structure of acetylsalicylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "bromomethane to acetic acid",
+"vol": 14800,
+"kd": 0,
+"core": "bromomethane to acetic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "citric acid formula",
+"vol": 14800,
+"kd": 24,
+"core": "citric acid formula",
+"intent": "informational",
+"cpc": 3.88
+},
+{
+"kw": "salicylic acid structure",
+"vol": 14800,
+"kd": 27,
+"core": "salicylic acid structure",
+"intent": "informational",
+"cpc": 1.96
+},
+{
+"kw": "neem oil for plants",
+"vol": 14800,
+"kd": 6,
+"core": "neem oil for plants",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "potassium alum",
+"vol": 14800,
+"kd": 12,
+"core": "potassium alum",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "carbonic acid",
+"vol": 14800,
+"kd": 5,
+"core": "carbonic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "lactic acid formula",
+"vol": 14800,
+"kd": 8,
+"core": "lactic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ethanoic acid",
+"vol": 14800,
+"kd": 8,
+"core": "ethanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vanilla extract",
+"vol": 14800,
+"kd": 19,
+"core": "vanilla extract",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "folic acid foods",
+"vol": 14800,
+"kd": 55,
+"core": "folic acid foods",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "malic acid",
+"vol": 12100,
+"kd": 10,
+"core": "malic acid",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "castor oil price",
+"vol": 12100,
+"kd": 0,
+"core": "castor oil price",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "coconut oil price",
+"vol": 12100,
+"kd": 0,
+"core": "coconut oil price",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "epsom salt for plants",
+"vol": 12100,
+"kd": 4,
+"core": "epsom salt for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "aldehyde ketone and carboxylic acid",
+"vol": 12100,
+"kd": 0,
+"core": "aldehyde ketone and carboxylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "humic acid for plants",
+"vol": 12100,
+"kd": 0,
+"core": "humic acid for plants",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "ssp fertilizer",
+"vol": 12100,
+"kd": 0,
+"core": "ssp fertilizer",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "anua azelaic acid",
+"vol": 12100,
+"kd": 0,
+"core": "anua azelaic acid",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "potassium iodide",
+"vol": 12100,
+"kd": 37,
+"core": "potassium iodide",
+"intent": "informational",
+"cpc": 0.18
+},
+{
+"kw": "organic tattva",
+"vol": 12100,
+"kd": 0,
+"core": "organic tattva",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "gibberellic acid",
+"vol": 12100,
+"kd": 0,
+"core": "gibberellic acid",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "ethanoic acid formula",
+"vol": 12100,
+"kd": 9,
+"core": "ethanoic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mandelic acid",
+"vol": 12100,
+"kd": 10,
+"core": "mandelic acid",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "fusidic acid",
+"vol": 12100,
+"kd": 42,
+"core": "fusidic acid",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "citric acid powder",
+"vol": 12100,
+"kd": 0,
+"core": "citric acid powder",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "leguminous plants",
+"vol": 12100,
+"kd": 1,
+"core": "leguminous plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tsp fertilizer",
+"vol": 12100,
+"kd": 0,
+"core": "tsp fertilizer",
+"intent": "transactional",
+"cpc": 0.3
+},
+{
+"kw": "folic acid rich foods",
+"vol": 12100,
+"kd": 55,
+"core": "folic acid rich foods",
+"intent": "informational",
+"cpc": 0.33
+},
+{
+"kw": "vanillylmandelic acid",
+"vol": 9900,
+"kd": 3,
+"core": "vanillylmandelic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "minimalist glycolic acid",
+"vol": 9900,
+"kd": 0,
+"core": "minimalist glycolic acid",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "phthalic acid",
+"vol": 9900,
+"kd": 8,
+"core": "phthalic acid",
+"intent": "informational",
+"cpc": 0.45
+},
+{
+"kw": "organic india green tea",
+"vol": 9900,
+"kd": 2,
+"core": "organic india green tea",
+"intent": "commercial",
+"cpc": 0.18
+},
+{
+"kw": "organic fertilizer for plants",
+"vol": 9900,
+"kd": 29,
+"core": "organic fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "air purifier plants",
+"vol": 9900,
+"kd": 10,
+"core": "air purifier plants",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "lasilactone 20/50",
+"vol": 9900,
+"kd": 0,
+"core": "lasilactone 20/50",
+"intent": "transactional",
+"cpc": 0.27
+},
+{
+"kw": "potassium sulphate",
+"vol": 9900,
+"kd": 14,
+"core": "potassium sulphate",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "best vegetable fertilizer",
+"vol": 9900,
+"kd": 0,
+"core": "best vegetable fertilizer",
+"intent": "commercial",
+"cpc": 0.06
+},
+{
+"kw": "best veg fertilizer",
+"vol": 9900,
+"kd": 0,
+"core": "best veg fertilizer",
+"intent": "commercial",
+"cpc": 0.06
+},
+{
+"kw": "omega 3 fatty acid tablet",
+"vol": 9900,
+"kd": 21,
+"core": "omega 3 fatty acid tablet",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "stearic acid",
+"vol": 9900,
+"kd": 35,
+"core": "stearic acid",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "carboxylic acid formula",
+"vol": 9900,
+"kd": 5,
+"core": "carboxylic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium hydroxide",
+"vol": 9900,
+"kd": 7,
+"core": "potassium hydroxide",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "organic honey",
+"vol": 9900,
+"kd": 0,
+"core": "organic honey",
+"intent": "transactional",
+"cpc": 0.31
+},
+{
+"kw": "best fertilizer for vegetables",
+"vol": 9900,
+"kd": 2,
+"core": "best fertilizer for vegetables",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "best fertilizer vegetables",
+"vol": 9900,
+"kd": 3,
+"core": "best fertilizer vegetables",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "abscisic acid",
+"vol": 9900,
+"kd": 8,
+"core": "abscisic acid",
+"intent": "informational",
+"cpc": 0.47
+},
+{
+"kw": "organic moringa powder",
+"vol": 8100,
+"kd": 0,
+"core": "organic moringa powder",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "diclo potassium",
+"vol": 8100,
+"kd": 11,
+"core": "diclo potassium",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "gamma hydroxybutyric acid",
+"vol": 8100,
+"kd": 33,
+"core": "gamma hydroxybutyric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "methanoic acid",
+"vol": 8100,
+"kd": 12,
+"core": "methanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "bronsted acid",
+"vol": 8100,
+"kd": 4,
+"core": "bronsted acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "boron supplement",
+"vol": 8100,
+"kd": 4,
+"core": "boron supplement",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "kojic acid uses",
+"vol": 8100,
+"kd": 0,
+"core": "kojic acid uses",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "hydrofluoric acid",
+"vol": 8100,
+"kd": 15,
+"core": "hydrofluoric acid",
+"intent": "informational",
+"cpc": 0.82
+},
+{
+"kw": "tartaric acid formula",
+"vol": 8100,
+"kd": 11,
+"core": "tartaric acid formula",
+"intent": "informational",
+"cpc": 1.41
+},
+{
+"kw": "acid fast",
+"vol": 8100,
+"kd": 1,
+"core": "acid fast",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic food",
+"vol": 8100,
+"kd": 48,
+"core": "organic food",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "water soluble fertilizer",
+"vol": 8100,
+"kd": 0,
+"core": "water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "succinic acid",
+"vol": 8100,
+"kd": 22,
+"core": "succinic acid",
+"intent": "informational",
+"cpc": 1.54
+},
+{
+"kw": "potassium cyanide",
+"vol": 8100,
+"kd": 15,
+"core": "potassium cyanide",
+"intent": "informational",
+"cpc": 0.76
+},
+{
+"kw": "micronutrients for plants",
+"vol": 8100,
+"kd": 3,
+"core": "micronutrients for plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "minimalist salicylic acid",
+"vol": 8100,
+"kd": 0,
+"core": "minimalist salicylic acid",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "orthophosphoric acid",
+"vol": 8100,
+"kd": 9,
+"core": "orthophosphoric acid",
+"intent": "informational",
+"cpc": 1.19
+},
+{
+"kw": "glacial acetic acid",
+"vol": 8100,
+"kd": 14,
+"core": "glacial acetic acid",
+"intent": "transactional",
+"cpc": 0.32
+},
+{
+"kw": "calcium nitrate fertilizer",
+"vol": 8100,
+"kd": 0,
+"core": "calcium nitrate fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "rice bran oil price",
+"vol": 8100,
+"kd": 0,
+"core": "rice bran oil price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "gamma-hydroxybutyric acid",
+"vol": 8100,
+"kd": 33,
+"core": "gamma-hydroxybutyric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium clavulanate",
+"vol": 6600,
+"kd": 0,
+"core": "potassium clavulanate",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic turmeric powder",
+"vol": 6600,
+"kd": 0,
+"core": "organic turmeric powder",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "vanaura organic",
+"vol": 6600,
+"kd": 0,
+"core": "vanaura organic",
+"intent": "transactional",
+"cpc": 0.32
+},
+{
+"kw": "potassium ferrocyanide",
+"vol": 6600,
+"kd": 0,
+"core": "potassium ferrocyanide",
+"intent": "transactional",
+"cpc": 1.05
+},
+{
+"kw": "palmitic acid",
+"vol": 6600,
+"kd": 24,
+"core": "palmitic acid",
+"intent": "informational",
+"cpc": 0.65
+},
+{
+"kw": "gluconic acid",
+"vol": 6600,
+"kd": 7,
+"core": "gluconic acid",
+"intent": "informational",
+"cpc": 0.8
+},
+{
+"kw": "hcl acid formula",
+"vol": 6600,
+"kd": 10,
+"core": "hcl acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sk organic",
+"vol": 6600,
+"kd": 0,
+"core": "sk organic",
+"intent": "navigational",
+"cpc": 0.29
+},
+{
+"kw": "glutamic acid",
+"vol": 6600,
+"kd": 23,
+"core": "glutamic acid",
+"intent": "informational",
+"cpc": 1.01
+},
+{
+"kw": "organic letters",
+"vol": 6600,
+"kd": 9,
+"core": "organic letters",
+"intent": "informational",
+"cpc": 1.52
+},
+{
+"kw": "humic acid fertilizer",
+"vol": 6600,
+"kd": 0,
+"core": "humic acid fertilizer",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "benzoic acid molar mass",
+"vol": 6600,
+"kd": 15,
+"core": "benzoic acid molar mass",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium acetate buffer",
+"vol": 6600,
+"kd": 0,
+"core": "potassium acetate buffer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "pantothenic acid",
+"vol": 6600,
+"kd": 58,
+"core": "pantothenic acid",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "benzoic acid formula",
+"vol": 6600,
+"kd": 14,
+"core": "benzoic acid formula",
+"intent": "informational",
+"cpc": 0.82
+},
+{
+"kw": "sulfanilic acid",
+"vol": 6600,
+"kd": 0,
+"core": "sulfanilic acid",
+"intent": "informational",
+"cpc": 3.1
+},
+{
+"kw": "potassium chlorate",
+"vol": 6600,
+"kd": 3,
+"core": "potassium chlorate",
+"intent": "informational",
+"cpc": 0.49
+},
+{
+"kw": "organic jaggery",
+"vol": 6600,
+"kd": 0,
+"core": "organic jaggery",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "nitrous acid",
+"vol": 6600,
+"kd": 2,
+"core": "nitrous acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fatty acid",
+"vol": 6600,
+"kd": 33,
+"core": "fatty acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "maleic acid",
+"vol": 6600,
+"kd": 4,
+"core": "maleic acid",
+"intent": "informational",
+"cpc": 0.57
+},
+{
+"kw": "chromic acid",
+"vol": 6600,
+"kd": 6,
+"core": "chromic acid",
+"intent": "informational",
+"cpc": 0.63
+},
+{
+"kw": "mustard oil 1 litre price",
+"vol": 6600,
+"kd": 0,
+"core": "mustard oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "fusidic acid cream ip",
+"vol": 6600,
+"kd": 0,
+"core": "fusidic acid cream ip",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "adipic acid",
+"vol": 6600,
+"kd": 14,
+"core": "adipic acid",
+"intent": "informational",
+"cpc": 7.6
+},
+{
+"kw": "hypochlorous acid",
+"vol": 6600,
+"kd": 27,
+"core": "hypochlorous acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "acetic acid molar mass",
+"vol": 6600,
+"kd": 15,
+"core": "acetic acid molar mass",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic chia seeds",
+"vol": 6600,
+"kd": 0,
+"core": "organic chia seeds",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "potassium citrate",
+"vol": 6600,
+"kd": 26,
+"core": "potassium citrate",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "groundnut oil 15 kg",
+"vol": 5400,
+"kd": 0,
+"core": "groundnut oil 15 kg",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "aspartic acid",
+"vol": 5400,
+"kd": 27,
+"core": "aspartic acid",
+"intent": "informational",
+"cpc": 2.55
+},
+{
+"kw": "potassium supplements",
+"vol": 5400,
+"kd": 24,
+"core": "potassium supplements",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "muriatic acid",
+"vol": 5400,
+"kd": 9,
+"core": "muriatic acid",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "malonic acid",
+"vol": 5400,
+"kd": 5,
+"core": "malonic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "hypophosphoric acid",
+"vol": 5400,
+"kd": 0,
+"core": "hypophosphoric acid",
+"intent": "informational",
+"cpc": 0.78
+},
+{
+"kw": "tomato acid",
+"vol": 5400,
+"kd": 0,
+"core": "tomato acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india quinoa",
+"vol": 5400,
+"kd": 0,
+"core": "organic india quinoa",
+"intent": "commercial",
+"cpc": 0.12
+},
+{
+"kw": "organic smokes",
+"vol": 5400,
+"kd": 0,
+"core": "organic smokes",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "medicinal plants name",
+"vol": 5400,
+"kd": 7,
+"core": "medicinal plants name",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "things we get from plants",
+"vol": 5400,
+"kd": 0,
+"core": "things we get from plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mango nutrition",
+"vol": 5400,
+"kd": 20,
+"core": "mango nutrition",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "dl extract",
+"vol": 5400,
+"kd": 7,
+"core": "dl extract",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sialic acid",
+"vol": 5400,
+"kd": 8,
+"core": "sialic acid",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "cinnamic acid",
+"vol": 5400,
+"kd": 23,
+"core": "cinnamic acid",
+"intent": "informational",
+"cpc": 1.17
+},
+{
+"kw": "mysore sandalwood soap price",
+"vol": 5400,
+"kd": 0,
+"core": "mysore sandalwood soap price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "oleic acid",
+"vol": 5400,
+"kd": 26,
+"core": "oleic acid",
+"intent": "informational",
+"cpc": 0.62
+},
+{
+"kw": "sulfonic acid",
+"vol": 5400,
+"kd": 0,
+"core": "sulfonic acid",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "24 mantra organic",
+"vol": 5400,
+"kd": 14,
+"core": "24 mantra organic",
+"intent": "informational",
+"cpc": 0.21
+},
+{
+"kw": "potassium sorbate",
+"vol": 5400,
+"kd": 32,
+"core": "potassium sorbate",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "fluoroantimonic acid",
+"vol": 5400,
+"kd": 19,
+"core": "fluoroantimonic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "pyruvic acid",
+"vol": 5400,
+"kd": 3,
+"core": "pyruvic acid",
+"intent": "informational",
+"cpc": 1.36
+},
+{
+"kw": "benzoic acid structure",
+"vol": 5400,
+"kd": 12,
+"core": "benzoic acid structure",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "3 bromo 2 chloro 5 oxohexanoic acid",
+"vol": 5400,
+"kd": 0,
+"core": "3 bromo 2 chloro 5 oxohexanoic acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "periodic acid schiff",
+"vol": 5400,
+"kd": 0,
+"core": "periodic acid schiff",
+"intent": "informational",
+"cpc": 1.18
+},
+{
+"kw": "propanedioic acid",
+"vol": 5400,
+"kd": 0,
+"core": "propanedioic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "clavulanic acid",
+"vol": 5400,
+"kd": 57,
+"core": "clavulanic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic harvest",
+"vol": 5400,
+"kd": 0,
+"core": "organic harvest",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "arachidonic acid",
+"vol": 5400,
+"kd": 16,
+"core": "arachidonic acid",
+"intent": "informational",
+"cpc": 0.28
+},
+{
+"kw": "kojic acid benefits",
+"vol": 5400,
+"kd": 4,
+"core": "kojic acid benefits",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "parachute coconut oil 500ml price",
+"vol": 5400,
+"kd": 0,
+"core": "parachute coconut oil 500ml price",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "3-bromo-2-chloro-5 oxohexanoic acid",
+"vol": 5400,
+"kd": 0,
+"core": "3-bromo-2-chloro-5 oxohexanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "periodic acid-schiff",
+"vol": 5400,
+"kd": 0,
+"core": "periodic acid-schiff",
+"intent": "informational",
+"cpc": 0.38
+},
+{
+"kw": "acesulfame potassium",
+"vol": 5400,
+"kd": 23,
+"core": "acesulfame potassium",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "ascorbic acid tablet",
+"vol": 5400,
+"kd": 4,
+"core": "ascorbic acid tablet",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "uses of plants",
+"vol": 4400,
+"kd": 0,
+"core": "uses of plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "herbs plants names",
+"vol": 4400,
+"kd": 10,
+"core": "herbs plants names",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "linoleic acid",
+"vol": 4400,
+"kd": 46,
+"core": "linoleic acid",
+"intent": "informational",
+"cpc": 1.35
+},
+{
+"kw": "natural fertilizer",
+"vol": 4400,
+"kd": 28,
+"core": "natural fertilizer",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "raw mango benefits",
+"vol": 4400,
+"kd": 0,
+"core": "raw mango benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "bempedoic acid",
+"vol": 4400,
+"kd": 15,
+"core": "bempedoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "acid anhydride",
+"vol": 4400,
+"kd": 6,
+"core": "acid anhydride",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic green tea",
+"vol": 4400,
+"kd": 3,
+"core": "organic green tea",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "glycolic acid benefits",
+"vol": 4400,
+"kd": 8,
+"core": "glycolic acid benefits",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "manure organic",
+"vol": 4400,
+"kd": 1,
+"core": "manure organic",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "liquid fertilizer for plants",
+"vol": 4400,
+"kd": 4,
+"core": "liquid fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "boric acid formula",
+"vol": 4400,
+"kd": 20,
+"core": "boric acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "beardo acid",
+"vol": 4400,
+"kd": 0,
+"core": "beardo acid",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic jaggery powder",
+"vol": 4400,
+"kd": 0,
+"core": "organic jaggery powder",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "sulphur containing amino acid",
+"vol": 4400,
+"kd": 4,
+"core": "sulphur containing amino acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "grape seed extract",
+"vol": 4400,
+"kd": 33,
+"core": "grape seed extract",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "organic apple cider vinegar",
+"vol": 4400,
+"kd": 0,
+"core": "organic apple cider vinegar",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "axe oil 5ml price",
+"vol": 4400,
+"kd": 0,
+"core": "axe oil 5ml price",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "ferulic acid",
+"vol": 4400,
+"kd": 37,
+"core": "ferulic acid",
+"intent": "informational",
+"cpc": 0.42
+},
+{
+"kw": "fumaric acid",
+"vol": 4400,
+"kd": 5,
+"core": "fumaric acid",
+"intent": "informational",
+"cpc": 0.63
+},
+{
+"kw": "acid phos 200",
+"vol": 4400,
+"kd": 0,
+"core": "acid phos 200",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "fortune mustard oil 1 litre price",
+"vol": 4400,
+"kd": 0,
+"core": "fortune mustard oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "herbalife nutrition india",
+"vol": 4400,
+"kd": 29,
+"core": "herbalife nutrition india",
+"intent": "commercial",
+"cpc": 0.12
+},
+{
+"kw": "acid phos 30",
+"vol": 4400,
+"kd": 0,
+"core": "acid phos 30",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "dbt fertilizer",
+"vol": 4400,
+"kd": 0,
+"core": "dbt fertilizer",
+"intent": "transactional",
+"cpc": 1.62
+},
+{
+"kw": "acid rain ph",
+"vol": 4400,
+"kd": 18,
+"core": "acid rain ph",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "shilajit extract capsules",
+"vol": 4400,
+"kd": 4,
+"core": "shilajit extract capsules",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "tannic acid",
+"vol": 4400,
+"kd": 0,
+"core": "tannic acid",
+"intent": "informational",
+"cpc": 0.83
+},
+{
+"kw": "gulab groundnut oil 15 kg",
+"vol": 4400,
+"kd": 0,
+"core": "gulab groundnut oil 15 kg",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "organic coconut oil",
+"vol": 4400,
+"kd": 0,
+"core": "organic coconut oil",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic castor oil",
+"vol": 4400,
+"kd": 5,
+"core": "organic castor oil",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "food of plants",
+"vol": 4400,
+"kd": 0,
+"core": "food of plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "hydrazoic acid",
+"vol": 4400,
+"kd": 0,
+"core": "hydrazoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium carbonate",
+"vol": 4400,
+"kd": 3,
+"core": "potassium carbonate",
+"intent": "informational",
+"cpc": 0.46
+},
+{
+"kw": "methylcobalamin alpha lipoic acid",
+"vol": 3600,
+"kd": 0,
+"core": "methylcobalamin alpha lipoic acid",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "parachute coconut oil 1 litre price",
+"vol": 3600,
+"kd": 0,
+"core": "parachute coconut oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "potassium bromide barium iodide",
+"vol": 3600,
+"kd": 0,
+"core": "potassium bromide barium iodide",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic ghee",
+"vol": 3600,
+"kd": 4,
+"core": "organic ghee",
+"intent": "transactional",
+"cpc": 0.33
+},
+{
+"kw": "folic acid kya hota h",
+"vol": 3600,
+"kd": 0,
+"core": "folic acid kya hota h",
+"intent": "informational",
+"cpc": 0.52
+},
+{
+"kw": "organic mehndi cone",
+"vol": 3600,
+"kd": 0,
+"core": "organic mehndi cone",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "perchloric acid",
+"vol": 3600,
+"kd": 4,
+"core": "perchloric acid",
+"intent": "informational",
+"cpc": 1.91
+},
+{
+"kw": "sulfonic acid formula",
+"vol": 3600,
+"kd": 0,
+"core": "sulfonic acid formula",
+"intent": "informational",
+"cpc": 7.46
+},
+{
+"kw": "mentha oil price in barabanki",
+"vol": 3600,
+"kd": 0,
+"core": "mentha oil price in barabanki",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "olive oil 1 litre price",
+"vol": 3600,
+"kd": 0,
+"core": "olive oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "lifebuoy soap ingredients india",
+"vol": 3600,
+"kd": 0,
+"core": "lifebuoy soap ingredients india",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium magnesium citrate",
+"vol": 3600,
+"kd": 0,
+"core": "potassium magnesium citrate",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "medicinal plants images",
+"vol": 3600,
+"kd": 0,
+"core": "medicinal plants images",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "marijuana's plants uses",
+"vol": 3600,
+"kd": 74,
+"core": "marijuana's plants uses",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india tulsi green tea",
+"vol": 3600,
+"kd": 0,
+"core": "organic india tulsi green tea",
+"intent": "commercial",
+"cpc": 0.15
+},
+{
+"kw": "folic acid kya hota hai",
+"vol": 3600,
+"kd": 0,
+"core": "folic acid kya hota hai",
+"intent": "informational",
+"cpc": 0.52
+},
+{
+"kw": "bone meal for plants",
+"vol": 3600,
+"kd": 5,
+"core": "bone meal for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "mango vitamins",
+"vol": 3600,
+"kd": 20,
+"core": "mango vitamins",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "butyric acid",
+"vol": 3600,
+"kd": 21,
+"core": "butyric acid",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "mycorrhiza fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "mycorrhiza fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "orthophosphoric acid formula",
+"vol": 3600,
+"kd": 8,
+"core": "orthophosphoric acid formula",
+"intent": "informational",
+"cpc": 0.89
+},
+{
+"kw": "framework for fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "framework for fertilizer",
+"intent": "transactional",
+"cpc": 0.67
+},
+{
+"kw": "sop fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "sop fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "liquid fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "sulphur fertilizer",
+"vol": 3600,
+"kd": 0,
+"core": "sulphur fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "potassium dihydrogen phosphate",
+"vol": 3600,
+"kd": 6,
+"core": "potassium dihydrogen phosphate",
+"intent": "informational",
+"cpc": 1.05
+},
+{
+"kw": "organic store",
+"vol": 3600,
+"kd": 38,
+"core": "organic store",
+"intent": "navigational",
+"cpc": 0.05
+},
+{
+"kw": "rosemary oil price",
+"vol": 3600,
+"kd": 0,
+"core": "rosemary oil price",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "docosahexaenoic acid",
+"vol": 3600,
+"kd": 21,
+"core": "docosahexaenoic acid",
+"intent": "informational",
+"cpc": 0.28
+},
+{
+"kw": "potassium bromide",
+"vol": 3600,
+"kd": 16,
+"core": "potassium bromide",
+"intent": "informational",
+"cpc": 1.07
+},
+{
+"kw": "terephthalic acid",
+"vol": 3600,
+"kd": 0,
+"core": "terephthalic acid",
+"intent": "informational",
+"cpc": 1.77
+},
+{
+"kw": "sodium potassium tartrate",
+"vol": 3600,
+"kd": 0,
+"core": "sodium potassium tartrate",
+"intent": "informational",
+"cpc": 1.83
+},
+{
+"kw": "mono unsaturated fatty acid",
+"vol": 3600,
+"kd": 29,
+"core": "mono unsaturated fatty acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "top 10 medicinal plants",
+"vol": 3600,
+"kd": 0,
+"core": "top 10 medicinal plants",
+"intent": "informational",
+"cpc": 2.84
+},
+{
+"kw": "fusidic acid cream ip flusid",
+"vol": 3600,
+"kd": 0,
+"core": "fusidic acid cream ip flusid",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "omega-3 fatty acid capsules benefits",
+"vol": 3600,
+"kd": 44,
+"core": "omega-3 fatty acid capsules benefits",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "humic acid 98",
+"vol": 3600,
+"kd": 0,
+"core": "humic acid 98",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "pyrophosphoric acid",
+"vol": 3600,
+"kd": 8,
+"core": "pyrophosphoric acid",
+"intent": "informational",
+"cpc": 0.34
+},
+{
+"kw": "medicinal plants image",
+"vol": 3600,
+"kd": 0,
+"core": "medicinal plants image",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic chia seeds better body foods",
+"vol": 3600,
+"kd": 3,
+"core": "organic chia seeds better body foods",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "organic bistro",
+"vol": 3600,
+"kd": 0,
+"core": "organic bistro",
+"intent": "commercial",
+"cpc": 0.27
+},
+{
+"kw": "organic shampoo",
+"vol": 3600,
+"kd": 0,
+"core": "organic shampoo",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "folic acid benefits",
+"vol": 3600,
+"kd": 38,
+"core": "folic acid benefits",
+"intent": "informational",
+"cpc": 0.28
+},
+{
+"kw": "propionic acid",
+"vol": 3600,
+"kd": 7,
+"core": "propionic acid",
+"intent": "informational",
+"cpc": 0.74
+},
+{
+"kw": "soya oil live price",
+"vol": 3600,
+"kd": 2,
+"core": "soya oil live price",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "phytic acid",
+"vol": 3600,
+"kd": 44,
+"core": "phytic acid",
+"intent": "informational",
+"cpc": 2.69
+},
+{
+"kw": "organic products",
+"vol": 3600,
+"kd": 47,
+"core": "organic products",
+"intent": "commercial",
+"cpc": 0.25
+},
+{
+"kw": "organic soap",
+"vol": 2900,
+"kd": 0,
+"core": "organic soap",
+"intent": "transactional",
+"cpc": 0.18
+},
+{
+"kw": "organic india ghee",
+"vol": 2900,
+"kd": 0,
+"core": "organic india ghee",
+"intent": "commercial",
+"cpc": 0.27
+},
+{
+"kw": "indulekha oil with price",
+"vol": 2900,
+"kd": 0,
+"core": "indulekha oil with price",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "organic cotton",
+"vol": 2900,
+"kd": 26,
+"core": "organic cotton",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "nicotinic acid",
+"vol": 2900,
+"kd": 21,
+"core": "nicotinic acid",
+"intent": "informational",
+"cpc": 0.62
+},
+{
+"kw": "multivitamin and folic acid",
+"vol": 2900,
+"kd": 34,
+"core": "multivitamin and folic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "how do plants get nutrients",
+"vol": 2900,
+"kd": 2,
+"core": "how do plants get nutrients",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sodium potassium",
+"vol": 2900,
+"kd": 30,
+"core": "sodium potassium",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "gibberellic acid 0.001",
+"vol": 2900,
+"kd": 0,
+"core": "gibberellic acid 0.001",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "acid formula",
+"vol": 2900,
+"kd": 0,
+"core": "acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic vegetables",
+"vol": 2900,
+"kd": 2,
+"core": "organic vegetables",
+"intent": "informational",
+"cpc": 0.36
+},
+{
+"kw": "multivitamin with folic acid",
+"vol": 2900,
+"kd": 7,
+"core": "multivitamin with folic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "biovita fertilizer",
+"vol": 2900,
+"kd": 0,
+"core": "biovita fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "monk fruit extract",
+"vol": 2900,
+"kd": 27,
+"core": "monk fruit extract",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "bone meal fertilizer",
+"vol": 2900,
+"kd": 1,
+"core": "bone meal fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "l-ascorbic acid",
+"vol": 2900,
+"kd": 7,
+"core": "l-ascorbic acid",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "caro's acid",
+"vol": 2900,
+"kd": 0,
+"core": "caro's acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "benzoic acid to benzaldehyde",
+"vol": 2900,
+"kd": 0,
+"core": "benzoic acid to benzaldehyde",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "castrol oil price 900ml original",
+"vol": 2900,
+"kd": 0,
+"core": "castrol oil price 900ml original",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "glycolic acid 6",
+"vol": 2900,
+"kd": 0,
+"core": "glycolic acid 6",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "benzene sulphonic acid",
+"vol": 2900,
+"kd": 3,
+"core": "benzene sulphonic acid",
+"intent": "informational",
+"cpc": 1.05
+},
+{
+"kw": "asn amino acid",
+"vol": 2900,
+"kd": 11,
+"core": "asn amino acid",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "organic india moringa powder",
+"vol": 2900,
+"kd": 0,
+"core": "organic india moringa powder",
+"intent": "commercial",
+"cpc": 0.17
+},
+{
+"kw": "nutiva organic virgin coconut oil",
+"vol": 2900,
+"kd": 1,
+"core": "nutiva organic virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "dilute sulphuric acid",
+"vol": 2900,
+"kd": 0,
+"core": "dilute sulphuric acid",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "rosehip extract",
+"vol": 2900,
+"kd": 1,
+"core": "rosehip extract",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "sulphurous acid",
+"vol": 2900,
+"kd": 1,
+"core": "sulphurous acid",
+"intent": "informational",
+"cpc": 2.84
+},
+{
+"kw": "soil conditioner",
+"vol": 2900,
+"kd": 2,
+"core": "soil conditioner",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "hydraulic acid",
+"vol": 2900,
+"kd": 35,
+"core": "hydraulic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "malic acid formula",
+"vol": 2900,
+"kd": 15,
+"core": "malic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium fertilizer",
+"vol": 2900,
+"kd": 6,
+"core": "potassium fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "acarbose 50",
+"vol": 2900,
+"kd": 0,
+"core": "acarbose 50",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "fortune mustard oil price",
+"vol": 2900,
+"kd": 0,
+"core": "fortune mustard oil price",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "battery acid",
+"vol": 2900,
+"kd": 6,
+"core": "battery acid",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "alpha hydroxy acid",
+"vol": 2900,
+"kd": 64,
+"core": "alpha hydroxy acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "fine organic",
+"vol": 2900,
+"kd": 0,
+"core": "fine organic",
+"intent": "commercial",
+"cpc": 0.76
+},
+{
+"kw": "acrylic acid",
+"vol": 2900,
+"kd": 5,
+"core": "acrylic acid",
+"intent": "transactional",
+"cpc": 0.93
+},
+{
+"kw": "fertilizer for bougainvillea",
+"vol": 2900,
+"kd": 0,
+"core": "fertilizer for bougainvillea",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "mustard oil 5 litre price",
+"vol": 2900,
+"kd": 0,
+"core": "mustard oil 5 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "boron 20",
+"vol": 2900,
+"kd": 0,
+"core": "boron 20",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "peppermint oil price",
+"vol": 2900,
+"kd": 0,
+"core": "peppermint oil price",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "best oil for cooking in india",
+"vol": 2900,
+"kd": 0,
+"core": "best oil for cooking in india",
+"intent": "commercial",
+"cpc": 0.11
+},
+{
+"kw": "vinegar acid",
+"vol": 2900,
+"kd": 44,
+"core": "vinegar acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "medicinal plants chart",
+"vol": 2900,
+"kd": 0,
+"core": "medicinal plants chart",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic acids",
+"vol": 2900,
+"kd": 4,
+"core": "organic acids",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "spirulina price",
+"vol": 2900,
+"kd": 0,
+"core": "spirulina price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "katyayani humic acid",
+"vol": 2900,
+"kd": 0,
+"core": "katyayani humic acid",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "medicinal plants and their uses",
+"vol": 2900,
+"kd": 8,
+"core": "medicinal plants and their uses",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "l ascorbic acid supplement",
+"vol": 2900,
+"kd": 77,
+"core": "l ascorbic acid supplement",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "potassium ferricyanide",
+"vol": 2900,
+"kd": 4,
+"core": "potassium ferricyanide",
+"intent": "informational",
+"cpc": 0.72
+},
+{
+"kw": "fortune sunflower oil 1 ltr price",
+"vol": 2900,
+"kd": 0,
+"core": "fortune sunflower oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "compost for plants",
+"vol": 2900,
+"kd": 29,
+"core": "compost for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic amla powder",
+"vol": 2900,
+"kd": 0,
+"core": "organic amla powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "sulfurous acid",
+"vol": 2900,
+"kd": 4,
+"core": "sulfurous acid",
+"intent": "informational",
+"cpc": 2.84
+},
+{
+"kw": "sesame oil price",
+"vol": 2900,
+"kd": 0,
+"core": "sesame oil price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "mango tree leaf benefits",
+"vol": 2400,
+"kd": 2,
+"core": "mango tree leaf benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "humic fulvic acid",
+"vol": 2400,
+"kd": 7,
+"core": "humic fulvic acid",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "benefits mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefits mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "acid full form",
+"vol": 2400,
+"kd": 8,
+"core": "acid full form",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tab iron-folic acid",
+"vol": 2400,
+"kd": 0,
+"core": "tab iron-folic acid",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "azelaic acid 15",
+"vol": 2400,
+"kd": 11,
+"core": "azelaic acid 15",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "organic basil seeds",
+"vol": 2400,
+"kd": 0,
+"core": "organic basil seeds",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "good value vermicompost",
+"vol": 2400,
+"kd": 0,
+"core": "good value vermicompost",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "saccharic acid",
+"vol": 2400,
+"kd": 6,
+"core": "saccharic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "khata extract",
+"vol": 2400,
+"kd": 0,
+"core": "khata extract",
+"intent": "transactional",
+"cpc": 0.64
+},
+{
+"kw": "ascorbic acid formula",
+"vol": 2400,
+"kd": 13,
+"core": "ascorbic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "butanoic acid formula",
+"vol": 2400,
+"kd": 15,
+"core": "butanoic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "guaranteed analysis fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "guaranteed analysis fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "ethanedioic acid",
+"vol": 2400,
+"kd": 0,
+"core": "ethanedioic acid",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "biotin folic acid",
+"vol": 2400,
+"kd": 2,
+"core": "biotin folic acid",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "propionic acid formula",
+"vol": 2400,
+"kd": 8,
+"core": "propionic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kumar organic products limited",
+"vol": 2400,
+"kd": 1,
+"core": "kumar organic products limited",
+"intent": "navigational",
+"cpc": 0.09
+},
+{
+"kw": "periodic acid",
+"vol": 2400,
+"kd": 0,
+"core": "periodic acid",
+"intent": "informational",
+"cpc": 0.6
+},
+{
+"kw": "root and soil almond oil",
+"vol": 2400,
+"kd": 0,
+"core": "root and soil almond oil",
+"intent": "informational",
+"cpc": 0.22
+},
+{
+"kw": "boric acid ip",
+"vol": 2400,
+"kd": 0,
+"core": "boric acid ip",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "azelaic acid 20",
+"vol": 2400,
+"kd": 1,
+"core": "azelaic acid 20",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "mustard oil price 1kg",
+"vol": 2400,
+"kd": 0,
+"core": "mustard oil price 1kg",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "papaya leaf extract",
+"vol": 2400,
+"kd": 12,
+"core": "papaya leaf extract",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "boric acid i p",
+"vol": 2400,
+"kd": 0,
+"core": "boric acid i p",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "anthranilic acid",
+"vol": 2400,
+"kd": 5,
+"core": "anthranilic acid",
+"intent": "informational",
+"cpc": 3.96
+},
+{
+"kw": "benefits of mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "natural fertilizer for plants",
+"vol": 2400,
+"kd": 28,
+"core": "natural fertilizer for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "coconut tree fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "coconut tree fertilizer",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "organic sugar",
+"vol": 2400,
+"kd": 0,
+"core": "organic sugar",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "polysulphate fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "polysulphate fertilizer",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "ueir organic foods",
+"vol": 2400,
+"kd": 0,
+"core": "ueir organic foods",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "organic tofu",
+"vol": 2400,
+"kd": 0,
+"core": "organic tofu",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "uses of mango leaves",
+"vol": 2400,
+"kd": 0,
+"core": "uses of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "dap fertilizer full form",
+"vol": 2400,
+"kd": 4,
+"core": "dap fertilizer full form",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "potassium bicarbonate",
+"vol": 2400,
+"kd": 2,
+"core": "potassium bicarbonate",
+"intent": "informational",
+"cpc": 0.18
+},
+{
+"kw": "benefits of mango leaf",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of mango leaf",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "parachute coconut oil 100ml price",
+"vol": 2400,
+"kd": 0,
+"core": "parachute coconut oil 100ml price",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "gallic acid",
+"vol": 2400,
+"kd": 21,
+"core": "gallic acid",
+"intent": "informational",
+"cpc": 1.52
+},
+{
+"kw": "suminter india organics",
+"vol": 2400,
+"kd": 0,
+"core": "suminter india organics",
+"intent": "navigational",
+"cpc": 0.89
+},
+{
+"kw": "almond oil price",
+"vol": 2400,
+"kd": 0,
+"core": "almond oil price",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "kachi ghani mustard oil 1 ltr price",
+"vol": 2400,
+"kd": 0,
+"core": "kachi ghani mustard oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "mango leaves benefits",
+"vol": 2400,
+"kd": 2,
+"core": "mango leaves benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "benefits of mango tree leaves",
+"vol": 2400,
+"kd": 4,
+"core": "benefits of mango tree leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "mom home organic",
+"vol": 2400,
+"kd": 0,
+"core": "mom home organic",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "suminter india organics pvt ltd",
+"vol": 2400,
+"kd": 6,
+"core": "suminter india organics pvt ltd",
+"intent": "navigational",
+"cpc": 0.89
+},
+{
+"kw": "minimalist tranexamic acid",
+"vol": 2400,
+"kd": 0,
+"core": "minimalist tranexamic acid",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "soyabean oil 15 kg",
+"vol": 2400,
+"kd": 0,
+"core": "soyabean oil 15 kg",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "glutaric acid",
+"vol": 2400,
+"kd": 1,
+"core": "glutaric acid",
+"intent": "informational",
+"cpc": 2.78
+},
+{
+"kw": "tab iron folic acid",
+"vol": 2400,
+"kd": 0,
+"core": "tab iron folic acid",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "kojic acid tranexamic acid",
+"vol": 2400,
+"kd": 0,
+"core": "kojic acid tranexamic acid",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "macro nutrients in plants",
+"vol": 2400,
+"kd": 2,
+"core": "macro nutrients in plants",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "benefits of leaves of mango",
+"vol": 2400,
+"kd": 2,
+"core": "benefits of leaves of mango",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic food products",
+"vol": 2400,
+"kd": 47,
+"core": "organic food products",
+"intent": "commercial",
+"cpc": 0.2
+},
+{
+"kw": "mango leaf benefits",
+"vol": 2400,
+"kd": 1,
+"core": "mango leaf benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "acid chloride",
+"vol": 2400,
+"kd": 16,
+"core": "acid chloride",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "uses of mango leaf",
+"vol": 2400,
+"kd": 1,
+"core": "uses of mango leaf",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "biovita seaweed",
+"vol": 2400,
+"kd": 0,
+"core": "biovita seaweed",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "humic",
+"vol": 2400,
+"kd": 4,
+"core": "humic",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "navitas organics organic cacao powder",
+"vol": 2400,
+"kd": 14,
+"core": "navitas organics organic cacao powder",
+"intent": "commercial",
+"cpc": 0.11
+},
+{
+"kw": "single super phosphate fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "single super phosphate fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "ghar kojic acid soap",
+"vol": 2400,
+"kd": 0,
+"core": "ghar kojic acid soap",
+"intent": "transactional",
+"cpc": 0.22
+},
+{
+"kw": "benefit of mango leaves",
+"vol": 2400,
+"kd": 2,
+"core": "benefit of mango leaves",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "minimalist azelaic acid",
+"vol": 2400,
+"kd": 0,
+"core": "minimalist azelaic acid",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "full form of dap fertilizer",
+"vol": 2400,
+"kd": 3,
+"core": "full form of dap fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "olive oil in india cost",
+"vol": 2400,
+"kd": null,
+"core": "olive oil in india cost",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "phenolphthalein in acid",
+"vol": 2400,
+"kd": 1,
+"core": "phenolphthalein in acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "lauric acid",
+"vol": 2400,
+"kd": 27,
+"core": "lauric acid",
+"intent": "informational",
+"cpc": 0.24
+},
+{
+"kw": "acid phos",
+"vol": 2400,
+"kd": 0,
+"core": "acid phos",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "b extract",
+"vol": 2400,
+"kd": 2,
+"core": "b extract",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "phenylacetic acid",
+"vol": 2400,
+"kd": 8,
+"core": "phenylacetic acid",
+"intent": "informational",
+"cpc": 0.77
+},
+{
+"kw": "organic tea",
+"vol": 2400,
+"kd": 0,
+"core": "organic tea",
+"intent": "transactional",
+"cpc": 0.26
+},
+{
+"kw": "coconut oil price today",
+"vol": 2400,
+"kd": 0,
+"core": "coconut oil price today",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "potassium thiocyanate",
+"vol": 2400,
+"kd": 0,
+"core": "potassium thiocyanate",
+"intent": "informational",
+"cpc": 0.22
+},
+{
+"kw": "fortune sunflower oil 5 ltr price",
+"vol": 2400,
+"kd": 0,
+"core": "fortune sunflower oil 5 ltr price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "orthosilicic acid",
+"vol": 2400,
+"kd": 0,
+"core": "orthosilicic acid",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "define biofertilizers",
+"vol": 2400,
+"kd": 0,
+"core": "define biofertilizers",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "amniotic acid",
+"vol": 2400,
+"kd": 42,
+"core": "amniotic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "citric acid found in",
+"vol": 2400,
+"kd": 20,
+"core": "citric acid found in",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic seeds",
+"vol": 2400,
+"kd": 15,
+"core": "organic seeds",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "pyruvic acid formula",
+"vol": 2400,
+"kd": 1,
+"core": "pyruvic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic rosemary oil",
+"vol": 2400,
+"kd": 0,
+"core": "organic rosemary oil",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "cocopeat for plants",
+"vol": 2400,
+"kd": 0,
+"core": "cocopeat for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "ayurvedic hair oil india",
+"vol": 2400,
+"kd": 0,
+"core": "ayurvedic hair oil india",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "fortune oil 15 kg",
+"vol": 2400,
+"kd": 0,
+"core": "fortune oil 15 kg",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "12 glycolic acid",
+"vol": 2400,
+"kd": 0,
+"core": "12 glycolic acid",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "glycolic acid 12",
+"vol": 2400,
+"kd": 0,
+"core": "glycolic acid 12",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "potassium phosphate",
+"vol": 2400,
+"kd": 7,
+"core": "potassium phosphate",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "picric acid formula",
+"vol": 2400,
+"kd": 0,
+"core": "picric acid formula",
+"intent": "informational",
+"cpc": 1.24
+},
+{
+"kw": "potassium benefits",
+"vol": 2400,
+"kd": 51,
+"core": "potassium benefits",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "nitrous acid formula",
+"vol": 2400,
+"kd": 4,
+"core": "nitrous acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "methylcobalamin alpha lipoic acid and vitamins capsules",
+"vol": 2400,
+"kd": 0,
+"core": "methylcobalamin alpha lipoic acid and vitamins capsules",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "coconut fertilizer",
+"vol": 2400,
+"kd": 0,
+"core": "coconut fertilizer",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "crassulacean acid",
+"vol": 2400,
+"kd": 11,
+"core": "crassulacean acid",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "nicotinic acid vitamin b",
+"vol": 2400,
+"kd": null,
+"core": "nicotinic acid vitamin b",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "ibandronic acid",
+"vol": 2400,
+"kd": 9,
+"core": "ibandronic acid",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "polyglutamic acid",
+"vol": 2400,
+"kd": 1,
+"core": "polyglutamic acid",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "balanced fertilizer",
+"vol": 2400,
+"kd": 14,
+"core": "balanced fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "organic carbon",
+"vol": 2400,
+"kd": 0,
+"core": "organic carbon",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "alpha lipoic acid benefits",
+"vol": 1900,
+"kd": 27,
+"core": "alpha lipoic acid benefits",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "chloroacetic acid",
+"vol": 1900,
+"kd": 6,
+"core": "chloroacetic acid",
+"intent": "informational",
+"cpc": 2.6
+},
+{
+"kw": "acid syrup",
+"vol": 1900,
+"kd": 0,
+"core": "acid syrup",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "mentha oil today price",
+"vol": 1900,
+"kd": 0,
+"core": "mentha oil today price",
+"intent": "commercial",
+"cpc": 0.24
+},
+{
+"kw": "organic sanitary pads",
+"vol": 1900,
+"kd": 0,
+"core": "organic sanitary pads",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "potassium bromide formula",
+"vol": 1900,
+"kd": 3,
+"core": "potassium bromide formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "marshall acid",
+"vol": 1900,
+"kd": 0,
+"core": "marshall acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "monobasic acid",
+"vol": 1900,
+"kd": 0,
+"core": "monobasic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "methylcobalamin alpha lipoic acid pyridoxine hydrochloride",
+"vol": 1900,
+"kd": 0,
+"core": "methylcobalamin alpha lipoic acid pyridoxine hydrochloride",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "ueir organic store",
+"vol": 1900,
+"kd": 0,
+"core": "ueir organic store",
+"intent": "navigational",
+"cpc": 0.12
+},
+{
+"kw": "acid phos q",
+"vol": 1900,
+"kd": 0,
+"core": "acid phos q",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "pure organic rosemary essential oil",
+"vol": 1900,
+"kd": 0,
+"core": "pure organic rosemary essential oil",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "carboxylic acid class 12",
+"vol": 1900,
+"kd": 0,
+"core": "carboxylic acid class 12",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium citrate magnesium citrate",
+"vol": 1900,
+"kd": 0,
+"core": "potassium citrate magnesium citrate",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "potassium cyanate",
+"vol": 1900,
+"kd": 0,
+"core": "potassium cyanate",
+"intent": "informational",
+"cpc": 0.77
+},
+{
+"kw": "grape seed extract benefits",
+"vol": 1900,
+"kd": 43,
+"core": "grape seed extract benefits",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "omega 3 fatty acid uses in hindi",
+"vol": 1900,
+"kd": 0,
+"core": "omega 3 fatty acid uses in hindi",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "herbalife india products",
+"vol": 1900,
+"kd": 25,
+"core": "herbalife india products",
+"intent": "commercial",
+"cpc": 0.06
+},
+{
+"kw": "spirulina farming",
+"vol": 1900,
+"kd": 0,
+"core": "spirulina farming",
+"intent": "informational",
+"cpc": 0.75
+},
+{
+"kw": "patanjali fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "patanjali fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic mustard oil",
+"vol": 1900,
+"kd": 0,
+"core": "organic mustard oil",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "fine organic industries",
+"vol": 1900,
+"kd": 0,
+"core": "fine organic industries",
+"intent": "navigational",
+"cpc": 8.89
+},
+{
+"kw": "kojic acid use",
+"vol": 1900,
+"kd": 5,
+"core": "kojic acid use",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "pine bark extract",
+"vol": 1900,
+"kd": 37,
+"core": "pine bark extract",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "dap fertilizer content",
+"vol": 1900,
+"kd": 0,
+"core": "dap fertilizer content",
+"intent": "informational",
+"cpc": 0.55
+},
+{
+"kw": "simply organic fennel seed",
+"vol": 1900,
+"kd": 0,
+"core": "simply organic fennel seed",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "biozyme fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "biozyme fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "potassium ferrocyanide formula",
+"vol": 1900,
+"kd": 5,
+"core": "potassium ferrocyanide formula",
+"intent": "informational",
+"cpc": 18.93
+},
+{
+"kw": "potassium citrate and citric acid",
+"vol": 1900,
+"kd": 0,
+"core": "potassium citrate and citric acid",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "potassium hydrogen phthalate",
+"vol": 1900,
+"kd": 0,
+"core": "potassium hydrogen phthalate",
+"intent": "informational",
+"cpc": 0.89
+},
+{
+"kw": "ayurvedic plants",
+"vol": 1900,
+"kd": 19,
+"core": "ayurvedic plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "glycolic acid minimalist",
+"vol": 1900,
+"kd": 0,
+"core": "glycolic acid minimalist",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "organic solvents",
+"vol": 1900,
+"kd": 18,
+"core": "organic solvents",
+"intent": "informational",
+"cpc": 9.47
+},
+{
+"kw": "glycolic acid 6 percent",
+"vol": 1900,
+"kd": 0,
+"core": "glycolic acid 6 percent",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "chromic acid formula",
+"vol": 1900,
+"kd": 1,
+"core": "chromic acid formula",
+"intent": "informational",
+"cpc": 2.22
+},
+{
+"kw": "nalidixic acid",
+"vol": 1900,
+"kd": 2,
+"core": "nalidixic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "affordable organic",
+"vol": 1900,
+"kd": 18,
+"core": "affordable organic",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "best organic soap bars",
+"vol": 1900,
+"kd": 0,
+"core": "best organic soap bars",
+"intent": "commercial",
+"cpc": 0.08
+},
+{
+"kw": "5 medicinal plants",
+"vol": 1900,
+"kd": 0,
+"core": "5 medicinal plants",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "mentha oil live price",
+"vol": 1900,
+"kd": 0,
+"core": "mentha oil live price",
+"intent": "commercial",
+"cpc": 0.24
+},
+{
+"kw": "ethylenediaminetetraacetic acid",
+"vol": 1900,
+"kd": 14,
+"core": "ethylenediaminetetraacetic acid",
+"intent": "informational",
+"cpc": 0.18
+},
+{
+"kw": "potassium citrate and citric acid syrup",
+"vol": 1900,
+"kd": 0,
+"core": "potassium citrate and citric acid syrup",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "glucosamine sulfate potassium chloride",
+"vol": 1900,
+"kd": 0,
+"core": "glucosamine sulfate potassium chloride",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "citric acid kya hota hai",
+"vol": 1900,
+"kd": 0,
+"core": "citric acid kya hota hai",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "5 medicinal plants and their uses",
+"vol": 1900,
+"kd": 0,
+"core": "5 medicinal plants and their uses",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "tomato acid name",
+"vol": 1900,
+"kd": 0,
+"core": "tomato acid name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "neralu organic orchards",
+"vol": 1900,
+"kd": 0,
+"core": "neralu organic orchards",
+"intent": "navigational",
+"cpc": 0.63
+},
+{
+"kw": "lemon acid name",
+"vol": 1900,
+"kd": 36,
+"core": "lemon acid name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "himalaya organic ashwagandha",
+"vol": 1900,
+"kd": 0,
+"core": "himalaya organic ashwagandha",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "source of potassium",
+"vol": 1900,
+"kd": 55,
+"core": "source of potassium",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "potassium sources",
+"vol": 1900,
+"kd": 58,
+"core": "potassium sources",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "grape seed extract uses",
+"vol": 1900,
+"kd": 45,
+"core": "grape seed extract uses",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "organic mango",
+"vol": 1900,
+"kd": 0,
+"core": "organic mango",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "organic harvest shampoo ingredients",
+"vol": 1900,
+"kd": 0,
+"core": "organic harvest shampoo ingredients",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "acid slurry",
+"vol": 1900,
+"kd": 0,
+"core": "acid slurry",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "20 medicinal plants and their uses",
+"vol": 1900,
+"kd": 1,
+"core": "20 medicinal plants and their uses",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "peracetic acid",
+"vol": 1900,
+"kd": 6,
+"core": "peracetic acid",
+"intent": "transactional",
+"cpc": 0.48
+},
+{
+"kw": "benzoic acid mp",
+"vol": 1900,
+"kd": 18,
+"core": "benzoic acid mp",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "orgain organic plant based protein powders",
+"vol": 1900,
+"kd": 16,
+"core": "orgain organic plant based protein powders",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "ferrous fumarate folic acid",
+"vol": 1900,
+"kd": 0,
+"core": "ferrous fumarate folic acid",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic ashwagandha powder",
+"vol": 1900,
+"kd": 0,
+"core": "organic ashwagandha powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic sindoor",
+"vol": 1900,
+"kd": 0,
+"core": "organic sindoor",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "acetophenone to benzoic acid",
+"vol": 1900,
+"kd": 0,
+"core": "acetophenone to benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "phosphinic acid",
+"vol": 1900,
+"kd": 1,
+"core": "phosphinic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic herbal tea",
+"vol": 1900,
+"kd": 0,
+"core": "organic herbal tea",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "metaphosphoric acid",
+"vol": 1900,
+"kd": 0,
+"core": "metaphosphoric acid",
+"intent": "informational",
+"cpc": 1.07
+},
+{
+"kw": "seaweed benefits",
+"vol": 1900,
+"kd": 41,
+"core": "seaweed benefits",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "vermicompost for plants",
+"vol": 1900,
+"kd": 4,
+"core": "vermicompost for plants",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "24 mantra organic jaggery powder",
+"vol": 1900,
+"kd": 0,
+"core": "24 mantra organic jaggery powder",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "lipoic acid",
+"vol": 1900,
+"kd": 43,
+"core": "lipoic acid",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "aaruvita organic blends",
+"vol": 1900,
+"kd": 0,
+"core": "aaruvita organic blends",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "orgain organic protein plant-based powder",
+"vol": 1900,
+"kd": 24,
+"core": "orgain organic protein plant-based powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "organic potash fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "organic potash fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "chlorogenic acid",
+"vol": 1900,
+"kd": 43,
+"core": "chlorogenic acid",
+"intent": "informational",
+"cpc": 0.16
+},
+{
+"kw": "multivitamin tablets price",
+"vol": 1900,
+"kd": 0,
+"core": "multivitamin tablets price",
+"intent": "commercial",
+"cpc": 0.08
+},
+{
+"kw": "dilute acid",
+"vol": 1900,
+"kd": 0,
+"core": "dilute acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ghar soaps kojic acid",
+"vol": 1900,
+"kd": 0,
+"core": "ghar soaps kojic acid",
+"intent": "informational",
+"cpc": 0.29
+},
+{
+"kw": "organic pads",
+"vol": 1900,
+"kd": 0,
+"core": "organic pads",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "phosphonic acid",
+"vol": 1900,
+"kd": 15,
+"core": "phosphonic acid",
+"intent": "informational",
+"cpc": 4.97
+},
+{
+"kw": "teichoic acid",
+"vol": 1900,
+"kd": 1,
+"core": "teichoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fish oil capsules price",
+"vol": 1900,
+"kd": 1,
+"core": "fish oil capsules price",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "papaya extract tablets",
+"vol": 1900,
+"kd": 0,
+"core": "papaya extract tablets",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "simply organic fennel seeds",
+"vol": 1900,
+"kd": 4,
+"core": "simply organic fennel seeds",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "fulvic acid benefits",
+"vol": 1900,
+"kd": 13,
+"core": "fulvic acid benefits",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "traditional medicinals organic spearmint tea",
+"vol": 1900,
+"kd": 0,
+"core": "traditional medicinals organic spearmint tea",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "aravi organic rosemary essential oil",
+"vol": 1900,
+"kd": 0,
+"core": "aravi organic rosemary essential oil",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "orgain organic protein plant based powder",
+"vol": 1900,
+"kd": 21,
+"core": "orgain organic protein plant based powder",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "peroxydisulfuric acid",
+"vol": 1900,
+"kd": 0,
+"core": "peroxydisulfuric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "n factor of oxalic acid",
+"vol": 1900,
+"kd": 0,
+"core": "n factor of oxalic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic shop",
+"vol": 1900,
+"kd": 44,
+"core": "organic shop",
+"intent": "navigational",
+"cpc": 0.16
+},
+{
+"kw": "ferrous fumarate-folic acid",
+"vol": 1900,
+"kd": 0,
+"core": "ferrous fumarate-folic acid",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic hair oil",
+"vol": 1900,
+"kd": 0,
+"core": "organic hair oil",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "amino acids fertilizer",
+"vol": 1900,
+"kd": 0,
+"core": "amino acids fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "low erucic acid mustard oil",
+"vol": 1900,
+"kd": 4,
+"core": "low erucic acid mustard oil",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "olive oil for cooking price",
+"vol": 1600,
+"kd": 0,
+"core": "olive oil for cooking price",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "human urine for plants",
+"vol": 1600,
+"kd": 3,
+"core": "human urine for plants",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "carboxylic acid functional group",
+"vol": 1600,
+"kd": 2,
+"core": "carboxylic acid functional group",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fortune mustard oil price 15kg",
+"vol": 1600,
+"kd": 0,
+"core": "fortune mustard oil price 15kg",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "erucic acid",
+"vol": 1600,
+"kd": 32,
+"core": "erucic acid",
+"intent": "informational",
+"cpc": 7.72
+},
+{
+"kw": "linolenic acid",
+"vol": 1600,
+"kd": 40,
+"core": "linolenic acid",
+"intent": "informational",
+"cpc": 0.83
+},
+{
+"kw": "dabur organic honey",
+"vol": 1600,
+"kd": 0,
+"core": "dabur organic honey",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "acid radical",
+"vol": 1600,
+"kd": 0,
+"core": "acid radical",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "green gujarat fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "green gujarat fertilizer",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "kbis extract",
+"vol": 1600,
+"kd": 0,
+"core": "kbis extract",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "sorbic acid",
+"vol": 1600,
+"kd": 13,
+"core": "sorbic acid",
+"intent": "informational",
+"cpc": 0.18
+},
+{
+"kw": "indoor plants fertilizer",
+"vol": 1600,
+"kd": 3,
+"core": "indoor plants fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "salicylic acid for corn",
+"vol": 1600,
+"kd": 0,
+"core": "salicylic acid for corn",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "thioglycolic acid",
+"vol": 1600,
+"kd": 8,
+"core": "thioglycolic acid",
+"intent": "informational",
+"cpc": 1.09
+},
+{
+"kw": "humic acid liquid",
+"vol": 1600,
+"kd": 0,
+"core": "humic acid liquid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "potassium k",
+"vol": 1600,
+"kd": 13,
+"core": "potassium k",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "acid nitricum 30",
+"vol": 1600,
+"kd": 0,
+"core": "acid nitricum 30",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "potassium metabisulfite",
+"vol": 1600,
+"kd": 0,
+"core": "potassium metabisulfite",
+"intent": "informational",
+"cpc": 0.55
+},
+{
+"kw": "meso tartaric acid",
+"vol": 1600,
+"kd": 1,
+"core": "meso tartaric acid",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "extra virgin olive oil price",
+"vol": 1600,
+"kd": 0,
+"core": "extra virgin olive oil price",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "organic compost for garden",
+"vol": 1600,
+"kd": 8,
+"core": "organic compost for garden",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic kajal",
+"vol": 1600,
+"kd": 0,
+"core": "organic kajal",
+"intent": "transactional",
+"cpc": 0.23
+},
+{
+"kw": "organic garden compost",
+"vol": 1600,
+"kd": 15,
+"core": "organic garden compost",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "coconut oil 500ml price",
+"vol": 1600,
+"kd": 0,
+"core": "coconut oil 500ml price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "grape seed extract tablet",
+"vol": 1600,
+"kd": 23,
+"core": "grape seed extract tablet",
+"intent": "transactional",
+"cpc": 0.18
+},
+{
+"kw": "oxalic acid n factor",
+"vol": 1600,
+"kd": 0,
+"core": "oxalic acid n factor",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "chloric acid",
+"vol": 1600,
+"kd": 0,
+"core": "chloric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ferulic acid uses",
+"vol": 1600,
+"kd": 29,
+"core": "ferulic acid uses",
+"intent": "informational",
+"cpc": 0.39
+},
+{
+"kw": "succinic acid formula",
+"vol": 1600,
+"kd": 15,
+"core": "succinic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic gardening compost",
+"vol": 1600,
+"kd": 16,
+"core": "organic gardening compost",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "viva naturals organic extra virgin coconut oil",
+"vol": 1600,
+"kd": 4,
+"core": "viva naturals organic extra virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "gujarat fertilizer",
+"vol": 1600,
+"kd": 9,
+"core": "gujarat fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "mustard oil price 1 litre",
+"vol": 1600,
+"kd": 0,
+"core": "mustard oil price 1 litre",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "dioic acid",
+"vol": 1600,
+"kd": 0,
+"core": "dioic acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "iffco nano urea",
+"vol": 1600,
+"kd": 0,
+"core": "iffco nano urea",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "omega 3 fatty acid uses",
+"vol": 1600,
+"kd": 40,
+"core": "omega 3 fatty acid uses",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "folic acid sources",
+"vol": 1600,
+"kd": 66,
+"core": "folic acid sources",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "mkp fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "mkp fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "nano fertilizer",
+"vol": 1600,
+"kd": 5,
+"core": "nano fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "3 bromo 2 chloro 5 oxohexanoic acid structure",
+"vol": 1600,
+"kd": 0,
+"core": "3 bromo 2 chloro 5 oxohexanoic acid structure",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "garden organic compost",
+"vol": 1600,
+"kd": 12,
+"core": "garden organic compost",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "jaborandi hair oil price 500ml",
+"vol": 1600,
+"kd": 0,
+"core": "jaborandi hair oil price 500ml",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "fumaric acid and maleic acid",
+"vol": 1600,
+"kd": 0,
+"core": "fumaric acid and maleic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india psyllium husk",
+"vol": 1600,
+"kd": 0,
+"core": "organic india psyllium husk",
+"intent": "transactional",
+"cpc": 0.18
+},
+{
+"kw": "organic sea buckthorn juice",
+"vol": 1600,
+"kd": 0,
+"core": "organic sea buckthorn juice",
+"intent": "transactional",
+"cpc": 0.28
+},
+{
+"kw": "toluene to benzoic acid",
+"vol": 1600,
+"kd": 0,
+"core": "toluene to benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic tattva cinnamon",
+"vol": 1600,
+"kd": 0,
+"core": "organic tattva cinnamon",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "sulfanilic acid structure",
+"vol": 1600,
+"kd": 5,
+"core": "sulfanilic acid structure",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "best olive oil for cooking in india",
+"vol": 1600,
+"kd": 6,
+"core": "best olive oil for cooking in india",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "cms fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "cms fertilizer",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "compost for organic gardening",
+"vol": 1600,
+"kd": 7,
+"core": "compost for organic gardening",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "minimalist lactic acid",
+"vol": 1600,
+"kd": 0,
+"core": "minimalist lactic acid",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "collagen supplements india",
+"vol": 1600,
+"kd": 0,
+"core": "collagen supplements india",
+"intent": "commercial",
+"cpc": 0.29
+},
+{
+"kw": "organic world",
+"vol": 1600,
+"kd": 0,
+"core": "organic world",
+"intent": "informational",
+"cpc": 0.22
+},
+{
+"kw": "shriram fertilizer",
+"vol": 1600,
+"kd": 6,
+"core": "shriram fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "bio potash fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "bio potash fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "saffola oil 5 litre price",
+"vol": 1600,
+"kd": 0,
+"core": "saffola oil 5 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic henna cones",
+"vol": 1600,
+"kd": 0,
+"core": "organic henna cones",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "dibasic acid",
+"vol": 1600,
+"kd": 0,
+"core": "dibasic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india ashwagandha",
+"vol": 1600,
+"kd": 0,
+"core": "organic india ashwagandha",
+"intent": "informational",
+"cpc": 0.21
+},
+{
+"kw": "cloves oil price",
+"vol": 1600,
+"kd": 0,
+"core": "cloves oil price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "best brand olive oil in india",
+"vol": 1600,
+"kd": 6,
+"core": "best brand olive oil in india",
+"intent": "commercial",
+"cpc": 0.09
+},
+{
+"kw": "mycoraja fertilizer",
+"vol": 1600,
+"kd": 0,
+"core": "mycoraja fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "alpha-lipoic acid supplement",
+"vol": 1600,
+"kd": 27,
+"core": "alpha-lipoic acid supplement",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "potassium salt",
+"vol": 1600,
+"kd": 15,
+"core": "potassium salt",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "acetic acid iupac name",
+"vol": 1600,
+"kd": 22,
+"core": "acetic acid iupac name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "compost for organic garden",
+"vol": 1600,
+"kd": 9,
+"core": "compost for organic garden",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "vinegar acid name",
+"vol": 1600,
+"kd": 21,
+"core": "vinegar acid name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic virgin coconut oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "kojic acid powder",
+"vol": 1600,
+"kd": 0,
+"core": "kojic acid powder",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "purely organic",
+"vol": 1600,
+"kd": 0,
+"core": "purely organic",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "organic rosemary essential oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic rosemary essential oil",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic fruits",
+"vol": 1600,
+"kd": 0,
+"core": "organic fruits",
+"intent": "transactional",
+"cpc": 0.32
+},
+{
+"kw": "3-bromo-2-chloro-5-oxohexanoic acid structure",
+"vol": 1600,
+"kd": 0,
+"core": "3-bromo-2-chloro-5-oxohexanoic acid structure",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "perchloric acid formula",
+"vol": 1600,
+"kd": 0,
+"core": "perchloric acid formula",
+"intent": "transactional",
+"cpc": 3.25
+},
+{
+"kw": "organic liquid fertilizer",
+"vol": 1600,
+"kd": 3,
+"core": "organic liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "benzilic acid rearrangement",
+"vol": 1600,
+"kd": 0,
+"core": "benzilic acid rearrangement",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "lemon grass oil price",
+"vol": 1600,
+"kd": 0,
+"core": "lemon grass oil price",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "acetoacetic acid iupac name",
+"vol": 1600,
+"kd": 16,
+"core": "acetoacetic acid iupac name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "viva natural organic extra virgin coconut oil",
+"vol": 1600,
+"kd": 3,
+"core": "viva natural organic extra virgin coconut oil",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "mango juice benefits",
+"vol": 1600,
+"kd": 6,
+"core": "mango juice benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "good health capsule price",
+"vol": 1600,
+"kd": 0,
+"core": "good health capsule price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "single super phosphate fertilizer content",
+"vol": 1600,
+"kd": 0,
+"core": "single super phosphate fertilizer content",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "best brand for olive oil in india",
+"vol": 1600,
+"kd": null,
+"core": "best brand for olive oil in india",
+"intent": "commercial",
+"cpc": 0.09
+},
+{
+"kw": "organic cold pressed castor oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic cold pressed castor oil",
+"intent": "transactional",
+"cpc": 0.22
+},
+{
+"kw": "gulab oil 15 kg",
+"vol": 1600,
+"kd": 3,
+"core": "gulab oil 15 kg",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "crotonic acid",
+"vol": 1600,
+"kd": 0,
+"core": "crotonic acid",
+"intent": "informational",
+"cpc": 1.37
+},
+{
+"kw": "ayurvedic medicinal plants",
+"vol": 1600,
+"kd": 0,
+"core": "ayurvedic medicinal plants",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "caro acid",
+"vol": 1600,
+"kd": 0,
+"core": "caro acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "clove oil price",
+"vol": 1600,
+"kd": 0,
+"core": "clove oil price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "stearic acid uses",
+"vol": 1600,
+"kd": 4,
+"core": "stearic acid uses",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "kojic acid 2",
+"vol": 1600,
+"kd": 0,
+"core": "kojic acid 2",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "kojic acid gel",
+"vol": 1600,
+"kd": 0,
+"core": "kojic acid gel",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "oxygen plants for home",
+"vol": 1600,
+"kd": 0,
+"core": "oxygen plants for home",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "potassium acetate",
+"vol": 1600,
+"kd": 3,
+"core": "potassium acetate",
+"intent": "informational",
+"cpc": 1.35
+},
+{
+"kw": "acetic acid cas no",
+"vol": 1600,
+"kd": 11,
+"core": "acetic acid cas no",
+"intent": "transactional",
+"cpc": 14.1
+},
+{
+"kw": "hexanoic acid",
+"vol": 1600,
+"kd": 0,
+"core": "hexanoic acid",
+"intent": "informational",
+"cpc": 1.95
+},
+{
+"kw": "organic india products",
+"vol": 1600,
+"kd": 12,
+"core": "organic india products",
+"intent": "commercial",
+"cpc": 0.36
+},
+{
+"kw": "five medicinal plants",
+"vol": 1600,
+"kd": 0,
+"core": "five medicinal plants",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "organic tattva mustard oil",
+"vol": 1600,
+"kd": 0,
+"core": "organic tattva mustard oil",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "alpha lipoic acid supplement",
+"vol": 1600,
+"kd": 20,
+"core": "alpha lipoic acid supplement",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "glyoxylic acid",
+"vol": 1600,
+"kd": 0,
+"core": "glyoxylic acid",
+"intent": "informational",
+"cpc": 0.63
+},
+{
+"kw": "dicarboxylic acid",
+"vol": 1600,
+"kd": 4,
+"core": "dicarboxylic acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "tartaric acid and meso tartaric acid",
+"vol": 1600,
+"kd": 4,
+"core": "tartaric acid and meso tartaric acid",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "concentrated sulphuric acid",
+"vol": 1600,
+"kd": 8,
+"core": "concentrated sulphuric acid",
+"intent": "transactional",
+"cpc": 0.4
+},
+{
+"kw": "maleic acid and fumaric acid",
+"vol": 1600,
+"kd": 0,
+"core": "maleic acid and fumaric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic mehandi cone",
+"vol": 1600,
+"kd": 0,
+"core": "organic mehandi cone",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "ant acid name",
+"vol": 1600,
+"kd": 36,
+"core": "ant acid name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kachi ghani mustard oil 5 ltr price",
+"vol": 1600,
+"kd": 0,
+"core": "kachi ghani mustard oil 5 ltr price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "pure vanilla extract",
+"vol": 1600,
+"kd": 6,
+"core": "pure vanilla extract",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "ginseng extract",
+"vol": 1600,
+"kd": 52,
+"core": "ginseng extract",
+"intent": "transactional",
+"cpc": 0.39
+},
+{
+"kw": "fortune mustard oil 5 litre price",
+"vol": 1600,
+"kd": 0,
+"core": "fortune mustard oil 5 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "bio organic",
+"vol": 1600,
+"kd": 13,
+"core": "bio organic",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "organic atta",
+"vol": 1600,
+"kd": 0,
+"core": "organic atta",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "humic liquid",
+"vol": 1600,
+"kd": 0,
+"core": "humic liquid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "glycolic acid 12 percent",
+"vol": 1600,
+"kd": 0,
+"core": "glycolic acid 12 percent",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "ssp fertilizer content",
+"vol": 1600,
+"kd": 0,
+"core": "ssp fertilizer content",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "spices plants",
+"vol": 1600,
+"kd": 0,
+"core": "spices plants",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "nubra organic retreat",
+"vol": 1600,
+"kd": 0,
+"core": "nubra organic retreat",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "salicylic acid bha",
+"vol": 1600,
+"kd": 5,
+"core": "salicylic acid bha",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "benzil benzilic acid rearrangement",
+"vol": 1600,
+"kd": 0,
+"core": "benzil benzilic acid rearrangement",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fish amino acid",
+"vol": 1600,
+"kd": 0,
+"core": "fish amino acid",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "benefit of mango juice",
+"vol": 1600,
+"kd": 5,
+"core": "benefit of mango juice",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "tannins in plants",
+"vol": 1600,
+"kd": 19,
+"core": "tannins in plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "lemon acid",
+"vol": 1600,
+"kd": 36,
+"core": "lemon acid",
+"intent": "informational",
+"cpc": 0.21
+},
+{
+"kw": "mustard oil price today",
+"vol": 1600,
+"kd": 0,
+"core": "mustard oil price today",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic mehandi cones",
+"vol": 1600,
+"kd": null,
+"core": "organic mehandi cones",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "heritage store organic castor oil",
+"vol": 1300,
+"kd": 0,
+"core": "heritage store organic castor oil",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "shalimar coconut oil 500ml price",
+"vol": 1300,
+"kd": 0,
+"core": "shalimar coconut oil 500ml price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "organic farming benefits",
+"vol": 1300,
+"kd": 7,
+"core": "organic farming benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "gulab groundnut oil 5 ltr price",
+"vol": 1300,
+"kd": 0,
+"core": "gulab groundnut oil 5 ltr price",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "sesame seeds organic",
+"vol": 1300,
+"kd": 0,
+"core": "sesame seeds organic",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "zinc deficiency supplements",
+"vol": 1300,
+"kd": 63,
+"core": "zinc deficiency supplements",
+"intent": "commercial",
+"cpc": 0.19
+},
+{
+"kw": "polyhalite fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "polyhalite fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "boron benefits",
+"vol": 1300,
+"kd": 15,
+"core": "boron benefits",
+"intent": "informational",
+"cpc": 0.14
+},
+{
+"kw": "organic oil",
+"vol": 1300,
+"kd": 0,
+"core": "organic oil",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "organic npk fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "organic npk fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "acid anhydride formula",
+"vol": 1300,
+"kd": 3,
+"core": "acid anhydride formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vanilla extract vs vanilla essence",
+"vol": 1300,
+"kd": 34,
+"core": "vanilla extract vs vanilla essence",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "omega-3 fatty acid tablet uses",
+"vol": 1300,
+"kd": 47,
+"core": "omega-3 fatty acid tablet uses",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "best indoor plants for oxygen",
+"vol": 1300,
+"kd": 0,
+"core": "best indoor plants for oxygen",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "fnp plants",
+"vol": 1300,
+"kd": 0,
+"core": "fnp plants",
+"intent": "navigational",
+"cpc": 0.11
+},
+{
+"kw": "vanilla essence versus extract",
+"vol": 1300,
+"kd": 14,
+"core": "vanilla essence versus extract",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "supplements for zinc deficiency",
+"vol": 1300,
+"kd": 63,
+"core": "supplements for zinc deficiency",
+"intent": "commercial",
+"cpc": 0.07
+},
+{
+"kw": "palmolein oil price",
+"vol": 1300,
+"kd": 0,
+"core": "palmolein oil price",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "ifms fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "ifms fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "simply organic ceylon cinnamon",
+"vol": 1300,
+"kd": 4,
+"core": "simply organic ceylon cinnamon",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "soil activator for plants",
+"vol": 1300,
+"kd": 0,
+"core": "soil activator for plants",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "valeric acid",
+"vol": 1300,
+"kd": 10,
+"core": "valeric acid",
+"intent": "informational",
+"cpc": 1.04
+},
+{
+"kw": "super fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "super fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "medicinal plants names with pictures",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants names with pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "vanilla essence v extract",
+"vol": 1300,
+"kd": null,
+"core": "vanilla essence v extract",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "organic glow oil",
+"vol": 1300,
+"kd": 0,
+"core": "organic glow oil",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "oxaloacetic acid",
+"vol": 1300,
+"kd": 5,
+"core": "oxaloacetic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "20 things we get from plants",
+"vol": 1300,
+"kd": 0,
+"core": "20 things we get from plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "lavender oil price",
+"vol": 1300,
+"kd": 0,
+"core": "lavender oil price",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "mcx mentha oil price",
+"vol": 1300,
+"kd": 0,
+"core": "mcx mentha oil price",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "kachi ghani mustard oil price",
+"vol": 1300,
+"kd": 0,
+"core": "kachi ghani mustard oil price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "benefits to organic farming",
+"vol": 1300,
+"kd": 4,
+"core": "benefits to organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "top 10 healthy cooking oil in india",
+"vol": 1300,
+"kd": 0,
+"core": "top 10 healthy cooking oil in india",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "organic fenugreek seeds",
+"vol": 1300,
+"kd": 0,
+"core": "organic fenugreek seeds",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "vegetable oil price",
+"vol": 1300,
+"kd": 0,
+"core": "vegetable oil price",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "harmless harvest organic coconut water",
+"vol": 1300,
+"kd": 6,
+"core": "harmless harvest organic coconut water",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "saffola gold oil 5 litre price",
+"vol": 1300,
+"kd": 0,
+"core": "saffola gold oil 5 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "iffco urea",
+"vol": 1300,
+"kd": 5,
+"core": "iffco urea",
+"intent": "informational",
+"cpc": 0.17
+},
+{
+"kw": "benzoic acid to aniline",
+"vol": 1300,
+"kd": 0,
+"core": "benzoic acid to aniline",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic certification",
+"vol": 1300,
+"kd": 24,
+"core": "organic certification",
+"intent": "informational",
+"cpc": 0.93
+},
+{
+"kw": "toluic acid",
+"vol": 1300,
+"kd": 0,
+"core": "toluic acid",
+"intent": "informational",
+"cpc": 1.25
+},
+{
+"kw": "organic cocoa powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic cocoa powder",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "techno-z fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "techno-z fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "saloni mustard oil price",
+"vol": 1300,
+"kd": 0,
+"core": "saloni mustard oil price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic plant growth promoter",
+"vol": 1300,
+"kd": 0,
+"core": "organic plant growth promoter",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "edible oil price today",
+"vol": 1300,
+"kd": 0,
+"core": "edible oil price today",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "organic india triphala powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic india triphala powder",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "mango shake benefits",
+"vol": 1300,
+"kd": 0,
+"core": "mango shake benefits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vanilla extract or essence",
+"vol": 1300,
+"kd": 11,
+"core": "vanilla extract or essence",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "conjugate acid nh3",
+"vol": 1300,
+"kd": 0,
+"core": "conjugate acid nh3",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "information about neem plants",
+"vol": 1300,
+"kd": 15,
+"core": "information about neem plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ricinoleic acid",
+"vol": 1300,
+"kd": 33,
+"core": "ricinoleic acid",
+"intent": "informational",
+"cpc": 2.32
+},
+{
+"kw": "palmitic acid beta oxidation",
+"vol": 1300,
+"kd": 0,
+"core": "palmitic acid beta oxidation",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "pros of organic farming",
+"vol": 1300,
+"kd": 2,
+"core": "pros of organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "p-toluic acid",
+"vol": 1300,
+"kd": 0,
+"core": "p-toluic acid",
+"intent": "informational",
+"cpc": 1.25
+},
+{
+"kw": "nitrogen fertilizer for plants",
+"vol": 1300,
+"kd": 7,
+"core": "nitrogen fertilizer for plants",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "gamma linolenic acid capsules",
+"vol": 1300,
+"kd": 0,
+"core": "gamma linolenic acid capsules",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "acid of lemon",
+"vol": 1300,
+"kd": 36,
+"core": "acid of lemon",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "plants used as medicine",
+"vol": 1300,
+"kd": 15,
+"core": "plants used as medicine",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india stevia",
+"vol": 1300,
+"kd": 0,
+"core": "organic india stevia",
+"intent": "commercial",
+"cpc": 0.14
+},
+{
+"kw": "best acid",
+"vol": 1300,
+"kd": 0,
+"core": "best acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic rosemary oil for hair",
+"vol": 1300,
+"kd": 2,
+"core": "organic rosemary oil for hair",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "organic brown sugar",
+"vol": 1300,
+"kd": 0,
+"core": "organic brown sugar",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "indorama fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "indorama fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "basavanagudi ayurveda and organic bhavan",
+"vol": 1300,
+"kd": 0,
+"core": "basavanagudi ayurveda and organic bhavan",
+"intent": "navigational",
+"cpc": 0.24
+},
+{
+"kw": "organic toothpaste",
+"vol": 1300,
+"kd": 0,
+"core": "organic toothpaste",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "ethanol and ethanoic acid",
+"vol": 1300,
+"kd": 0,
+"core": "ethanol and ethanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic almonds",
+"vol": 1300,
+"kd": 0,
+"core": "organic almonds",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "squaric acid",
+"vol": 1300,
+"kd": 3,
+"core": "squaric acid",
+"intent": "informational",
+"cpc": 0.41
+},
+{
+"kw": "pro nature organic foods",
+"vol": 1300,
+"kd": 0,
+"core": "pro nature organic foods",
+"intent": "commercial",
+"cpc": 0.19
+},
+{
+"kw": "dilute hydrochloric acid",
+"vol": 1300,
+"kd": 0,
+"core": "dilute hydrochloric acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "concentrated nitric acid",
+"vol": 1300,
+"kd": 2,
+"core": "concentrated nitric acid",
+"intent": "informational",
+"cpc": 0.16
+},
+{
+"kw": "myristic acid",
+"vol": 1300,
+"kd": 9,
+"core": "myristic acid",
+"intent": "transactional",
+"cpc": 1.17
+},
+{
+"kw": "medicinal plants images and names",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants images and names",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "almond drops hair oil price",
+"vol": 1300,
+"kd": 0,
+"core": "almond drops hair oil price",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "dap for plants",
+"vol": 1300,
+"kd": 0,
+"core": "dap for plants",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "omega 3 fatty acid tablet uses",
+"vol": 1300,
+"kd": 47,
+"core": "omega 3 fatty acid tablet uses",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "millet mania organic",
+"vol": 1300,
+"kd": 10,
+"core": "millet mania organic",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "moles of salicylic acid",
+"vol": 1300,
+"kd": 9,
+"core": "moles of salicylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "klj organic limited",
+"vol": 1300,
+"kd": 0,
+"core": "klj organic limited",
+"intent": "navigational",
+"cpc": null
+},
+{
+"kw": "medicinal plants projects",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants projects",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic fruits and vegetables",
+"vol": 1300,
+"kd": 21,
+"core": "organic fruits and vegetables",
+"intent": "informational",
+"cpc": 0.41
+},
+{
+"kw": "herbal plants project",
+"vol": 1300,
+"kd": 0,
+"core": "herbal plants project",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "niacinamide acid",
+"vol": 1300,
+"kd": 15,
+"core": "niacinamide acid",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "hydrocyanic acid",
+"vol": 1300,
+"kd": 8,
+"core": "hydrocyanic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "alpha linolenic acid",
+"vol": 1300,
+"kd": 36,
+"core": "alpha linolenic acid",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "organic oats",
+"vol": 1300,
+"kd": 0,
+"core": "organic oats",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "beta oxidation of palmitic acid",
+"vol": 1300,
+"kd": 0,
+"core": "beta oxidation of palmitic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "benefits of organic agriculture",
+"vol": 1300,
+"kd": 13,
+"core": "benefits of organic agriculture",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "project medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "zinc chelate fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "zinc chelate fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "iffco humic acid",
+"vol": 1300,
+"kd": 0,
+"core": "iffco humic acid",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "flax seed oil price",
+"vol": 1300,
+"kd": 0,
+"core": "flax seed oil price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "parachute coconut oil 200ml price",
+"vol": 1300,
+"kd": 0,
+"core": "parachute coconut oil 200ml price",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "rosemary extract",
+"vol": 1300,
+"kd": 6,
+"core": "rosemary extract",
+"intent": "informational",
+"cpc": 0.09
+},
+{
+"kw": "organic beetroot powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic beetroot powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "fertilizer on plant growth",
+"vol": 1300,
+"kd": 48,
+"core": "fertilizer on plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "project on medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project on medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "super phosphate fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "super phosphate fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "horse chestnut extract",
+"vol": 1300,
+"kd": 30,
+"core": "horse chestnut extract",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "shalimar coconut oil 100ml price",
+"vol": 1300,
+"kd": 0,
+"core": "shalimar coconut oil 100ml price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "organic era",
+"vol": 1300,
+"kd": 0,
+"core": "organic era",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vanilla essence versus vanilla extract",
+"vol": 1300,
+"kd": 14,
+"core": "vanilla essence versus vanilla extract",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "potassium and magnesium supplements",
+"vol": 1300,
+"kd": 0,
+"core": "potassium and magnesium supplements",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "thiosulfuric acid",
+"vol": 1300,
+"kd": 3,
+"core": "thiosulfuric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sardar biochem fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "sardar biochem fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic farming fertilizer",
+"vol": 1300,
+"kd": 27,
+"core": "organic farming fertilizer",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "phosphorous acid",
+"vol": 1300,
+"kd": 0,
+"core": "phosphorous acid",
+"intent": "informational",
+"cpc": 0.2
+},
+{
+"kw": "shree organic millet world",
+"vol": 1300,
+"kd": 0,
+"core": "shree organic millet world",
+"intent": "navigational",
+"cpc": 0.33
+},
+{
+"kw": "yaramila complex fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "yaramila complex fertilizer",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "organic pads for women",
+"vol": 1300,
+"kd": 1,
+"core": "organic pads for women",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "plant growth fertilizer",
+"vol": 1300,
+"kd": 4,
+"core": "plant growth fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic supplements",
+"vol": 1300,
+"kd": 11,
+"core": "organic supplements",
+"intent": "commercial",
+"cpc": 0.17
+},
+{
+"kw": "hydrated oxalic acid formula",
+"vol": 1300,
+"kd": 5,
+"core": "hydrated oxalic acid formula",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "plant growth and fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "plant growth and fertilizer",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "ohms organic garden durgapur",
+"vol": 1300,
+"kd": 0,
+"core": "ohms organic garden durgapur",
+"intent": "navigational",
+"cpc": null
+},
+{
+"kw": "organic triphala powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic triphala powder",
+"intent": "transactional",
+"cpc": 0.13
+},
+{
+"kw": "vanilla bean extract vs vanilla essence",
+"vol": 1300,
+"kd": 7,
+"core": "vanilla bean extract vs vanilla essence",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "pros for organic farming",
+"vol": 1300,
+"kd": 0,
+"core": "pros for organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "live freeze dried lactic acid bacteria and bifidobacteria capsules",
+"vol": 1300,
+"kd": 0,
+"core": "live freeze dried lactic acid bacteria and bifidobacteria capsules",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "conjugate acid base pair",
+"vol": 1300,
+"kd": 0,
+"core": "conjugate acid base pair",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "palmitic acid beta-oxidation",
+"vol": 1300,
+"kd": 0,
+"core": "palmitic acid beta-oxidation",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "prussic acid",
+"vol": 1300,
+"kd": 9,
+"core": "prussic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "biofertilizers examples",
+"vol": 1300,
+"kd": 0,
+"core": "biofertilizers examples",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "benefits of organic farming",
+"vol": 1300,
+"kd": 2,
+"core": "benefits of organic farming",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "ipl fertilizer",
+"vol": 1300,
+"kd": 8,
+"core": "ipl fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "fertilizer and plant growth",
+"vol": 1300,
+"kd": 3,
+"core": "fertilizer and plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "figaro olive oil 1 ltr price",
+"vol": 1300,
+"kd": 0,
+"core": "figaro olive oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "plant fertilizer for growth",
+"vol": 1300,
+"kd": 11,
+"core": "plant fertilizer for growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic compost",
+"vol": 1300,
+"kd": 16,
+"core": "organic compost",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "bromobenzene to benzoic acid",
+"vol": 1300,
+"kd": 0,
+"core": "bromobenzene to benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "usda organic",
+"vol": 1300,
+"kd": 63,
+"core": "usda organic",
+"intent": "informational",
+"cpc": 0.23
+},
+{
+"kw": "organic herbs",
+"vol": 1300,
+"kd": 7,
+"core": "organic herbs",
+"intent": "transactional",
+"cpc": 0.25
+},
+{
+"kw": "medicinal plants names and pictures",
+"vol": 1300,
+"kd": 2,
+"core": "medicinal plants names and pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "vanilla essence vs extract",
+"vol": 1300,
+"kd": 14,
+"core": "vanilla essence vs extract",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "mw of acetic acid",
+"vol": 1300,
+"kd": 21,
+"core": "mw of acetic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "2 formyl benzoic acid",
+"vol": 1300,
+"kd": 0,
+"core": "2 formyl benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "epsom salt uses in plants",
+"vol": 1300,
+"kd": 14,
+"core": "epsom salt uses in plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic millet",
+"vol": 1300,
+"kd": 0,
+"core": "organic millet",
+"intent": "transactional",
+"cpc": 0.25
+},
+{
+"kw": "2-formyl benzoic acid",
+"vol": 1300,
+"kd": 0,
+"core": "2-formyl benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vanilla essence vs vanilla extract",
+"vol": 1300,
+"kd": 14,
+"core": "vanilla essence vs vanilla extract",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "gibberellic acid uses",
+"vol": 1300,
+"kd": 0,
+"core": "gibberellic acid uses",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "ascorbic acid uses",
+"vol": 1300,
+"kd": 39,
+"core": "ascorbic acid uses",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "supplement for zinc deficiency",
+"vol": 1300,
+"kd": 51,
+"core": "supplement for zinc deficiency",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "bio 20 fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "bio 20 fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "conjugate acid of nh3",
+"vol": 1300,
+"kd": 0,
+"core": "conjugate acid of nh3",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "medicinal plants project",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants project",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic india jaggery powder",
+"vol": 1300,
+"kd": 0,
+"core": "organic india jaggery powder",
+"intent": "commercial",
+"cpc": 0.13
+},
+{
+"kw": "awpl rice bran oil 2 litre price",
+"vol": 1300,
+"kd": 0,
+"core": "awpl rice bran oil 2 litre price",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "mentha oil price mcx",
+"vol": 1300,
+"kd": 0,
+"core": "mentha oil price mcx",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "kribhco dap fertilizer",
+"vol": 1300,
+"kd": null,
+"core": "kribhco dap fertilizer",
+"intent": "navigational",
+"cpc": 0.61
+},
+{
+"kw": "dyo organic village resort",
+"vol": 1300,
+"kd": 0,
+"core": "dyo organic village resort",
+"intent": "navigational",
+"cpc": 0.18
+},
+{
+"kw": "shiva organic",
+"vol": 1300,
+"kd": 6,
+"core": "shiva organic",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "hydrogel for plants",
+"vol": 1300,
+"kd": 0,
+"core": "hydrogel for plants",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "hippuric acid",
+"vol": 1300,
+"kd": 12,
+"core": "hippuric acid",
+"intent": "informational",
+"cpc": 4.64
+},
+{
+"kw": "vanilla extract vs essence",
+"vol": 1300,
+"kd": 12,
+"core": "vanilla extract vs essence",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "calcium fertilizer",
+"vol": 1300,
+"kd": 0,
+"core": "calcium fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "folic acid fruits",
+"vol": 1300,
+"kd": 49,
+"core": "folic acid fruits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "natural vanilla extract",
+"vol": 1300,
+"kd": 5,
+"core": "natural vanilla extract",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "project for medicinal plants",
+"vol": 1300,
+"kd": 0,
+"core": "project for medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "turmeric powder 1 kg",
+"vol": 1300,
+"kd": 0,
+"core": "turmeric powder 1 kg",
+"intent": "transactional",
+"cpc": 0.02
+},
+{
+"kw": "humic acid benefits for plants",
+"vol": 1300,
+"kd": 0,
+"core": "humic acid benefits for plants",
+"intent": "informational",
+"cpc": 0.15
+},
+{
+"kw": "ethanol to ethanoic acid",
+"vol": 1300,
+"kd": 0,
+"core": "ethanol to ethanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "which is the best oil for cooking in india",
+"vol": 1300,
+"kd": 0,
+"core": "which is the best oil for cooking in india",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "acid chryso",
+"vol": 1300,
+"kd": 0,
+"core": "acid chryso",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "homemade fertilizer for tulsi plant",
+"vol": 1300,
+"kd": 0,
+"core": "homemade fertilizer for tulsi plant",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "mentha oil price sambhal",
+"vol": 1300,
+"kd": 0,
+"core": "mentha oil price sambhal",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "plants give us",
+"vol": 1300,
+"kd": 0,
+"core": "plants give us",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "flaxseed oil price",
+"vol": 1300,
+"kd": 0,
+"core": "flaxseed oil price",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "obeticholic acid",
+"vol": 1300,
+"kd": 5,
+"core": "obeticholic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fuming sulphuric acid",
+"vol": 1300,
+"kd": 0,
+"core": "fuming sulphuric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "folic acid capsules",
+"vol": 1300,
+"kd": 30,
+"core": "folic acid capsules",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "marigold extract",
+"vol": 1300,
+"kd": 0,
+"core": "marigold extract",
+"intent": "transactional",
+"cpc": 0.81
+},
+{
+"kw": "medicinal plants with names and pictures",
+"vol": 1300,
+"kd": 0,
+"core": "medicinal plants with names and pictures",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "methylmalonic acid",
+"vol": 1300,
+"kd": 9,
+"core": "methylmalonic acid",
+"intent": "informational",
+"cpc": 0.63
+},
+{
+"kw": "eicosapentaenoic acid and docosahexaenoic acid capsules",
+"vol": 1300,
+"kd": 0,
+"core": "eicosapentaenoic acid and docosahexaenoic acid capsules",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "fertilizer for plant growth",
+"vol": 1300,
+"kd": 14,
+"core": "fertilizer for plant growth",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "edible oil price",
+"vol": 1300,
+"kd": 0,
+"core": "edible oil price",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "phenol to salicylic acid",
+"vol": 1300,
+"kd": 0,
+"core": "phenol to salicylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "dhara mustard oil 1 ltr price",
+"vol": 1300,
+"kd": 0,
+"core": "dhara mustard oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic cigarette",
+"vol": 1300,
+"kd": 0,
+"core": "organic cigarette",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "acid rain formula",
+"vol": 1300,
+"kd": 5,
+"core": "acid rain formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kojic acid with vitamin c",
+"vol": 1300,
+"kd": 0,
+"core": "kojic acid with vitamin c",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "fortune soyabean oil 1 ltr price",
+"vol": 1300,
+"kd": 0,
+"core": "fortune soyabean oil 1 ltr price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic tulsi green tea",
+"vol": 1300,
+"kd": 0,
+"core": "organic tulsi green tea",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "which oil is best for cooking in india",
+"vol": 1300,
+"kd": 0,
+"core": "which oil is best for cooking in india",
+"intent": "informational",
+"cpc": 0.1
+},
+{
+"kw": "acid powder",
+"vol": 1300,
+"kd": 0,
+"core": "acid powder",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "vanilla essence or extract",
+"vol": 1300,
+"kd": 12,
+"core": "vanilla essence or extract",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "organic spices",
+"vol": 1300,
+"kd": 0,
+"core": "organic spices",
+"intent": "commercial",
+"cpc": 0.28
+},
+{
+"kw": "sodium acid phosphate",
+"vol": 1300,
+"kd": 0,
+"core": "sodium acid phosphate",
+"intent": "informational",
+"cpc": 0.77
+},
+{
+"kw": "omega-3 fatty acid tablets uses",
+"vol": 1300,
+"kd": 41,
+"core": "omega-3 fatty acid tablets uses",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "vanilla extract price",
+"vol": 1300,
+"kd": 0,
+"core": "vanilla extract price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "omega 3 fatty acid tablets uses",
+"vol": 1300,
+"kd": 42,
+"core": "omega 3 fatty acid tablets uses",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "lignin in plants",
+"vol": 1300,
+"kd": 14,
+"core": "lignin in plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "sulfamic acid",
+"vol": 1300,
+"kd": 3,
+"core": "sulfamic acid",
+"intent": "informational",
+"cpc": 0.12
+},
+{
+"kw": "organic cotton sanitary pads",
+"vol": 1000,
+"kd": 0,
+"core": "organic cotton sanitary pads",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "name 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "name 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "good source potassium",
+"vol": 1000,
+"kd": null,
+"core": "good source potassium",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "peroxy acid",
+"vol": 1000,
+"kd": 0,
+"core": "peroxy acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "vinegar acetic acid",
+"vol": 1000,
+"kd": 30,
+"core": "vinegar acetic acid",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "best fertilizer for plants",
+"vol": 1000,
+"kd": 5,
+"core": "best fertilizer for plants",
+"intent": "informational",
+"cpc": 0.07
+},
+{
+"kw": "salicylic acid molecular weight",
+"vol": 1000,
+"kd": 15,
+"core": "salicylic acid molecular weight",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kojic acid kya kam karta hai",
+"vol": 1000,
+"kd": 0,
+"core": "kojic acid kya kam karta hai",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "organic plants",
+"vol": 1000,
+"kd": 46,
+"core": "organic plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "gamma-linolenic acid capsules uses",
+"vol": 1000,
+"kd": 0,
+"core": "gamma-linolenic acid capsules uses",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "folic acid natural source",
+"vol": 1000,
+"kd": 55,
+"core": "folic acid natural source",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "fennel seeds organic",
+"vol": 1000,
+"kd": 0,
+"core": "fennel seeds organic",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "neem oil spray for plants",
+"vol": 1000,
+"kd": 0,
+"core": "neem oil spray for plants",
+"intent": "commercial",
+"cpc": 0.07
+},
+{
+"kw": "sulfuric acid cas no",
+"vol": 1000,
+"kd": 11,
+"core": "sulfuric acid cas no",
+"intent": "informational",
+"cpc": 28.38
+},
+{
+"kw": "auxins in plants",
+"vol": 1000,
+"kd": 11,
+"core": "auxins in plants",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "2 chloroacetic acid",
+"vol": 1000,
+"kd": 1,
+"core": "2 chloroacetic acid",
+"intent": "informational",
+"cpc": 3.54
+},
+{
+"kw": "biobizz light mix npk",
+"vol": 1000,
+"kd": 0,
+"core": "biobizz light mix npk",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "folic acid kya h",
+"vol": 1000,
+"kd": 0,
+"core": "folic acid kya h",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "fluoroantimonic acid ph",
+"vol": 1000,
+"kd": 10,
+"core": "fluoroantimonic acid ph",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "potassium superoxide",
+"vol": 1000,
+"kd": 0,
+"core": "potassium superoxide",
+"intent": "informational",
+"cpc": 0.86
+},
+{
+"kw": "nano dap fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "nano dap fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "hclo4 acid name",
+"vol": 1000,
+"kd": 0,
+"core": "hclo4 acid name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "homovanillic acid",
+"vol": 1000,
+"kd": 0,
+"core": "homovanillic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "transparent labs organic plant-based protein",
+"vol": 1000,
+"kd": 13,
+"core": "transparent labs organic plant-based protein",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "acetic acid ph",
+"vol": 1000,
+"kd": 10,
+"core": "acetic acid ph",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic era vape",
+"vol": 1000,
+"kd": 0,
+"core": "organic era vape",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "utkarsh fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "utkarsh fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "potassium iodate",
+"vol": 1000,
+"kd": 0,
+"core": "potassium iodate",
+"intent": "informational",
+"cpc": 0.48
+},
+{
+"kw": "sardar urea fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "sardar urea fertilizer",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "fertilizer with high phosphorus",
+"vol": 1000,
+"kd": 9,
+"core": "fertilizer with high phosphorus",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "ethylbenzene to benzoic acid",
+"vol": 1000,
+"kd": 0,
+"core": "ethylbenzene to benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mango seed powder benefits",
+"vol": 1000,
+"kd": 0,
+"core": "mango seed powder benefits",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "fortune rice bran oil 15 ltr price",
+"vol": 1000,
+"kd": 0,
+"core": "fortune rice bran oil 15 ltr price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "bio stimulant fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "bio stimulant fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "b12 supplements india",
+"vol": 1000,
+"kd": 0,
+"core": "b12 supplements india",
+"intent": "commercial",
+"cpc": 0.09
+},
+{
+"kw": "sulphurous acid formula",
+"vol": 1000,
+"kd": 3,
+"core": "sulphurous acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "palm oil 1 litre price",
+"vol": 1000,
+"kd": 0,
+"core": "palm oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "potassium binder",
+"vol": 1000,
+"kd": 0,
+"core": "potassium binder",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "vinegar is acetic acid",
+"vol": 1000,
+"kd": 34,
+"core": "vinegar is acetic acid",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "kojic acid dipalmitate",
+"vol": 1000,
+"kd": 0,
+"core": "kojic acid dipalmitate",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "kashmir organic nuts",
+"vol": 1000,
+"kd": 0,
+"core": "kashmir organic nuts",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "caprylic acid",
+"vol": 1000,
+"kd": 15,
+"core": "caprylic acid",
+"intent": "informational",
+"cpc": 0.34
+},
+{
+"kw": "folic acid foods and fruits",
+"vol": 1000,
+"kd": 55,
+"core": "folic acid foods and fruits",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "picric acid iupac name",
+"vol": 1000,
+"kd": 0,
+"core": "picric acid iupac name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "citric acid anhydrous",
+"vol": 1000,
+"kd": 0,
+"core": "citric acid anhydrous",
+"intent": "transactional",
+"cpc": 0.19
+},
+{
+"kw": "organic fungicide",
+"vol": 1000,
+"kd": 17,
+"core": "organic fungicide",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "oziva organic plant protein",
+"vol": 1000,
+"kd": 0,
+"core": "oziva organic plant protein",
+"intent": "transactional",
+"cpc": 0.45
+},
+{
+"kw": "organic coconut oil hair",
+"vol": 1000,
+"kd": 7,
+"core": "organic coconut oil hair",
+"intent": "transactional",
+"cpc": 0.16
+},
+{
+"kw": "nitrogen for plants",
+"vol": 1000,
+"kd": 2,
+"core": "nitrogen for plants",
+"intent": "informational",
+"cpc": 0.46
+},
+{
+"kw": "air purifier plants for home",
+"vol": 1000,
+"kd": 13,
+"core": "air purifier plants for home",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "seaweed liquid fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "seaweed liquid fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "gir organic ghee",
+"vol": 1000,
+"kd": 0,
+"core": "gir organic ghee",
+"intent": "transactional",
+"cpc": 0.69
+},
+{
+"kw": "ascorbic acid and iron",
+"vol": 1000,
+"kd": 19,
+"core": "ascorbic acid and iron",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "organic soil conditioner",
+"vol": 1000,
+"kd": 0,
+"core": "organic soil conditioner",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "oxalic acid iupac name",
+"vol": 1000,
+"kd": 10,
+"core": "oxalic acid iupac name",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "acetaldol with excess acid",
+"vol": 1000,
+"kd": 0,
+"core": "acetaldol with excess acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "npk water soluble fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "npk water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "the affordable organic store reviews",
+"vol": 1000,
+"kd": 9,
+"core": "the affordable organic store reviews",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "rael organic cotton pads",
+"vol": 1000,
+"kd": 14,
+"core": "rael organic cotton pads",
+"intent": "transactional",
+"cpc": 0.2
+},
+{
+"kw": "organic market complex",
+"vol": 1000,
+"kd": 0,
+"core": "organic market complex",
+"intent": "commercial",
+"cpc": null
+},
+{
+"kw": "planofix fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "planofix fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "pentanoic acid",
+"vol": 1000,
+"kd": 6,
+"core": "pentanoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "methanesulfonic acid",
+"vol": 1000,
+"kd": 7,
+"core": "methanesulfonic acid",
+"intent": "informational",
+"cpc": 1.72
+},
+{
+"kw": "peroxycarboxylic acid",
+"vol": 1000,
+"kd": 0,
+"core": "peroxycarboxylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kojic acid sabun",
+"vol": 1000,
+"kd": 6,
+"core": "kojic acid sabun",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic smoking",
+"vol": 1000,
+"kd": 0,
+"core": "organic smoking",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "organic ragi flour",
+"vol": 1000,
+"kd": 0,
+"core": "organic ragi flour",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "indole 3 acetic acid",
+"vol": 1000,
+"kd": 11,
+"core": "indole 3 acetic acid",
+"intent": "transactional",
+"cpc": 0.38
+},
+{
+"kw": "nitrogen fixing plants",
+"vol": 1000,
+"kd": 21,
+"core": "nitrogen fixing plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "stearic acid formula",
+"vol": 1000,
+"kd": 17,
+"core": "stearic acid formula",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "isobutyric acid",
+"vol": 1000,
+"kd": 7,
+"core": "isobutyric acid",
+"intent": "informational",
+"cpc": 0.97
+},
+{
+"kw": "organic carbon fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "organic carbon fertilizer",
+"intent": "transactional",
+"cpc": 0.05
+},
+{
+"kw": "ketogenic acid",
+"vol": 1000,
+"kd": 8,
+"core": "ketogenic acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "organic quinoa",
+"vol": 1000,
+"kd": 0,
+"core": "organic quinoa",
+"intent": "transactional",
+"cpc": 0.14
+},
+{
+"kw": "parachute coconut oil 600ml price",
+"vol": 1000,
+"kd": 0,
+"core": "parachute coconut oil 600ml price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "kojic acid and alpha arbutin",
+"vol": 1000,
+"kd": 0,
+"core": "kojic acid and alpha arbutin",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "highest phosphorus fertilizer",
+"vol": 1000,
+"kd": 1,
+"core": "highest phosphorus fertilizer",
+"intent": "commercial",
+"cpc": 0.04
+},
+{
+"kw": "akansha herbal products price list",
+"vol": 1000,
+"kd": 8,
+"core": "akansha herbal products price list",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "saturated fat acid",
+"vol": 1000,
+"kd": 22,
+"core": "saturated fat acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic cafe",
+"vol": 1000,
+"kd": 0,
+"core": "organic cafe",
+"intent": "navigational",
+"cpc": 0.11
+},
+{
+"kw": "organic cotton pads",
+"vol": 1000,
+"kd": 3,
+"core": "organic cotton pads",
+"intent": "transactional",
+"cpc": 0.06
+},
+{
+"kw": "organic cosmetics",
+"vol": 1000,
+"kd": 9,
+"core": "organic cosmetics",
+"intent": "commercial",
+"cpc": 0.24
+},
+{
+"kw": "hcl acid full form",
+"vol": 1000,
+"kd": 9,
+"core": "hcl acid full form",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "psb fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "psb fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "saffola oil 1 litre price",
+"vol": 1000,
+"kd": 0,
+"core": "saffola oil 1 litre price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "citric acid monohydrate",
+"vol": 1000,
+"kd": 1,
+"core": "citric acid monohydrate",
+"intent": "informational",
+"cpc": 0.32
+},
+{
+"kw": "herbal plants examples",
+"vol": 1000,
+"kd": 10,
+"core": "herbal plants examples",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "organic cold pressed sunflower oil",
+"vol": 1000,
+"kd": 0,
+"core": "organic cold pressed sunflower oil",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "sandalwood oil price",
+"vol": 1000,
+"kd": 0,
+"core": "sandalwood oil price",
+"intent": "commercial",
+"cpc": 0.1
+},
+{
+"kw": "adipic acid formula",
+"vol": 1000,
+"kd": 12,
+"core": "adipic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "papaya soap price",
+"vol": 1000,
+"kd": 0,
+"core": "papaya soap price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "2 chloroethanoic acid",
+"vol": 1000,
+"kd": 4,
+"core": "2 chloroethanoic acid",
+"intent": "informational",
+"cpc": 1.88
+},
+{
+"kw": "hydrazoic acid formula",
+"vol": 1000,
+"kd": 0,
+"core": "hydrazoic acid formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "virgin coconut oil price",
+"vol": 1000,
+"kd": 0,
+"core": "virgin coconut oil price",
+"intent": "commercial",
+"cpc": 0.05
+},
+{
+"kw": "fortune soyabean oil 15 kg",
+"vol": 1000,
+"kd": 0,
+"core": "fortune soyabean oil 15 kg",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "omega fatty acid tablet",
+"vol": 1000,
+"kd": 22,
+"core": "omega fatty acid tablet",
+"intent": "transactional",
+"cpc": 0.15
+},
+{
+"kw": "olive price",
+"vol": 1000,
+"kd": 0,
+"core": "olive price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "organic green moong",
+"vol": 1000,
+"kd": 0,
+"core": "organic green moong",
+"intent": "informational",
+"cpc": 0.13
+},
+{
+"kw": "mustard oil tin price",
+"vol": 1000,
+"kd": 0,
+"core": "mustard oil tin price",
+"intent": "commercial",
+"cpc": 0.01
+},
+{
+"kw": "6-ba fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "6-ba fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic agriculture",
+"vol": 1000,
+"kd": 40,
+"core": "organic agriculture",
+"intent": "informational",
+"cpc": 2.66
+},
+{
+"kw": "folic acid dha",
+"vol": 1000,
+"kd": 0,
+"core": "folic acid dha",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "organic letters asap",
+"vol": 1000,
+"kd": 16,
+"core": "organic letters asap",
+"intent": "commercial",
+"cpc": 1.39
+},
+{
+"kw": "mandelic acid uses",
+"vol": 1000,
+"kd": 19,
+"core": "mandelic acid uses",
+"intent": "informational",
+"cpc": 0.06
+},
+{
+"kw": "mango ginger benefits",
+"vol": 1000,
+"kd": 0,
+"core": "mango ginger benefits",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "acetic acid ka formula",
+"vol": 1000,
+"kd": 3,
+"core": "acetic acid ka formula",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "alendronic acid",
+"vol": 1000,
+"kd": 10,
+"core": "alendronic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "phenol to picric acid",
+"vol": 1000,
+"kd": 0,
+"core": "phenol to picric acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "kachi ghani mustard oil 15 ltr price",
+"vol": 1000,
+"kd": 0,
+"core": "kachi ghani mustard oil 15 ltr price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "best cooking oil for health in india",
+"vol": 1000,
+"kd": 0,
+"core": "best cooking oil for health in india",
+"intent": "commercial",
+"cpc": 0.09
+},
+{
+"kw": "fortune rice bran oil 5 ltr price",
+"vol": 1000,
+"kd": 0,
+"core": "fortune rice bran oil 5 ltr price",
+"intent": "commercial",
+"cpc": 0.02
+},
+{
+"kw": "importance of herbal plants",
+"vol": 1000,
+"kd": 13,
+"core": "importance of herbal plants",
+"intent": "informational",
+"cpc": 0.02
+},
+{
+"kw": "acetylation of salicylic acid",
+"vol": 1000,
+"kd": 0,
+"core": "acetylation of salicylic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "biostimulant fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "biostimulant fertilizer",
+"intent": "transactional",
+"cpc": 0.03
+},
+{
+"kw": "bilberry extract",
+"vol": 1000,
+"kd": 25,
+"core": "bilberry extract",
+"intent": "transactional",
+"cpc": 0.1
+},
+{
+"kw": "organic soya chunks",
+"vol": 1000,
+"kd": 0,
+"core": "organic soya chunks",
+"intent": "transactional",
+"cpc": 0.09
+},
+{
+"kw": "mahafeed fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mahafeed fertilizer",
+"intent": "transactional",
+"cpc": 0.12
+},
+{
+"kw": "mycophenolic acid",
+"vol": 1000,
+"kd": 11,
+"core": "mycophenolic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "palmitic acid structure",
+"vol": 1000,
+"kd": 13,
+"core": "palmitic acid structure",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "alginic acid",
+"vol": 1000,
+"kd": 3,
+"core": "alginic acid",
+"intent": "transactional",
+"cpc": 1.64
+},
+{
+"kw": "tamarind acid",
+"vol": 1000,
+"kd": 0,
+"core": "tamarind acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "medicinal plants 10",
+"vol": 1000,
+"kd": 0,
+"core": "medicinal plants 10",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "name of 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "name of 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "litmus paper acid",
+"vol": 1000,
+"kd": 8,
+"core": "litmus paper acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "canola oil price",
+"vol": 1000,
+"kd": 0,
+"core": "canola oil price",
+"intent": "informational",
+"cpc": 0.01
+},
+{
+"kw": "kojic acid kya hota hai",
+"vol": 1000,
+"kd": 0,
+"core": "kojic acid kya hota hai",
+"intent": "informational",
+"cpc": 0.08
+},
+{
+"kw": "tomato fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "tomato fertilizer",
+"intent": "transactional",
+"cpc": 0.08
+},
+{
+"kw": "phenolic acid",
+"vol": 1000,
+"kd": 20,
+"core": "phenolic acid",
+"intent": "informational",
+"cpc": 0.32
+},
+{
+"kw": "glycolic acid or lactic acid",
+"vol": 1000,
+"kd": 0,
+"core": "glycolic acid or lactic acid",
+"intent": "informational",
+"cpc": 0.04
+},
+{
+"kw": "organic spirulina powder",
+"vol": 1000,
+"kd": 0,
+"core": "organic spirulina powder",
+"intent": "transactional",
+"cpc": 0.21
+},
+{
+"kw": "gln amino acid",
+"vol": 1000,
+"kd": 16,
+"core": "gln amino acid",
+"intent": "transactional",
+"cpc": null
+},
+{
+"kw": "gamma linolenic acid capsules uses",
+"vol": 1000,
+"kd": 2,
+"core": "gamma linolenic acid capsules uses",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "names of 10 medicinal plants",
+"vol": 1000,
+"kd": 0,
+"core": "names of 10 medicinal plants",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "rosehip extract uses",
+"vol": 1000,
+"kd": 18,
+"core": "rosehip extract uses",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "humic acid kya hota hai",
+"vol": 1000,
+"kd": 0,
+"core": "humic acid kya hota hai",
+"intent": "informational",
+"cpc": 0.05
+},
+{
+"kw": "rosemary oil for hair price",
+"vol": 1000,
+"kd": 1,
+"core": "rosemary oil for hair price",
+"intent": "commercial",
+"cpc": 0.03
+},
+{
+"kw": "leguminous plants meaning",
+"vol": 1000,
+"kd": 0,
+"core": "leguminous plants meaning",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "2-chloroacetic acid",
+"vol": 1000,
+"kd": 1,
+"core": "2-chloroacetic acid",
+"intent": "informational",
+"cpc": 1.88
+},
+{
+"kw": "gamma linolenic acid uses",
+"vol": 1000,
+"kd": 7,
+"core": "gamma linolenic acid uses",
+"intent": "informational",
+"cpc": 0.27
+},
+{
+"kw": "citric acid food",
+"vol": 1000,
+"kd": 19,
+"core": "citric acid food",
+"intent": "informational",
+"cpc": 0.03
+},
+{
+"kw": "p-toluenesulfonic acid",
+"vol": 1000,
+"kd": 3,
+"core": "p-toluenesulfonic acid",
+"intent": "transactional",
+"cpc": 1.03
+},
+{
+"kw": "ursolic acid",
+"vol": 1000,
+"kd": 12,
+"core": "ursolic acid",
+"intent": "informational",
+"cpc": 0.47
+},
+{
+"kw": "chlorosulfonic acid",
+"vol": 1000,
+"kd": 2,
+"core": "chlorosulfonic acid",
+"intent": "informational",
+"cpc": 1.12
+},
+{
+"kw": "phosphoenolpyruvic acid",
+"vol": 1000,
+"kd": 15,
+"core": "phosphoenolpyruvic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "herbs plants examples",
+"vol": 1000,
+"kd": 12,
+"core": "herbs plants examples",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "mycorrhiza biofertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mycorrhiza biofertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "potassium sorbate uses",
+"vol": 1000,
+"kd": 32,
+"core": "potassium sorbate uses",
+"intent": "informational",
+"cpc": 0.25
+},
+{
+"kw": "best magnesium glycinate supplement in india",
+"vol": 1000,
+"kd": 0,
+"core": "best magnesium glycinate supplement in india",
+"intent": "commercial",
+"cpc": 0.45
+},
+{
+"kw": "village organic",
+"vol": 1000,
+"kd": 0,
+"core": "village organic",
+"intent": "navigational",
+"cpc": 0.29
+},
+{
+"kw": "nitrobenzene to benzoic acid",
+"vol": 1000,
+"kd": 0,
+"core": "nitrobenzene to benzoic acid",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "multiplex fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "multiplex fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic indigo powder",
+"vol": 1000,
+"kd": 0,
+"core": "organic indigo powder",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "oxalic acid mass",
+"vol": 1000,
+"kd": 8,
+"core": "oxalic acid mass",
+"intent": "informational",
+"cpc": null
+},
+{
+"kw": "jeeva organic",
+"vol": 1000,
+"kd": 16,
+"core": "jeeva organic",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "nitrobenzene fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "nitrobenzene fertilizer",
+"intent": "transactional",
+"cpc": 0.07
+},
+{
+"kw": "organic cold pressed coconut oil",
+"vol": 1000,
+"kd": 0,
+"core": "organic cold pressed coconut oil",
+"intent": "transactional",
+"cpc": 0.17
+},
+{
+"kw": "finacea azelaic acid",
+"vol": 1000,
+"kd": 17,
+"core": "finacea azelaic acid",
+"intent": "transactional",
+"cpc": 0.11
+},
+{
+"kw": "zyme fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "zyme fertilizer",
+"intent": "transactional",
+"cpc": 0.04
+},
+{
+"kw": "organic gud",
+"vol": 1000,
+"kd": 0,
+"core": "organic gud",
+"intent": "informational",
+"cpc": 0.11
+},
+{
+"kw": "mahadhan water soluble fertilizer",
+"vol": 1000,
+"kd": 0,
+"core": "mahadhan water soluble fertilizer",
+"intent": "transactional",
+"cpc": 0.01
+},
+{
+"kw": "hydroiodic acid",
+"vol": 1000,
+"kd": 0,
+"core": "hydroiodic acid",
+"intent": "informational",
+"cpc": 1.48
+},
+{
+"kw": "potassium in coconut water",
+"vol": 1000,
+"kd": 41,
+"core": "potassium in coconut water",
+"intent": "informational",
+"cpc": 0.02
+}
+]
