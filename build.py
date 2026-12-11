@@ -34,6 +34,8 @@ for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "cont
 SERIES = ["gravitropism-and-root-growth", "auxin-master-regulator-of-growth", "seaweed-extracts-and-plant-physiology", "humic-acid-and-root-zone-development",
           "protein-hydrolysates-and-nutrient-use-efficiency", "biostimulants-for-salinity-and-drought-stress"]
 GUIDES = GUIDES + SERIES_GUIDES
+exec(open(os.path.join(ROOT, "content_pillars.py"), encoding="utf-8").read())
+GUIDES = GUIDES + PILLAR_GUIDES
 _GB = {g["slug"]: g for g in GUIDES}
 _GB["gravitropism-and-root-growth"]["refs"] = ["Morita MT (2010). Directional gravity sensing in gravitropism. Annual Review of Plant Biology 61:705-720.",
     "Vanneste S, Friml J (2009). Auxin: a trigger for change in plant development. Cell 136:1005-1016.",
