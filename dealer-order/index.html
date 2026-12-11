@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immunity dealer order</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, trustworthy, quick to use on a phone at a shop counter
+   IDEA: the dealer rate card turned into a live order book
+   PICTURE: the price box with the dealer's own net price, large
+   COLOUR and TYPE: leaf green field, white sheet, marigold accent; Baloo Bhai 2 + Hind Vadodara (Gujarati ready)
+   LAYOUT: green band with price box, rate card list, sticky cart bar, review sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#10231a,#e6f2ea);--mut:light-dark(#5b6f62,#9db5a6);--line:light-dark(#dfe8e1,#244233);--g:#14532d;--g2:#1f7a45;--acc:#f2a516;--accInk:#3b2600;--bad:#b42318}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Vadodara",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Baloo Bhai 2","Hind Vadodara",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--g);color:#fff;padding:22px 0 26px}
+.brand{font-size:14px;opacity:.85}
+header h1{font-size:clamp(28px,5vw,42px);margin:4px 0 6px}
+header p{margin:0;opacity:.9;max-width:60ch}
+.pricebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:12px;margin-top:18px;background:#0e3d21;border-radius:16px;padding:14px}
+.pricebox label{display:block;font-size:14px;opacity:.9}
+.pricebox input{width:100%;font:600 24px "Hind Vadodara";padding:8px 12px;border-radius:10px;border:2px solid #2f8a55;background:#fff;color:#10231a;min-height:52px}
+.pricebox input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.result{background:var(--acc);color:var(--accInk);border-radius:12px;padding:10px 14px}
+.result b{display:block;font:700 30px/1.1 "Baloo Bhai 2"}
+.result small{font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.tools input{flex:1 1 240px;font:16px "Hind Vadodara";padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px "Hind Vadodara";min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.prod h3{font-size:20px;padding:12px 14px 4px}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.pk{font-weight:600}.pk small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab{display:block;font-size:12px;color:var(--mut)}
+.mrp{text-decoration:line-through;color:var(--mut)}
+.net{font-weight:700;color:var(--g2);font-size:18px}
+:root[data-theme=dark] .net{color:#6fdc9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .net{color:#6fdc9a}}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px "Hind Vadodara";cursor:pointer}
+.qty input{width:62px;height:44px;text-align:center;font:600 16px "Hind Vadodara";border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.case{font-size:12px;border:0;background:none;color:var(--g2);text-decoration:underline;cursor:pointer;padding:2px 0;min-height:24px}
+.row.on{background:light-dark(#eef8f1,#173322)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--g);color:#fff;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px #0003;z-index:5}
+.bar b{font:700 22px "Baloo Bhai 2"}
+.btn{background:var(--acc);color:var(--accInk);border:0;border-radius:12px;padding:12px 18px;font:700 17px "Hind Vadodara";min-height:48px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sheet{position:fixed;inset:0;background:#0008;display:none;z-index:10;overflow:auto;padding:16px}
+.sheet.open{display:block}
+.panel{background:var(--card);color:var(--ink);max-width:720px;margin:0 auto;border-radius:18px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:8px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{font-size:14px;color:var(--mut)}
+.form input,.form textarea{width:100%;font:16px "Hind Vadodara";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.num,th.num{text-align:right}
+.tot td{font-weight:700;border-bottom:0}
+.err{color:var(--bad);font-weight:600;min-height:1.5em}
+.note{font-size:14px;color:var(--mut)}
+.ok{text-align:center}
+.ok b{display:block;font:700 30px "Baloo Bhai 2";color:var(--g2);margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:26px 0}
+.track .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.steps span{padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.steps span.done{background:var(--g);color:#fff;border-color:var(--g)}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:640px){
+ .pricebox{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-column:1/-1}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;row-gap:4px}
+ .row .pk{grid-column:1/-1}
+ .row .spc{display:none}
+ .form,.track .form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){.row{transition:background .2s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">Gujarat Bio Organics Pvt. Ltd.</div>
+  <h1>Immunity dealer order</h1>
+  <p>Enter the margin % and CD % that our team has given you. Every price below changes to your own net price. Then pick quantities and send the order.</p>
+  <div class="pricebox" role="group" aria-label="Your discount">
+   <div><label for="m">Margin % <span lang="gu">(માર્જિન)</span></label><input id="m" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+   <div><label for="cd">CD % <span lang="gu">(કેશ ડિસ્કાઉન્ટ)</span></label><input id="cd" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+   <div class="result" aria-live="polite"><small>You pay</small><b id="pct">100% of SP</b><small id="eg">Example: Immunity Gold 1 L</small></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="tools">
+  <input id="q" type="search" placeholder="Search product or crop" aria-label="Search products">
+  <button class="chip" id="onlyCart" aria-pressed="false">Only my items</button>
+ </div>
+ <div id="list"><div class="empty" id="loading">Loading the price list…</div></div>
+
+ <section class="track" aria-labelledby="th">
+  <h2 id="th" style="font-size:22px">Track an order</h2>
+  <form class="form" id="trackForm">
+   <div><label for="tno">Order number</label><input id="tno" placeholder="GBO-…" autocomplete="off"></div>
+   <div><label for="tph">Your mobile</label><input id="tph" inputmode="tel" autocomplete="tel"></div>
+   <button class="btn" type="submit">Check</button>
+  </form>
+  <div id="trackOut"></div>
+ </section>
+ <p class="note">Prices are per pack, before GST. GST and transport are extra as per the price list terms. Your net price = SP × (1 − margin %) × (1 − CD %), rounded to the nearest rupee.</p>
+</main>
+
+<div class="bar" id="bar">
+ <div><span id="cnt">0 items</span><br><b id="tot">₹0</b></div>
+ <button class="btn" id="review" disabled>Review order</button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="rh">
+ <div class="panel" id="panel"></div>
+</div>
+
+<script>
+{
+const API='https://filbmvtclfcrrvxckema.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_qbndsVEhemxGLYZa6P3PyQ_iDNmsmmT';
+async function rpc(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((d&&d.message)||'Could not reach the server. Please try again.');
+  return d;
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const store={get(k,d){try{const v=localStorage.getItem('gbo_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gbo_'+k,JSON.stringify(v))}catch(e){}}};
+
+let cat=[];let cart=store.get('cart',{});let only=false;
+const pct=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const M=()=>Math.min(60,Math.max(0,pct($('#m').value)));
+const CD=()=>Math.min(25,Math.max(0,pct($('#cd').value)));
+const net=sp=>Math.round(sp*(1-M()/100)*(1-CD()/100));
+
+$('#m').value=store.get('m','');$('#cd').value=store.get('cd','');
+const d0=store.get('dealer',{});
+
+function head(){
+  const f=(1-M()/100)*(1-CD()/100);
+  $('#pct').textContent=(Math.round(f*10000)/100)+'% of SP';
+  const g=cat.find(p=>p.name==='Immunity Gold'&&p.pack==='1 L');
+  $('#eg').textContent=g?`Example: Immunity Gold 1 L, SP ${inr(g.sp)} → ${inr(net(g.sp))}`:'';
+}
+function render(){
+  head();
+  const q=$('#q').value.trim().toLowerCase();
+  const groups=new Map();
+  for(const p of cat){
+    if(q&&!(p.name+' '+p.pack).toLowerCase().includes(q))continue;
+    if(only&&!cart[p.id])continue;
+    if(!groups.has(p.name))groups.set(p.name,[]);groups.get(p.name).push(p);
+  }
+  if(!groups.size){$('#list').innerHTML=`<div class="empty">${only?'No items in your order yet.':'No product matches your search.'}</div>`;return bar()}
+  $('#list').innerHTML=[...groups].map(([n,ps])=>`<article class="prod"><h3>${esc(n)}</h3>${ps.map(p=>`
+   <div class="row${cart[p.id]?' on':''}" data-id="${p.id}">
+    <div class="pk">${esc(p.pack)}<small>${p.per_case} per case</small></div>
+    <div class="num spc"><span class="lab">MRP / SP</span><span class="mrp">${inr(p.mrp)}</span> ${inr(p.sp)}</div>
+    <div class="num"><span class="lab">Your price</span><span class="net">${inr(net(p.sp))}</span></div>
+    <div class="num"><span class="lab">Amount</span><span class="amt">${cart[p.id]?inr(net(p.sp)*cart[p.id]):'–'}</span></div>
+    <div><div class="qty"><button type="button" data-a="-" aria-label="Less ${esc(n)} ${esc(p.pack)}">−</button><input inputmode="numeric" value="${cart[p.id]||''}" placeholder="0" aria-label="Quantity of ${esc(n)} ${esc(p.pack)} in packs"><button type="button" data-a="+" aria-label="More ${esc(n)} ${esc(p.pack)}">+</button></div>
+    <button type="button" class="case" data-a="c">+1 case (${p.per_case})</button></div>
+   </div>`).join('')}</article>`).join('');
+  bar();
+}
+function setQty(id,v){
+  v=Math.max(0,Math.min(100000,Math.floor(v)||0));
+  if(v)cart[id]=v;else delete cart[id];store.set('cart',cart);
+  const row=document.querySelector(`.row[data-id="${id}"]`);
+  if(row){const p=cat.find(x=>x.id==id);row.classList.toggle('on',!!v);const inp=row.querySelector('input');if(document.activeElement!==inp)inp.value=v||'';row.querySelector('.amt').textContent=v?inr(net(p.sp)*v):'–'}
+  bar();
+}
+function lines(){return cat.filter(p=>cart[p.id]).map(p=>({...p,qty:cart[p.id],net:net(p.sp),amount:net(p.sp)*cart[p.id]}))}
+function bar(){
+  const L=lines();const n=L.reduce((a,l)=>a+l.qty,0);
+  $('#cnt').textContent=`${L.length} line${L.length==1?'':'s'}, ${n} pack${n==1?'':'s'}`;
+  $('#tot').textContent=inr(L.reduce((a,l)=>a+l.amount,0));
+  $('#review').disabled=!L.length;
+}
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const id=b.closest('.row').dataset.id;const p=cat.find(x=>x.id==id);const c=cart[id]||0;
+  setQty(id,b.dataset.a==='+'?c+1:b.dataset.a==='-'?c-1:c+p.per_case);
+});
+$('#list').addEventListener('input',e=>{if(e.target.matches('.qty input'))setQty(e.target.closest('.row').dataset.id,parseInt(e.target.value,10))});
+for(const id of ['#m','#cd'])$(id).addEventListener('input',()=>{store.set('m',$('#m').value);store.set('cd',$('#cd').value);
+  head();for(const r of document.querySelectorAll('.row')){const p=cat.find(x=>x.id==r.dataset.id);r.querySelector('.net').textContent=inr(net(p.sp));r.querySelector('.amt').textContent=cart[p.id]?inr(net(p.sp)*cart[p.id]):'–'}bar()});
+$('#q').addEventListener('input',render);
+$('#onlyCart').addEventListener('click',e=>{only=!only;e.currentTarget.setAttribute('aria-pressed',only);render()});
+
+const sheet=$('#sheet'),panel=$('#panel');
+function close(){sheet.classList.remove('open');$('#review').focus()}
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+function table(L,tot){return `<table><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l.name)} ${esc(l.pack)}</td><td class="num">${l.qty}</td><td class="num">${inr(l.net)}</td><td class="num">${inr(l.amount)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">Net total (GST extra)</td><td class="num">${inr(tot)}</td></tr></tbody></table>`}
+$('#review').addEventListener('click',()=>{
+  const L=lines();const tot=L.reduce((a,l)=>a+l.amount,0);const sp=L.reduce((a,l)=>a+l.sp*l.qty,0);
+  panel.innerHTML=`<h2 id="rh">Review your order</h2>
+   <p class="note">Margin ${M()}% and CD ${CD()}% on SP. SP value ${inr(sp)}, you save ${inr(sp-tot)}. Our accounts team checks your margin and CD before approving.</p>
+   ${table(L,tot)}
+   <form class="form" id="of">
+    <div><label for="dn">Your name *</label><input id="dn" required autocomplete="name" value="${esc(d0.dealer_name)}"></div>
+    <div><label for="ph">Mobile *</label><input id="ph" required inputmode="tel" autocomplete="tel" value="${esc(d0.phone)}"></div>
+    <div><label for="fm">Firm / shop name</label><input id="fm" autocomplete="organization" value="${esc(d0.firm)}"></div>
+    <div><label for="ct">City / village</label><input id="ct" value="${esc(d0.city)}"></div>
+    <div class="full"><label for="gs">GST number (if any)</label><input id="gs" value="${esc(d0.gst)}"></div>
+    <div class="full"><label for="nt">Note for our team</label><textarea id="nt" rows="2"></textarea></div>
+    <div class="full err" id="oe" role="alert"></div>
+    <div class="full actions"><button class="btn" type="submit" id="send">Place order <span lang="gu">(ઓર્ડર મોકલો)</span></button><button class="btn ghost" type="button" id="back">Back</button></div>
+   </form>`;
+  sheet.classList.add('open');$('#dn').focus();
+  $('#back').onclick=close;
+  $('#of').onsubmit=async e=>{
+    e.preventDefault();const s=$('#send');s.disabled=true;s.textContent='Sending…';$('#oe').textContent='';
+    const dealer={dealer_name:$('#dn').value,phone:$('#ph').value,firm:$('#fm').value,city:$('#ct').value,gst:$('#gs').value};
+    store.set('dealer',dealer);Object.assign(d0,dealer);
+    try{
+      const r=await rpc('dealer_place_order',{p:{...dealer,notes:$('#nt').value,margin_pct:String(M()),cd_pct:String(CD()),items:L.map(l=>({id:l.id,qty:l.qty}))}});
+      cart={};store.set('cart',cart);render();
+      const txt=`Immunity order ${r.order_no}\n${dealer.dealer_name}${dealer.firm?', '+dealer.firm:''}\n`+r.items.map(i=>`${i.name} ${i.pack} x ${i.qty} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+`\nNet total ${inr(r.total_net)} (GST extra)`;
+      panel.innerHTML=`<div class="ok"><p>Order received. Please keep this number.</p><b>${esc(r.order_no)}</b><p class="note">Net total ${inr(r.total_net)} plus GST. Our accounts team will confirm payment, then dispatch.</p></div>
+       <div class="actions" style="justify-content:center"><a class="btn" id="wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="text-decoration:none">Share on WhatsApp</a><button class="btn ghost" id="cp">Copy order</button><button class="btn ghost" id="dn2">Done</button></div>`;
+      $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Copy failed'}};
+      $('#dn2').onclick=close;$('#tno').value=r.order_no;$('#tph').value=dealer.phone;
+    }catch(err){$('#oe').textContent=err.message;s.disabled=false;s.textContent='Place order'}
+  };
+});
+
+const ST=['placed','approved','dispatched','closed'];const SL={placed:'Order placed',approved:'Payment confirmed',dispatched:'Dispatched',closed:'Delivered and closed',hold:'On hold, our team will call you',cancelled:'Cancelled'};
+$('#tph').value=d0.phone||'';
+$('#trackForm').addEventListener('submit',async e=>{
+  e.preventDefault();const o=$('#trackOut');o.innerHTML='<p class="note">Checking…</p>';
+  try{
+    const r=await rpc('dealer_track',{p_order_no:$('#tno').value,p_phone:$('#tph').value});
+    if(!r){o.innerHTML='<p class="err">No order found for this number and mobile.</p>';return}
+    const i=ST.indexOf(r.status);
+    o.innerHTML=`<p><b>${esc(r.order_no)}</b>: ${esc(SL[r.status]||r.status)}. Net total ${inr(r.total_net)}.</p>
+     ${i>=0?`<div class="steps">${ST.map((s,k)=>`<span class="${k<=i?'done':''}">${SL[s]}</span>`).join('')}</div>`:''}
+     ${r.lr_no?`<p>Transporter ${esc(r.transporter)}, LR ${esc(r.lr_no)}${r.lr_date?' dated '+esc(r.lr_date):''}${r.invoice_no?', invoice '+esc(r.invoice_no):''}${r.cases?', '+esc(r.cases)+' cases':''}.</p>`:''}`;
+  }catch(err){o.innerHTML=`<p class="err">${esc(err.message)}</p>`}
+});
+
+const timer=setTimeout(()=>{if(!cat.length)$('#loading').textContent='The price list is slow to load. Please check your internet and refresh.'},10000);
+rpc('dealer_catalogue').then(d=>{clearTimeout(timer);cat=(d||[]).map(p=>({...p,mrp:+p.mrp,sp:+p.sp}));
+  for(const id of Object.keys(cart))if(!cat.find(p=>p.id==id))delete cart[id];render()})
+ .catch(e=>{clearTimeout(timer);$('#list').innerHTML=`<div class="empty">${esc(e.message)}</div>`});
+}
+</script>
+</body>
+</html>

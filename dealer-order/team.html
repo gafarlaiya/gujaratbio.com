@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer orders, team desk</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm office desk, fast to scan
+   IDEA: an order register with four stamps: placed, accounts, dispatch, closed
+   PICTURE: the stage counters as big stamps across the top, the order cards under them
+   COLOUR and TYPE: leaf green, white sheets, marigold for what needs action; Baloo Bhai 2 + Hind Vadodara
+   LAYOUT: login gate, stage counters, filter row, order cards with stage actions, prices tab */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#10231a,#e6f2ea);--mut:light-dark(#5b6f62,#9db5a6);--line:light-dark(#dfe8e1,#244233);--g:#14532d;--g2:#1f7a45;--acc:#f2a516;--accInk:#3b2600;--bad:#b42318}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Vadodara",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhai 2","Hind Vadodara",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--g);color:#fff;padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(24px,4vw,34px)}
+header small{opacity:.85}
+input,select,textarea{font:16px "Hind Vadodara";padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+label{font-size:13px;color:var(--mut);display:block}
+.btn{background:var(--acc);color:var(--accInk);border:0;border-radius:10px;padding:10px 16px;font:600 16px "Hind Vadodara";min-height:44px;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--g2);color:#fff}.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line)}.btn.red{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.gate{max-width:420px;margin:8vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
+.err{color:var(--bad);font-weight:600;min-height:1.4em}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.stamp{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.stamp b{display:block;font:700 clamp(26px,4vw,38px)/1 "Baloo Bhai 2"}
+.stamp span{font-size:14px;color:var(--mut)}
+.stamp.need b{color:#b26b00}
+:root[data-theme=dark] .stamp.need b{color:var(--acc)}
+.stamp[aria-pressed=true]{border-color:var(--g2);background:light-dark(#eaf6ee,#173322)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters input{flex:1 1 220px;width:auto}
+.filters select{width:auto}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;font:500 14px "Hind Vadodara";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.order>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.order>summary::-webkit-details-marker{display:none}
+.ono{font-weight:700}.ono small,.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.who{font-weight:600}
+.amt{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.s-placed{background:#fff1d6;color:#7a4a00}.s-approved{background:#dbeafe;color:#1e3a8a}.s-dispatched{background:#e0e7ff;color:#3730a3}.s-closed{background:#dcfce7;color:#14532d}.s-hold{background:#fee2e2;color:#991b1b}.s-cancelled{background:#e5e7eb;color:#374151}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0;font-size:15px}
+.meta span{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot td{font-weight:700;border-bottom:0}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-top:12px;padding:12px;border-radius:12px;background:light-dark(#f4f7f2,#0f2016)}
+.act h4{grid-column:1/-1;margin:0;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hist{font-size:14px;color:var(--mut);margin-top:10px}
+.hist li{margin:2px 0}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs button{background:transparent;border:0;color:#fff;opacity:.75;font:600 16px "Hind Vadodara";padding:6px 4px;border-bottom:3px solid transparent;min-height:40px;cursor:pointer}
+.tabs button[aria-selected=true]{opacity:1;border-color:var(--acc)}
+.prices td input{max-width:110px;text-align:right}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+@media(max-width:700px){
+ .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .order>summary{grid-template-columns:minmax(0,1fr) auto}
+ .order>summary .who{grid-column:1/-1;order:3}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><h1>Dealer orders</h1><small id="hi">Team desk, Gujarat Bio Organics</small></div>
+ <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="prices">Prices</button><button role="tab" aria-selected="false" data-v="pin">Team PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
+</div></header>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const API='https://filbmvtclfcrrvxckema.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_qbndsVEhemxGLYZa6P3PyQ_iDNmsmmT';
+async function rpc(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((d&&d.message)||'Could not reach the server. Please try again.');
+  return d;
+}
+const $=s=>document.querySelector(s);const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const dt=s=>s?new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const ls={get(k,d){try{return localStorage.getItem('gbot_'+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem('gbot_'+k,v)}catch(e){}}};
+const ss={get(){try{return sessionStorage.getItem('gbot_pin')}catch(e){return null}},set(v){try{v==null?sessionStorage.removeItem('gbot_pin'):sessionStorage.setItem('gbot_pin',v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+
+let PIN=ss.get(),ME=ls.get('name',''),orders=[],stage='placed',q='',open=new Set(),view='orders',poll=null;
+const LBL={placed:'New, waiting for accounts',approved:'Accounts OK, ready to dispatch',dispatched:'Dispatched, to close',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
+const SHORT={placed:'New',approved:'Accounts OK',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
+
+async function gate(){
+  $('#nav').hidden=true;
+  let set=true;try{set=await rpc('team_pin_is_set')}catch(e){app.innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
+  app.innerHTML=set?`<form class="gate" id="g"><h2>Team login</h2>
+    <div><label for="nm">Your name (saved on each step you take)</label><input id="nm" required value="${esc(ME)}" autocomplete="name"></div>
+    <div><label for="pn">Team PIN</label><input id="pn" type="password" required autocomplete="current-password"></div>
+    <div class="err" id="ge" role="alert"></div><button class="btn g">Open desk</button></form>`
+   :`<form class="gate" id="g"><h2>Set the team PIN</h2><p>No PIN is set yet. Choose one now (at least 6 characters) and share it only with your accounts and dispatch staff. Until a PIN is set, anyone who opens this page could set it.</p>
+    <div><label for="nm">Your name</label><input id="nm" required value="${esc(ME)}"></div>
+    <div><label for="pn">New team PIN</label><input id="pn" type="password" required minlength="6" autocomplete="new-password"></div>
+    <div><label for="pn2">Type it again</label><input id="pn2" type="password" required autocomplete="new-password"></div>
+    <div class="err" id="ge" role="alert"></div><button class="btn g">Save PIN and open desk</button></form>`;
+  $('#nm').focus();
+  $('#g').onsubmit=async e=>{e.preventDefault();const pin=$('#pn').value;ME=$('#nm').value.trim();
+    try{
+      if(!set){if(pin!==$('#pn2').value)throw new Error('The two PINs do not match');await rpc('team_set_pin',{p_old:null,p_new:pin})}
+      if(!await rpc('team_login',{p_pin:pin}))throw new Error('Wrong PIN');
+      PIN=pin;ss.set(pin);ls.set('name',ME);start();
+    }catch(err){$('#ge').textContent=err.message}};
+}
+function start(){$('#nav').hidden=false;$('#hi').textContent=`Signed in as ${ME}`;show('orders')}
+function show(v){view=v;for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.v===v);
+  clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else pinView()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+$('#out').onclick=()=>{PIN=null;ss.set(null);clearInterval(poll);gate()};
+function fail(e){if(/Wrong PIN|not set/.test(e.message)){PIN=null;ss.set(null);gate()}else toast(e.message)}
+
+async function load(quiet){
+  if(!quiet)app.innerHTML='<div class="empty">Loading orders…</div>';
+  try{orders=await rpc('team_orders',{p_pin:PIN,p_days:Number(ls.get('days','120'))})||[];renderOrders()}catch(e){fail(e)}
+}
+function cnt(s){return orders.filter(o=>o.status===s).length}
+function renderOrders(){
+  const days=ls.get('days','120');
+  const list=orders.filter(o=>(stage==='all'||o.status===stage)&&(!q||[o.order_no,o.dealer_name,o.firm,o.phone,o.city,o.lr_no,o.invoice_no].join(' ').toLowerCase().includes(q)));
+  app.innerHTML=`<div class="stamps">${['placed','approved','dispatched','closed'].map(s=>`<button class="stamp${s!=='closed'&&cnt(s)?' need':''}" data-s="${s}" aria-pressed="${stage===s}"><b>${cnt(s)}</b><span>${LBL[s]}</span></button>`).join('')}</div>
+   <div class="filters"><input id="q" type="search" placeholder="Search dealer, mobile, order or LR number" value="${esc(q)}" aria-label="Search orders">
+    ${['hold','cancelled','all'].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${stage===s}">${s==='all'?'All':SHORT[s]} (${s==='all'?orders.length:cnt(s)})</button>`).join('')}
+    <select id="days" aria-label="How far back"><option value="30">Last 30 days</option><option value="120">Last 120 days</option><option value="365">Last year</option><option value="3650">Everything</option></select>
+    <button class="btn ghost" id="rf">Refresh</button><button class="btn ghost" id="csv">Download CSV</button></div>
+   <div id="ol">${list.length?list.map(card).join(''):`<div class="empty">No orders here.</div>`}</div>`;
+  $('#days').value=days;
+  for(const id of open){const d=document.querySelector(`details[data-id="${id}"]`);if(d){d.open=true;hist(id)}}
+}
+function card(o){
+  const qty=o.items.reduce((a,i)=>a+i.qty,0);const cases=o.items.reduce((a,i)=>a+i.qty/i.per_case,0);
+  return `<details class="order" data-id="${o.id}"><summary>
+   <div class="ono">${esc(o.order_no)}<small>${dt(o.created_at)}</small></div>
+   <div class="who">${esc(o.dealer_name)}${o.firm?', '+esc(o.firm):''}<small>${esc(o.city||'')}${o.city?' · ':''}${esc(o.phone)}</small></div>
+   <div class="amt">${inr(o.total_net)}</div>
+   <span class="badge s-${esc(o.status)}">${esc(SHORT[o.status]||o.status)}</span></summary>
+  <div class="body">
+   <div class="meta"><span>Margin <b>${+o.margin_pct}%</b></span><span>CD <b>${+o.cd_pct}%</b></span><span>SP value ${inr(o.total_sp)}</span><span>${qty} packs, about ${Math.round(cases*10)/10} cases</span>${o.gst?`<span>GST ${esc(o.gst)}</span>`:''}<span>Call: <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></span></div>
+   ${o.notes?`<p><b>Dealer note:</b> ${esc(o.notes)}</p>`:''}
+   <table class="stack"><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">SP</th><th class="num">Net rate</th><th class="num">Amount</th></tr></thead><tbody>
+   ${o.items.map(i=>`<tr><td>${esc(i.name)} ${esc(i.pack)}</td><td class="num">${i.qty}</td><td class="num">${inr(i.sp)}</td><td class="num">${inr(i.net)}</td><td class="num">${inr(i.amount)}</td></tr>`).join('')}
+   <tr class="tot"><td>Net total, GST extra</td><td></td><td></td><td></td><td class="num">${inr(o.total_net)}</td></tr></tbody></table>
+   ${o.payment_ref||o.payment_amount?`<p>Payment: ${esc(o.payment_ref||'')} ${o.payment_amount?inr(o.payment_amount):''} ${o.payment_date?'on '+esc(o.payment_date):''}</p>`:''}
+   ${o.lr_no?`<p>Dispatch: ${esc(o.transporter)}, LR ${esc(o.lr_no)} ${o.lr_date?'dated '+esc(o.lr_date):''}${o.invoice_no?', invoice '+esc(o.invoice_no):''}${o.cases?', '+o.cases+' cases':''}</p>`:''}
+   ${o.close_note?`<p>Closing note: ${esc(o.close_note)}</p>`:''}
+   ${actions(o,cases)}
+   <div class="row"><button class="btn ghost" data-a="copy">Copy order text</button></div>
+   <form class="act" data-a="note"><h4>Add a note</h4><div style="grid-column:span 2"><label>Note</label><input name="note"></div><button class="btn ghost">Save note</button></form>
+   <ul class="hist" data-h="${o.id}"></ul>
+  </div></details>`;
+}
+function actions(o,cases){
+  const s=o.status;let h='';
+  if(s==='placed'||s==='hold')h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
+    <div><label>Payment ref / UTR / cheque</label><input name="payment_ref"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${+o.total_net}"></div>
+    <div><label>Payment date</label><input name="payment_date" type="date" value="${today()}"></div><button class="btn g">Approve order</button></form>
+   <form class="act" data-a="reprice"><h4>Correct margin or CD before approval</h4>
+    <div><label>Margin %</label><input name="margin_pct" inputmode="decimal" value="${+o.margin_pct}"></div><div><label>CD %</label><input name="cd_pct" inputmode="decimal" value="${+o.cd_pct}"></div>
+    <div><label>Reason</label><input name="note"></div><button class="btn ghost">Recalculate prices</button></form>`;
+  if(s==='approved')h+=`<form class="act" data-a="dispatch"><h4>Dispatch</h4>
+    <div><label>Invoice number</label><input name="invoice_no"></div><div><label>Transporter *</label><input name="transporter" required></div>
+    <div><label>LR number *</label><input name="lr_no" required></div><div><label>LR date</label><input name="lr_date" type="date" value="${today()}"></div>
+    <div><label>Cases</label><input name="cases" inputmode="numeric" value="${Math.ceil(cases)}"></div><button class="btn g">Mark dispatched</button></form>`;
+  if(s==='dispatched')h+=`<form class="act" data-a="close"><h4>Close the order</h4><div style="grid-column:span 2"><label>Closing note (delivered, payment settled…)</label><input name="note"></div><button class="btn g">Close order</button></form>`;
+  const b=[];
+  if(s==='placed'||s==='approved')b.push(`<button class="btn ghost" data-a="hold">Put on hold</button>`);
+  if(s==='hold'||s==='cancelled')b.push(`<button class="btn ghost" data-a="reopen">Reopen as new</button>`);
+  if(s==='placed'||s==='approved'||s==='hold')b.push(`<button class="btn red" data-a="cancel">Cancel order</button>`);
+  return h+(b.length?`<div class="row">${b.join('')}</div>`:'');
+}
+async function hist(id){
+  const ul=document.querySelector(`[data-h="${id}"]`);if(!ul)return;
+  try{const ev=await rpc('team_events',{p_pin:PIN,p_order_id:id})||[];
+    ul.innerHTML=ev.map(e=>`<li>${dt(e.at)}: <b>${esc(SHORT[e.status]||e.status)}</b> by ${esc(e.by_name||'')}${e.note?', '+esc(e.note):''}</li>`).join('')}catch(e){}
+}
+async function act(id,action,f,btn){
+  if(btn)btn.disabled=true;
+  try{const o=await rpc('team_update',{p_pin:PIN,p_order_id:id,p_action:action,f:f||{},p_by:ME});
+    const i=orders.findIndex(x=>x.id==id);if(i>=0)orders[i]=o;open.add(String(id));toast(`${o.order_no}: ${action==='note'?'note saved':action==='reprice'?'prices recalculated':SHORT[o.status]}`);renderOrders()}
+  catch(e){if(btn)btn.disabled=false;fail(e)}
+}
+app.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.order'))return;if(d.open){open.add(d.dataset.id);hist(d.dataset.id)}else open.delete(d.dataset.id)},true);
+app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f)return;e.preventDefault();
+  const id=f.closest('details').dataset.id;act(id,f.dataset.a,Object.fromEntries(new FormData(f)),f.querySelector('button'))});
+app.addEventListener('click',async e=>{
+  const s=e.target.closest('[data-s]');if(s&&view==='orders'){stage=s.dataset.s;renderOrders();return}
+  if(e.target.id==='rf')return load();
+  if(e.target.id==='csv')return csv();
+  const b=e.target.closest('button[data-a]');if(!b||b.closest('form'))return;
+  const id=b.closest('details').dataset.id;const o=orders.find(x=>x.id==id);
+  if(b.dataset.a==='copy'){const t=`Immunity order ${o.order_no}\n${o.dealer_name}${o.firm?', '+o.firm:''}, ${o.city||''} ${o.phone}\nMargin ${+o.margin_pct}%, CD ${+o.cd_pct}%\n`+o.items.map(i=>`${i.name} ${i.pack} x ${i.qty} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+`\nNet total ${inr(o.total_net)} (GST extra)`;
+    try{await navigator.clipboard.writeText(t);toast('Copied')}catch(err){toast('Copy did not work on this device')}return}
+  if(b.dataset.a==='cancel'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to cancel';setTimeout(()=>{b.dataset.sure='';b.textContent='Cancel order'},4000);return}
+  act(id,b.dataset.a,{},b);
+});
+app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderOrders();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}});
+app.addEventListener('change',e=>{if(e.target.id==='days'){ls.set('days',e.target.value);load()}});
+function csv(){
+  const rows=[['Order no','Date','Status','Dealer','Firm','Mobile','City','GST','Margin %','CD %','Product','Pack','Qty','SP','Net rate','Amount','Order net total','Payment ref','Payment amount','Invoice','Transporter','LR no','LR date']];
+  for(const o of orders)for(const i of o.items)rows.push([o.order_no,new Date(o.created_at).toLocaleDateString('en-IN'),SHORT[o.status],o.dealer_name,o.firm,o.phone,o.city,o.gst,o.margin_pct,o.cd_pct,i.name,i.pack,i.qty,i.sp,i.net,i.amount,o.total_net,o.payment_ref,o.payment_amount,o.invoice_no,o.transporter,o.lr_no,o.lr_date]);
+  const body=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`dealer-orders-${today()}.csv`;a.click();
+}
+
+async function prices(){
+  app.innerHTML='<div class="empty">Loading prices…</div>';
+  try{const ps=await rpc('team_products',{p_pin:PIN})||[];
+    app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack.</p>
+     <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th>On sale</th><th></th></tr></thead><tbody>
+     ${ps.map(p=>`<tr data-p="${p.id}"><td>${esc(p.name)}</td><td>${esc(p.pack)}</td><td class="num"><input name="mrp" inputmode="decimal" value="${+p.mrp}" aria-label="MRP"></td><td class="num"><input name="sp" inputmode="decimal" value="${+p.sp}" aria-label="SP"></td><td><input type="checkbox" name="active" ${p.active?'checked':''} style="width:22px;min-height:22px" aria-label="On sale"></td><td><button class="btn ghost" data-save>Save</button></td></tr>`).join('')}</tbody></table></div>`;
+  }catch(e){fail(e)}
+}
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr');
+  try{await rpc('team_update_product',{p_pin:PIN,p_id:+tr.dataset.p,p_mrp:+tr.querySelector('[name=mrp]').value,p_sp:+tr.querySelector('[name=sp]').value,p_active:tr.querySelector('[name=active]').checked});toast('Price saved')}catch(err){fail(err)}});
+
+function pinView(){
+  app.innerHTML=`<form class="gate" id="cp"><h2>Change team PIN</h2><p>Everyone on the team will need the new PIN the next time they open this page.</p>
+   <div><label for="o1">Current PIN</label><input id="o1" type="password" required autocomplete="current-password"></div>
+   <div><label for="n1">New PIN (6 or more characters)</label><input id="n1" type="password" required minlength="6" autocomplete="new-password"></div>
+   <div class="err" id="ce" role="alert"></div><button class="btn g">Change PIN</button></form>`;
+  $('#cp').onsubmit=async e=>{e.preventDefault();try{await rpc('team_set_pin',{p_old:$('#o1').value,p_new:$('#n1').value});PIN=$('#n1').value;ss.set(PIN);toast('PIN changed');show('orders')}catch(err){$('#ce').textContent=err.message}};
+}
+
+if(PIN&&ME)rpc('team_login',{p_pin:PIN}).then(ok=>ok?start():gate()).catch(()=>gate());else gate();
+}
+</script>
+</body>
+</html>
