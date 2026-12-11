@@ -185,6 +185,66 @@ PILLAR_GUIDES = [
            ("Which is better, humic acid or fulvic acid?", "Neither is better in every case. Humic acid suits soil use before sowing. Fulvic acid suits drip and leaf use. Many products combine both."),
            ("What is the best source of fulvic acid?", "No source is best on paper. Leonardite, lignite and compost are common sources. Ask for a lab report and the extraction method, not only the source name."),
            ("Is fulvic acid allowed in India?", "Humic and fulvic acids are a listed biostimulant category in Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof of listing, and check with your state agriculture department for any state rule.")]),
+ dict(slug="seaweed-extract-for-crops", date="2026-12-11",
+      title="Seaweed Extract for Crops: Uses, Benefits and How to Choose",
+      h1="Seaweed extract for crops: what it is, uses, benefits and how to choose",
+      desc="Seaweed extract and seaweed fertilizer explained for farmers: types of seaweed, what is inside, when to spray, what it cannot do and how to check quality.",
+      answer="Seaweed extract is a liquid or powder made from brown or red seaweed. It contains natural sugars, small amounts of plant-growth compounds and minerals. Growers use it to support roots, flowering, fruit set and stress tolerance. It is a biostimulant, not a fertilizer, and it does not replace NPK.",
+      sections=[
+       ("What is seaweed extract?", [
+         _p("Seaweed extract is made by breaking seaweed down in water and separating the liquid from the solids. The result is sold as a liquid, a powder or flakes, and is also used in granules. People often call it \"seaweed fertilizer\", but it supplies very little nitrogen, phosphorus or potash. It is a <a href=\"/guides/what-are-biostimulants\">biostimulant</a>: it is used in small amounts to support how the plant grows and copes with stress."),
+         _p("Botanical extracts, including seaweed extracts, are the first of the nine biostimulant categories in India's Fertiliser (Control) Order, Schedule VI.")]),
+       ("Types of seaweed used in India", [
+         _tb(["Seaweed", "Kind", "Notes"],
+             [["Ascophyllum", "Brown seaweed", "Widely used in biostimulants worldwide"],
+              ["Sargassum", "Brown seaweed", "A brown seaweed also used in biostimulants"],
+              ["Kappaphycus", "Red seaweed", "Farmed along the coast, mainly as a source of carrageenan"]]),
+         _p("No species is best on paper. Studies report benefits from all three in different crops. Choose by crop, stage, purpose and extraction method, and test on your own farm. Details: <a href=\"/articles/ascophyllum-sargassum-kappaphycus-difference\">Ascophyllum, Sargassum, Kappaphycus: what is the difference?</a>")]),
+       ("What is inside a seaweed extract", [
+         _tb(["Component", "What it is", "Why it matters"],
+             [["Polysaccharides", "Seaweed sugars such as alginate, laminarin, fucoidan and carrageenan", "Reported to act as signals for defence and stress responses, and to help bind water"],
+              ["Plant-growth substances", "Trace amounts of natural cytokinin-like and auxin-like compounds", "May influence root growth, cell division and flowering"],
+              ["Osmolytes", "Betaines and similar protective molecules", "Help cells hold water under salt and drought stress"],
+              ["Minerals", "Potassium, magnesium, calcium and trace elements in small amounts", "A small supporting supply, not a replacement for fertilizer"]]),
+         _p("How the seaweed is extracted changes what ends up in the bottle. Mild, controlled extraction is generally preferred to harsh extraction with strong chemicals, very high pH or heat. Read more in <a href=\"/articles/mild-vs-harsh-seaweed-extraction\">mild vs harsh seaweed extraction</a> and <a href=\"/guides/seaweed-extracts-and-plant-physiology\">how seaweed extracts influence plant physiology</a>.")]),
+       ("What seaweed extract does for crops", [
+         "Studies report more root growth and more side roots in the early crop stages.",
+         "It may help crops handle stress such as heat, cold, drought and salt when used before or during the stress.",
+         "Growers use it at flowering and fruit set to support set and fruit quality in some crops.",
+         _p("An honest caution: not every trial shows a benefit. Results vary with the seaweed, the amount, the crop, the soil and the weather. It works best on a crop that is already fed and watered well.")]),
+       ("When growers use seaweed extract", [
+         _tb(["Stage or problem", "Why it is considered", "How it is usually applied"],
+             [["Early roots and transplanting", "To support rooting and recovery from shock", "Soil drench, drip or root dip, as the label says"],
+              ["Vegetative growth", "To support growth and nutrient uptake", "Leaf spray or drip"],
+              ["Flowering and fruit set", "To support flowering and set under stress", "Leaf spray at the right stage"],
+              ["Before heat, cold, salt or dry spells", "To help the plant prepare for the stress", "Leaf spray or drip before the stress, where it can be predicted"]]),
+         _p("Follow the label for amount and timing. We do not give a dose here. For stage-wise timing, read <a href=\"/articles/when-to-spray-seaweed-extract\">when to spray seaweed extract</a>.")]),
+       ("Seaweed extract vs NPK: which is better?", [
+         _p("They do different jobs. NPK feeds the crop; the crop needs it in kilograms per acre. Seaweed extract is used in small amounts to support roots and stress tolerance. Skipping NPK and relying on seaweed will not feed the crop. Using both is common.")]),
+       ("How to check the quality of seaweed extract", [
+         "Ask which seaweed species is used and how it is extracted.",
+         "Ask for the concentration or dry-matter content and a recent lab report for the batch.",
+         "Ask for proof that the product is listed under Schedule VI of the Fertiliser (Control) Order.",
+         "Ask whether it can be mixed with the sprays and fertilizers you already use, and test a small amount in a bucket first.",
+         "Ask how to store it and how long it keeps.",
+         "Be careful of cheap powders sold only on a low price per kilo. Compare cost per acre of active material.",
+         _p("Test it yourself: treat half of one uniform plot, leave the other half untreated with the same fertilizer and water, and compare roots after two to three weeks and the yield at the end of the season.")]),
+       ("Limits and cautions", [
+         "It is not a fertilizer, and it does not fix pests, diseases or waterlogging.",
+         "More is not better. Follow the label, especially on seedlings and young plants.",
+         "Products vary a lot in quality.",
+         "Results build with good management; do not expect a miracle from one spray."]),
+       ("Our seaweed extracts and where to buy in bulk", [
+         _p("We make seaweed extracts in our own plant at GIDC Shihor, Bhavnagar, using mild in-house extraction. For crop and stage advice, <a href=\"/enquiry\">send us your crop, stage and soil</a>. For bulk liquid, granules or private label, see our business site: <a href=\"https://b2b.gujaratbio.com/seaweed-extract-manufacturer-india\">seaweed extract manufacturer in India</a>.")]),
+      ],
+      faq=[("What is seaweed extract in simple words?", "It is a liquid or powder made from seaweed. It carries natural sugars, small amounts of plant-growth compounds and minerals, and is used to support roots, flowering and stress tolerance."),
+           ("Is seaweed extract a fertilizer?", "No. It supplies very little nitrogen, phosphorus or potash. It is a biostimulant used in small amounts alongside fertilizer."),
+           ("Which plants like seaweed extract?", "Studies report benefits across many field, vegetable and fruit crops. The effect depends on the crop, stage and conditions, so test on your own farm."),
+           ("How do I use seaweed extract?", "As a leaf spray, drip, drench or root dip at the stage on the label. Follow the amount and timing on the product label."),
+           ("Which is better, NPK or seaweed extract?", "They do different jobs. NPK feeds the crop. Seaweed extract supports roots and stress tolerance. It does not replace NPK."),
+           ("Which seaweed is best: Ascophyllum, Sargassum or Kappaphycus?", "No species is best on paper. Choose by crop, stage, purpose and extraction method, and test on your farm."),
+           ("Can I mix seaweed extract with other sprays?", "Often yes, but not always. Check the label and test a small amount in a bucket first."),
+           ("Is seaweed extract allowed in India?", "Seaweed extracts are in the botanical extracts category of Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof of listing, and check with your state agriculture department for any state rule.")]),
 ]
 
 DEEP["/guides/humic-acid"] = dict(sources=[
@@ -202,3 +262,8 @@ DEEP["/guides/fulvic-acid"] = dict(sources=[
     ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081"),
     ("Canellas et al. (2015), Humic and fulvic acids as biostimulants in horticulture. Scientia Horticulturae 196:15-27", "https://doi.org/10.1016/j.scienta.2015.09.013"),
     ("du Jardin (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae 196:3-14", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf")])
+
+DEEP["/guides/seaweed-extract-for-crops"] = dict(sources=[
+    ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081"),
+    ("du Jardin (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae 196:3-14", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf"),
+    ("Yakhin et al. (2017), Biostimulants in plant science: a global perspective. Frontiers in Plant Science", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5266735")])
