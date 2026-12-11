@@ -219,7 +219,7 @@ JS = ("document.querySelector('.menu-btn')?.addEventListener('click',function(){
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": NAME, "legalName": "Gujarat Bio Organics Private Limited", "alternateName": ["Gujarat Bio Organics", "GBO"], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": CIN},
        "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2006", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
        "address": {"@type": "PostalAddress", "streetAddress": "Plot No. 321, GIDC 2, Ghanghali Road, Shihor", "addressLocality": "Bhavnagar", "addressRegion": "Gujarat", "postalCode": "364240", "addressCountry": "IN"},
-       "brand": {"@type": "Brand", "name": "Immunity", "logo": SITE + "/assets/img/brand/immunity-logo.webp"}}
+       "brand": {"@type": "Brand", "@id": SITE + "/#brand-immunity", "name": "Immunity", "logo": SITE + "/assets/img/brand/immunity-logo.webp"}}
 
 PAGES = []
 # Page dates for Article schema (and later a visible "Last updated" line). Stored in a small ledger so a date only moves
@@ -276,6 +276,32 @@ def byline(path, body, mod):
     bl = f'<p class="note byline"><span>{BY_TXT}</span> &middot; <span>{UPD_TXT}</span> <time datetime="{mod}">{mod}</time></p>'
     return body[:m.end()] + bl + body[m.end():]
 
+# Entity graph (seo-system/entities.json): which crop, product and problem entities a page is about or mentions,
+# read from the page's own links, so Google and AI answer engines can connect pages to the things they cover.
+try: ENT = json.load(open(os.path.join(ROOT, "seo-system", "entities.json"), encoding="utf-8"))
+except Exception: ENT = {"crops": {}}
+def _crop_ent(slug):
+    c = CBY.get(slug)
+    if not c: return None
+    e = {"@type": "Thing", "@id": f"{SITE}/crops/{slug}#crop", "name": c["name"], "url": f"{SITE}/crops/{slug}"}
+    if ENT["crops"].get(slug): e["sameAs"] = ENT["crops"][slug]
+    return e
+def entity_refs(path, body):
+    crops, prods, probs = [], [], []
+    for h in re.findall(r'href="(/(?:crops|products|crop-problems)/[a-z0-9-]+)', body):
+        kind, slug = h.split("/")[1:3]
+        lst = {"crops": crops, "products": prods, "crop-problems": probs}[kind]
+        if slug not in lst and h != path: lst.append(slug)
+    about = None
+    if path.startswith("/crops/"): about = _crop_ent(path.split("/")[2])
+    elif path.startswith("/products/"):
+        p = PBY.get(path.split("/")[2])
+        if p: about = {"@type": "Thing", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}}
+    ment = [e for e in (_crop_ent(x) for x in crops[:6]) if e and (not about or e["@id"] != about.get("@id"))]
+    ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
+    ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
+    if about is None and len(crops) == 1: about = _crop_ent(crops[0])
+    return {"about": about, "mentions": ment}
 def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang="en", og=None):
     if path in SEO: title, desc = SEO[path]
     body, _vld = enhance(path, body)
@@ -294,6 +320,11 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
         if x.get("@type") == "Article" and "datePublished" not in x:
             x["datePublished"], x["dateModified"] = _pub, _mod  # SEO_AUDIT.md H3
     ld += video_ld(body) + _vld
+    _ents = entity_refs(path, body)
+    for x in ld:
+        if x.get("@type") in ("Article", "ItemPage"):
+            if _ents["about"] and "about" not in x: x["about"] = _ents["about"]
+            if _ents["mentions"] and "mentions" not in x: x["mentions"] = _ents["mentions"]
     ldh = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     if len(desc) > 160: desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     robots = "noindex,follow" if TRIAL or path in HOLD else "index,follow,max-image-preview:large"
@@ -378,7 +409,7 @@ def enquiry_box(crop="", product="", title="Send us your enquiry"):
 def article_ld(path, headline, desc, date=None):
     _d = {"datePublished": date, "dateModified": date} if date else {}
     return {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc, "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/brand/gbo-logo.png", **_d,
-            "author": {"@type": "Person", "name": "Gafar Laiya", "jobTitle": "Founder, Gujarat Bio Organics", "url": SITE + "/about"},
+            "author": {"@type": "Person", "@id": SITE + "/about#gafar-laiya", "name": "Gafar Laiya", "jobTitle": "Founder, Gujarat Bio Organics", "url": SITE + "/about", "worksFor": {"@id": SITE + "/#org"}},
             "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-IN"}
 def picker():
     tiles = []
@@ -434,7 +465,7 @@ home += sec(f'<div class="grid two"><div class="prose"><p>Shop owners and distri
 home += sec(faq_html(home_faq), "Questions farmers ask", tint=True)
 render("/", "Gujarat Bio Organics | Bio & Organic Fertilizer Manufacturer",
        "Bio and organic fertilizer manufacturer in Bhavnagar, Gujarat since 2006. Immunity crop formulas for 20 crops, biostimulants and biofertilizers. Send an enquiry.",
-       home, [faq_ld(home_faq), {"@context": "https://schema.org", "@type": "WebSite", "url": SITE + "/", "name": SHORT, "publisher": {"@id": SITE + "/#org"}, "copyrightHolder": {"@id": SITE + "/#org"}, "copyrightYear": 2026, "inLanguage": "en-IN"}], None, "1.0")
+       home, [faq_ld(home_faq), {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": SHORT, "publisher": {"@id": SITE + "/#org"}, "copyrightHolder": {"@id": SITE + "/#org"}, "copyrightYear": 2026, "inLanguage": "en-IN"}], None, "1.0")
 
 # Field report from a tea estate in Assam, shown on the tea guide, the product page and farmer stories.
 TEA_QUOTE = ("I have just been informed from Bholaguri that the results of the organic fertiliser provided by us is very positive, increasing yield & quality of the leaf as well as rejuvenating the tea bushes.",
@@ -464,7 +495,7 @@ for c in CROPS:
     p = PBY[c["product"]]
     probs = [x for x in PROBLEMS if x["crop"] == c["slug"]]
     stages = '<ol class="stages">' + "".join(f'<li><h3>{esc(n)}</h3><div class="when">{esc(w)}</div><p>{esc(t)}</p></li>' for n, w, t in c["stages"]) + "</ol>"
-    body = hero(f"{c['name']} guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
+    body = hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
                 side=media(f"crop-{c['slug']}-hero.webp", f"Wide photo of a healthy {c['name'].lower()} crop in the field, ideally with the farmer, in {c['where'].split(',')[0]}"))
     body += sec(answer(c["intro"]) + f'<p class="prose">Main growing areas: {esc(c["where"])}.</p>' + stages, f"{c['name']} stage by stage")
     body += sec(f'<div class="grid two"><div><h3>Problems farmers bring to us</h3>{ul(c["problems"])}</div><div><h3>What to check first</h3>{ul(c["checks"])}</div></div>'
@@ -549,6 +580,8 @@ for p in PRODUCTS:
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
     if p["slug"] in ("immunity-sugarcane-special", "immunity-granules", "immunity-gold"): body += ganna_box()
     if p["slug"] == "immunity-mango-special": body += mango_box()
+    _pr = [x for x in PROBLEMS if c and x["crop"] == c["slug"]]
+    if _pr: body += sec('<div class="grid">' + "".join(card(f"/crop-problems/{x['slug']}", cap(x["h1"]), x["desc"], CBY[x["crop"]]["name"]) for x in _pr) + "</div>", "Crop problems", tint=True)
     body += sec(faq_html(pfaq), "Questions") + enquiry_box(c["name"] if c else "", p["name"])
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
                "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME[p["group"]]}
@@ -562,7 +595,8 @@ for p in PRODUCTS:
     _og = f"/assets/img/products/{p['slug']}.webp" if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")) else None
     # No Product markup: prices are on enquiry and there are no public reviews, so Google would flag an invalid Product item
     # (missing offers / review / aggregateRating). FAQ and breadcrumb markup stay.
-    render(path, t, f"{p['line']} Pack sizes, who it is for, how farmers use it, and how to send an enquiry on WhatsApp.", body, [faq_ld(pfaq)], [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
+    _ip = {"@context": "https://schema.org", "@type": "ItemPage", "url": SITE + path, "name": p["name"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"}}
+    render(path, t, f"{p['line']} Pack sizes, who it is for, how farmers use it, and how to send an enquiry on WhatsApp.", body, [faq_ld(pfaq), _ip], [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
 
 # ---------------------------------------------------------------- farmer stories
 start("/farmer-stories")

@@ -1,0 +1,24 @@
+{
+  "_note": "Entity map used by build.py for about/mentions in JSON-LD. Crops: our page + Wikipedia page of the same thing. Add a crop only with a Wikipedia URL you have opened.",
+  "crops": {
+    "mango": "https://en.wikipedia.org/wiki/Mango",
+    "apple": "https://en.wikipedia.org/wiki/Apple",
+    "banana": "https://en.wikipedia.org/wiki/Banana",
+    "castor": "https://en.wikipedia.org/wiki/Ricinus",
+    "chilli": "https://en.wikipedia.org/wiki/Chili_pepper",
+    "citrus": "https://en.wikipedia.org/wiki/Citrus",
+    "coconut": "https://en.wikipedia.org/wiki/Coconut",
+    "cotton": "https://en.wikipedia.org/wiki/Cotton",
+    "cumin": "https://en.wikipedia.org/wiki/Cumin",
+    "groundnut": "https://en.wikipedia.org/wiki/Peanut",
+    "maize": "https://en.wikipedia.org/wiki/Maize",
+    "onion": "https://en.wikipedia.org/wiki/Onion",
+    "paddy": "https://en.wikipedia.org/wiki/Rice",
+    "pomegranate": "https://en.wikipedia.org/wiki/Pomegranate",
+    "potato": "https://en.wikipedia.org/wiki/Potato",
+    "sugarcane": "https://en.wikipedia.org/wiki/Sugarcane",
+    "tea": "https://en.wikipedia.org/wiki/Camellia_sinensis",
+    "tobacco": "https://en.wikipedia.org/wiki/Tobacco",
+    "cereals": "https://en.wikipedia.org/wiki/Cereal"
+  }
+}

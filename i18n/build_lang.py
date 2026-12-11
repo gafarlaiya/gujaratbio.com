@@ -99,7 +99,7 @@ for lg in LANGS:
             if m.get("property") == "og:url": m["content"] = SITE + lpath(lg, p)
         for c in s.find_all("link", rel="canonical"): c["href"] = SITE + lpath(lg, p)
         for sc in s.find_all("script", type="application/ld+json"):
-            try: sc.string = json.dumps(ld_tr(json.loads(sc.string), d), ensure_ascii=False)
+            try: sc.string = json.dumps(ld_tr(json.loads(sc.string), d), ensure_ascii=False).replace('"inLanguage": "en-IN"', f'"inLanguage": "{LOCALE[lg]}"')
             except Exception: pass
         # internal links to pages that exist in this language
         for a in s.find_all("a", href=True):
