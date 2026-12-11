@@ -2,7 +2,7 @@
 "/": [
 "2026-10-21",
 "2026-12-11",
-"0c204dc00bec"
+"c1e640144fab"
 ],
 "/404": [
 "2026-11-13",
@@ -477,12 +477,17 @@
 "/guides": [
 "2026-10-21",
 "2026-12-11",
-"ba590cd6c4e9"
+"b5d6d7833a6a"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
 "2026-11-19",
 "4e0d318b8788"
+],
+"/guides/biofertilizers": [
+"2026-12-11",
+"2026-12-11",
+"78609e2b2e81"
 ],
 "/guides/biofertilizers-what-they-can-and-cannot-do": [
 "2026-11-30",
@@ -787,7 +792,7 @@
 "/knowledge": [
 "2026-10-21",
 "2026-12-11",
-"da4542d28667"
+"46a3bb40178a"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",

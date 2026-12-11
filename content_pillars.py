@@ -74,6 +74,64 @@ PILLAR_GUIDES = [
            ("Can I mix humic acid with fertilizer?", "Usually yes with common fertilizers, but strong acids and very hard water can make it clump. Test a small amount in a bucket first."),
            ("Humic acid or fulvic acid: which should I use?", "Humic acid works mainly in the soil and suits basal use. Fulvic acid moves easily and suits drip and leaf use. Many products contain both. See our guide on fulvic acid for the difference."),
            ("Is humic acid allowed in India?", "Humic and fulvic acids are a listed biostimulant category in Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof that the product is listed, and check with your state agriculture department for any state rule.")]),
+ dict(slug="biofertilizers", date="2026-12-11",
+      title="Biofertilizers: Types, Uses, Benefits and How to Choose",
+      h1="Biofertilizers: types, uses, benefits and how to choose",
+      desc="Biofertilizers explained for farmers: what they are, the main types (Rhizobium, Azotobacter, PSB, KMB, mycorrhiza), how to apply them and why they fail.",
+      answer="Biofertilizers are living microbes, such as bacteria and fungi, packed in a carrier or liquid. Applied to seed, roots or soil, they help the crop get nitrogen, phosphorus, potash, zinc or water. They are not manure and not chemical fertilizer. They work only if the microbes are alive and the soil suits them.",
+      sections=[
+       ("What is a biofertilizer?", [
+         _p("A biofertilizer is a product that carries live, useful microbes. Once these settle around the seed, root or soil, they make nutrients available to the plant. Some pull nitrogen out of the air. Some free phosphorus, potash or zinc that is locked in the soil. Some fungi extend the root system so it reaches more water and phosphorus."),
+         _p("Biofertilizers are different from the other things in the shop. <strong>Manure and compost</strong> feed the soil with organic matter and some nutrients. <strong>Chemical fertilizers</strong> supply nutrients directly. <strong>Biostimulants</strong> such as seaweed extract and humic acid are mostly non-living; see <a href=\"/guides/what-are-biostimulants\">what are biostimulants</a>. A biofertilizer is alive, so its quality depends on how many live cells are still in the packet.")]),
+       ("Types of biofertilizers and what each one does", [
+         _tb(["Biofertilizer", "What it does", "Usually suits"],
+             [["Rhizobium", "Fixes nitrogen inside root nodules", "Pulses and groundnut (gram, tur, moong, urad, soybean)"],
+              ["Azotobacter", "Fixes nitrogen around the roots", "Wheat, cotton, vegetables and many non-legumes"],
+              ["Azospirillum", "Fixes nitrogen and supports root growth", "Maize, sorghum, millets, paddy"],
+              ["Acetobacter", "Fixes nitrogen inside the plant", "Sugarcane"],
+              ["PSB and PSF (phosphate solubilisers)", "Free phosphorus locked in the soil", "All crops"],
+              ["KMB (potash mobiliser)", "Frees potash from soil minerals", "All crops"],
+              ["ZSB (zinc solubiliser)", "Frees locked zinc", "All crops, especially on high pH soil"],
+              ["Mycorrhiza", "Extends roots to reach water and phosphorus", "Fruit trees, vegetables and many field crops"],
+              ["Consortia", "Several of the above in one product", "Where one product is easier than many"]]),
+         _p("Go to the organism pages: <a href=\"/products/immunity-rhizobium\">Rhizobium</a>, <a href=\"/products/immunity-azotobacter\">Azotobacter</a>, <a href=\"/products/immunity-azospirillum\">Azospirillum</a>, <a href=\"/products/immunity-acetobacter\">Acetobacter</a>, <a href=\"/products/immunity-psb\">PSB</a>, <a href=\"/products/immunity-psf\">PSF</a>, <a href=\"/products/immunity-kmb\">KMB</a>, <a href=\"/products/immunity-zsb\">ZSB</a>, <a href=\"/products/immunity-mycorrhiza\">mycorrhiza</a>, <a href=\"/products/immunity-npk-consortia\">NPK consortia</a> and <a href=\"/products/immunity-consortia\">consortia</a>.")]),
+       ("How to apply biofertilizers", [
+         _tb(["Method", "How it is done", "Good to know"],
+             [["Seed treatment", "Coat the seed just before sowing; sow within a few hours", "Keep away from fungicide-treated seed unless the label says it is safe"],
+              ["Seedling root dip", "Dip the roots of transplants before planting", "Common for vegetables and paddy"],
+              ["Soil application", "Mix with well-rotted compost or farmyard manure and place in the root zone", "Compost gives the microbes food"],
+              ["Drip", "Some liquid products can go through drip", "Follow the label"]]),
+         _p("Always follow the amount and method on the label. We do not give doses here because they depend on the product and its count.")]),
+       ("Why biofertilizers sometimes fail", [
+         "Old or badly stored product. Heat, sun and age kill the microbes. Buy from a shop that keeps packets cool and shaded, and check the manufacture and expiry dates.",
+         "Mixed with chemical seed treatment or fungicide at the same time. Apply separately.",
+         "Dry soil. Microbes need moisture to settle in.",
+         "Soil with almost no organic matter, where they have nothing to live on. See <a href=\"/guides/soil-microbial-activity\">soil microbial activity</a>.",
+         "Wrong match, such as Rhizobium on a crop that is not a legume.",
+         "A nutrient the soil does not have. A phosphate solubiliser can release phosphorus that is in the soil; it cannot add zinc or boron that are missing."]),
+       ("How to check a biofertilizer packet", [
+         _p("Biofertilizer standards in India are set in Schedule III of the Fertiliser (Control) Order. For most bacterial products they ask for a minimum live count when the product is made, and they set lab tests for what each organism must do. These are lab tests, not a promise for your field. When you buy:"),
+         "Look for the batch number, manufacture date and expiry date.",
+         "Look for the live count printed on the packet, and ask how it is tested.",
+         "Ask whether the product is approved under the Fertiliser (Control) Order, and for proof.",
+         "Do not buy a packet that has sat in sunlight or a hot vehicle.",
+         _p("Read more in <a href=\"/guides/biofertilizers-what-they-can-and-cannot-do\">what biofertilizers can and cannot do</a> and <a href=\"/guides/which-biofertilizers-to-use\">which biofertilizers to use</a>.")]),
+       ("Biofertilizers in organic farming", [
+         _p("Bacterial preparations are listed as permitted in India's organic standards (NPOP), but a certification body checks each commercial product before approval. If you are certified, ask your certifier first. See <a href=\"/guides/npop-allowed-restricted-prohibited-inputs\">NPOP allowed, restricted and prohibited inputs</a>.")]),
+       ("What to expect", [
+         "Biofertilizers support nutrient supply and root health over a season. They can let many growers reduce chemical fertilizer step by step.",
+         "They do not replace all fertilizer at once. Results build over seasons, along with organic matter in the soil.",
+         "Test your soil before you buy anything. See <a href=\"/guides/how-to-take-a-soil-sample\">how to take a soil sample</a>.",
+         _p("We make biofertilizers in our own plant at GIDC Shihor, Bhavnagar, and hold Gujarat NOCs for 11 biofertiliser types. For a crop-wise suggestion, <a href=\"/enquiry\">send us your crop, stage and soil</a>.")]),
+      ],
+      faq=[("What are biofertilizers in simple words?", "They are living microbes in a packet or bottle. Used on seed, roots or soil, they help the crop get nitrogen, phosphorus, potash, zinc or water."),
+           ("How do biofertilizers work?", "Some fix nitrogen from the air, some free phosphorus, potash or zinc locked in the soil, and some fungi extend the roots so they reach more water and nutrients."),
+           ("What are the main types of biofertilizers?", "Nitrogen fixers (Rhizobium, Azotobacter, Azospirillum, Acetobacter), nutrient solubilisers (PSB, PSF, KMB, ZSB), root fungi (mycorrhiza), and consortia that combine several."),
+           ("Are biofertilizers and manure the same?", "No. Manure and compost are organic matter that feed the soil. Biofertilizers are live microbes that are added in small amounts."),
+           ("Which biofertilizer is best?", "There is no single best. Choose by crop and job: Rhizobium for pulses, Azotobacter or Azospirillum for cereals and vegetables, Acetobacter for sugarcane, PSB for phosphorus, KMB for potash, ZSB for zinc."),
+           ("Can biofertilizers replace chemical fertilizers?", "Not fully and not at once. They help the crop use nutrients and can let many growers reduce chemical fertilizer step by step."),
+           ("Why did my biofertilizer not work?", "Common reasons are an old or badly stored packet, mixing with fungicide, dry soil, soil with very little organic matter, or the wrong organism for the crop."),
+           ("How should I store biofertilizers?", "Keep packets in a cool, shaded place, never in the sun or a hot vehicle, and use before the expiry date.")]),
 ]
 
 DEEP["/guides/humic-acid"] = dict(sources=[
@@ -81,3 +139,8 @@ DEEP["/guides/humic-acid"] = dict(sources=[
     ("Canellas et al. (2015), Humic and fulvic acids as biostimulants in horticulture. Scientia Horticulturae 196:15-27", "https://doi.org/10.1016/j.scienta.2015.09.013"),
     ("Canellas et al. (2002), Humic acids from earthworm compost enhance root elongation in maize. Plant Physiology 130:1951-1957", "https://doi.org/10.1104/pp.007088"),
     ("du Jardin (2015), Plant biostimulants: definition, concept, main categories and regulation. Scientia Horticulturae 196:3-14", "https://orbi.uliege.be/bitstream/2268/187492/1/PduJardin2015_Plant-Biostimulants_InPress.pdf")])
+
+DEEP["/guides/biofertilizers"] = dict(sources=[
+    ("Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order (Schedule III, biofertilizer standards)", "https://agriwelfare.gov.in/"),
+    ("National Centre for Organic and Natural Farming, biofertilizers", "https://ncof.dacnet.nic.in/"),
+    ("PIB: Regulation of Biostimulant Products under FCO, 1985 (9 September 2025)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081")])
