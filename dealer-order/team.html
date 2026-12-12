@@ -265,7 +265,7 @@ async function act(id,action,f,btn){
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
 app.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.order'))return;if(d.open){open.add(d.dataset.id);hist(d.dataset.id)}else open.delete(d.dataset.id)},true);
-app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf')return;e.preventDefault();
+app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf'||f.id==='waf')return;e.preventDefault();
   const id=f.closest('details').dataset.id;act(id,f.dataset.a,Object.fromEntries(new FormData(f)),f.querySelector('button'))});
 app.addEventListener('click',async e=>{
   const s=e.target.closest('[data-s]');if(s&&view==='orders'){stage=s.dataset.s;renderOrders();return}
@@ -430,11 +430,25 @@ app.addEventListener('click',e=>{
   if((b.dataset.dact==='block'||b.dataset.dact==='reject'||b.dataset.dact==='reset_pin')&&b.dataset.sure!=='1'){const t=b.textContent;b.dataset.sure='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.sure='';b.textContent=t},4000);return}
   dact(b.closest('.dl').dataset.d,b.dataset.dact,{},b)});
 
-let tms=[],tmNote='';
+let tms=[],tmNote='',WA=null;
 async function team(){
   app.innerHTML='<div class="empty">Loading team…</div>';
-  try{tms=await rpc('team_members',{p_pin:PIN})||[];renderTeam()}catch(e){fail(e)}
+  try{tms=await rpc('team_members',{p_pin:PIN})||[];try{WA=await rpc('team_wa_settings',{p_pin:PIN})}catch(e){WA=null}renderTeam()}catch(e){fail(e)}
 }
+function waBox(){if(!WA)return'';const on=WA.key_set&&WA.from&&WA.template;const L=WA.last;
+  return `<form class="act" id="waf" style="margin-top:20px"><h4 style="grid-column:1/-1">Forgot PIN codes on WhatsApp: ${on?'<span style="color:var(--g2)">switched on</span>':'not switched on yet'}</h4>
+   <p style="grid-column:1/-1;margin:0">When this is on, a dealer who presses Forgot PIN gets a 6-digit code on their WhatsApp from your DoubleTick number and sets a new PIN by themselves. Until then, or if a message fails, the request shows on the Dealers tab for your team, as now.</p>
+   ${L?`<p style="grid-column:1/-1;margin:0" class="note">Last code: ${dt(L.at)}, ${L.ok?'sent':'failed: '+esc(L.info||'')}. Sent in the last 24 hours: ${+WA.sent_today}.</p>`:''}
+   <div style="grid-column:1/-1"><label>DoubleTick API key</label><input name="key" type="password" autocomplete="off" placeholder="${WA.key_set?'Saved. Paste a new key only to change it':'Paste the key from DoubleTick'}"></div>
+   <div><label>Your DoubleTick WhatsApp number</label><input name="from" inputmode="tel" value="${esc(WA.from||'')}" placeholder="91 98765 43210"></div>
+   <div><label>Template name</label><input name="template" value="${esc(WA.template||'')}" placeholder="dealer_pin_code"></div>
+   <div><label>Template language</label><input name="lang" value="${esc(WA.lang||'en')}" style="max-width:110px"></div>
+   <div class="row" style="grid-column:1/-1"><button class="btn g">Save</button>${WA.key_set?'<button class="btn ghost" type="button" data-waclear>Remove the key</button>':''}</div></form>`}
+app.addEventListener('submit',async e=>{if(e.target.id!=='waf')return;e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+  try{WA=await rpc('team_wa_settings_save',{p_pin:PIN,p:Object.fromEntries(new FormData(f))});renderTeam();toast('WhatsApp code settings saved')}catch(err){b.disabled=false;fail(err)}});
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-waclear]');if(!b)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.sure='';b.textContent='Remove the key'},4000);return}
+  try{const f=$('#waf');WA=await rpc('team_wa_settings_save',{p_pin:PIN,p:{from:f.elements.from.value,template:f.elements.template.value,lang:f.elements.lang.value,clear_key:'1'}});renderTeam();toast('Key removed')}catch(err){fail(err)}});
 function ropts(v){return Object.keys(RL).map(k=>`<option value="${k}"${k===v?' selected':''}>${RL[k]}</option>`).join('')}
 function renderTeam(){
   const shared=SHARED?`<p><b>Shared team PIN:</b> you're logged in with it now. To switch it off, add yourself as Admin, log out, then log in with your own mobile number and PIN and come back here.</p>`
@@ -450,7 +464,8 @@ function renderTeam(){
     <div><label>Role</label><select name="role">${ropts(tms.length?'dispatch':'admin')}</select></div>
     <button class="btn g">Add and make starting code</button></form>
    ${tms.length?tms.map(tcard).join(''):'<div class="empty">No one added yet. Add yourself first, as Admin.</div>'}
-   ${shared}`;
+   ${shared}
+   ${waBox()}`;
 }
 function tcard(m){
   return `<div class="dl" data-t="${m.id}"><div class="hd"><div><b>${esc(m.name)}</b> · ${esc(m.mobile)}<br><small>${m.last_login?'Last login '+dt(m.last_login):'Not logged in yet'}${m.added_by?' · added by '+esc(m.added_by):''}</small></div>

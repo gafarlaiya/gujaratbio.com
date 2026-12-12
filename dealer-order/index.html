@@ -184,11 +184,17 @@ td.num,th.num{text-align:right}
 
   <div class="card narrow" id="a-forgot" hidden>
    <h2>Forgot PIN</h2>
-   <p class="note">Enter your registered mobile. Our team will send you a temporary code on WhatsApp. Log in with it, then choose a new PIN.</p>
+   <p class="note" id="fNote">Enter your registered mobile. We will send a 6-digit code to your WhatsApp. Enter it here, then choose a new PIN.</p>
    <form class="form" id="forgotForm">
     <div class="full"><label for="fm">Mobile number</label><input id="fm" inputmode="tel" autocomplete="tel"></div>
     <p class="err full" id="fErr" role="alert"></p>
-    <div class="full actions"><button class="btn" type="submit">Ask for a new PIN</button></div>
+    <div class="full actions"><button class="btn" type="submit">Send me a code</button></div>
+   </form>
+   <form class="form" id="codeForm" hidden>
+    <p class="full" id="cMsg" style="margin:0"></p>
+    <div class="full"><label for="fc">6-digit code from WhatsApp</label><input id="fc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <p class="err full" id="cErr" role="alert"></p>
+    <div class="full actions"><button class="btn" type="submit">Continue</button><button class="btn ghost small" type="button" id="cAgain">Send the code again</button></div>
    </form>
   </div>
 
@@ -344,12 +350,30 @@ $('#signForm').onsubmit=async e=>{e.preventDefault();const er=$('#sErr');er.text
     $('#doneP').textContent='The GBO team will check your details and approve your account. We will message you on WhatsApp once it is ready. Then log in with your mobile number and PIN.';
     authTab('done')}
   catch(err){er.textContent=err.message}finally{b&&(b.disabled=false)}};
-$('#forgotForm').onsubmit=async e=>{e.preventDefault();$('#fErr').textContent='';const b=e.submitter;b&&(b.disabled=true);
-  try{await rpc('dealer_forgot',{p_mobile:$('#fm').value});$('#lm').value=$('#fm').value;
-    $('#doneH').textContent='We have told our team';
-    $('#doneP').textContent='If this number is registered, the GBO team will send you a temporary code on WhatsApp. Log in with that code as your PIN, then choose a new one.';
-    authTab('done')}
+const OTP_URL='https://filbmvtclfcrrvxckema.supabase.co/functions/v1/dealer-pin-otp';
+async function askCode(mobile){
+  let r=null;
+  try{const res=await fetch(OTP_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({mobile})});
+    const d=await res.json().catch(()=>null);if(!res.ok)throw new Error((d&&d.message)||'Could not send the code. Please try again.');r=d;if(!r||!r.mode)throw new Error('no reply')}
+  catch(err){if(/wait a minute|10-digit/i.test(err.message))throw err;await rpc('dealer_forgot',{p_mobile:mobile});r={mode:'team'}}
+  return r;
+}
+function teamDone(){$('#doneH').textContent='We have told our team';
+  $('#doneP').textContent='If this number is registered, the GBO team will send you a temporary code on WhatsApp. Log in with that code as your PIN, then choose a new one.';
+  authTab('done')}
+$('#forgotForm').onsubmit=async e=>{e.preventDefault();$('#fErr').textContent='';const b=e.submitter||$('#forgotForm button');b&&(b.disabled=true);
+  try{const r=await askCode($('#fm').value);$('#lm').value=$('#fm').value;
+    if(r&&r.mode==='whatsapp'){$('#forgotForm').hidden=true;$('#codeForm').hidden=false;$('#fNote').hidden=true;
+      $('#cMsg').textContent=`We sent a 6-digit code to your WhatsApp number ending in ${r.hint||''}. It works for 10 minutes.`;$('#fc').value='';$('#fc').focus()}
+    else teamDone()}
   catch(err){$('#fErr').textContent=err.message}finally{b&&(b.disabled=false)}};
+$('#codeForm').onsubmit=async e=>{e.preventDefault();const er=$('#cErr');er.textContent='';const c=$('#fc').value.trim();
+  if(!/^\d{6}$/.test(c)){er.textContent='Please enter the 6-digit code';return}
+  try{const r=await rpc('dealer_login',{p_mobile:$('#fm').value,p_pin:c});token=r.token;store.set('tok',token);store.set('mob',$('#fm').value);lastPin=c;
+    $('#fc').value='';$('#codeForm').hidden=true;$('#forgotForm').hidden=false;$('#fNote').hidden=false;afterLogin(r.account)}
+  catch(err){er.textContent=/wrong/i.test(err.message)?'That code is not right, or it has expired. Please check it or send the code again.':err.message}};
+$('#cAgain').onclick=async()=>{const er=$('#cErr');er.textContent='';
+  try{const r=await askCode($('#fm').value);if(r.mode==='whatsapp')er.textContent='A new code is on its way.';else teamDone()}catch(err){er.textContent=err.message}};
 $('#newPinForm').onsubmit=async e=>{e.preventDefault();const er=$('#npErr');er.textContent='';
   if($('#np1').value!==$('#np2').value){er.textContent='The two PINs are not the same';return}
   try{await rpc('dealer_set_pin',{p_token:token,p_old:lastPin,p_new:$('#np1').value});lastPin='';$('#newPinForm').reset();
