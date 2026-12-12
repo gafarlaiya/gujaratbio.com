@@ -314,10 +314,11 @@ async function proforma(o){
   const acc=o.terms_at?`Terms accepted online by ${esc(o.firm||o.dealer_name)} from mobile ${esc(o.phone)} on ${istTime(o.terms_at)}, terms version ${+o.terms_version}.`:'This order was placed before online acceptance of the terms started. The dealer accepts the terms below by signing or stamping this invoice, or by paying against it.';
   const S={...SELLER,...Object.fromEntries(Object.entries(INV).filter(([k,v])=>v))};
   const pos=stateOf(o),inter=o.gst_mode?o.gst_mode==='inter':pos.code!=='24';
+  const tc=(v,p)=>`<td class="n">${f2(v)}<br><small>@ ${+(+p).toFixed(2)}%</small></td>`;
   let T={sp:0,mg:0,cd:0,tx:0,c:0,s:0,i:0,tot:0};
   const rows=o.items.map((i,k)=>{const sp=Number(i.amt_sp??i.sp*i.qty),sch=Number(i.amt_scheme??i.amount),tx=Number(i.amount),g=ig(i),c=inter?0:r2(g/2),sg=inter?0:r2(g-c),ii=inter?g:0,tot=r2(tx+g);
     T.sp+=sp;T.mg+=sp-sch;T.cd+=sch-tx;T.tx+=tx;T.c+=c;T.s+=sg;T.i+=ii;T.tot+=tot;
-    return `<tr><td>${k+1}</td><td>${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td>${esc(i.hsn||'')}</td><td class="n">${i.qty}${i.free?`<br><small>+${i.free} free</small>`:''}</td><td class="n">${f2(i.sp)}</td><td class="n">${f2(sp)}</td><td class="n">${f2(sp-sch)}</td><td class="n">${f2(sch-tx)}</td><td class="n">${f2(tx)}</td><td class="n">${igp(i)}%</td>${inter?`<td class="n">${f2(ii)}</td>`:`<td class="n">${f2(c)}</td><td class="n">${f2(sg)}</td>`}<td class="n">${f2(tot)}</td></tr>`}).join('');
+    return `<tr><td>${k+1}</td><td>${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td>${esc(i.hsn||'3101')}</td><td class="n">${i.qty}${i.free?`<br><small>+${i.free} free</small>`:''}</td><td class="n">${f2(i.sp)}</td><td class="n">${f2(sp)}</td><td class="n">${f2(sp-sch)}</td><td class="n">${f2(sch-tx)}</td><td class="n">${f2(tx)}</td>${inter?'<td></td><td></td>'+tc(ii,igp(i)):tc(c,igp(i)/2)+tc(sg,igp(i)/2)+'<td></td>'}<td class="n">${f2(tot)}</td></tr>`}).join('');
   for(const k in T)T[k]=r2(T[k]);const grand=Math.round(T.tot),ro=r2(grand-T.tot);
   const nl=v=>esc(v||'').replace(/\n/g,'<br>');
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Proforma ${esc(o.order_no)}</title><style>
@@ -330,13 +331,13 @@ async function proforma(o){
   ${S.gstin?'':'<div class="noprint warn">GBO\'s GSTIN is not filled in yet. An admin can add it on the team page, Prices tab, Invoice details.</div>'}
   <div class="box"><div style="padding:8px;border-bottom:1px solid #444"><h1>PROFORMA INVOICE</h1></div>
   <div class="g2" style="border-bottom:1px solid #444"><div style="display:flex;gap:10px;align-items:flex-start"><img src="${new URL('gbo-logo.png',location.href).href}" alt="GBO logo" style="width:72px;height:auto;flex:none"><div><b style="font-size:14px">${esc(S.name)}</b><br>${nl(S.address)}<br>GSTIN: ${esc(S.gstin||'')}${S.phone?'<br>Phone: '+esc(S.phone):''}${S.email?'<br>Email: '+esc(S.email):''}</div></div>
-   <div>Proforma no: <b>PI-${esc(o.order_no)}</b><br>Date: ${new Date().toLocaleDateString('en-IN')}<br>Order no: ${esc(o.order_no)}, ${new Date(o.created_at).toLocaleDateString('en-IN')}<br>Place of supply: ${esc(pos.name||'')}${pos.code?' ('+pos.code+')':''}<br>Margin ${+o.margin_pct}%, CD ${+o.cd_pct}%</div></div>
+   <div>Proforma no: <b>PI-${esc(o.order_no)}</b><br>Date: ${new Date().toLocaleDateString('en-IN')}<br>Order no: ${esc(o.order_no)}, ${new Date(o.created_at).toLocaleDateString('en-IN')}<br>Place of supply: ${esc(pos.name||'')}${pos.code?' ('+pos.code+')':''}</div></div>
   <div class="g2" style="border-bottom:1px solid #444"><div><b>Bill to</b><br>${esc(o.firm||o.dealer_name)}${o.firm?'<br>'+esc(o.dealer_name):''}<br>${nl(o.address||'')}${o.city?'<br>'+esc(o.city):''}${o.state?', '+esc(o.state):''}<br>GSTIN: ${o.gst?esc(o.gst):'Unregistered'}<br>Mobile: ${esc(o.phone)}</div>
    <div><b>Ship to</b><br>${nl(o.delivery_address||o.address||'')}${o.transporter_pref?'<br>Transporter: '+esc(o.transporter_pref):''}</div></div>
-  <table><thead><tr><th>#</th><th>Product</th><th>HSN</th><th>Qty</th><th>Rate (SP)</th><th>Amount at SP</th><th>Less margin / scheme</th><th>Less CD</th><th>Taxable value</th><th>GST</th>${inter?'<th>IGST</th>':'<th>CGST</th><th>SGST</th>'}<th>Total</th></tr></thead><tbody>${rows}
-  <tr class="tot"><td></td><td colspan="4">Total</td><td class="n">${f2(T.sp)}</td><td class="n">${f2(T.mg)}</td><td class="n">${f2(T.cd)}</td><td class="n">${f2(T.tx)}</td><td></td>${inter?`<td class="n">${f2(T.i)}</td>`:`<td class="n">${f2(T.c)}</td><td class="n">${f2(T.s)}</td>`}<td class="n">${f2(T.tot)}</td></tr></tbody></table>
+  <table><thead><tr><th>#</th><th>Product</th><th>HSN</th><th>Qty</th><th>Rate (SP)</th><th>Amount at SP</th><th>Less margin / scheme</th><th>Less CD</th><th>Taxable value</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Total</th></tr></thead><tbody>${rows}
+  <tr class="tot"><td></td><td colspan="4">Total</td><td class="n">${f2(T.sp)}</td><td class="n">${f2(T.mg)}</td><td class="n">${f2(T.cd)}</td><td class="n">${f2(T.tx)}</td>${inter?`<td></td><td></td><td class="n">${f2(T.i)}</td>`:`<td class="n">${f2(T.c)}</td><td class="n">${f2(T.s)}</td><td></td>`}<td class="n">${f2(T.tot)}</td></tr></tbody></table>
   <div class="g2"><div>Amount in words: <b>Rupees ${words(grand)} Only</b>${S.bank?'<br><br><b>Bank details</b><br>'+nl(S.bank):''}</div>
-   <div><table><tr><td>Taxable value</td><td class="n">${f2(T.tx)}</td></tr>${inter?`<tr><td>IGST</td><td class="n">${f2(T.i)}</td></tr>`:`<tr><td>CGST</td><td class="n">${f2(T.c)}</td></tr><tr><td>SGST</td><td class="n">${f2(T.s)}</td></tr>`}<tr><td>Round off</td><td class="n">${f2(ro)}</td></tr><tr class="tot"><td>Grand total ₹</td><td class="n">${f2(grand)}</td></tr></table>
+   <div><table><tr><td>Taxable value</td><td class="n">${f2(T.tx)}</td></tr><tr><td>CGST</td><td class="n">${inter?'':f2(T.c)}</td></tr><tr><td>SGST</td><td class="n">${inter?'':f2(T.s)}</td></tr><tr><td>IGST</td><td class="n">${inter?f2(T.i):''}</td></tr><tr><td>Round off</td><td class="n">${f2(ro)}</td></tr><tr class="tot"><td>Grand total ₹</td><td class="n">${f2(grand)}</td></tr></table>
    <p style="margin:28px 0 0;text-align:right">For ${esc(S.name)}<br><br><br>Authorised signatory</p></div></div>
   ${TV?`<div style="padding:8px;border-top:1px solid #444;font-size:10.5px;line-height:1.4;white-space:pre-wrap">${esc(TV.body)}</div>`:''}
   <div class="g2" style="border-top:1px solid #444"><div style="font-size:11px">${acc}</div><div><p style="margin:0;text-align:right">Dealer's signature and stamp<br><br><br><br></p></div></div>
@@ -406,6 +407,8 @@ function renderDealers(){
    ${dlNote}
    ${list.length?list.map(dcard).join(''):'<div class="empty">Nobody here.</div>'}`;
 }
+function stateOpts(cur){const names=[...new Set(Object.values(STC))].sort();const c=String(cur||'').trim();const hit=names.find(n=>n.toLowerCase()===c.toLowerCase());
+  return (c&&!hit?`<option selected>${esc(c)}</option>`:'')+names.map(n=>`<option${n===(hit||(c?'':'Gujarat'))?' selected':''}>${esc(n)}</option>`).join('')}
 function dcard(d){
   const terms=`<div><label>Margin % for this dealer</label><input name="margin_pct" inputmode="decimal" value="${d.margin_pct!=null?+d.margin_pct:''}" placeholder="Dealer types it"></div><div><label>CD % for this dealer</label><input name="cd_pct" inputmode="decimal" value="${d.cd_pct!=null?+d.cd_pct:''}" placeholder="Dealer types it"></div>`;
   return `<div class="dl" data-d="${d.id}"><div class="hd"><div><b>${esc(d.firm)}</b> · ${esc(d.contact_name)}<br><small>${esc(d.city||'')}${d.state?', '+esc(d.state):''} · signed up ${dt(d.created_at)}</small></div>
@@ -419,6 +422,7 @@ function dcard(d){
    ${d.approved_by?`<p style="margin:4px 0"><small>Approved by ${esc(d.approved_by)} ${dt(d.approved_at)}</small></p>`:''}
    ${!may('admin','sales')?'':d.status!=='approved'?`<form class="act" data-da="approve"><h4>Approve this dealer</h4>${terms}<div><label>Note (optional)</label><input name="note"></div><button class="btn g">Approve</button></form>`
      :`<form class="act" data-da="terms"><h4>Margin and CD for this dealer</h4>${terms}<button class="btn ghost">Save terms</button></form>`}
+   ${may('admin','sales','accounts')?`<form class="act" data-da="tax"><h4>State and GST number (decides CGST + SGST or IGST)</h4><div><label>State</label><select name="state">${stateOpts(d.state)}</select></div><div><label>GST number</label><input name="gst" value="${esc(d.gst||'')}" placeholder="Leave empty if unregistered" style="text-transform:uppercase"></div><p class="note" style="margin:4px 0">A GST number decides the state by its first two digits. Open orders of this dealer follow the change.</p><button class="btn ghost">Save state and GST</button></form>`:''}
    ${may('admin','sales')?'':'<p><small>Only Admin and Sales can approve dealers or change their terms.</small></p>'}
    <div class="row" ${may('admin','sales')?'':'hidden'}>${d.status==='approved'||d.status==='requested'?`<button class="btn ghost" data-dact="reset_pin">Reset PIN</button>`:''}
     ${d.status==='requested'?`<button class="btn red" data-dact="reject">Do not approve</button>`:''}
@@ -435,7 +439,7 @@ async function dact(id,action,f,btn){
     if(action==='reset_pin'){const msg=`Hello ${r.contact_name}, your temporary Immunity dealer PIN is ${r.temp_code}. Log in at https://www.gujaratbio.com/dealer-order/ with your mobile number and this code, then choose a new PIN. The code works for 3 days.`;
       dlNote=`<div class="dl codebox"><h4>Temporary code for ${esc(r.firm)} (shown only now, works for 3 days)</h4><div class="code">${esc(r.temp_code)}</div><a class="btn g" href="https://wa.me/91${esc(r.whatsapp||r.mobile)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send code on WhatsApp</a> <button class="btn ghost" data-dnote>Close</button></div>`}
     renderDealers();
-    toast(action==='approve'?'Dealer approved':action==='reset_pin'?'New code made':action==='terms'?'Terms saved':action==='reject'?'Marked not approved':action==='block'?'Account paused':'Saved')}
+    toast(action==='approve'?'Dealer approved':action==='reset_pin'?'New code made':action==='terms'?'Terms saved':action==='tax'?'State and GST saved':action==='reject'?'Marked not approved':action==='block'?'Account paused':'Saved')}
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
 app.addEventListener('submit',e=>{const f=e.target.closest('form[data-da]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
