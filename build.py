@@ -45,6 +45,11 @@ SERIES_NAME = "Plant Science Series"
 for _x in SERIES: _GB[_x]["date"] = "2026-10-30"
 
 ARTICLES = json.load(open(os.path.join(ROOT, "content_articles.json"), encoding="utf-8"))
+# Thin or duplicate articles that now 301 to a better page (redirects.json): no page, no listing, no sitemap entry.
+RETIRED_ARTICLES = {"unlocking-profitability-the-power-of-compost-and-humic-acid",
+                    "sugarcane-production-in-india-current-scenario-and-way-ahead",
+                    "maximizing-potato-tuber-production-understanding-causes-and-solutions"}
+ARTICLES = [a for a in ARTICLES if a["slug"] not in RETIRED_ARTICLES]
 CROP_KW = {"apple": ["apple", "root rot"], "potato": ["potato"], "banana": ["banana"], "sugarcane": ["sugarcane", "गन्न"], "cotton": ["cotton", "कपास"],
            "mango": ["mango"], "citrus": ["citrus", "lemon"], "onion": ["onion"], "coconut": ["coconut"], "paddy": ["paddy", "rice "]}
 def art_crop(a):
@@ -1203,7 +1208,7 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding
 os.makedirs(os.path.dirname(DATES_FILE), exist_ok=True)
 json.dump(DATES, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
 BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot-Extended", "CCBot"]
-open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nDisallow: /api/\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nDisallow: /api/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 > Farmer website of {NAME}, Bhavnagar, Gujarat, India. Working with farmers since 2006. Makes biostimulants (main line), biofertilizers and organic fertilizers; sells the Immunity range (Specials for 20 crops, formulas for all crops, 11 biofertilizers, soil granules). Business buyers: {B2B}
 
