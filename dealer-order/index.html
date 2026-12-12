@@ -61,7 +61,7 @@ header p{margin:0;opacity:.9;max-width:62ch}
 .row.on{background:light-dark(#eef8f1,#173322)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--g);color:#fff;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;z-index:5}
 .bar .in{max-width:1080px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.totals{display:grid;grid-template-columns:repeat(4,auto);gap:2px 18px;font-variant-numeric:tabular-nums}
+.totals{display:grid;grid-template-columns:repeat(6,auto);gap:2px 18px;font-variant-numeric:tabular-nums}
 .totals small{display:block;font-size:12px;opacity:.85}
 .totals span{font-weight:600;font-size:16px}
 .totals .fin span{font:700 22px "Baloo Bhai 2";color:#ffd27a}
@@ -112,7 +112,7 @@ td.num,th.num{text-align:right}
  .row .pk{grid-column:1/-1}
  .row .ctl{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
  .form{grid-template-columns:minmax(0,1fr)}
- .totals{grid-template-columns:repeat(2,auto);gap:0 14px}
+ .totals{grid-template-columns:repeat(3,auto);gap:0 12px}
  .totals span{font-size:14px}.totals .fin span{font-size:19px}
  body.has-bar{padding-bottom:170px}
 }
@@ -265,7 +265,9 @@ td.num,th.num{text-align:right}
    <div><small>At MRP</small><span id="tMrp">₹0</span></div>
    <div><small>At SP</small><span id="tSp">₹0</span></div>
    <div><small>Scheme / margin</small><span id="tSch">₹0</span></div>
-   <div class="fin"><small>Final DP · <span id="cnt" style="font:inherit;color:inherit">0 items</span></small><span id="tNet">₹0</span></div>
+   <div><small>Final DP</small><span id="tNet">₹0</span></div>
+   <div><small>GST</small><span id="tGst">₹0</span></div>
+   <div class="fin"><small>Total with GST · <span id="cnt" style="font:inherit;color:inherit">0 items</span></small><span id="tPay">₹0</span></div>
   </div>
   <button class="btn" id="review" disabled>Review order</button>
  </div>
@@ -365,12 +367,14 @@ function setupTerms(){
   $('#mLock').textContent=lm?'Set by GBO for your account':'';$('#cdLock').textContent=lc?'Set by GBO for your account':'';
   showPct();
 }
+const r2=v=>Math.round(v*100)/100;
 function line(p,unit,n){
   const q=unit==='case'?n*p.per_case:n,m=M(),cd=CD(),afterM=p.sp*(1-m/100);
   const bcd=p.special_price!=null?Math.min(afterM,Number(p.special_price)):afterM;
   const net=Math.round(bcd*(1-cd/100));
   const free=(p.scheme_buy>0&&p.scheme_free>0)?Math.floor(q/p.scheme_buy)*p.scheme_free:0;
-  return {q,bcd,net,free,amt_mrp:p.mrp*q,amt_sp:p.sp*q,amt_sch:Math.round(bcd*q*100)/100,amount:net*q};
+  const gp=p.gst_pct!=null?Number(p.gst_pct):5,gst=r2(net*q*gp/100);
+  return {q,bcd,net,free,amt_mrp:p.mrp*q,amt_sp:p.sp*q,amt_sch:Math.round(bcd*q*100)/100,amount:net*q,gp,gst,amt_gst:r2(net*q+gst)};
 }
 function showPct(){const m=M(),cd=CD();
   $('#pct').textContent=(m||cd)?`SP less ${m}%${cd?` less ${cd}%`:''}`:'Same as SP';
@@ -390,7 +394,7 @@ function schemeText(p){const parts=[];
   if(p.scheme_buy>0&&p.scheme_free>0)parts.push(`Buy ${p.scheme_buy} get ${p.scheme_free} free`);
   return `${p.scheme_name?esc(p.scheme_name)+': ':''}${parts.join(', ')} till ${fmtD(p.scheme_till)}`;}
 function rowAmts(p,c){if(!c)return '';const l=line(p,c.unit,c.n);
-  return `<span>${l.q} packs${l.free?` + <b>${l.free} free</b>`:''}</span><span>MRP <b>${inr(l.amt_mrp)}</b></span><span>SP <b>${inr(l.amt_sp)}</b></span><span>Scheme / margin <b>${inr(l.amt_sch)}</b></span><span class="dp">DP <b>${inr(l.amount)}</b></span>`;}
+  return `<span>${l.q} packs${l.free?` + <b>${l.free} free</b>`:''}</span><span>MRP <b>${inr(l.amt_mrp)}</b></span><span>SP <b>${inr(l.amt_sp)}</b></span><span>Scheme / margin <b>${inr(l.amt_sch)}</b></span><span>DP <b>${inr(l.amount)}</b></span><span>GST ${l.gp}% <b>${inr(l.gst)}</b></span><span class="dp">With GST <b>${inr(l.amt_gst)}</b></span>`;}
 function render(pricesOnly){
   if(!cat.length)return;
   const q=$('#q').value.trim().toLowerCase();
@@ -434,11 +438,12 @@ $('#onlyCart').onclick=()=>{only=!only;$('#onlyCart').setAttribute('aria-pressed
 $('#onlyScheme').onclick=()=>{onlyS=!onlyS;$('#onlyScheme').setAttribute('aria-pressed',String(onlyS));render()};
 
 function cartLines(){const out=[];for(const p of cat){const c=cart[p.id];if(c)out.push({p,c,l:line(p,c.unit,c.n)})}return out}
-function sums(ls){return ls.reduce((s,x)=>({mrp:s.mrp+x.l.amt_mrp,sp:s.sp+x.l.amt_sp,sch:s.sch+x.l.amt_sch,net:s.net+x.l.amount,packs:s.packs+x.l.q,free:s.free+x.l.free}),{mrp:0,sp:0,sch:0,net:0,packs:0,free:0})}
+function sums(ls){const t=ls.reduce((s,x)=>({mrp:s.mrp+x.l.amt_mrp,sp:s.sp+x.l.amt_sp,sch:s.sch+x.l.amt_sch,net:s.net+x.l.amount,gst:s.gst+x.l.gst,packs:s.packs+x.l.q,free:s.free+x.l.free}),{mrp:0,sp:0,sch:0,net:0,gst:0,packs:0,free:0});t.gst=r2(t.gst);t.pay=r2(t.net+t.gst);return t}
+function gstWords(){const g=String(me&&me.gst||'');const intra=/^\d\d/.test(g)?g.slice(0,2)==='24':!(me&&me.state)||/^gujarat/i.test(me.state);return intra?'CGST + SGST (Gujarat)':'IGST (outside Gujarat)'}
 function updateBar(){
   const on=!$('#app').hidden&&!$('#t-order').hidden&&cat.length>0;$('#bar').hidden=!on;document.body.classList.toggle('has-bar',on);
   if(!on)return;const ls=cartLines(),t=sums(ls);
-  $('#tMrp').textContent=inr(t.mrp);$('#tSp').textContent=inr(t.sp);$('#tSch').textContent=inr(t.sch);$('#tNet').textContent=inr(t.net);
+  $('#tMrp').textContent=inr(t.mrp);$('#tSp').textContent=inr(t.sp);$('#tSch').textContent=inr(t.sch);$('#tNet').textContent=inr(t.net);$('#tGst').textContent=inr(t.gst);$('#tPay').textContent=inr(t.pay);
   $('#cnt').textContent=ls.length===1?'1 item':ls.length+' items';$('#review').disabled=!ls.length;}
 
 /* ---------- review and place ---------- */
@@ -447,30 +452,32 @@ function closeSheet(){$('#sheet').classList.remove('open');document.body.style.o
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function itemsTable(rows,t,caption){
-  return `<div class="scroll"><table><caption class="note" style="text-align:left">${esc(caption||'')}</caption><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">MRP</th><th class="num">SP</th><th class="num">Scheme / margin</th><th class="num">Final DP</th></tr></thead><tbody>
-   ${rows.map(r=>`<tr><td>${esc(r.name)} ${esc(r.pack)}${r.scheme?`<br><small class="note">${esc(r.scheme)}</small>`:''}</td><td class="num">${r.unit==='case'?`${r.n} case${r.n>1?'s':''}<br><small class="note">${r.qty} packs</small>`:`${r.qty} packs`}${r.free?`<br><small class="note">+${r.free} free</small>`:''}</td><td class="num">${inr(r.amt_mrp)}</td><td class="num">${inr(r.amt_sp)}</td><td class="num">${inr(r.amt_scheme)}</td><td class="num"><b>${inr(r.amount)}</b><br><small class="note">${inr(r.net)} / pack</small></td></tr>`).join('')}
-   <tr class="tot"><td>Total</td><td class="num">${t.packs} packs${t.free?`<br><small class="note">+${t.free} free</small>`:''}</td><td class="num">${inr(t.mrp)}</td><td class="num">${inr(t.sp)}</td><td class="num">${inr(t.sch)}</td><td class="num">${inr(t.net)}</td></tr></tbody></table></div>`;}
+  return `<div class="scroll"><table><caption class="note" style="text-align:left">${esc(caption||'')}</caption><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">MRP</th><th class="num">SP</th><th class="num">Scheme / margin</th><th class="num">Final DP</th><th class="num">GST</th><th class="num">With GST</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.name)} ${esc(r.pack)}${r.scheme?`<br><small class="note">${esc(r.scheme)}</small>`:''}</td><td class="num">${r.unit==='case'?`${r.n} case${r.n>1?'s':''}<br><small class="note">${r.qty} packs</small>`:`${r.qty} packs`}${r.free?`<br><small class="note">+${r.free} free</small>`:''}</td><td class="num">${inr(r.amt_mrp)}</td><td class="num">${inr(r.amt_sp)}</td><td class="num">${inr(r.amt_scheme)}</td><td class="num">${inr(r.amount)}<br><small class="note">${inr(r.net)} / pack</small></td><td class="num">${inr(r.gst)}<br><small class="note">${r.gp}%</small></td><td class="num"><b>${inr(r.amt_gst)}</b></td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="num">${t.packs} packs${t.free?`<br><small class="note">+${t.free} free</small>`:''}</td><td class="num">${inr(t.mrp)}</td><td class="num">${inr(t.sp)}</td><td class="num">${inr(t.sch)}</td><td class="num">${inr(t.net)}</td><td class="num">${inr(t.gst)}</td><td class="num"><b>${inr(t.pay)}</b></td></tr></tbody></table></div>`;}
 $('#review').onclick=()=>{
   const ls=cartLines(),t=sums(ls);if(!ls.length)return;
-  const rows=ls.map(({p,c,l})=>({name:p.name,pack:p.pack,unit:c.unit,n:c.n,qty:l.q,free:l.free,scheme:p.scheme_till?(p.scheme_name||'Scheme'):'',amt_mrp:l.amt_mrp,amt_sp:l.amt_sp,amt_scheme:l.amt_sch,amount:l.amount,net:l.net}));
+  const rows=ls.map(({p,c,l})=>({name:p.name,pack:p.pack,unit:c.unit,n:c.n,qty:l.q,free:l.free,scheme:p.scheme_till?(p.scheme_name||'Scheme'):'',amt_mrp:l.amt_mrp,amt_sp:l.amt_sp,amt_scheme:l.amt_sch,amount:l.amount,net:l.net,gp:l.gp,gst:l.gst,amt_gst:l.amt_gst}));
   openSheet(`<h2 id="sheetH">Check your order</h2>
-   <p class="note">${esc(me.firm)} · Margin ${M()}% · CD ${CD()}%. Prices are checked again by our system when you send.</p>
+   <p class="note">${esc(me.firm)} · Margin ${M()}% · CD ${CD()}% · GST as ${gstWords()}. Prices are checked again by our system when you send.</p>
    ${itemsTable(rows,t)}
    <form class="form" id="placeForm">
     <div class="full"><label for="oDel">Deliver to</label><textarea id="oDel">${esc(me.delivery_address||me.address||'')}</textarea></div>
     <div><label for="oTr">Transporter</label><input id="oTr" value="${esc(me.transporter||'')}"></div>
     <div><label for="oNt">Note for this order</label><input id="oNt" placeholder="Optional" value="${esc(me.instructions||'')}"></div>
     <p class="err full" id="oErr" role="alert"></p>
-    <div class="full actions"><button class="btn" type="submit" id="placeBtn">Send order · ${inr(t.net)}</button><button class="btn ghost" type="button" data-close>Back</button></div>
+    <div class="full actions"><button class="btn" type="submit" id="placeBtn">Send order · ${inr(t.pay)} with GST</button><button class="btn ghost" type="button" data-close>Back</button></div>
    </form>`);
   $('#placeForm').onsubmit=placeOrder;};
 async function placeOrder(e){e.preventDefault();const b=$('#placeBtn');b.disabled=true;$('#oErr').textContent='';
   const items=Object.entries(cart).map(([id,c])=>({id:Number(id),unit:c.unit,n:c.n}));
+  const tt=sums(cartLines());
   try{const r=await rpc('dealer_place_order2',{p_token:token,p:{margin_pct:M(),cd_pct:CD(),items,delivery_address:$('#oDel').value,transporter:$('#oTr').value,notes:$('#oNt').value}});
+    r.total_gst=r.total_gst??tt.gst;r.total_pay=r.total_payable??tt.pay;
     cart={};store.set('cart2',cart);render();
-    const txt=`Immunity order ${r.order_no}\n${me.firm}\n`+r.items.map(i=>`${i.name} ${i.pack} × ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty+' packs'}${i.free?' + '+i.free+' free':''} = ${inr(i.amount)}`).join('\n')+`\nTotal DP ${inr(r.total_net)}`;
+    const txt=`Immunity order ${r.order_no}\n${me.firm}\n`+r.items.map(i=>`${i.name} ${i.pack} × ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty+' packs'}${i.free?' + '+i.free+' free':''} = ${inr(i.amount)}`).join('\n')+`\nTotal DP ${inr(r.total_net)}, GST ${inr(r.total_gst)}, total with GST ${inr(r.total_pay)}`;
     $('#panel').innerHTML=`<div class="ok"><h2 id="sheetH" tabindex="-1">Order sent</h2><b>${esc(r.order_no)}</b>
-      <p>Total at final DP: <strong>${inr(r.total_net)}</strong>. Our team will check it and confirm. You can follow it under My orders.</p></div>
+      <p>Total at final DP: <strong>${inr(r.total_net)}</strong>, with GST <strong>${inr(r.total_pay)}</strong>. Our team will check it and confirm. You can follow it under My orders.</p></div>
       <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="btn ghost" type="button" id="prt">Print</button><button class="btn ghost" type="button" data-close>Done</button></div>`;
     $('#prt').onclick=()=>window.print();$('#panel h2').focus()}
@@ -482,7 +489,7 @@ async function loadOrders(){const box=$('#ordersBox');
   try{myOrders=await rpc('dealer_my_orders',{p_token:token});
     if(!myOrders.length){box.innerHTML='<h2>My orders</h2><div class="empty">No orders yet.</div>';return}
     box.innerHTML='<h2>My orders</h2>'+myOrders.map((o,i)=>{const idx=STAGES.findIndex(s=>s[0]===o.status);
-      return `<div class="order"><div class="hd"><div><b>${esc(o.order_no)}</b> <span class="note">${fmtD(o.created_at)}</span></div><div><b>${inr(o.total_net)}</b></div></div>
+      return `<div class="order"><div class="hd"><div><b>${esc(o.order_no)}</b> <span class="note">${fmtD(o.created_at)}</span></div><div><b>${inr(o.total_payable??o.total_net)}</b>${o.total_payable!=null?'<br><small class="note">with GST</small>':''}</div></div>
        ${idx>=0?`<div class="steps">${STAGES.map((s,j)=>`<span class="${j<=idx?'done':''}">${s[1]}</span>`).join('')}</div>`:`<div class="steps"><span class="pill">${LABEL[o.status]||esc(o.status)}</span></div>`}
        <p class="note" style="margin:6px 0">${o.items.map(it=>`${esc(it.name)} ${esc(it.pack)} × ${it.unit==='case'?it.n+' case':it.qty+' packs'}`).join(', ')}</p>
        ${o.lr_no?`<p class="note" style="margin:4px 0">Sent by ${esc(o.transporter)} · LR ${esc(o.lr_no)}${o.lr_date?' · '+fmtD(o.lr_date):''}${o.invoice_no?' · Invoice '+esc(o.invoice_no):''}${o.cases?' · '+o.cases+' cases':''}</p>`:''}
@@ -495,8 +502,8 @@ $('#ordersBox').addEventListener('click',e=>{
     store.set('cart2',cart);appTab('order');only=true;$('#onlyCart').setAttribute('aria-pressed','true');render();
     if(miss)alertNote(`${miss} item${miss>1?'s are':' is'} no longer in the price list and ${miss>1?'were':'was'} left out.`);}
   if(v){const o=myOrders[v.dataset.view];
-    const rows=o.items.map(it=>({...it,amt_mrp:it.amt_mrp??it.mrp*it.qty,amt_sp:it.amt_sp??it.sp*it.qty,amt_scheme:it.amt_scheme??it.amount,n:it.n??it.qty,unit:it.unit||'pack'}));
-    const t=rows.reduce((s,r)=>({mrp:s.mrp+Number(r.amt_mrp),sp:s.sp+Number(r.amt_sp),sch:s.sch+Number(r.amt_scheme),net:s.net+Number(r.amount),packs:s.packs+r.qty,free:s.free+(r.free||0)}),{mrp:0,sp:0,sch:0,net:0,packs:0,free:0});
+    const rows=o.items.map(it=>({...it,amt_mrp:it.amt_mrp??it.mrp*it.qty,amt_sp:it.amt_sp??it.sp*it.qty,amt_scheme:it.amt_scheme??it.amount,n:it.n??it.qty,unit:it.unit||'pack',gp:it.gst_pct??5,gst:it.gst??r2(it.amount*0.05),amt_gst:it.amount_gst??r2(it.amount*1.05)}));
+    const t=rows.reduce((s,r)=>({mrp:s.mrp+Number(r.amt_mrp),sp:s.sp+Number(r.amt_sp),sch:s.sch+Number(r.amt_scheme),net:s.net+Number(r.amount),gst:s.gst+Number(r.gst),packs:s.packs+r.qty,free:s.free+(r.free||0)}),{mrp:0,sp:0,sch:0,net:0,gst:0,packs:0,free:0});t.gst=r2(t.gst);t.pay=r2(t.net+t.gst);
     openSheet(`<h2 id="sheetH">${esc(o.order_no)}</h2><p class="note">${fmtD(o.created_at)} · ${LABEL[o.status]||esc(o.status)} · Margin ${Number(o.margin_pct)}% · CD ${Number(o.cd_pct)}%</p>
       ${itemsTable(rows,t)}${o.delivery_address?`<p class="note">Deliver to: ${esc(o.delivery_address)}</p>`:''}
       <div class="actions"><button class="btn ghost" type="button" onclick="window.print()">Print</button><button class="btn" type="button" data-close>Close</button></div>`)}});

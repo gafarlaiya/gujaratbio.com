@@ -46,7 +46,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .order{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
 .order>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
 .order>summary::-webkit-details-marker{display:none}
-.ono{font-weight:700}.ono small,.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.ono{font-weight:700}.amt small{display:block;font-weight:400;color:var(--mut);font-size:12px}.note{color:var(--mut);font-size:14px}
+.ono small,.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .who{font-weight:600}
 .amt{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .badge{font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
@@ -178,7 +179,7 @@ async function boot(){
 }
 function start(){$('#nav').hidden=false;$('#hi').textContent=`Signed in as ${ME}, ${RL[ROLE]}${SHARED?' (shared PIN)':''}`;
   for(const b of document.querySelectorAll('.tabs [role=tab]'))b.hidden=!TABS[b.dataset.v]();
-  show('orders');if(TABS.dealers())dealerCount()}
+  show('orders');if(TABS.dealers()){dealerCount();clearInterval(window._dc);window._dc=setInterval(dealerCount,60000)}}
 function show(v){if(!TABS[v]||!TABS[v]())v='orders';view=v;for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.v===v);
   clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else if(v==='dealers')dealers();else if(v==='team')team();else pinView()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
@@ -203,26 +204,32 @@ function renderOrders(){
   for(const id of open){const d=document.querySelector(`details[data-id="${id}"]`);if(d){d.open=true;hist(id)}}
 }
 function free(o){return o.items.reduce((a,i)=>a+(i.free||0),0)}
+const r2=v=>Math.round(v*100)/100;
+const ig=i=>i.gst!=null?Number(i.gst):r2(Number(i.amount)*(i.gst_pct!=null?Number(i.gst_pct):5)/100);
+const igp=i=>i.gst_pct!=null?+i.gst_pct:5;
+const ogst=o=>o.total_gst!=null?Number(o.total_gst):r2(o.items.reduce((a,i)=>a+ig(i),0));
+const opay=o=>o.total_payable!=null?Number(o.total_payable):r2(Number(o.total_net)+ogst(o));
 function card(o){
   const qty=o.items.reduce((a,i)=>a+i.qty,0);const cases=o.items.reduce((a,i)=>a+i.qty/i.per_case,0);
   return `<details class="order" data-id="${o.id}"><summary>
    <div class="ono">${esc(o.order_no)}<small>${dt(o.created_at)}</small></div>
    <div class="who">${esc(o.dealer_name)}${o.firm?', '+esc(o.firm):''}<small>${esc(o.city||'')}${o.city?' · ':''}${esc(o.phone)}</small></div>
-   <div class="amt">${inr(o.total_net)}</div>
+   <div class="amt">${inr(opay(o))}<small>with GST</small></div>
    <span class="badge s-${esc(o.status)}">${esc(SHORT[o.status]||o.status)}</span></summary>
   <div class="body">
    <div class="meta"><span>Margin <b>${+o.margin_pct}%</b></span><span>CD <b>${+o.cd_pct}%</b></span><span>${qty} packs, about ${Math.round(cases*10)/10} cases</span>${o.gst?`<span>GST ${esc(o.gst)}</span>`:''}<span>Call: <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></span>${o.whatsapp?`<span>WhatsApp: <a href="https://wa.me/91${esc(o.whatsapp)}" target="_blank" rel="noopener">${esc(o.whatsapp)}</a></span>`:''}${o.email?`<span>Email: ${esc(o.email)}</span>`:''}</div>
    ${o.delivery_address?`<p style="margin:4px 0"><b>Deliver to:</b> ${esc(o.delivery_address)}</p>`:''}
    ${o.transporter_pref?`<p style="margin:4px 0"><b>Preferred transporter:</b> ${esc(o.transporter_pref)}</p>`:''}
    ${o.notes?`<p style="margin:4px 0"><b>Dealer note:</b> ${esc(o.notes)}</p>`:''}
-   <table class="stack"><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">MRP amt</th><th class="num">SP amt</th><th class="num">Scheme / margin</th><th class="num">DP rate</th><th class="num">Final DP</th></tr></thead><tbody>
-   ${o.items.map(i=>`<tr><td data-l="Product">${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td class="num" data-l="Qty">${i.unit==='case'?`${i.n} case (${i.qty})`:i.qty}${i.free?` + ${i.free} free`:''}</td><td class="num" data-l="MRP amt">${inr(i.amt_mrp??i.mrp*i.qty)}</td><td class="num" data-l="SP amt">${inr(i.amt_sp??i.sp*i.qty)}</td><td class="num" data-l="Scheme / margin">${inr(i.amt_scheme??i.amount)}</td><td class="num" data-l="DP rate">${inr(i.net)}</td><td class="num" data-l="Final DP">${inr(i.amount)}</td></tr>`).join('')}
-   <tr class="tot"><td>Total, GST extra</td><td class="num">${qty}${free(o)?` + ${free(o)} free`:''}</td><td class="num">${inr(o.total_mrp)}</td><td class="num">${inr(o.total_sp)}</td><td class="num">${inr(o.total_scheme??o.total_net)}</td><td></td><td class="num">${inr(o.total_net)}</td></tr></tbody></table>
+   <table class="stack"><thead><tr><th>Product</th><th class="num">Qty</th><th class="num">MRP amt</th><th class="num">SP amt</th><th class="num">Scheme / margin</th><th class="num">DP rate</th><th class="num">Final DP</th><th class="num">GST</th><th class="num">With GST</th></tr></thead><tbody>
+   ${o.items.map(i=>`<tr><td data-l="Product">${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td class="num" data-l="Qty">${i.unit==='case'?`${i.n} case (${i.qty})`:i.qty}${i.free?` + ${i.free} free`:''}</td><td class="num" data-l="MRP amt">${inr(i.amt_mrp??i.mrp*i.qty)}</td><td class="num" data-l="SP amt">${inr(i.amt_sp??i.sp*i.qty)}</td><td class="num" data-l="Scheme / margin">${inr(i.amt_scheme??i.amount)}</td><td class="num" data-l="DP rate">${inr(i.net)}</td><td class="num" data-l="Final DP">${inr(i.amount)}</td><td class="num" data-l="GST">${inr(ig(i))} <small>(${igp(i)}%)</small></td><td class="num" data-l="With GST">${inr(i.amount_gst??r2(Number(i.amount)+ig(i)))}</td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="num">${qty}${free(o)?` + ${free(o)} free`:''}</td><td class="num">${inr(o.total_mrp)}</td><td class="num">${inr(o.total_sp)}</td><td class="num">${inr(o.total_scheme??o.total_net)}</td><td></td><td class="num">${inr(o.total_net)}</td><td class="num">${inr(ogst(o))}</td><td class="num">${inr(opay(o))}</td></tr></tbody></table>
+   <p class="note" style="margin:4px 0">GST: ${o.gst_mode==='inter'?'IGST (outside Gujarat)':'CGST + SGST (within Gujarat)'}${o.state?', state '+esc(o.state):''}.</p>
    ${o.payment_ref||o.payment_amount?`<p>Payment: ${esc(o.payment_ref||'')} ${o.payment_amount?inr(o.payment_amount):''} ${o.payment_date?'on '+esc(o.payment_date):''}</p>`:''}
    ${o.lr_no?`<p>Dispatch: ${esc(o.transporter)}, LR ${esc(o.lr_no)} ${o.lr_date?'dated '+esc(o.lr_date):''}${o.invoice_no?', invoice '+esc(o.invoice_no):''}${o.cases?', '+o.cases+' cases':''}</p>`:''}
    ${o.close_note?`<p>Closing note: ${esc(o.close_note)}</p>`:''}
    ${actions(o,cases)}
-   <div class="row"><button class="btn ghost" data-a="copy">Copy order text</button></div>
+   <div class="row"><button class="btn ghost" data-a="copy">Copy order text</button><button class="btn ghost" data-a="pi">Proforma invoice</button></div>
    <form class="act" data-a="note"><h4>Add a note</h4><div style="grid-column:span 2"><label>Note</label><input name="note"></div><button class="btn ghost">Save note</button></form>
    <ul class="hist" data-h="${o.id}"></ul>
   </div></details>`;
@@ -230,7 +237,7 @@ function card(o){
 function actions(o,cases){
   const s=o.status;let h='';
   if((s==='placed'||s==='hold')&&may('admin','sales','accounts'))h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
-    <div><label>Payment ref / UTR / cheque</label><input name="payment_ref"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${+o.total_net}"></div>
+    <div><label>Payment ref / UTR / cheque</label><input name="payment_ref"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${opay(o)}"></div>
     <div><label>Payment date</label><input name="payment_date" type="date" value="${today()}"></div><button class="btn g">Approve order</button></form>`;
   if((s==='placed'||s==='hold')&&may('admin','accounts'))h+=`<form class="act" data-a="reprice"><h4>Correct margin or CD before approval</h4>
     <div><label>Margin %</label><input name="margin_pct" inputmode="decimal" value="${+o.margin_pct}"></div><div><label>CD %</label><input name="cd_pct" inputmode="decimal" value="${+o.cd_pct}"></div>
@@ -258,7 +265,7 @@ async function act(id,action,f,btn){
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
 app.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.order'))return;if(d.open){open.add(d.dataset.id);hist(d.dataset.id)}else open.delete(d.dataset.id)},true);
-app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f)return;e.preventDefault();
+app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf')return;e.preventDefault();
   const id=f.closest('details').dataset.id;act(id,f.dataset.a,Object.fromEntries(new FormData(f)),f.querySelector('button'))});
 app.addEventListener('click',async e=>{
   const s=e.target.closest('[data-s]');if(s&&view==='orders'){stage=s.dataset.s;renderOrders();return}
@@ -266,38 +273,98 @@ app.addEventListener('click',async e=>{
   if(e.target.id==='csv')return csv();
   const b=e.target.closest('button[data-a]');if(!b||b.closest('form'))return;
   const id=b.closest('details').dataset.id;const o=orders.find(x=>x.id==id);
-  if(b.dataset.a==='copy'){const t=`Immunity order ${o.order_no}\n${o.dealer_name}${o.firm?', '+o.firm:''}, ${o.city||''} ${o.phone}\nMargin ${+o.margin_pct}%, CD ${+o.cd_pct}%\n`+o.items.map(i=>`${i.name} ${i.pack} x ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty}${i.free?' + '+i.free+' free':''} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+(o.delivery_address?`\nDeliver to: ${o.delivery_address}`:'')+(o.transporter_pref?`\nTransporter: ${o.transporter_pref}`:'')+`\nNet total ${inr(o.total_net)} (GST extra)`;
+  if(b.dataset.a==='copy'){const t=`Immunity order ${o.order_no}\n${o.dealer_name}${o.firm?', '+o.firm:''}, ${o.city||''} ${o.phone}\nMargin ${+o.margin_pct}%, CD ${+o.cd_pct}%\n`+o.items.map(i=>`${i.name} ${i.pack} x ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty}${i.free?' + '+i.free+' free':''} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+(o.delivery_address?`\nDeliver to: ${o.delivery_address}`:'')+(o.transporter_pref?`\nTransporter: ${o.transporter_pref}`:'')+`\nTotal DP ${inr(o.total_net)} + GST ${inr(ogst(o))} = ${inr(opay(o))}`;
     try{await navigator.clipboard.writeText(t);toast('Copied')}catch(err){toast('Copy did not work on this device')}return}
+  if(b.dataset.a==='pi')return proforma(o);
   if(b.dataset.a==='cancel'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to cancel';setTimeout(()=>{b.dataset.sure='';b.textContent='Cancel order'},4000);return}
   act(id,b.dataset.a,{},b);
 });
 app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderOrders();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}});
 app.addEventListener('change',e=>{if(e.target.id==='days'){ls.set('days',e.target.value);load()}});
 function csv(){
-  const rows=[['Order no','Date','Status','Dealer','Firm','Mobile','City','GST','Margin %','CD %','Product','Pack','Unit','Qty packs','Free packs','MRP amount','SP amount','Scheme/margin amount','DP rate','Final DP amount','Order total DP','Payment ref','Payment amount','Invoice','Transporter','LR no','LR date','Deliver to']];
-  for(const o of orders)for(const i of o.items)rows.push([o.order_no,new Date(o.created_at).toLocaleDateString('en-IN'),SHORT[o.status],o.dealer_name,o.firm,o.phone,o.city,o.gst,o.margin_pct,o.cd_pct,i.name,i.pack,i.unit==='case'?i.n+' case':'packs',i.qty,i.free||0,i.amt_mrp??i.mrp*i.qty,i.amt_sp??i.sp*i.qty,i.amt_scheme??i.amount,i.net,i.amount,o.total_net,o.payment_ref,o.payment_amount,o.invoice_no,o.transporter,o.lr_no,o.lr_date,o.delivery_address]);
+  const rows=[['Order no','Date','Status','Dealer','Firm','Mobile','City','GST','Margin %','CD %','Product','Pack','Unit','Qty packs','Free packs','MRP amount','SP amount','Scheme/margin amount','DP rate','Final DP amount','GST %','GST amount','With GST','Order total DP','Order GST','Order total with GST','GST type','Payment ref','Payment amount','Invoice','Transporter','LR no','LR date','Deliver to']];
+  for(const o of orders)for(const i of o.items)rows.push([o.order_no,new Date(o.created_at).toLocaleDateString('en-IN'),SHORT[o.status],o.dealer_name,o.firm,o.phone,o.city,o.gst,o.margin_pct,o.cd_pct,i.name,i.pack,i.unit==='case'?i.n+' case':'packs',i.qty,i.free||0,i.amt_mrp??i.mrp*i.qty,i.amt_sp??i.sp*i.qty,i.amt_scheme??i.amount,i.net,i.amount,igp(i),ig(i),i.amount_gst??r2(Number(i.amount)+ig(i)),o.total_net,ogst(o),opay(o),o.gst_mode==='inter'?'IGST':'CGST+SGST',o.payment_ref,o.payment_amount,o.invoice_no,o.transporter,o.lr_no,o.lr_date,o.delivery_address]);
   const body=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`dealer-orders-${today()}.csv`;a.click();
 }
 
+let INV=null;
+const SELLER={name:'Gujarat Bio Organics Pvt. Ltd.',address:'Plot No. 321, GIDC 2, Ghanghali Road, Shihor, Bhavnagar, Gujarat 364240'};
+const STC={'01':'Jammu and Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Dadra and Nagar Haveli and Daman and Diu','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman and Nicobar Islands','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh'};
+function stateOf(o){const g=String(o.gst||'').trim();if(/^\d\d/.test(g)&&STC[g.slice(0,2)])return{code:g.slice(0,2),name:STC[g.slice(0,2)]};
+  const t=String(o.state||'').toLowerCase().replace(/[^a-z]/g,'');if(!t)return{code:'24',name:'Gujarat'};
+  for(const[c,n]of Object.entries(STC)){const k=n.toLowerCase().replace(/[^a-z]/g,'');if(k===t||k.startsWith(t)&&t.length>=4)return{code:c,name:n}}
+  return{code:'',name:o.state}}
+function words(n){n=Math.floor(n);if(!n)return'Zero';
+  const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const two=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');const three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+  const parts=[];const cr=Math.floor(n/1e7);n%=1e7;const l=Math.floor(n/1e5);n%=1e5;const th=Math.floor(n/1000);n%=1000;
+  if(cr)parts.push(words(cr)+' Crore');if(l)parts.push(two(l)+' Lakh');if(th)parts.push(two(th)+' Thousand');if(n)parts.push(three(n));return parts.join(' ')}
+const f2=v=>Number(v||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function proforma(o){
+  const w=window.open('','_blank');if(!w){toast('Allow pop-ups for this page to open the invoice');return}
+  w.document.write('<p style="font-family:sans-serif">Preparing invoice…</p>');
+  if(!INV){try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV={}}}
+  const S={...SELLER,...Object.fromEntries(Object.entries(INV).filter(([k,v])=>v))};
+  const pos=stateOf(o),inter=o.gst_mode?o.gst_mode==='inter':pos.code!=='24';
+  let T={sp:0,mg:0,cd:0,tx:0,c:0,s:0,i:0,tot:0};
+  const rows=o.items.map((i,k)=>{const sp=Number(i.amt_sp??i.sp*i.qty),sch=Number(i.amt_scheme??i.amount),tx=Number(i.amount),g=ig(i),c=inter?0:r2(g/2),sg=inter?0:r2(g-c),ii=inter?g:0,tot=r2(tx+g);
+    T.sp+=sp;T.mg+=sp-sch;T.cd+=sch-tx;T.tx+=tx;T.c+=c;T.s+=sg;T.i+=ii;T.tot+=tot;
+    return `<tr><td>${k+1}</td><td>${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td>${esc(i.hsn||'')}</td><td class="n">${i.qty}${i.free?`<br><small>+${i.free} free</small>`:''}</td><td class="n">${f2(i.sp)}</td><td class="n">${f2(sp)}</td><td class="n">${f2(sp-sch)}</td><td class="n">${f2(sch-tx)}</td><td class="n">${f2(tx)}</td><td class="n">${igp(i)}%</td>${inter?`<td class="n">${f2(ii)}</td>`:`<td class="n">${f2(c)}</td><td class="n">${f2(sg)}</td>`}<td class="n">${f2(tot)}</td></tr>`}).join('');
+  for(const k in T)T[k]=r2(T[k]);const grand=Math.round(T.tot),ro=r2(grand-T.tot);
+  const nl=v=>esc(v||'').replace(/\n/g,'<br>');
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Proforma ${esc(o.order_no)}</title><style>
+  @page{size:A4;margin:10mm}body{font:12px/1.35 Arial,sans-serif;color:#111;margin:0;padding:12px}h1{font-size:18px;margin:0 0 2px;text-align:center;letter-spacing:.5px}
+  .box{border:1px solid #444}.g2{display:grid;grid-template-columns:1fr 1fr}.g2>div{padding:8px;border-right:1px solid #444}.g2>div:last-child{border-right:0}
+  table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:4px 5px;vertical-align:top}th{background:#eee;font-size:11px}.n{text-align:right;white-space:nowrap}
+  small{color:#444}.tot td{font-weight:700}.warn{background:#fff3cd;border:1px solid #e0c36b;padding:8px;margin-bottom:10px;font-family:sans-serif}
+  .bar{margin-bottom:10px}.bar button{font:14px sans-serif;padding:8px 14px}@media print{.noprint{display:none}}</style></head><body>
+  <div class="noprint bar"><button onclick="print()">Print or save as PDF</button></div>
+  ${S.gstin?'':'<div class="noprint warn">GBO\'s GSTIN is not filled in yet. An admin can add it on the team page, Prices tab, Invoice details.</div>'}
+  <div class="box"><div style="padding:8px;border-bottom:1px solid #444"><h1>PROFORMA INVOICE</h1></div>
+  <div class="g2" style="border-bottom:1px solid #444"><div><b style="font-size:14px">${esc(S.name)}</b><br>${nl(S.address)}<br>GSTIN: ${esc(S.gstin||'')}${S.phone?'<br>Phone: '+esc(S.phone):''}${S.email?'<br>Email: '+esc(S.email):''}</div>
+   <div>Proforma no: <b>PI-${esc(o.order_no)}</b><br>Date: ${new Date().toLocaleDateString('en-IN')}<br>Order no: ${esc(o.order_no)}, ${new Date(o.created_at).toLocaleDateString('en-IN')}<br>Place of supply: ${esc(pos.name||'')}${pos.code?' ('+pos.code+')':''}<br>Margin ${+o.margin_pct}%, CD ${+o.cd_pct}%</div></div>
+  <div class="g2" style="border-bottom:1px solid #444"><div><b>Bill to</b><br>${esc(o.firm||o.dealer_name)}${o.firm?'<br>'+esc(o.dealer_name):''}<br>${nl(o.address||'')}${o.city?'<br>'+esc(o.city):''}${o.state?', '+esc(o.state):''}<br>GSTIN: ${o.gst?esc(o.gst):'Unregistered'}<br>Mobile: ${esc(o.phone)}</div>
+   <div><b>Ship to</b><br>${nl(o.delivery_address||o.address||'')}${o.transporter_pref?'<br>Transporter: '+esc(o.transporter_pref):''}</div></div>
+  <table><thead><tr><th>#</th><th>Product</th><th>HSN</th><th>Qty</th><th>Rate (SP)</th><th>Amount at SP</th><th>Less margin / scheme</th><th>Less CD</th><th>Taxable value</th><th>GST</th>${inter?'<th>IGST</th>':'<th>CGST</th><th>SGST</th>'}<th>Total</th></tr></thead><tbody>${rows}
+  <tr class="tot"><td></td><td colspan="4">Total</td><td class="n">${f2(T.sp)}</td><td class="n">${f2(T.mg)}</td><td class="n">${f2(T.cd)}</td><td class="n">${f2(T.tx)}</td><td></td>${inter?`<td class="n">${f2(T.i)}</td>`:`<td class="n">${f2(T.c)}</td><td class="n">${f2(T.s)}</td>`}<td class="n">${f2(T.tot)}</td></tr></tbody></table>
+  <div class="g2"><div>Amount in words: <b>Rupees ${words(grand)} Only</b>${S.bank?'<br><br><b>Bank details</b><br>'+nl(S.bank):''}${S.terms?'<br><br><b>Terms</b><br>'+nl(S.terms):''}</div>
+   <div><table><tr><td>Taxable value</td><td class="n">${f2(T.tx)}</td></tr>${inter?`<tr><td>IGST</td><td class="n">${f2(T.i)}</td></tr>`:`<tr><td>CGST</td><td class="n">${f2(T.c)}</td></tr><tr><td>SGST</td><td class="n">${f2(T.s)}</td></tr>`}<tr><td>Round off</td><td class="n">${f2(ro)}</td></tr><tr class="tot"><td>Grand total ₹</td><td class="n">${f2(grand)}</td></tr></table>
+   <p style="margin:28px 0 0;text-align:right">For ${esc(S.name)}<br><br><br>Authorised signatory</p></div></div>
+  <div style="padding:6px 8px;border-top:1px solid #444;font-size:11px">This is a proforma invoice, not a tax invoice. Free packs under a scheme are shown in Qty and carry no charge.</div></div></body></html>`;
+  w.document.open();w.document.write(html);w.document.close();
+}
+
 async function prices(){
   app.innerHTML='<div class="empty">Loading prices…</div>';
-  try{const ps=await rpc('team_products',{p_pin:PIN})||[];
-    app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack.</p>
+  try{const ps=await rpc('team_products',{p_pin:PIN})||[];try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV=INV||{}}
+    app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack. GST % and HSN go on each order row and on the proforma invoice; new orders use them at once.</p>
      <p><b>Limited-time scheme:</b> under each pack, set a special price and/or free packs (for example buy 12, get 1 free) with a last date, then press Save scheme. Dealers see it until the end of that date. If a dealer's own margin already gives a lower price, the lower price applies. Leave the special price and free packs empty and save to end a scheme.</p>
-     <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th>On sale</th><th></th></tr></thead><tbody>
-     ${ps.map(p=>`<tr data-p="${p.id}"><td>${esc(p.name)}</td><td>${esc(p.pack)}</td><td class="num"><input name="mrp" inputmode="decimal" value="${+p.mrp}" aria-label="MRP"></td><td class="num"><input name="sp" inputmode="decimal" value="${+p.sp}" aria-label="SP"></td><td><input type="checkbox" name="active" ${p.active?'checked':''} style="width:22px;min-height:22px" aria-label="On sale"></td><td><button class="btn ghost" data-save>Save</button></td></tr>
-     <tr class="sch" data-s2="${p.id}"><td colspan="6"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+     <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th class="num">GST %</th><th>HSN</th><th>On sale</th><th></th></tr></thead><tbody>
+     ${ps.map(p=>`<tr data-p="${p.id}"><td>${esc(p.name)}</td><td>${esc(p.pack)}</td><td class="num"><input name="mrp" inputmode="decimal" value="${+p.mrp}" aria-label="MRP"></td><td class="num"><input name="sp" inputmode="decimal" value="${+p.sp}" aria-label="SP"></td><td class="num"><input name="gstp" inputmode="decimal" value="${p.gst_pct!=null?+p.gst_pct:5}" aria-label="GST %" style="max-width:70px"></td><td><input name="hsn" value="${esc(p.hsn||'')}" aria-label="HSN" style="max-width:110px"></td><td><input type="checkbox" name="active" ${p.active?'checked':''} style="width:22px;min-height:22px" aria-label="On sale"></td><td><button class="btn ghost" data-save>Save</button></td></tr>
+     <tr class="sch" data-s2="${p.id}"><td colspan="8"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
       <div><label>Special price ₹</label><input name="special" inputmode="decimal" value="${p.special_price!=null?+p.special_price:''}" placeholder="Below SP"></div>
       <div><label>Scheme name</label><input class="w" name="sname" value="${esc(p.scheme_name||'')}" placeholder="e.g. Rabi offer"></div>
       <div><label>Buy packs</label><input name="buy" inputmode="numeric" value="${p.scheme_buy||''}" style="max-width:90px"></div>
       <div><label>Free packs</label><input name="free" inputmode="numeric" value="${p.scheme_free||''}" style="max-width:90px"></div>
       <div><label>Last date</label><input name="till" type="date" value="${p.scheme_till||''}" min="${today()}"></div>
-      <button class="btn ghost" data-scheme>Save scheme</button>${p.scheme_till&&p.scheme_till<today()?'<small>Ended</small>':''}</div></td></tr>`).join('')}</tbody></table></div>`;
+      <button class="btn ghost" data-scheme>Save scheme</button>${p.scheme_till&&p.scheme_till<today()?'<small>Ended</small>':''}</div></td></tr>`).join('')}</tbody></table></div>
+     <form class="act" id="invf" style="margin-top:20px"><h4 style="grid-column:1/-1">Invoice details (top and bottom of the proforma invoice)</h4>
+      <div><label>Company name</label><input name="name" maxlength="800" value="${esc(INV.name||SELLER.name)}"></div>
+      <div><label>GSTIN</label><input name="gstin" maxlength="20" value="${esc(INV.gstin||'')}" placeholder="24…"></div>
+      <div style="grid-column:1/-1"><label>Address</label><textarea name="address" rows="2" maxlength="800">${esc(INV.address||SELLER.address)}</textarea></div>
+      <div><label>Phone</label><input name="phone" maxlength="800" value="${esc(INV.phone||'')}"></div>
+      <div><label>Email</label><input name="email" maxlength="800" value="${esc(INV.email||'')}"></div>
+      <div style="grid-column:1/-1"><label>Bank details (name, account, IFSC)</label><textarea name="bank" rows="3" maxlength="800">${esc(INV.bank||'')}</textarea></div>
+      <div style="grid-column:1/-1"><label>Terms</label><textarea name="terms" rows="3" maxlength="800">${esc(INV.terms||'')}</textarea></div>
+      <button class="btn g">Save invoice details</button></form>`;
   }catch(e){fail(e)}
 }
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr');
-  try{await rpc('team_update_product',{p_pin:PIN,p_id:+tr.dataset.p,p_mrp:+tr.querySelector('[name=mrp]').value,p_sp:+tr.querySelector('[name=sp]').value,p_active:tr.querySelector('[name=active]').checked});toast('Price saved')}catch(err){fail(err)}});
+  try{await rpc('team_update_product',{p_pin:PIN,p_id:+tr.dataset.p,p_mrp:+tr.querySelector('[name=mrp]').value,p_sp:+tr.querySelector('[name=sp]').value,p_active:tr.querySelector('[name=active]').checked});
+    await rpc('team_update_tax',{p_pin:PIN,p_id:+tr.dataset.p,p_gst:+tr.querySelector('[name=gstp]').value,p_hsn:tr.querySelector('[name=hsn]').value.trim()});toast('Price and GST saved')}catch(err){fail(err)}});
+app.addEventListener('submit',async e=>{if(e.target.id!=='invf')return;e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+  try{const v=Object.fromEntries(new FormData(f));await rpc('team_invoice_settings_save',{p_pin:PIN,p:v});INV=v;toast('Invoice details saved')}catch(err){fail(err)}b.disabled=false});
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-scheme]');if(!b)return;const tr=b.closest('tr'),g=n=>tr.querySelector(`[name=${n}]`).value.trim();
   const num=v=>v===''?null:Number(v);
   try{await rpc('team_update_scheme',{p_pin:PIN,p_id:+tr.dataset.s2,p_special:num(g('special')),p_name:g('sname'),p_till:g('till')||null,p_buy:num(g('buy')),p_free:num(g('free'))});
