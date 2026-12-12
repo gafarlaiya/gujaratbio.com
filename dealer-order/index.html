@@ -105,6 +105,10 @@ td.num,th.num{text-align:right}
 .order:first-child{border-top:0}
 .order .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .empty{padding:30px;text-align:center;color:var(--mut)}
+.terms{white-space:pre-wrap;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:13px;line-height:1.5;margin:8px 0}
+.tick{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+details summary{cursor:pointer;color:var(--g2);font-weight:600}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--bg);border:1px solid var(--line)}
 @media(max-width:700px){
  .pricebox{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-column:1/-1}
@@ -177,6 +181,8 @@ td.num,th.num{text-align:right}
      <p class="note">OTP is being set up. Until then you log in with the PIN you choose here.</p></div>
     <div><label for="sP1" class="req">Choose a PIN (4 to 6 digits)</label><input id="sP1" type="password" inputmode="numeric" autocomplete="new-password"></div>
     <div><label for="sP2" class="req">Type the PIN again</label><input id="sP2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+    <div class="full"><details id="sTermsBox"><summary>Read the GBO dealer terms</summary><div class="terms dterms">Loading the terms…</div></details>
+     <label class="tick"><input type="checkbox" id="sAcc"> <span>I have read and accept GBO's Dealer Terms, including payment on due dates</span></label></div>
     <p class="err full" id="sErr" role="alert"></p>
     <div class="full actions"><button class="btn" type="submit">Send sign-up request</button></div>
    </form>
@@ -214,6 +220,18 @@ td.num,th.num{text-align:right}
    <div><label for="np2">Type it again</label><input id="np2" type="password" inputmode="numeric" autocomplete="new-password"></div>
    <p class="err full" id="npErr" role="alert"></p>
    <div class="full actions"><button class="btn" type="submit">Save PIN</button></div>
+  </form>
+ </section>
+
+ <!-- Accept dealer terms (new or updated terms) -->
+ <section class="card narrow" id="accterms" hidden>
+  <h2>GBO dealer terms</h2>
+  <p class="note" id="atNote">Please read the GBO dealer terms and accept them to continue.</p>
+  <div class="terms dterms"></div>
+  <form id="atForm">
+   <label class="tick"><input type="checkbox" id="atAcc"> <span>I have read and accept GBO's Dealer Terms, including payment on due dates</span></label>
+   <p class="err" id="atErr" role="alert"></p>
+   <div class="actions"><button class="btn" type="submit">Accept and continue</button><button class="btn ghost" type="button" id="atOut">Log out</button></div>
   </form>
  </section>
 
@@ -304,10 +322,10 @@ let token=store.get('tok',null),me=null,cat=[],cart=store.get('cart2',{}),only=f
 
 /* ---------- views ---------- */
 function show(view){
-  $('#auth').hidden=view!=='auth';$('#setpin').hidden=view!=='setpin';$('#app').hidden=view!=='app';
+  $('#auth').hidden=view!=='auth';$('#setpin').hidden=view!=='setpin';$('#app').hidden=view!=='app';$('#accterms').hidden=view!=='accterms';
   $('#pricebox').hidden=view!=='app';$('#who').hidden=view==='auth';
   $('#intro').textContent=view==='app'?'Your own prices are shown below. Pick cases or packs, check the totals at the bottom and send the order.':
-    view==='setpin'?'Almost there.':'Log in with your mobile number to see your prices and place orders. New dealers can ask for an account below.';
+    view==='setpin'||view==='accterms'?'Almost there.':'Log in with your mobile number to see your prices and place orders. New dealers can ask for an account below.';
   updateBar();
 }
 function authTab(a){$$('#auth [data-a]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.a===a)));
@@ -326,9 +344,27 @@ function signOut(msg){
 }
 $('#logout').onclick=()=>signOut();
 
-function afterLogin(acc){
+/* ---------- dealer terms ---------- */
+let DT=null;
+async function loadDT(){
+  try{DT=await rpc('dealer_terms')}catch(e){}
+  $$('.dterms').forEach(d=>d.textContent=DT?DT.body:'Could not load the terms. Please reload the page.');
+  return DT;
+}
+function openDT(msg){$('#atNote').textContent=msg;$('#atAcc').checked=false;$('#atErr').textContent='';show('accterms');}
+$('#atOut').onclick=()=>signOut();
+$('#atForm').onsubmit=async e=>{e.preventDefault();const er=$('#atErr');er.textContent='';
+  if(!$('#atAcc').checked){er.textContent='Please tick the box to accept the terms';return}
+  const b=e.submitter;b&&(b.disabled=true);
+  try{afterLogin(await rpc('dealer_accept_terms',{p_token:token,p_version:DT.version}))}
+  catch(err){if(/updated/i.test(err.message)){await loadDT();$('#atAcc').checked=false}er.textContent=err.message}
+  finally{b&&(b.disabled=false)}};
+
+async function afterLogin(acc){
   me=acc;$('#whoName').textContent=acc.firm+' · '+acc.contact_name;
   if(acc.must_change_pin){show('setpin');return}
+  if(!DT)await loadDT();
+  if(DT&&acc.terms_version!==DT.version){openDT(acc.terms_version?'GBO has updated its dealer terms. Please read them and accept to continue.':'Please read the GBO dealer terms and accept them to continue.');return}
   setupTerms();show('app');appTab('order');if(!cat.length)loadCat();else render();
 }
 
@@ -340,11 +376,13 @@ $('#loginForm').onsubmit=async e=>{e.preventDefault();$('#lErr').textContent='';
 $('#sSame').onchange=()=>{$('#sDelWrap').hidden=$('#sSame').checked};
 $('#signForm').onsubmit=async e=>{e.preventDefault();const er=$('#sErr');er.textContent='';
   if($('#sP1').value!==$('#sP2').value){er.textContent='The two PINs are not the same';return}
+  if(!$('#sAcc').checked){er.textContent='Please read the GBO dealer terms and tick the box to accept them';$('#sTermsBox').open=true;return}
   const b=e.submitter;b&&(b.disabled=true);
+  if(!DT)await loadDT();
   try{await rpc('dealer_signup',{p:{firm:$('#sFirm').value,contact_name:$('#sName').value,gst:$('#sGst').value,mobile:$('#sMob').value,
       whatsapp:$('#sWa').value||$('#sMob').value,email:$('#sEmail').value,address:$('#sAddr').value,city:$('#sCity').value,state:$('#sState').value,
       pincode:$('#sPin').value,delivery_address:$('#sSame').checked?'':$('#sDel').value,transporter:$('#sTr').value,instructions:$('#sIns').value,
-      login_method:(document.querySelector('[name=sMeth]:checked')||{}).value,pin:$('#sP1').value}});
+      login_method:(document.querySelector('[name=sMeth]:checked')||{}).value,pin:$('#sP1').value,terms_version:DT?DT.version:null}});
     $('#lm').value=$('#sMob').value;$('#signForm').reset();$('#sDelWrap').hidden=true;
     $('#doneH').textContent='Thank you, your request is sent';
     $('#doneP').textContent='The GBO team will check your details and approve your account. We will message you on WhatsApp once it is ready. Then log in with your mobile number and PIN.';
@@ -491,14 +529,21 @@ $('#review').onclick=()=>{
     <div class="full"><label for="oDel">Deliver to</label><textarea id="oDel">${esc(me.delivery_address||me.address||'')}</textarea></div>
     <div><label for="oTr">Transporter</label><input id="oTr" value="${esc(me.transporter||'')}"></div>
     <div><label for="oNt">Note for this order</label><input id="oNt" placeholder="Optional" value="${esc(me.instructions||'')}"></div>
+    <div class="full"><label class="tick"><input type="checkbox" id="oAcc"> <span>I have read and accept GBO's Dealer Terms, including payment on due dates</span></label>
+     <button class="btn ghost" type="button" id="oTermsBtn" style="margin-top:8px">Read the terms</button><div class="terms dterms" id="oTerms" hidden>${esc(DT?DT.body:'')}</div></div>
     <p class="err full" id="oErr" role="alert"></p>
     <div class="full actions"><button class="btn" type="submit" id="placeBtn">Send order · ${inr(t.pay)} with GST</button><button class="btn ghost" type="button" data-close>Back</button></div>
    </form>`);
+  $('#oTermsBtn').onclick=()=>{const t=$('#oTerms');t.hidden=!t.hidden;$('#oTermsBtn').textContent=t.hidden?'Read the terms':'Hide the terms'};
   $('#placeForm').onsubmit=placeOrder;};
-async function placeOrder(e){e.preventDefault();const b=$('#placeBtn');b.disabled=true;$('#oErr').textContent='';
+async function placeOrder(e){e.preventDefault();$('#oErr').textContent='';
+  if(!$('#oAcc').checked){$('#oErr').textContent='Please tick the box to accept the GBO dealer terms for this order';return}
+  const b=$('#placeBtn');b.disabled=true;
+  if(!DT)await loadDT();
   const items=Object.entries(cart).map(([id,c])=>({id:Number(id),unit:c.unit,n:c.n}));
   const tt=sums(cartLines());
-  try{const r=await rpc('dealer_place_order2',{p_token:token,p:{margin_pct:M(),cd_pct:CD(),items,delivery_address:$('#oDel').value,transporter:$('#oTr').value,notes:$('#oNt').value}});
+  try{const r=await rpc('dealer_place_order2',{p_token:token,p:{margin_pct:M(),cd_pct:CD(),items,delivery_address:$('#oDel').value,transporter:$('#oTr').value,notes:$('#oNt').value,terms_version:DT?DT.version:null}});
+    me.terms_version=DT?DT.version:me.terms_version;
     r.total_gst=r.total_gst??tt.gst;r.total_pay=r.total_payable??tt.pay;
     cart={};store.set('cart2',cart);render();
     const txt=`Immunity order ${r.order_no}\n${me.firm}\n`+r.items.map(i=>`${i.name} ${i.pack} × ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty+' packs'}${i.free?' + '+i.free+' free':''} = ${inr(i.amount)}`).join('\n')+`\nTotal DP ${inr(r.total_net)}, GST ${inr(r.total_gst)}, total with GST ${inr(r.total_pay)}`;
@@ -507,7 +552,7 @@ async function placeOrder(e){e.preventDefault();const b=$('#placeBtn');b.disable
       <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="btn ghost" type="button" id="prt">Print</button><button class="btn ghost" type="button" data-close>Done</button></div>`;
     $('#prt').onclick=()=>window.print();$('#panel h2').focus()}
-  catch(err){$('#oErr').textContent=err.message;b.disabled=false}}
+  catch(err){if(/updated/i.test(err.message)){await loadDT();$('#oAcc').checked=false;$('#oTerms').hidden=false}$('#oErr').textContent=err.message;b.disabled=false}}
 
 /* ---------- my orders ---------- */
 let myOrders=[];
@@ -550,7 +595,7 @@ $('#pinForm').onsubmit=async e=>{e.preventDefault();$('#cpErr').textContent='';$
 /* ---------- start ---------- */
 (async()=>{
   $('#lm').value=store.get('mob','');
-  if(!token){authTab('login');show('auth');return}
+  if(!token){authTab('login');show('auth');loadDT();return}
   try{afterLogin(await rpc('dealer_me',{p_token:token}))}catch(e){signOut(/log in again/i.test(e.message)?'':e.message)}
 })();
 </script>

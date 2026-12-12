@@ -265,7 +265,7 @@ async function act(id,action,f,btn){
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
 app.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.order'))return;if(d.open){open.add(d.dataset.id);hist(d.dataset.id)}else open.delete(d.dataset.id)},true);
-app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf'||f.id==='waf')return;e.preventDefault();
+app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf'||f.id==='waf'||f.id==='dtf')return;e.preventDefault();
   const id=f.closest('details').dataset.id;act(id,f.dataset.a,Object.fromEntries(new FormData(f)),f.querySelector('button'))});
 app.addEventListener('click',async e=>{
   const s=e.target.closest('[data-s]');if(s&&view==='orders'){stage=s.dataset.s;renderOrders();return}
@@ -288,7 +288,9 @@ function csv(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`dealer-orders-${today()}.csv`;a.click();
 }
 
-let INV=null;
+let INV=null,DTV=null;
+async function loadDTV(){try{DTV=await rpc('team_terms',{p_pin:PIN})||[]}catch(e){DTV=DTV||[]}return DTV}
+const istTime=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' IST';
 const SELLER={name:'Gujarat Bio Organics Pvt. Ltd.',address:'Plot No. 321, GIDC 2, Ghanghali Road, Shihor, Bhavnagar, Gujarat 364240'};
 const STC={'01':'Jammu and Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Dadra and Nagar Haveli and Daman and Diu','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman and Nicobar Islands','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh'};
 function stateOf(o){const g=String(o.gst||'').trim();if(/^\d\d/.test(g)&&STC[g.slice(0,2)])return{code:g.slice(0,2),name:STC[g.slice(0,2)]};
@@ -305,6 +307,9 @@ async function proforma(o){
   const w=window.open('','_blank');if(!w){toast('Allow pop-ups for this page to open the invoice');return}
   w.document.write('<p style="font-family:sans-serif">Preparing invoice…</p>');
   if(!INV){try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV={}}}
+  if(!DTV||!DTV.length)await loadDTV();
+  const TV=(o.terms_version&&DTV.find(t=>t.version===o.terms_version))||DTV[0]||null;
+  const acc=o.terms_at?`Terms accepted online by ${esc(o.firm||o.dealer_name)} from mobile ${esc(o.phone)} on ${istTime(o.terms_at)}, terms version ${+o.terms_version}.`:'This order was placed before online acceptance of the terms started. The dealer accepts the terms below by signing or stamping this invoice, or by paying against it.';
   const S={...SELLER,...Object.fromEntries(Object.entries(INV).filter(([k,v])=>v))};
   const pos=stateOf(o),inter=o.gst_mode?o.gst_mode==='inter':pos.code!=='24';
   let T={sp:0,mg:0,cd:0,tx:0,c:0,s:0,i:0,tot:0};
@@ -328,16 +333,18 @@ async function proforma(o){
    <div><b>Ship to</b><br>${nl(o.delivery_address||o.address||'')}${o.transporter_pref?'<br>Transporter: '+esc(o.transporter_pref):''}</div></div>
   <table><thead><tr><th>#</th><th>Product</th><th>HSN</th><th>Qty</th><th>Rate (SP)</th><th>Amount at SP</th><th>Less margin / scheme</th><th>Less CD</th><th>Taxable value</th><th>GST</th>${inter?'<th>IGST</th>':'<th>CGST</th><th>SGST</th>'}<th>Total</th></tr></thead><tbody>${rows}
   <tr class="tot"><td></td><td colspan="4">Total</td><td class="n">${f2(T.sp)}</td><td class="n">${f2(T.mg)}</td><td class="n">${f2(T.cd)}</td><td class="n">${f2(T.tx)}</td><td></td>${inter?`<td class="n">${f2(T.i)}</td>`:`<td class="n">${f2(T.c)}</td><td class="n">${f2(T.s)}</td>`}<td class="n">${f2(T.tot)}</td></tr></tbody></table>
-  <div class="g2"><div>Amount in words: <b>Rupees ${words(grand)} Only</b>${S.bank?'<br><br><b>Bank details</b><br>'+nl(S.bank):''}${S.terms?'<br><br><b>Terms</b><br>'+nl(S.terms):''}</div>
+  <div class="g2"><div>Amount in words: <b>Rupees ${words(grand)} Only</b>${S.bank?'<br><br><b>Bank details</b><br>'+nl(S.bank):''}</div>
    <div><table><tr><td>Taxable value</td><td class="n">${f2(T.tx)}</td></tr>${inter?`<tr><td>IGST</td><td class="n">${f2(T.i)}</td></tr>`:`<tr><td>CGST</td><td class="n">${f2(T.c)}</td></tr><tr><td>SGST</td><td class="n">${f2(T.s)}</td></tr>`}<tr><td>Round off</td><td class="n">${f2(ro)}</td></tr><tr class="tot"><td>Grand total ₹</td><td class="n">${f2(grand)}</td></tr></table>
    <p style="margin:28px 0 0;text-align:right">For ${esc(S.name)}<br><br><br>Authorised signatory</p></div></div>
+  ${TV?`<div style="padding:8px;border-top:1px solid #444;font-size:10.5px;line-height:1.4;white-space:pre-wrap">${esc(TV.body)}</div>`:''}
+  <div class="g2" style="border-top:1px solid #444"><div style="font-size:11px">${acc}</div><div><p style="margin:0;text-align:right">Dealer's signature and stamp<br><br><br><br></p></div></div>
   <div style="padding:6px 8px;border-top:1px solid #444;font-size:11px">This is a proforma invoice, not a tax invoice. Free packs under a scheme are shown in Qty and carry no charge.</div></div></body></html>`;
   w.document.open();w.document.write(html);w.document.close();
 }
 
 async function prices(){
   app.innerHTML='<div class="empty">Loading prices…</div>';
-  try{const ps=await rpc('team_products',{p_pin:PIN})||[];try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV=INV||{}}
+  try{const ps=await rpc('team_products',{p_pin:PIN})||[];try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV=INV||{}}await loadDTV();const cur=DTV[0];
     app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack. GST % and HSN go on each order row and on the proforma invoice; new orders use them at once.</p>
      <p><b>Limited-time scheme:</b> under each pack, set a special price and/or free packs (for example buy 12, get 1 free) with a last date, then press Save scheme. Dealers see it until the end of that date. If a dealer's own margin already gives a lower price, the lower price applies. Leave the special price and free packs empty and save to end a scheme.</p>
      <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th class="num">GST %</th><th>HSN</th><th>On sale</th><th></th></tr></thead><tbody>
@@ -356,15 +363,24 @@ async function prices(){
       <div><label>Phone</label><input name="phone" maxlength="800" value="${esc(INV.phone||'')}"></div>
       <div><label>Email</label><input name="email" maxlength="800" value="${esc(INV.email||'')}"></div>
       <div style="grid-column:1/-1"><label>Bank details (name, account, IFSC)</label><textarea name="bank" rows="3" maxlength="800">${esc(INV.bank||'')}</textarea></div>
-      <div style="grid-column:1/-1"><label>Terms</label><textarea name="terms" rows="3" maxlength="800">${esc(INV.terms||'')}</textarea></div>
-      <button class="btn g">Save invoice details</button></form>`;
+      <button class="btn g">Save invoice details</button></form>
+     ${cur?`<form class="act" id="dtf" style="margin-top:20px"><h4 style="grid-column:1/-1">Dealer terms</h4>
+      <p style="grid-column:1/-1;margin:0">Dealers tick a box to accept these terms when they sign up, at their next login and on every order. They are printed in full on every proforma invoice, with the date and time the dealer accepted them.<br>
+      <b>Now in use: version ${cur.version}</b>, saved ${istTime(cur.created_at)}${cur.created_by?' by '+esc(cur.created_by):''}. Accepted by ${cur.accepted} dealer${cur.accepted===1?'':'s'}.<br>
+      Saving a change makes a new version, and every dealer must accept it again at their next login or order. Only an admin can save.</p>
+      <div style="grid-column:1/-1"><label for="dtBody">Terms text</label><textarea id="dtBody" name="body" rows="20" maxlength="15000">${esc(cur.body)}</textarea></div>
+      <button class="btn g">Save dealer terms</button></form>`:''}`;
   }catch(e){fail(e)}
 }
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr');
   try{await rpc('team_update_product',{p_pin:PIN,p_id:+tr.dataset.p,p_mrp:+tr.querySelector('[name=mrp]').value,p_sp:+tr.querySelector('[name=sp]').value,p_active:tr.querySelector('[name=active]').checked});
     await rpc('team_update_tax',{p_pin:PIN,p_id:+tr.dataset.p,p_gst:+tr.querySelector('[name=gstp]').value,p_hsn:tr.querySelector('[name=hsn]').value.trim()});toast('Price and GST saved')}catch(err){fail(err)}});
 app.addEventListener('submit',async e=>{if(e.target.id!=='invf')return;e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
-  try{const v=Object.fromEntries(new FormData(f));await rpc('team_invoice_settings_save',{p_pin:PIN,p:v});INV=v;toast('Invoice details saved')}catch(err){fail(err)}b.disabled=false});
+  try{const v=Object.fromEntries(new FormData(f));await rpc('team_invoice_settings_save',{p_pin:PIN,p:v});INV={...INV,...v};toast('Invoice details saved')}catch(err){fail(err)}b.disabled=false});
+app.addEventListener('submit',async e=>{if(e.target.id!=='dtf')return;e.preventDefault();const f=e.target,b=f.querySelector('button'),body=f.elements.body.value;
+  const old=(DTV[0]||{}).body||'';if(body.replace(/\r/g,'').trim()===old.trim()){toast('No change to save');return}
+  if(!confirm('Save these terms as a new version? Every dealer will be asked to accept them again at their next login or order.'))return;
+  b.disabled=true;try{DTV=await rpc('team_terms_save',{p_pin:PIN,p_body:body,p_by:ME});toast(`Dealer terms saved as version ${DTV[0].version}`);prices()}catch(err){fail(err);b.disabled=false}});
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-scheme]');if(!b)return;const tr=b.closest('tr'),g=n=>tr.querySelector(`[name=${n}]`).value.trim();
   const num=v=>v===''?null:Number(v);
   try{await rpc('team_update_scheme',{p_pin:PIN,p_id:+tr.dataset.s2,p_special:num(g('special')),p_name:g('sname'),p_till:g('till')||null,p_buy:num(g('buy')),p_free:num(g('free'))});
