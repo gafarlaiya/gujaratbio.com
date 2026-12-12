@@ -68,4 +68,9 @@ OLD["/guides/mango-not-flowering-causes-and-timing"] = "/guides/mango-flowering-
 OLD["/guides/mango-fruit-set-and-fruit-drop"] = "/crop-problems/mango-fruit-drop"  # merged duplicate, Nov 2026
 # Old Wix post searched as "top 10 bio fertilizer company in india"; the scraped copy was an unrelated Hindi page. Send buyers to the b2b biofertiliser range (24 Nov 2026).
 OLD["/blog-top-10-biofertilizer-manufacturers-of-india"] = "https://b2b.gujaratbio.com/biofertilisers-manufacturer-india"
+OLD["/product"] = "/products"  # was the potato product page; /products is the range page (12 Dec 2026)
+# Three thin articles retired 12 Dec 2026: old article URLs go straight to the page that replaces them (no chains)
+OLD["/articles/unlocking-profitability-the-power-of-compost-and-humic-acid"] = "/guides/compost-and-humic-acid"
+OLD["/articles/maximizing-potato-tuber-production-understanding-causes-and-solutions"] = "/crop-problems/potato-small-tubers"
+OLD["/articles/sugarcane-production-in-india-current-scenario-and-way-ahead"] = "/crops/sugarcane"
 json.dump(OLD, open(os.path.join(ROOT, "redirects-at-launch.json"), "w"), indent=0)

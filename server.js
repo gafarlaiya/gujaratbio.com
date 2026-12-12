@@ -99,9 +99,12 @@ http.createServer((req, res) => {
   if (host === 'aminoacidfertilizers.com' || host === 'www.aminoacidfertilizers.com') { res.writeHead(301, {Location: 'https://b2b.gujaratbio.com/amino-acid-protein-hydrolysate-manufacturer-india', 'Cache-Control': 'no-store', 'Vary': 'Host'}); return res.end(); }
   if (host === 'gujaratbio.com' || host === 'en.gujaratbio.com') { res.writeHead(301, {Location: 'https://www.gujaratbio.com' + req.url, 'Cache-Control': 'no-store', 'Vary': 'Host'}); return res.end(); }
   if (HOST.canonical && (HOST.redirect_hosts || []).includes(host)) { res.writeHead(301, {Location: 'https://' + HOST.canonical + req.url}); return res.end(); }
+  if (req.url.split('?')[0].startsWith('/api/')) res.setHeader('X-Robots-Tag', 'noindex');
   if (req.method === 'POST' && req.url.split('?')[0] === '/api/meta-event') return capiHandle(req, res);
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (e) { res.writeHead(400); return res.end('Bad request'); }
-  if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+  if (p.length > 1 && p.endsWith('/')) { const q = req.url.indexOf('?'); res.writeHead(301, {Location: encodeURI(p.slice(0, -1)) + (q > -1 ? req.url.slice(q) : '')}); return res.end(); }  // one URL per page
+  if (p === '/gu/product') { res.writeHead(301, {Location: '/gu/products'}); return res.end(); }
+  if (p === '/hi/product') { res.writeHead(301, {Location: '/hi/products'}); return res.end(); }
   const to = redirectFor(p); if (to && to !== p) { const q = req.url.indexOf('?'); res.writeHead(301, {Location: to + (q > -1 && !to.includes('?') ? req.url.slice(q) : '')}); return res.end(); }
   const full = path.normalize(path.join(ROOT, p));
   if (!full.startsWith(ROOT) || /(^|\/)\.|server\.js$|package\.json$|\.py$|\.md$|\.gs$|^\/(redirects|host|redirects-at-launch|content_articles|px-patch)\.json$|\.csv$/.test(p)) return send(res, 404, path.join(ROOT, '404.html'), null, req);

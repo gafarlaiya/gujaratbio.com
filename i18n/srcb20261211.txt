@@ -1,0 +1,84 @@
+### /
+0	<a href="/guides/biofertilizers">Biofertilizers: types, uses, benefits and how to choose</a>
+1	Biofertilizers explained for farmers: what they are, the main types (Rhizobium, Azotobacter, PSB, KMB, mycorrhiza), how to apply them and why they fail.
+### /guides/biofertilizers
+2	Biofertilizers: Types, Uses, Benefits and How to Choose
+3	Biofertilizers: types, uses, benefits and how to choose
+4	Biofertilizers are living microbes, such as bacteria and fungi, packed in a carrier or liquid. Applied to seed, roots or soil, they help the crop get nitrogen, phosphorus, potash, zinc or water. They are not manure and not chemical fertilizer. They work only if the microbes are alive and the soil suits them.
+5	A biofertilizer is a product that carries live, useful microbes. Once these settle around the seed, root or soil, they make nutrients available to the plant. Some pull nitrogen out of the air. Some free phosphorus, potash or zinc that is locked in the soil. Some fungi extend the root system so it reaches more water and phosphorus.
+6	Biofertilizers are different from the other things in the shop. <strong>Manure and compost</strong> feed the soil with organic matter and some nutrients. <strong>Chemical fertilizers</strong> supply nutrients directly. <strong>Biostimulants</strong> such as seaweed extract and humic acid are mostly non-living; see <a href="/guides/what-are-biostimulants">what are biostimulants</a>. A biofertilizer is alive, so its quality depends on how many live cells are still in the packet.
+7	Types of biofertilizers and what each one does
+8	Usually suits
+9	Rhizobium
+10	Fixes nitrogen inside root nodules
+11	Pulses and groundnut (gram, tur, moong, urad, soybean)
+12	Azotobacter
+13	Fixes nitrogen around the roots
+14	Wheat, cotton, vegetables and many non-legumes
+15	Azospirillum
+16	Fixes nitrogen and supports root growth
+17	Acetobacter
+18	PSB and PSF (phosphate solubilisers)
+19	Free phosphorus locked in the soil
+20	KMB (potash mobiliser)
+21	Frees potash from soil minerals
+22	ZSB (zinc solubiliser)
+23	Frees locked zinc
+24	All crops, especially on high pH soil
+25	Mycorrhiza
+26	Fruit trees, vegetables and many field crops
+27	Consortia
+28	Several of the above in one product
+29	Go to the organism pages: <a href="/products/immunity-rhizobium">Rhizobium</a>, <a href="/products/immunity-azotobacter">Azotobacter</a>, <a href="/products/immunity-azospirillum">Azospirillum</a>, <a href="/products/immunity-acetobacter">Acetobacter</a>, <a href="/products/immunity-psb">PSB</a>, <a href="/products/immunity-psf">PSF</a>, <a href="/products/immunity-kmb">KMB</a>, <a href="/products/immunity-zsb">ZSB</a>, <a href="/products/immunity-mycorrhiza">mycorrhiza</a>, <a href="/products/immunity-npk-consortia">NPK consortia</a> and <a href="/products/immunity-consortia">consortia</a>.
+30	How to apply biofertilizers
+31	How it is done
+32	Good to know
+33	Coat the seed just before sowing; sow within a few hours
+34	Keep away from fungicide-treated seed unless the label says it is safe
+35	Seedling root dip
+36	Dip the roots of transplants before planting
+37	Common for vegetables and paddy
+38	Mix with well-rotted compost or farmyard manure and place in the root zone
+39	Compost gives the microbes food
+40	Some liquid products can go through drip
+41	Follow the label
+42	Always follow the amount and method on the label. We do not give doses here because they depend on the product and its count.
+43	Old or badly stored product. Heat, sun and age kill the microbes. Buy from a shop that keeps packets cool and shaded, and check the manufacture and expiry dates.
+44	Mixed with chemical seed treatment or fungicide at the same time. Apply separately.
+45	Soil with almost no organic matter, where they have nothing to live on. See <a href="/guides/soil-microbial-activity">soil microbial activity</a>.
+46	Wrong match, such as Rhizobium on a crop that is not a legume.
+47	A nutrient the soil does not have. A phosphate solubiliser can release phosphorus that is in the soil; it cannot add zinc or boron that are missing.
+48	How to check a biofertilizer packet
+49	Biofertilizer standards in India are set in Schedule III of the Fertiliser (Control) Order. For most bacterial products they ask for a minimum live count when the product is made, and they set lab tests for what each organism must do. These are lab tests, not a promise for your field. When you buy:
+50	Look for the batch number, manufacture date and expiry date.
+51	Look for the live count printed on the packet, and ask how it is tested.
+52	Ask whether the product is approved under the Fertiliser (Control) Order, and for proof.
+53	Do not buy a packet that has sat in sunlight or a hot vehicle.
+54	Read more in <a href="/guides/biofertilizers-what-they-can-and-cannot-do">what biofertilizers can and cannot do</a> and <a href="/guides/which-biofertilizers-to-use">which biofertilizers to use</a>.
+55	Biofertilizers in organic farming
+56	Bacterial preparations are listed as permitted in India's organic standards (NPOP), but a certification body checks each commercial product before approval. If you are certified, ask your certifier first. See <a href="/guides/npop-allowed-restricted-prohibited-inputs">NPOP allowed, restricted and prohibited inputs</a>.
+57	Biofertilizers support nutrient supply and root health over a season. They can let many growers reduce chemical fertilizer step by step.
+58	They do not replace all fertilizer at once. Results build over seasons, along with organic matter in the soil.
+59	Test your soil before you buy anything. See <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>.
+60	We make biofertilizers in our own plant at GIDC Shihor, Bhavnagar, and hold Gujarat NOCs for 11 biofertiliser types. For a crop-wise suggestion, <a href="/enquiry">send us your crop, stage and soil</a>.
+61	<a href="https://agriwelfare.gov.in/" rel="noopener" target="_blank">Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order (Schedule III, biofertilizer standards)</a>
+62	<a href="https://ncof.dacnet.nic.in/" rel="noopener" target="_blank">National Centre for Organic and Natural Farming, biofertilizers</a>
+63	<a href="#what-is-a-biofertilizer">What is a biofertilizer?</a>
+64	<a href="#types-of-biofertilizers-and-what-each-one-does">Types of biofertilizers and what each one does</a>
+65	<a href="#how-to-apply-biofertilizers">How to apply biofertilizers</a>
+66	<a href="#how-to-check-a-biofertilizer-packet">How to check a biofertilizer packet</a>
+67	<a href="#biofertilizers-in-organic-farming">Biofertilizers in organic farming</a>
+68	What are biofertilizers in simple words?
+69	They are living microbes in a packet or bottle. Used on seed, roots or soil, they help the crop get nitrogen, phosphorus, potash, zinc or water.
+70	How do biofertilizers work?
+71	Some fix nitrogen from the air, some free phosphorus, potash or zinc locked in the soil, and some fungi extend the roots so they reach more water and nutrients.
+72	What are the main types of biofertilizers?
+73	Nitrogen fixers (Rhizobium, Azotobacter, Azospirillum, Acetobacter), nutrient solubilisers (PSB, PSF, KMB, ZSB), root fungi (mycorrhiza), and consortia that combine several.
+74	Are biofertilizers and manure the same?
+75	No. Manure and compost are organic matter that feed the soil. Biofertilizers are live microbes that are added in small amounts.
+76	Not fully and not at once. They help the crop use nutrients and can let many growers reduce chemical fertilizer step by step.
+77	Common reasons are an old or badly stored packet, mixing with fungicide, dry soil, soil with very little organic matter, or the wrong organism for the crop.
+78	How should I store biofertilizers?
+79	Keep packets in a cool, shaded place, never in the sun or a hot vehicle, and use before the expiry date.
+80	<a href="https://agriwelfare.gov.in/" rel="noopener" target="_blank">Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order (Schedule III, biofertilizer standards)</a>
+81	<a href="https://ncof.dacnet.nic.in/" rel="noopener" target="_blank">National Centre for Organic and Natural Farming, biofertilizers</a>

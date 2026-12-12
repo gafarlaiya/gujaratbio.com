@@ -1,0 +1,101 @@
+### /products
+0	humic-acid.webp
+1	Humic Acid
+2	Humic acid for soil and root-zone use, from Gujarat Bio Organics. Pack sizes and grades on enquiry.
+3	vermicompost.webp
+4	Vermicompost from Gujarat Bio Organics: a soil-building organic manure made with earthworms. New product line; packs and specifications are being finalised.
+5	biochar-carbon-powder.webp
+6	Biochar (Carbon Powder)
+7	Biochar carbon powder from Gujarat Bio Organics: finely ground charcoal made from biomass, used as a soil amendment. New product line; specifications are being finalised.
+8	charcoal.webp
+9	Agricultural Charcoal
+10	Charcoal for agriculture and horticulture from Gujarat Bio Organics: for soil, compost and potting use. New product line; specifications are being finalised.
+### /products/humic-acid
+11	Humic Acid Soil Conditioner | Gujarat Bio Organics
+12	Humic acid for soil and root-zone use, from Gujarat Bio Organics. Pack sizes and grades on enquiry. Pack sizes, who it is for, how farmers use it, and how...
+13	<a href="/">Home</a> / <a href="/products">Products</a> / Humic Acid
+14	<span class="noimg">humic-acid.webp</span>
+15	<b>Form:</b> Ask for the grade and form you need
+16	Fields where nutrients wash out or lock up
+17	Send your crop, its stage and your location, and our team will tell you how Humic Acid fits your programme.
+18	Specifications and details
+19	Humic acid is the dark, stable part of decayed organic matter. It helps soil hold nutrients and water and supports root growth. It is not a fertilizer. Read <a href="/guides/humic-acid">humic acid for plants</a> before you buy, and <a href="/guides/fulvic-acid">humic vs fulvic acid</a> if you use drip or leaf spray.
+20	Item
+21	Details
+22	Forms
+23	<span class="note">To be confirmed</span>
+24	Humic acid content and test method
+25	<span class="note">To be confirmed</span>
+26	Potassium or sodium humate
+27	<span class="note">To be confirmed</span>
+28	Pack sizes, including 1 kg
+29	<span class="note">To be confirmed</span>
+30	pH, moisture and ash
+31	<span class="note">To be confirmed</span>
+32	Lab report for each batch
+33	On request
+34	Looking for 98% humic acid or a price per kilo? Prices and grades are shared on enquiry. Ask which test method the percentage is based on, and ask for the lab report. For bulk, private label or export, see our business site: <a href="https://b2b.gujaratbio.com/humic-acid-manufacturer-india">humic acid manufacturer in India</a>.
+35	What is Humic Acid?
+36	What pack sizes does Humic Acid come in?
+37	What is the price of Humic Acid?
+### /products/vermicompost
+38	Vermicompost Organic Manure | Gujarat Bio Organics
+39	Vermicompost from Gujarat Bio Organics: a soil-building organic manure made with earthworms. New product line; packs and specifications are being finalised....
+40	<a href="/">Home</a> / <a href="/products">Products</a> / Vermicompost
+41	<span class="noimg">vermicompost.webp</span>
+42	<b>Form:</b> Organic manure
+43	Field crops, vegetables and orchards as a basal manure
+44	Nursery beds, pots and kitchen gardens
+45	Soil low in organic matter
+46	Send your crop, its stage and your location, and our team will tell you how Vermicompost fits your programme.
+47	Vermicompost is made when earthworms digest farm and organic waste. It is usually finer and more even than farmyard manure and adds organic matter and some nutrients to the soil. It is not a quick-acting fertilizer. Read <a href="/guides/organic-fertilizer">organic fertilizer for plants</a> to see where it fits.
+48	Pack sizes
+49	Moisture, pH and organic carbon
+50	Nitrogen, phosphorus and potash content
+51	Raw material used
+52	FCO compliance
+53	Organic fertilizers sold in India must meet the Fertiliser (Control) Order standards; we will state ours here once confirmed
+54	This is a new product line. We have not yet published pack sizes, specifications or prices, and we will not guess them. Send an enquiry and our team will tell you what is available.
+55	What is Vermicompost?
+56	What pack sizes does Vermicompost come in?
+57	What is the price of Vermicompost?
+### /products/biochar-carbon-powder
+58	Biochar (Carbon Powder) Soil Amendment | Gujarat Bio Organics
+59	Biochar carbon powder from Gujarat Bio Organics: finely ground charcoal made from biomass, used as a soil amendment. New product line; specifications are...
+60	<a href="/">Home</a> / <a href="/products">Products</a> / Biochar (Carbon Powder)
+61	<span class="noimg">biochar-carbon-powder.webp</span>
+62	<b>Form:</b> Powder
+63	Sandy or low-carbon soil
+64	Compost making and potting mixes
+65	Orchards and nurseries
+66	Send your crop, its stage and your location, and our team will tell you how Biochar (Carbon Powder) fits your programme.
+67	Biochar is charcoal made by heating plant material with very little oxygen (pyrolysis). Ground to a powder, it is mixed into soil or compost. It adds stable carbon and a porous structure that can hold water and nutrients and give microbes a place to live. It is not a fertilizer. Best results come when it is mixed with compost or manure, not applied alone, and effects depend on the biomass, the temperature it was made at, the soil and the crop.
+68	Raw material (biomass)
+69	Particle size
+70	pH, moisture and electrical conductivity
+71	Organic carbon content
+72	Heavy metal test
+73	India has reported adding biochar standards to the Fertiliser (Control) Order in 2026; we will state our compliance here once confirmed
+74	This is a new product line. We have not yet published specifications, pack sizes or prices, and we will not guess them. Send an enquiry and our team will tell you what is available.
+75	What is Biochar (Carbon Powder)?
+76	What pack sizes does Biochar (Carbon Powder) come in?
+77	What is the price of Biochar (Carbon Powder)?
+### /products/charcoal
+78	Agricultural Charcoal for Soil and Compost | Gujarat Bio Organics
+79	Charcoal for agriculture and horticulture from Gujarat Bio Organics: for soil, compost and potting use. New product line; specifications are being...
+80	<a href="/">Home</a> / <a href="/products">Products</a> / Agricultural Charcoal
+81	<span class="noimg">charcoal.webp</span>
+82	<b>Form:</b> Lump or crushed
+83	Compost heaps and potting mixes
+84	Nurseries and orchards
+85	Soil conditioning with compost
+86	Send your crop, its stage and your location, and our team will tell you how Agricultural Charcoal fits your programme.
+87	Charcoal for farm and garden use is wood or crop residue heated with little air. It is used crushed in compost and potting mixes and mixed into soil with manure. Fine, well-made charcoal used as a soil amendment is called biochar; see <a href="/products/biochar-carbon-powder">biochar carbon powder</a>. Charcoal is not a fertilizer.
+88	Raw material
+89	Sizes and grades
+90	Moisture and ash
+91	Intended use
+92	Agriculture and horticulture; tell us if you need another use
+93	What is Agricultural Charcoal?
+94	What pack sizes does Agricultural Charcoal come in?
+95	What is the price of Agricultural Charcoal?

@@ -1,0 +1,100 @@
+### /
+0	<a href="/guides/seaweed-extract-for-crops">Seaweed extract for crops: what it is, uses, benefits and how to choose</a>
+1	Seaweed extract and seaweed fertilizer explained for farmers: types of seaweed, what is inside, when to spray, what it cannot do and how to check quality.
+### /guides/seaweed-extract-for-crops
+2	Seaweed Extract for Crops: Uses, Benefits and How to Choose
+3	<a href="/">Home</a> / <a href="/guides">Guides</a> / Seaweed extract for crops
+4	Seaweed extract for crops: what it is, uses, benefits and how to choose
+5	Seaweed extract is a liquid or powder made from brown or red seaweed. It contains natural sugars, small amounts of plant-growth compounds and minerals. Growers use it to support roots, flowering, fruit set and stress tolerance. It is a biostimulant, not a fertilizer, and it does not replace NPK.
+6	What is seaweed extract?
+7	Seaweed extract is made by breaking seaweed down in water and separating the liquid from the solids. The result is sold as a liquid, a powder or flakes, and is also used in granules. People often call it "seaweed fertilizer", but it supplies very little nitrogen, phosphorus or potash. It is a <a href="/guides/what-are-biostimulants">biostimulant</a>: it is used in small amounts to support how the plant grows and copes with stress.
+8	Botanical extracts, including seaweed extracts, are the first of the nine biostimulant categories in India's Fertiliser (Control) Order, Schedule VI.
+9	Types of seaweed used in India
+10	Seaweed
+11	Kind
+12	Brown seaweed
+13	Widely used in biostimulants worldwide
+14	Brown seaweed
+15	A brown seaweed also used in biostimulants
+16	Red seaweed
+17	Farmed along the coast, mainly as a source of carrageenan
+18	No species is best on paper. Studies report benefits from all three in different crops. Choose by crop, stage, purpose and extraction method, and test on your own farm. Details: <a href="/articles/ascophyllum-sargassum-kappaphycus-difference">Ascophyllum, Sargassum, Kappaphycus: what is the difference?</a>
+19	What is inside a seaweed extract
+20	Component
+21	Polysaccharides
+22	Seaweed sugars such as alginate, laminarin, fucoidan and carrageenan
+23	Reported to act as signals for defence and stress responses, and to help bind water
+24	Plant-growth substances
+25	Trace amounts of natural cytokinin-like and auxin-like compounds
+26	May influence root growth, cell division and flowering
+27	Osmolytes
+28	Betaines and similar protective molecules
+29	Help cells hold water under salt and drought stress
+30	Minerals
+31	Potassium, magnesium, calcium and trace elements in small amounts
+32	A small supporting supply, not a replacement for fertilizer
+33	How the seaweed is extracted changes what ends up in the bottle. Mild, controlled extraction is generally preferred to harsh extraction with strong chemicals, very high pH or heat. Read more in <a href="/articles/mild-vs-harsh-seaweed-extraction">mild vs harsh seaweed extraction</a> and <a href="/guides/seaweed-extracts-and-plant-physiology">how seaweed extracts influence plant physiology</a>.
+34	What seaweed extract does for crops
+35	Studies report more root growth and more side roots in the early crop stages.
+36	It may help crops handle stress such as heat, cold, drought and salt when used before or during the stress.
+37	Growers use it at flowering and fruit set to support set and fruit quality in some crops.
+38	An honest caution: not every trial shows a benefit. Results vary with the seaweed, the amount, the crop, the soil and the weather. It works best on a crop that is already fed and watered well.
+39	When growers use seaweed extract
+40	Stage or problem
+41	Why it is considered
+42	How it is usually applied
+43	Early roots and transplanting
+44	To support rooting and recovery from shock
+45	Soil drench, drip or root dip, as the label says
+46	To support growth and nutrient uptake
+47	Leaf spray or drip
+48	To support flowering and set under stress
+49	Leaf spray at the right stage
+50	Before heat, cold, salt or dry spells
+51	To help the plant prepare for the stress
+52	Leaf spray or drip before the stress, where it can be predicted
+53	Follow the label for amount and timing. We do not give a dose here. For stage-wise timing, read <a href="/articles/when-to-spray-seaweed-extract">when to spray seaweed extract</a>.
+54	Seaweed extract vs NPK: which is better?
+55	They do different jobs. NPK feeds the crop; the crop needs it in kilograms per acre. Seaweed extract is used in small amounts to support roots and stress tolerance. Skipping NPK and relying on seaweed will not feed the crop. Using both is common.
+56	How to check the quality of seaweed extract
+57	Ask which seaweed species is used and how it is extracted.
+58	Ask for the concentration or dry-matter content and a recent lab report for the batch.
+59	Ask for proof that the product is listed under Schedule VI of the Fertiliser (Control) Order.
+60	Ask whether it can be mixed with the sprays and fertilizers you already use, and test a small amount in a bucket first.
+61	Ask how to store it and how long it keeps.
+62	Be careful of cheap powders sold only on a low price per kilo. Compare cost per acre of active material.
+63	Test it yourself: treat half of one uniform plot, leave the other half untreated with the same fertilizer and water, and compare roots after two to three weeks and the yield at the end of the season.
+64	Limits and cautions
+65	It is not a fertilizer, and it does not fix pests, diseases or waterlogging.
+66	More is not better. Follow the label, especially on seedlings and young plants.
+67	Products vary a lot in quality.
+68	Results build with good management; do not expect a miracle from one spray.
+69	Our seaweed extracts and where to buy in bulk
+70	We make seaweed extracts in our own plant at GIDC Shihor, Bhavnagar, using mild in-house extraction. For crop and stage advice, <a href="/enquiry">send us your crop, stage and soil</a>. For bulk liquid, granules or private label, see our business site: <a href="https://b2b.gujaratbio.com/seaweed-extract-manufacturer-india">seaweed extract manufacturer in India</a>.
+71	<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5266735" rel="noopener" target="_blank">Yakhin et al. (2017), Biostimulants in plant science: a global perspective. Frontiers in Plant Science</a>
+72	<a href="#what-is-seaweed-extract">What is seaweed extract?</a>
+73	<a href="#types-of-seaweed-used-in-india">Types of seaweed used in India</a>
+74	<a href="#what-is-inside-a-seaweed-extract">What is inside a seaweed extract</a>
+75	<a href="#what-seaweed-extract-does-for-crops">What seaweed extract does for crops</a>
+76	<a href="#when-growers-use-seaweed-extract">When growers use seaweed extract</a>
+77	<a href="#seaweed-extract-vs-npk-which-is-better">Seaweed extract vs NPK: which is better?</a>
+78	<a href="#how-to-check-the-quality-of-seaweed-extract">How to check the quality of seaweed extract</a>
+79	<a href="#limits-and-cautions">Limits and cautions</a>
+80	<a href="#our-seaweed-extracts-and-where-to-buy-in-bulk">Our seaweed extracts and where to buy in bulk</a>
+81	What is seaweed extract in simple words?
+82	It is a liquid or powder made from seaweed. It carries natural sugars, small amounts of plant-growth compounds and minerals, and is used to support roots, flowering and stress tolerance.
+83	Is seaweed extract a fertilizer?
+84	No. It supplies very little nitrogen, phosphorus or potash. It is a biostimulant used in small amounts alongside fertilizer.
+85	Which plants like seaweed extract?
+86	Studies report benefits across many field, vegetable and fruit crops. The effect depends on the crop, stage and conditions, so test on your own farm.
+87	How do I use seaweed extract?
+88	As a leaf spray, drip, drench or root dip at the stage on the label. Follow the amount and timing on the product label.
+89	Which is better, NPK or seaweed extract?
+90	They do different jobs. NPK feeds the crop. Seaweed extract supports roots and stress tolerance. It does not replace NPK.
+91	Which seaweed is best: Ascophyllum, Sargassum or Kappaphycus?
+92	No species is best on paper. Choose by crop, stage, purpose and extraction method, and test on your farm.
+93	Can I mix seaweed extract with other sprays?
+94	Often yes, but not always. Check the label and test a small amount in a bucket first.
+95	Is seaweed extract allowed in India?
+96	Seaweed extracts are in the botanical extracts category of Schedule VI of the Fertiliser (Control) Order. Ask the supplier for proof of listing, and check with your state agriculture department for any state rule.
+97	<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5266735" rel="noopener" target="_blank">Yakhin et al. (2017), Biostimulants in plant science: a global perspective. Frontiers in Plant Science</a>

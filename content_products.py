@@ -86,8 +86,36 @@ PRODUCTS += [
  bio("immunity-npk-consortia", "Immunity NPK Consortia", "A liquid mix of nitrogen-fixing, phosphate-solubilising and potash-mobilising microbes.", ["All crops"], None, "Liquid"),
  bio("immunity-consortia", "Immunity Consortia", "A carrier-based mix of beneficial soil microbes.", ["All crops"], None, "Carrier-based"),
 ]
+
+def soilp(slug, name, line, made_for, form, extra, kind=""):
+    return dict(slug=slug, group="soil", crop="", name=name, packs=[], form=form, line=line, made_for=made_for, story="", extra=extra, kind=kind)
+_TBC = '<span class="note">To be confirmed</span>'
+def _spec(rows):
+    return '<div class="tablewrap"><table class="packs"><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody>' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows) + "</tbody></table></div>"
+PRODUCTS += [
+ soilp("humic-acid", "Humic Acid", "Humic acid for soil and root-zone use, from Gujarat Bio Organics. Pack sizes and grades on enquiry.",
+       ["Tired, low-organic-matter soil", "Drip-irrigated orchards and vegetables", "Fields where nutrients wash out or lock up"], "Ask for the grade and form you need",
+       '<p>Humic acid is the dark, stable part of decayed organic matter. It helps soil hold nutrients and water and supports root growth. It is not a fertilizer. Read <a href="/guides/humic-acid">humic acid for plants</a> before you buy, and <a href="/guides/fulvic-acid">humic vs fulvic acid</a> if you use drip or leaf spray.</p>'
+       + _spec([("Forms", _TBC), ("Humic acid content and test method", _TBC), ("Potassium or sodium humate", _TBC), ("Pack sizes, including 1 kg", _TBC), ("pH, moisture and ash", _TBC), ("Lab report for each batch", "On request")])
+       + '<p class="note">Looking for 98% humic acid or a price per kilo? Prices and grades are shared on enquiry. Ask which test method the percentage is based on, and ask for the lab report. For bulk, private label or export, see our business site: <a href="https://b2b.gujaratbio.com/humic-acid-manufacturer-india">humic acid manufacturer in India</a>.</p>', kind="Soil Conditioner"),
+ soilp("vermicompost", "Vermicompost", "Vermicompost from Gujarat Bio Organics: a soil-building organic manure made with earthworms. New product line; packs and specifications are being finalised.",
+       ["Field crops, vegetables and orchards as a basal manure", "Nursery beds, pots and kitchen gardens", "Soil low in organic matter"], "Organic manure",
+       '<p>Vermicompost is made when earthworms digest farm and organic waste. It is usually finer and more even than farmyard manure and adds organic matter and some nutrients to the soil. It is not a quick-acting fertilizer. Read <a href="/guides/organic-fertilizer">organic fertilizer for plants</a> to see where it fits.</p>'
+       + _spec([("Pack sizes", _TBC), ("Moisture, pH and organic carbon", _TBC), ("Nitrogen, phosphorus and potash content", _TBC), ("Raw material used", _TBC), ("FCO compliance", "Organic fertilizers sold in India must meet the Fertiliser (Control) Order standards; we will state ours here once confirmed")])
+       + '<p class="note">This is a new product line. We have not yet published pack sizes, specifications or prices, and we will not guess them. Send an enquiry and our team will tell you what is available.</p>', kind="Organic Manure"),
+ soilp("biochar-carbon-powder", "Biochar (Carbon Powder)", "Biochar carbon powder from Gujarat Bio Organics: finely ground charcoal made from biomass, used as a soil amendment. New product line; specifications are being finalised.",
+       ["Sandy or low-carbon soil", "Compost making and potting mixes", "Orchards and nurseries"], "Powder",
+       '<p>Biochar is charcoal made by heating plant material with very little oxygen (pyrolysis). Ground to a powder, it is mixed into soil or compost. It adds stable carbon and a porous structure that can hold water and nutrients and give microbes a place to live. It is not a fertilizer. Best results come when it is mixed with compost or manure, not applied alone, and effects depend on the biomass, the temperature it was made at, the soil and the crop.</p>'
+       + _spec([("Raw material (biomass)", _TBC), ("Particle size", _TBC), ("pH, moisture and electrical conductivity", _TBC), ("Organic carbon content", _TBC), ("Heavy metal test", _TBC), ("Pack sizes", _TBC), ("FCO compliance", "India has reported adding biochar standards to the Fertiliser (Control) Order in 2026; we will state our compliance here once confirmed")])
+       + '<p class="note">This is a new product line. We have not yet published specifications, pack sizes or prices, and we will not guess them. Send an enquiry and our team will tell you what is available.</p>', kind="Soil Amendment"),
+ soilp("charcoal", "Agricultural Charcoal", "Charcoal for agriculture and horticulture from Gujarat Bio Organics: for soil, compost and potting use. New product line; specifications are being finalised.",
+       ["Compost heaps and potting mixes", "Nurseries and orchards", "Soil conditioning with compost"], "Lump or crushed",
+       '<p>Charcoal for farm and garden use is wood or crop residue heated with little air. It is used crushed in compost and potting mixes and mixed into soil with manure. Fine, well-made charcoal used as a soil amendment is called biochar; see <a href="/products/biochar-carbon-powder">biochar carbon powder</a>. Charcoal is not a fertilizer.</p>'
+       + _spec([("Raw material", _TBC), ("Sizes and grades", _TBC), ("Moisture and ash", _TBC), ("Pack sizes", _TBC), ("Intended use", "Agriculture and horticulture; tell us if you need another use")])
+       + '<p class="note">This is a new product line. We have not yet published specifications, pack sizes or prices, and we will not guess them. Send an enquiry and our team will tell you what is available.</p>', kind="for Soil and Compost"),
+]
 PBY = {p["slug"]: p for p in PRODUCTS}
-assert len(PRODUCTS) == 36, len(PRODUCTS)
+assert len(PRODUCTS) == 40, len(PRODUCTS)
 
 # Other crops each formula is also used on (from Gujarat Bio Organics' field use)
 ALSO = {"immunity-mango-special": "Chikoo (sapota), guava and similar fruit trees",

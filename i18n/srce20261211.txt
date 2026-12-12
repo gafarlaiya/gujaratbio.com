@@ -1,0 +1,98 @@
+### /
+0	<a href="/guides/organic-fertilizer">Organic fertilizer for plants: types, uses and how to choose</a>
+1	Organic fertilizer explained for farmers: manure, compost, vermicompost, oilcakes and green manure, how they differ from biofertilizers and biostimulants, and how to choose.
+### /guides/organic-fertilizer
+2	Organic Fertilizer for Plants: Types, Uses and How to Choose
+3	Organic fertilizer explained for farmers: manure, compost, vermicompost, oilcakes and green manure, how they differ from biofertilizers and biostimulants...
+4	<a href="/">Home</a> / <a href="/guides">Guides</a> / Organic fertilizer for plants
+5	Organic fertilizer for plants: types, uses and how to choose
+6	Organic fertilizer is plant or animal material that feeds the soil and the crop as it breaks down. Manure, compost, vermicompost, oilcakes and green manure are common types. They release nutrients slowly and improve soil structure, but they hold fewer nutrients per kilo than chemical fertilizer, so quality and quantity matter.
+7	What is organic fertilizer?
+8	Organic fertilizer comes from living things: animal dung, crop residue, kitchen and farm waste, oil-seed cake, or plants grown to be ploughed in. Soil microbes break it down and release the nutrients over weeks or months. As it breaks down it also adds organic matter, which helps the soil hold water and nutrients.
+9	Many farmers use the word for several different things. This guide separates them so you can see what each one is for.
+10	Types of organic fertilizer
+11	Farmyard manure (FYM)
+12	Cattle dung and urine mixed with bedding, rotted
+13	Use well-rotted manure; fresh manure can burn roots and carry weed seed
+14	Compost
+15	Farm and crop waste decomposed under controlled conditions
+16	See <a href="/guides/how-to-start-composting">how to start composting</a>
+17	Vermicompost
+18	Waste digested by earthworms
+19	Usually finer and more even than FYM
+20	Oilcakes (neem, castor, groundnut)
+21	Press residue left after oil is taken out
+22	Add nutrients; neem cake may also help against some soil pests
+23	Poultry manure
+24	Droppings from poultry
+25	Strong; must be composted first
+26	Green manure
+27	Dhaincha, sunhemp or similar grown and ploughed in
+28	Adds organic matter and, for legumes, some nitrogen
+29	Bone meal and rock phosphate based products
+30	Phosphorus-rich organic sources
+31	Slow to release; work better in acid soil
+32	Another group is sold as "organic fertilizer" in bags and bottles. These can be enriched manures, compost granules or liquid products. Check the label and the FCO approval; see below.
+33	Organic fertilizer vs biofertilizer vs biostimulant
+34	Organic fertilizer
+35	Manure, compost and similar material
+36	Live microbes
+37	Seaweed extract, humic acid, amino acids and similar
+38	Feeds the soil and the crop; adds organic matter
+39	Helps the crop get nitrogen, phosphorus, potash or zinc
+40	Supports roots, uptake and stress tolerance
+41	How much is used
+42	Tonnes or large bags per acre
+43	Small packets
+44	Small amounts
+45	This page
+46	<a href="/guides/biofertilizers">Biofertilizers guide</a>
+47	<a href="/guides/what-are-biostimulants">What are biostimulants</a>
+48	They work best together: organic matter gives microbes food, microbes release nutrients, and biostimulants help the roots use them.
+49	Benefits of organic fertilizer
+50	It adds organic matter, which helps the soil hold water and nutrients and stay loose.
+51	It feeds soil life, which is part of how nutrients become available to the crop.
+52	It releases nutrients slowly, so there is less loss than from a single heavy dose of soluble fertilizer.
+53	It can help rebuild tired soil over several seasons. See <a href="/guides/soil-organic-carbon-why-low-how-to-raise">why soil organic carbon is low and how to raise it</a>.
+54	Limits of organic fertilizer
+55	Low nutrient content per kilo. Manure and compost carry far fewer nutrients than chemical fertilizer, so large quantities are needed for the same nutrient supply.
+56	Slow release. A crop with a short, heavy demand may still need a fast nutrient source at key stages.
+57	Variable quality. Raw or half-rotted material can harm seedlings and bring weeds, pests or disease.
+58	Not a complete answer. A specific shortage such as zinc or boron may need a targeted fix; see <a href="/guides/can-farm-inputs-fix-zinc-boron-molybdenum">can compost and manure fix zinc, boron or molybdenum shortage?</a>
+59	How to choose and use organic fertilizer
+60	Use well-rotted material. Fresh dung is not ready.
+61	Mix it into the soil before sowing or planting, as part of land preparation.
+62	For packed products, ask for the FCO approval or registration number, the batch number and a lab report for nutrients and moisture.
+63	Compare cost per kilo of the nutrient you need, not price per bag.
+64	Do not use only organic fertilizer on a high-demand crop without checking the soil. Get a soil test first; see <a href="/guides/how-to-take-a-soil-sample">how to take a soil sample</a>.
+65	If you want to cut chemical fertilizer, do it step by step; see <a href="/guides/reduce-chemical-fertilizer-without-yield-loss">reduce chemical fertilizer without yield loss</a>.
+66	Organic fertilizer and organic certification
+67	Products used on a certified organic farm must be allowed under India's organic standards, and a certification body decides on commercial products. Read <a href="/guides/npop-allowed-restricted-prohibited-inputs">NPOP allowed, restricted and prohibited inputs</a> and <a href="/guides/organic-certification-india-npop-pgs-jaivik-bharat">organic certification in India</a> before you buy.
+68	Organic fertilizer for your crop
+69	See crop-wise pages for <a href="/crops/vegetables">vegetables</a>, <a href="/crops/mango">mango</a>, <a href="/crops/sugarcane">sugarcane</a> and <a href="/crops/cotton">cotton</a>. For advice on your soil and crop, <a href="/enquiry">send us your crop, stage and soil</a>. If you are looking for a bulk or contract manufacturer of organic fertilizer, see our business site: <a href="https://b2b.gujaratbio.com/">b2b.gujaratbio.com</a>.
+70	<a href="https://agriwelfare.gov.in/" rel="noopener" target="_blank">Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order</a>
+71	<a href="#what-is-organic-fertilizer">What is organic fertilizer?</a>
+72	<a href="#types-of-organic-fertilizer">Types of organic fertilizer</a>
+73	<a href="#organic-fertilizer-vs-biofertilizer-vs-biostimul">Organic fertilizer vs biofertilizer vs biostimulant</a>
+74	<a href="#benefits-of-organic-fertilizer">Benefits of organic fertilizer</a>
+75	<a href="#limits-of-organic-fertilizer">Limits of organic fertilizer</a>
+76	<a href="#how-to-choose-and-use-organic-fertilizer">How to choose and use organic fertilizer</a>
+77	<a href="#organic-fertilizer-and-organic-certification">Organic fertilizer and organic certification</a>
+78	<a href="#organic-fertilizer-for-your-crop">Organic fertilizer for your crop</a>
+79	What is organic fertilizer in simple words?
+80	It is plant or animal material, such as manure, compost, vermicompost or oilcake, that feeds the soil and the crop as it breaks down.
+81	What are the types of organic fertilizer?
+82	Farmyard manure, compost, vermicompost, oilcakes, poultry manure, green manure, and bone meal or rock phosphate based products.
+83	Is organic fertilizer better than chemical fertilizer?
+84	They do different things. Organic fertilizer builds the soil and releases nutrients slowly but carries fewer nutrients per kilo. Chemical fertilizer supplies nutrients quickly. Many growers use both and cut chemical fertilizer step by step.
+85	Are organic fertilizer and biofertilizer the same?
+86	No. Organic fertilizer is material such as manure and compost. A biofertilizer is a packet of live microbes.
+87	When should I apply organic fertilizer?
+88	Usually before sowing or planting, mixed into the soil as part of land preparation. Use well-rotted material.
+89	Can fresh cow dung be used directly on crops?
+90	It is better not to. Fresh dung can burn roots and carry weed seed and disease. Let it rot or compost it first.
+91	Can organic fertilizer replace NPK completely?
+92	On some crops and soils over several seasons it can cover much of the need, but the low nutrient content and slow release mean many crops still need extra nutrients at key stages. Test your soil.
+93	How do I check an organic fertilizer product?
+94	Ask for the FCO approval or registration, the batch number and a lab report for nutrient content and moisture, and compare the cost per kilo of the nutrient.
+95	<a href="https://agriwelfare.gov.in/" rel="noopener" target="_blank">Department of Agriculture and Farmers Welfare, Fertiliser (Control) Order</a>

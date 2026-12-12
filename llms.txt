@@ -8,7 +8,7 @@
 - Founder and main author of the guides: Gafar Laiya (https://www.gujaratbio.com/about).
 - Farmer results quoted on this site are individual farmers' own experiences, not promises; results vary with soil, water, weather and management.
 - This website is owned and maintained by Gujarat Bio Organics Private Limited (CIN U24123GJ2009PTC058701), Bhavnagar, Gujarat, India.
-- This file was last generated on 2026-12-11.
+- This file was last generated on 2026-12-12.
 - Related websites of the same company: https://b2b.gujaratbio.com (bulk, OEM, export), https://ganna.in (sugarcane, Gujarati), https://mangofarming.in (mango growers: free orchard check).
 
 ## Immunity products
@@ -48,6 +48,10 @@
 - [Immunity Mycorrhiza](https://www.gujaratbio.com/products/immunity-mycorrhiza): Root fungi that extend the root system to reach more water and nutrients.
 - [Immunity NPK Consortia](https://www.gujaratbio.com/products/immunity-npk-consortia): A liquid mix of nitrogen-fixing, phosphate-solubilising and potash-mobilising microbes.
 - [Immunity Consortia](https://www.gujaratbio.com/products/immunity-consortia): A carrier-based mix of beneficial soil microbes.
+- [Humic Acid](https://www.gujaratbio.com/products/humic-acid): Humic acid for soil and root-zone use, from Gujarat Bio Organics. Pack sizes and grades on enquiry.
+- [Vermicompost](https://www.gujaratbio.com/products/vermicompost): Vermicompost from Gujarat Bio Organics: a soil-building organic manure made with earthworms. New product line; packs and specifications are being finalised.
+- [Biochar (Carbon Powder)](https://www.gujaratbio.com/products/biochar-carbon-powder): Biochar carbon powder from Gujarat Bio Organics: finely ground charcoal made from biomass, used as a soil amendment. New product line; specifications are being finalised.
+- [Agricultural Charcoal](https://www.gujaratbio.com/products/charcoal): Charcoal for agriculture and horticulture from Gujarat Bio Organics: for soil, compost and potting use. New product line; specifications are being finalised.
 
 ## Crop guides
 - [Apple](https://www.gujaratbio.com/crops/apple): Plant mortality, root rot, low production and poor quality.
@@ -142,3 +146,8 @@
 - [Compost and Humic Acid: Why They Work Better Together](https://www.gujaratbio.com/guides/compost-and-humic-acid)
 - [How to Take a Soil Sample for Testing: Step by Step](https://www.gujaratbio.com/guides/how-to-take-a-soil-sample)
 - [How to Start Composting: Pit, Heap or Bin, Step by Step](https://www.gujaratbio.com/guides/how-to-start-composting)
+- [Humic Acid for Plants: Uses, Benefits and How to Choose](https://www.gujaratbio.com/guides/humic-acid)
+- [Biofertilizers: Types, Uses, Benefits and How to Choose](https://www.gujaratbio.com/guides/biofertilizers)
+- [Fulvic Acid for Plants: Humic vs Fulvic, Uses and Benefits](https://www.gujaratbio.com/guides/fulvic-acid)
+- [Seaweed Extract for Crops: Uses, Benefits and How to Choose](https://www.gujaratbio.com/guides/seaweed-extract-for-crops)
+- [Organic Fertilizer for Plants: Types, Uses and How to Choose](https://www.gujaratbio.com/guides/organic-fertilizer)

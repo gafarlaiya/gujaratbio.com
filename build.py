@@ -34,6 +34,8 @@ for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "cont
 SERIES = ["gravitropism-and-root-growth", "auxin-master-regulator-of-growth", "seaweed-extracts-and-plant-physiology", "humic-acid-and-root-zone-development",
           "protein-hydrolysates-and-nutrient-use-efficiency", "biostimulants-for-salinity-and-drought-stress"]
 GUIDES = GUIDES + SERIES_GUIDES
+exec(open(os.path.join(ROOT, "content_pillars.py"), encoding="utf-8").read())
+GUIDES = GUIDES + PILLAR_GUIDES
 _GB = {g["slug"]: g for g in GUIDES}
 _GB["gravitropism-and-root-growth"]["refs"] = ["Morita MT (2010). Directional gravity sensing in gravitropism. Annual Review of Plant Biology 61:705-720.",
     "Vanneste S, Friml J (2009). Auxin: a trigger for change in plant development. Cell 136:1005-1016.",
@@ -43,6 +45,11 @@ SERIES_NAME = "Plant Science Series"
 for _x in SERIES: _GB[_x]["date"] = "2026-10-30"
 
 ARTICLES = json.load(open(os.path.join(ROOT, "content_articles.json"), encoding="utf-8"))
+# Thin or duplicate articles that now 301 to a better page (redirects.json): no page, no listing, no sitemap entry.
+RETIRED_ARTICLES = {"unlocking-profitability-the-power-of-compost-and-humic-acid",
+                    "sugarcane-production-in-india-current-scenario-and-way-ahead",
+                    "maximizing-potato-tuber-production-understanding-causes-and-solutions"}
+ARTICLES = [a for a in ARTICLES if a["slug"] not in RETIRED_ARTICLES]
 CROP_KW = {"apple": ["apple", "root rot"], "potato": ["potato"], "banana": ["banana"], "sugarcane": ["sugarcane", "गन्न"], "cotton": ["cotton", "कपास"],
            "mango": ["mango"], "citrus": ["citrus", "lemon"], "onion": ["onion"], "coconut": ["coconut"], "paddy": ["paddy", "rice "]}
 def art_crop(a):
@@ -569,12 +576,13 @@ for p in PRODUCTS:
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
     story = f'<div class="prose"><h3>How it was developed</h3><p>{esc(p["story"])}</p></div>' if p["story"] else f'<div class="prose"><h3>Ask us</h3><p>Send your crop, its stage and your location, and our team will tell you how {esc(p["name"])} fits your programme.</p></div>'
     body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
+    if p.get("extra"): body += sec(f'<div class="prose">{p["extra"]}</div>', "Specifications and details")
     body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
     body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
-    pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
+    pfaq = [(f"What is {p['name']}?", p['line'] if p.get("extra") else f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
             (f"What pack sizes does {p['name']} come in?", packs + "."),
             (f"What is the price of {p['name']}?", "Prices are shared on enquiry, together with the nearest place to buy. Send an enquiry or WhatsApp us."),
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
@@ -586,7 +594,7 @@ for p in PRODUCTS:
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
                "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME[p["group"]]}
     if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): prod_ld["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
-    kind = "Biofertilizer" if p["group"] == "bio" else "Organic Fertilizer"
+    kind = p.get("kind") or ("Biofertilizer" if p["group"] == "bio" else "Organic Fertilizer")
     t = f"{p['name']} {kind} | Gujarat Bio Organics"
     # Keep titles short enough that Google and SEO tools do not flag them (max 65).
     if len(t) > 65: t = f"{p['name']} {kind} | GBO"
@@ -1200,7 +1208,7 @@ open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding
 os.makedirs(os.path.dirname(DATES_FILE), exist_ok=True)
 json.dump(DATES, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
 BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot-Extended", "CCBot"]
-open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nDisallow: /api/\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nDisallow: /api/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 > Farmer website of {NAME}, Bhavnagar, Gujarat, India. Working with farmers since 2006. Makes biostimulants (main line), biofertilizers and organic fertilizers; sells the Immunity range (Specials for 20 crops, formulas for all crops, 11 biofertilizers, soil granules). Business buyers: {B2B}
 
