@@ -48,6 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .order{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
 .order>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
 .order>summary::-webkit-details-marker{display:none}
+.tally .note.failed{color:#b3261e}.tally .note.sent{color:#1b6e3a}.tkey{font:600 15px ui-monospace,monospace;word-break:break-all;background:#fff;border:1px dashed #888;border-radius:8px;padding:8px;margin:6px 0;color:#222}
 .ono{font-weight:700}.amt small{display:block;font-weight:400;color:var(--mut);font-size:12px}.note{color:var(--mut);font-size:14px}
 .ono small,.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .who{font-weight:600}
@@ -122,7 +123,7 @@ const RD={admin:'Everything: orders, dealers, prices, schemes and this Team tab'
 const may=(...r)=>r.includes(ROLE);
 const TABS={orders:()=>true,dealers:()=>may('admin','sales','accounts'),prices:()=>may('admin'),team:()=>may('admin'),pin:()=>may('admin')&&!SHOFF};
 const LBL={placed:'New, waiting for accounts',approved:'Accounts OK, ready to dispatch',dispatched:'Dispatched, to close',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
-const SHORT={placed:'New',approved:'Accounts OK',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
+const SHORT={placed:'New',approved:'Accounts OK',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled',tally:'Tally'};
 
 async function gate(msg){
   $('#nav').hidden=true;clearInterval(poll);$('#hi').textContent='Team desk, Gujarat Bio Organics';
@@ -190,7 +191,7 @@ function fail(e){if(/Wrong PIN|not set|log in again|set your new PIN first|share
 
 async function load(quiet){
   if(!quiet)app.innerHTML='<div class="empty">Loading orders…</div>';
-  try{orders=await rpc('team_orders',{p_pin:PIN,p_days:Number(ls.get('days','120'))})||[];renderOrders()}catch(e){fail(e)}
+  try{orders=await rpc('team_orders',{p_pin:PIN,p_days:Number(ls.get('days','120'))})||[];renderOrders();tallyPoll()}catch(e){fail(e)}
 }
 function cnt(s){return orders.filter(o=>o.status===s).length}
 function renderOrders(){
@@ -232,10 +233,34 @@ function card(o){
    ${o.close_note?`<p>Closing note: ${esc(o.close_note)}</p>`:''}
    ${actions(o,cases)}
    <div class="row"><button class="btn ghost" data-a="copy">Copy order text</button><button class="btn ghost" data-a="pi">Proforma invoice</button></div>
+   ${tallyRow(o)}
    <form class="act" data-a="note"><h4>Add a note</h4><div style="grid-column:span 2"><label>Note</label><input name="note"></div><button class="btn ghost">Save note</button></form>
    <ul class="hist" data-h="${o.id}"></ul>
   </div></details>`;
 }
+function tallyRow(o){
+  if(!may('admin','accounts')||o.status==='cancelled')return '';
+  const t=o.tally_status||'';
+  const st=t==='queued'?`waiting for the office computer to send it${o.tally_by?' (asked by '+esc(o.tally_by)+')':''}.${o.tally_error?' Last try: '+esc(o.tally_error):''}`
+   :t==='sending'?'sending now from the office computer…'
+   :t==='sent'?`in Tally${o.tally_voucher?' as '+esc(o.tally_voucher):''}${o.tally_at?', '+dt(o.tally_at):''}.`
+   :t==='failed'?`Tally did not take it. ${esc(o.tally_error||'No reason was given.')}`:'';
+  const b=[`<button class="btn ghost" data-a="tdl">Download for Tally</button>`];
+  if(t==='queued')b.push(`<button class="btn ghost" data-a="tstop">Stop sending</button>`);
+  else if(t==='sent')b.push(`<button class="btn ghost" data-a="tagain">Send to Tally again</button>`);
+  else if(t!=='sending')b.push(`<button class="btn g" data-a="tsend">${t==='failed'?'Try Tally again':'Send to Tally'}</button>`);
+  return `<div class="tally">${st?`<p class="note ${t}" style="margin:6px 0"><b>Tally:</b> ${st}</p>`:''}<div class="row">${b.join('')}</div></div>`;
+}
+async function tallyDl(o,b){b.disabled=true;
+  try{const r=await rpc('team_tally_xml',{p_pin:PIN,p_order_id:o.id,p_by:ME});
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.xml],{type:'application/xml'}));a.download=`tally-${o.order_no}.xml`;document.body.appendChild(a);a.click();a.remove();
+    toast('Tally file saved. In Tally: Import, then Transactions');hist(o.id)}catch(e){fail(e)}
+  b.disabled=false}
+async function tallySend(o,mode,b){b.disabled=true;
+  try{const r=await rpc('team_tally_send',{p_pin:PIN,p_order_id:o.id,p_mode:mode,p_by:ME});const i=orders.findIndex(x=>x.id==o.id);if(i>=0)orders[i]={...orders[i],...r};open.add(String(o.id));
+    toast(mode==='stop'?`${o.order_no}: will not go to Tally`:`${o.order_no}: the office computer will send it to Tally`);renderOrders();tallyPoll()}
+  catch(e){b.disabled=false;fail(e)}}
+function tallyPoll(){clearTimeout(window._tq);if(orders.some(o=>o.tally_status==='queued'||o.tally_status==='sending'))window._tq=setTimeout(()=>{if(view==='orders'&&!document.hidden&&!app.querySelector('.act :focus'))load(true);else tallyPoll()},15000)}
 function actions(o,cases){
   const s=o.status;let h='';
   if((s==='placed'||s==='hold')&&may('admin','sales','accounts'))h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
@@ -267,7 +292,7 @@ async function act(id,action,f,btn){
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
 app.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.order'))return;if(d.open){open.add(d.dataset.id);hist(d.dataset.id)}else open.delete(d.dataset.id)},true);
-app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf'||f.id==='waf'||f.id==='dtf')return;e.preventDefault();
+app.addEventListener('submit',e=>{const f=e.target.closest('form.act');if(!f||f.id==='invf'||f.id==='waf'||f.id==='dtf'||f.id==='tlf'||f.dataset.dt)return;e.preventDefault();
   const id=f.closest('details').dataset.id;act(id,f.dataset.a,Object.fromEntries(new FormData(f)),f.querySelector('button'))});
 app.addEventListener('click',async e=>{
   const s=e.target.closest('[data-s]');if(s&&view==='orders'){stage=s.dataset.s;renderOrders();return}
@@ -278,6 +303,9 @@ app.addEventListener('click',async e=>{
   if(b.dataset.a==='copy'){const t=`Immunity order ${o.order_no}\n${o.dealer_name}${o.firm?', '+o.firm:''}, ${o.city||''} ${o.phone}\nMargin ${+o.margin_pct}%, CD ${+o.cd_pct}%\n`+o.items.map(i=>`${i.name} ${i.pack} x ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty}${i.free?' + '+i.free+' free':''} @ ${inr(i.net)} = ${inr(i.amount)}`).join('\n')+(o.delivery_address?`\nDeliver to: ${o.delivery_address}`:'')+(o.transporter_pref?`\nTransporter: ${o.transporter_pref}`:'')+`\nTotal DP ${inr(o.total_net)} + GST ${inr(ogst(o))} = ${inr(opay(o))}`;
     try{await navigator.clipboard.writeText(t);toast('Copied')}catch(err){toast('Copy did not work on this device')}return}
   if(b.dataset.a==='pi')return proforma(o);
+  if(b.dataset.a==='tdl'){if(o.tally_status==='sent'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Already in Tally. Tap again to download';setTimeout(()=>{b.dataset.sure='';b.textContent='Download for Tally'},5000);return}return tallyDl(o,b)}
+  if(b.dataset.a==='tagain'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again: makes a second invoice';setTimeout(()=>{b.dataset.sure='';b.textContent='Send to Tally again'},5000);return}
+  if(b.dataset.a==='tsend'||b.dataset.a==='tagain'||b.dataset.a==='tstop')return tallySend(o,b.dataset.a==='tsend'?'send':b.dataset.a==='tagain'?'again':'stop',b);
   if(b.dataset.a==='cancel'&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to cancel';setTimeout(()=>{b.dataset.sure='';b.textContent='Cancel order'},4000);return}
   act(id,b.dataset.a,{},b);
 });
@@ -290,7 +318,7 @@ function csv(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+body],{type:'text/csv'}));a.download=`dealer-orders-${today()}.csv`;a.click();
 }
 
-let INV=null,DTV=null;
+let INV=null,DTV=null,TLY=null,TKEY='';
 async function loadDTV(){try{DTV=await rpc('team_terms',{p_pin:PIN})||[]}catch(e){DTV=DTV||[]}return DTV}
 const istTime=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' IST';
 const SELLER={name:'Gujarat Bio Organics Pvt. Ltd.',address:'Plot No. 321, GIDC 2, Ghanghali Road, Shihor, Bhavnagar, Gujarat 364240'};
@@ -347,12 +375,12 @@ async function proforma(o){
 
 async function prices(){
   app.innerHTML='<div class="empty">Loading prices…</div>';
-  try{const ps=await rpc('team_products',{p_pin:PIN})||[];try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV=INV||{}}await loadDTV();const cur=DTV[0];
-    app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack. GST % and HSN go on each order row and on the proforma invoice; new orders use them at once.</p>
+  try{const ps=await rpc('team_products',{p_pin:PIN})||[];try{INV=await rpc('team_invoice_settings',{p_pin:PIN})||{}}catch(e){INV=INV||{}}try{TLY=await rpc('team_tally_settings',{p_pin:PIN})}catch(e){TLY=null}await loadDTV();const cur=DTV[0];
+    app.innerHTML=`<h2 style="margin:16px 0 6px">Prices shown to dealers</h2><p>Change MRP or SP and press Save on that row. New orders use the new price at once; orders already placed keep their price. Untick "On sale" to hide a pack. GST % and HSN go on each order row and on the proforma invoice; new orders use them at once. "Name in Tally" is the stock item name in Tally Prime; leave it empty if the Tally name is the product and pack as shown here.</p>
      <p><b>Limited-time scheme:</b> under each pack, set a special price and/or free packs (for example buy 12, get 1 free) with a last date, then press Save scheme. Dealers see it until the end of that date. If a dealer's own margin already gives a lower price, the lower price applies. Leave the special price and free packs empty and save to end a scheme.</p>
-     <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th class="num">GST %</th><th>HSN</th><th>On sale</th><th></th></tr></thead><tbody>
-     ${ps.map(p=>`<tr data-p="${p.id}"><td>${esc(p.name)}</td><td>${esc(p.pack)}</td><td class="num"><input name="mrp" inputmode="decimal" value="${+p.mrp}" aria-label="MRP"></td><td class="num"><input name="sp" inputmode="decimal" value="${+p.sp}" aria-label="SP"></td><td class="num"><input name="gstp" inputmode="decimal" value="${p.gst_pct!=null?+p.gst_pct:5}" aria-label="GST %" style="max-width:70px"></td><td><input name="hsn" value="${esc(p.hsn||'')}" aria-label="HSN" style="max-width:110px"></td><td><input type="checkbox" name="active" ${p.active?'checked':''} style="width:22px;min-height:22px" aria-label="On sale"></td><td><button class="btn ghost" data-save>Save</button></td></tr>
-     <tr class="sch" data-s2="${p.id}"><td colspan="8"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+     <div style="overflow-x:auto"><table class="prices"><thead><tr><th>Product</th><th>Pack</th><th class="num">MRP</th><th class="num">SP</th><th class="num">GST %</th><th>HSN</th><th>Name in Tally</th><th>On sale</th><th></th></tr></thead><tbody>
+     ${ps.map(p=>`<tr data-p="${p.id}"><td>${esc(p.name)}</td><td>${esc(p.pack)}</td><td class="num"><input name="mrp" inputmode="decimal" value="${+p.mrp}" aria-label="MRP"></td><td class="num"><input name="sp" inputmode="decimal" value="${+p.sp}" aria-label="SP"></td><td class="num"><input name="gstp" inputmode="decimal" value="${p.gst_pct!=null?+p.gst_pct:5}" aria-label="GST %" style="max-width:70px"></td><td><input name="hsn" value="${esc(p.hsn||'')}" aria-label="HSN" style="max-width:110px"></td><td><input name="tally" value="${esc(p.tally_item||'')}" data-orig="${esc(p.tally_item||'')}" placeholder="${esc(p.name+' '+p.pack)}" aria-label="Stock item name in Tally" style="min-width:180px"></td><td><input type="checkbox" name="active" ${p.active?'checked':''} style="width:22px;min-height:22px" aria-label="On sale"></td><td><button class="btn ghost" data-save>Save</button></td></tr>
+     <tr class="sch" data-s2="${p.id}"><td colspan="9"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
       <div><label>Special price ₹</label><input name="special" inputmode="decimal" value="${p.special_price!=null?+p.special_price:''}" placeholder="Below SP"></div>
       <div><label>Scheme name</label><input class="w" name="sname" value="${esc(p.scheme_name||'')}" placeholder="e.g. Rabi offer"></div>
       <div><label>Buy packs</label><input name="buy" inputmode="numeric" value="${p.scheme_buy||''}" style="max-width:90px"></div>
@@ -367,6 +395,7 @@ async function prices(){
       <div><label>Email</label><input name="email" maxlength="800" value="${esc(INV.email||'')}"></div>
       <div style="grid-column:1/-1"><label>Bank details (name, account, IFSC)</label><textarea name="bank" rows="3" maxlength="800">${esc(INV.bank||'')}</textarea></div>
       <button class="btn g">Save invoice details</button></form>
+     ${TLY?tallyBox():''}
      ${cur?`<form class="act" id="dtf" style="margin-top:20px"><h4 style="grid-column:1/-1">Dealer terms</h4>
       <p style="grid-column:1/-1;margin:0">Dealers tick a box to accept these terms when they sign up, at their next login and on every order. They are printed in full on every proforma invoice, with the date and time the dealer accepted them.<br>
       <b>Now in use: version ${cur.version}</b>, saved ${istTime(cur.created_at)}${cur.created_by?' by '+esc(cur.created_by):''}. Accepted by ${cur.accepted} dealer${cur.accepted===1?'':'s'}.<br>
@@ -377,7 +406,41 @@ async function prices(){
 }
 app.addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr');
   try{await rpc('team_update_product',{p_pin:PIN,p_id:+tr.dataset.p,p_mrp:+tr.querySelector('[name=mrp]').value,p_sp:+tr.querySelector('[name=sp]').value,p_active:tr.querySelector('[name=active]').checked});
-    await rpc('team_update_tax',{p_pin:PIN,p_id:+tr.dataset.p,p_gst:+tr.querySelector('[name=gstp]').value,p_hsn:tr.querySelector('[name=hsn]').value.trim()});toast('Price and GST saved')}catch(err){fail(err)}});
+    await rpc('team_update_tax',{p_pin:PIN,p_id:+tr.dataset.p,p_gst:+tr.querySelector('[name=gstp]').value,p_hsn:tr.querySelector('[name=hsn]').value.trim()});
+    const ti=tr.querySelector('[name=tally]');if(ti&&ti.value.trim()!==ti.dataset.orig){await rpc('team_update_tally_item',{p_pin:PIN,p_id:+tr.dataset.p,p_item:ti.value.trim()});ti.dataset.orig=ti.value.trim()}
+    toast('Price and GST saved')}catch(err){fail(err)}});
+function tallyBox(){const T=TLY;const v=k=>esc(T[k]||'');const seen=T.helper_seen?dt(T.helper_seen):'';
+  const fresh=T.helper_seen&&(Date.now()-new Date(T.helper_seen).getTime())<5*60000;
+  return `<form class="act" id="tlf" style="margin-top:20px"><h4 style="grid-column:1/-1">Tally Prime</h4>
+   <p style="grid-column:1/-1;margin:0">Type the names exactly as they are in Tally. "Send to Tally" and "Download for Tally" on each order use them. Dealer ledger names are on each dealer's card; stock item names are in the price table above.</p>
+   <div><label>Company name in Tally</label><input name="company" maxlength="120" value="${v('company')}" placeholder="Empty = company open in Tally"></div>
+   <div><label>Voucher type</label><input name="vtype" maxlength="120" value="${v('vtype')}"></div>
+   <div><label>Sales ledger</label><input name="sales" maxlength="120" value="${v('sales')}" required></div>
+   <div><label>CGST ledger</label><input name="cgst" maxlength="120" value="${v('cgst')}"></div>
+   <div><label>SGST ledger</label><input name="sgst" maxlength="120" value="${v('sgst')}"></div>
+   <div><label>IGST ledger</label><input name="igst" maxlength="120" value="${v('igst')}"></div>
+   <div><label>Round off ledger</label><input name="round" maxlength="120" value="${v('round')}"></div>
+   <div><label>Unit of stock items</label><input name="unit" maxlength="120" value="${v('unit')}"></div>
+   <div><label>Godown (if you use them)</label><input name="godown" maxlength="120" value="${v('godown')}" placeholder="Empty = no godown"></div>
+   <button class="btn g">Save Tally names</button></form>
+   <div class="dl" id="tlh" style="margin-top:14px"><h4>Office computer helper (for one-click "Send to Tally")</h4>
+   <p style="margin:4px 0">${T.helper_set?(T.helper_seen?`Helper last checked in ${seen}${fresh?(T.tally_up===false?'. The helper is running, but Tally is closed or its Connectivity setting is off':' (running, and Tally is open)'):' (not running right now: check the office computer is on)'}.`:'A helper key is made, but the office computer has not checked in yet.'):'Not set up yet.'}</p>
+   <ol style="margin:6px 0 10px 18px;padding:0">
+    <li>In Tally Prime on the office computer: press F1 (Help), then Settings, then Connectivity. Set "TallyPrime acts as" to Both (or Server) and the port to 9000. Restart Tally.</li>
+    <li>Download both helper files and put them in one folder, for example C:\\GBO-Tally: <a href="tally/gbo-tally-helper.ps1" download>gbo-tally-helper.ps1</a> and <a href="tally/start-tally-helper.cmd" download>start-tally-helper.cmd</a>.</li>
+    <li>Press "Make helper key" below, then "Save key file", and put tally-key.txt in the same folder.</li>
+    <li>Double-click start-tally-helper.cmd. To start it with Windows, press Windows+R, type shell:startup, and put a shortcut to start-tally-helper.cmd in that folder.</li>
+    <li>Refresh this page. The line above should say the helper is running. Keep Tally open with the company loaded.</li></ol>
+   <button class="btn ghost" id="tkey">${T.helper_set?'Make a new helper key':'Make helper key'}</button>
+   ${TKEY?`<div class="codebox"><p style="margin:6px 0"><b>Helper key (shown only now).</b> It lets the office computer collect orders for Tally and nothing else. Save it as a file and keep it on that computer only.</p><div class="tkey">${esc(TKEY)}</div><button class="btn g" id="tkdl">Save key file</button> <button class="btn ghost" id="tkx">Done</button></div>`:''}
+   </div>`}
+app.addEventListener('submit',async e=>{if(e.target.id!=='tlf')return;e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+  try{TLY=await rpc('team_tally_settings_save',{p_pin:PIN,p:Object.fromEntries(new FormData(f))});toast('Tally names saved')}catch(err){fail(err)}b.disabled=false});
+app.addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='tkey'){const b=e.target;if(TLY&&TLY.helper_set&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again: the old key stops working';setTimeout(()=>{b.dataset.sure='';b.textContent='Make a new helper key'},5000);return}
+    b.disabled=true;try{const r=await rpc('team_tally_key',{p_pin:PIN});TKEY=r.key;TLY={...TLY,helper_set:true,helper_seen:null};$('#tlh').outerHTML=tallyBox().slice(tallyBox().indexOf('<div class="dl" id="tlh"'))}catch(err){b.disabled=false;fail(err)}return}
+  if(id==='tkdl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([TKEY],{type:'text/plain'}));a.download='tally-key.txt';document.body.appendChild(a);a.click();a.remove();toast('Key file saved. Put it next to the helper files.');return}
+  if(id==='tkx'){TKEY='';$('#tlh').outerHTML=tallyBox().slice(tallyBox().indexOf('<div class="dl" id="tlh"'));return}});
 app.addEventListener('submit',async e=>{if(e.target.id!=='invf')return;e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
   try{const v=Object.fromEntries(new FormData(f));await rpc('team_invoice_settings_save',{p_pin:PIN,p:v});INV={...INV,...v};toast('Invoice details saved')}catch(err){fail(err)}b.disabled=false});
 app.addEventListener('submit',async e=>{if(e.target.id!=='dtf')return;e.preventDefault();const f=e.target,b=f.querySelector('button'),body=f.elements.body.value;
@@ -423,6 +486,7 @@ function dcard(d){
    ${!may('admin','sales')?'':d.status!=='approved'?`<form class="act" data-da="approve"><h4>Approve this dealer</h4>${terms}<div><label>Note (optional)</label><input name="note"></div><button class="btn g">Approve</button></form>`
      :`<form class="act" data-da="terms"><h4>Margin and CD for this dealer</h4>${terms}<button class="btn ghost">Save terms</button></form>`}
    ${may('admin','sales','accounts')?`<form class="act" data-da="tax"><h4>State and GST number (decides CGST + SGST or IGST)</h4><div><label>State</label><select name="state">${stateOpts(d.state)}</select></div><div><label>GST number</label><input name="gst" value="${esc(d.gst||'')}" placeholder="Leave empty if unregistered" style="text-transform:uppercase"></div><p class="note" style="margin:4px 0">A GST number decides the state by its first two digits. Open orders of this dealer follow the change.</p><button class="btn ghost">Save state and GST</button></form>`:''}
+   ${may('admin','accounts')?`<form class="act" data-dt="1"><h4>Name in Tally</h4><div style="grid-column:span 2"><label>Party ledger name in Tally Prime</label><input name="ledger" maxlength="120" value="${esc(d.tally_ledger||'')}" placeholder="${esc(d.firm)}"></div><p class="note" style="margin:4px 0">Leave empty if the ledger in Tally has the firm name shown above.</p><button class="btn ghost">Save Tally name</button></form>`:''}
    ${may('admin','sales')?'':'<p><small>Only Admin and Sales can approve dealers or change their terms.</small></p>'}
    <div class="row" ${may('admin','sales')?'':'hidden'}>${d.status==='approved'||d.status==='requested'?`<button class="btn ghost" data-dact="reset_pin">Reset PIN</button>`:''}
     ${d.status==='requested'?`<button class="btn red" data-dact="reject">Do not approve</button>`:''}
@@ -442,6 +506,9 @@ async function dact(id,action,f,btn){
     toast(action==='approve'?'Dealer approved':action==='reset_pin'?'New code made':action==='terms'?'Terms saved':action==='tax'?'State and GST saved':action==='reject'?'Marked not approved':action==='block'?'Account paused':'Saved')}
   catch(e){if(btn)btn.disabled=false;fail(e)}
 }
+app.addEventListener('submit',async e=>{const f=e.target.closest('form[data-dt]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+  const id=f.closest('.dl').dataset.d,b=f.querySelector('button');b.disabled=true;
+  try{const r=await rpc('team_dealer_tally',{p_pin:PIN,p_id:+id,p_ledger:f.elements.ledger.value.trim()});const i=dls.findIndex(x=>x.id==id);if(i>=0)dls[i].tally_ledger=r.tally_ledger;toast('Tally name saved')}catch(err){fail(err)}b.disabled=false},true);
 app.addEventListener('submit',e=>{const f=e.target.closest('form[data-da]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
   dact(f.closest('.dl').dataset.d,f.dataset.da,Object.fromEntries(new FormData(f)),f.querySelector('button'))},true);
 app.addEventListener('click',e=>{
