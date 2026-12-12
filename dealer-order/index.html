@@ -365,6 +365,8 @@ $('#forgotForm').onsubmit=async e=>{e.preventDefault();$('#fErr').textContent=''
   try{const r=await askCode($('#fm').value);$('#lm').value=$('#fm').value;
     if(r&&r.mode==='whatsapp'){$('#forgotForm').hidden=true;$('#codeForm').hidden=false;$('#fNote').hidden=true;
       $('#cMsg').textContent=`We sent a 6-digit code to your WhatsApp number ending in ${r.hint||''}. It works for 10 minutes.`;$('#fc').value='';$('#fc').focus()}
+    else if(r&&r.mode==='unknown')$('#fErr').textContent='This number is not registered as a dealer. Please check it, or use New dealer sign-up.';
+    else if(r&&r.mode==='not_approved')$('#fErr').textContent='Your account is not approved yet. Our team will contact you on WhatsApp once it is.';
     else teamDone()}
   catch(err){$('#fErr').textContent=err.message}finally{b&&(b.disabled=false)}};
 $('#codeForm').onsubmit=async e=>{e.preventDefault();const er=$('#cErr');er.textContent='';const c=$('#fc').value.trim();
