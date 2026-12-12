@@ -261,12 +261,13 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-scheme]')
   try{await rpc('team_update_scheme',{p_pin:PIN,p_id:+tr.dataset.s2,p_special:num(g('special')),p_name:g('sname'),p_till:g('till')||null,p_buy:num(g('buy')),p_free:num(g('free'))});
     toast(g('special')||g('buy')?'Scheme saved':'Scheme ended')}catch(err){fail(err)}});
 
-let dls=[],dlf='requested',dlNote='';
+let dls=[],dlf=null,dlNote='';
 const DST={requested:'Waiting for approval',approved:'Approved',rejected:'Not approved',blocked:'Paused'};
 async function dealerCount(){try{const d=await rpc('team_dealers',{p_pin:PIN})||[];const n=d.filter(x=>x.status==='requested'||x.reset_requested_at).length;const el=$('#dn');el.hidden=!n;el.textContent=n}catch(e){}}
 async function dealers(quiet){
   if(!quiet)app.innerHTML='<div class="empty">Loading dealers…</div>';
-  try{dls=await rpc('team_dealers',{p_pin:PIN})||[];renderDealers()}catch(e){fail(e)}
+  try{dls=await rpc('team_dealers',{p_pin:PIN})||[];
+    if(!dlf)dlf=dls.some(x=>x.status==='requested')?'requested':dls.some(x=>x.reset_requested_at)?'reset':'approved';renderDealers()}catch(e){fail(e)}
 }
 function renderDealers(){
   const c=s=>dls.filter(d=>s==='reset'?!!d.reset_requested_at:d.status===s).length;
@@ -300,6 +301,7 @@ async function dact(id,action,f,btn){
   if(btn)btn.disabled=true;
   try{const r=await rpc('team_dealer_update',{p_pin:PIN,p_id:+id,p_action:action,f:f||{},p_by:ME});
     const i=dls.findIndex(x=>x.id==id);if(i>=0){const{temp_code,...rest}=r;dls[i]={...dls[i],...rest}}dlNote='';
+    if(action==='approve')dlf='approved';else if(action==='reject')dlf='rejected';else if(action==='block')dlf='blocked';
     if(action==='approve'){const msg=`Hello ${r.contact_name}, your Immunity dealer account for ${r.firm} is approved. Log in with your mobile number and PIN here: https://www.gujaratbio.com/dealer-order/`;
       dlNote=`<div class="dl codebox"><h4>${esc(r.firm)} is approved. Let the dealer know:</h4><a class="btn g" href="https://wa.me/91${esc(r.whatsapp||r.mobile)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send WhatsApp message</a> <button class="btn ghost" data-dnote>Close</button></div>`}
     if(action==='reset_pin'){const msg=`Hello ${r.contact_name}, your temporary Immunity dealer PIN is ${r.temp_code}. Log in at https://www.gujaratbio.com/dealer-order/ with your mobile number and this code, then choose a new PIN. The code works for 3 days.`;
