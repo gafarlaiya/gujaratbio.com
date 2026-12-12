@@ -88,7 +88,7 @@ th{font-size:13px;color:var(--mut);font-weight:500}
 </head>
 <body>
 <header><div class="wrap"><div><h1>Dealer orders</h1><small id="hi">Team desk, Gujarat Bio Organics</small></div>
- <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="dealers">Dealers<span class="nb" id="dn" hidden></span></button><button role="tab" aria-selected="false" data-v="prices">Prices and schemes</button><button role="tab" aria-selected="false" data-v="pin">Team PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
+ <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="dealers">Dealers<span class="nb" id="dn" hidden></span></button><button role="tab" aria-selected="false" data-v="prices">Prices and schemes</button><button role="tab" aria-selected="false" data-v="team">Team</button><button role="tab" aria-selected="false" data-v="pin">Shared PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
 </div></header>
 <main class="wrap" id="app"><div class="empty">Loading…</div></main>
 <div class="toast" id="toast" role="status"></div>
@@ -113,35 +113,77 @@ const ss={get(){try{return sessionStorage.getItem('gbot_pin')}catch(e){return nu
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
 
 let PIN=ss.get(),ME=ls.get('name',''),orders=[],stage='placed',q='',open=new Set(),view='orders',poll=null;
+let ROLE='admin',SHARED=true,SHOFF=false,gmode=ls.get('gmode','me');
+const RL={admin:'Admin',sales:'Sales',accounts:'Accounts',dispatch:'Dispatch'};
+const RD={admin:'Everything: orders, dealers, prices, schemes and this Team tab',sales:'Approve dealers and set their margin and CD; approve or hold orders',accounts:'Approve orders with payment details, correct prices, close or cancel orders; sees dealers',dispatch:'Sees orders and marks approved ones dispatched with LR details'};
+const may=(...r)=>r.includes(ROLE);
+const TABS={orders:()=>true,dealers:()=>may('admin','sales','accounts'),prices:()=>may('admin'),team:()=>may('admin'),pin:()=>may('admin')&&!SHOFF};
 const LBL={placed:'New, waiting for accounts',approved:'Accounts OK, ready to dispatch',dispatched:'Dispatched, to close',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
 const SHORT={placed:'New',approved:'Accounts OK',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
 
-async function gate(){
-  $('#nav').hidden=true;
+async function gate(msg){
+  $('#nav').hidden=true;clearInterval(poll);$('#hi').textContent='Team desk, Gujarat Bio Organics';
   let set=true;try{set=await rpc('team_pin_is_set')}catch(e){app.innerHTML=`<div class="empty">${esc(e.message)}</div>`;return}
-  app.innerHTML=set?`<form class="gate" id="g"><h2>Team login</h2>
+  const sw=gmode==='me'?`<button type="button" class="btn ghost" id="gsw">Use the shared team PIN instead</button>`:`<button type="button" class="btn ghost" id="gsw">Log in with your own mobile and PIN</button>`;
+  if(set&&gmode==='me'){
+    app.innerHTML=`<form class="gate" id="g"><h2>Team login</h2>
+    <div><label for="mb">Your mobile number</label><input id="mb" required inputmode="numeric" autocomplete="username" value="${esc(ls.get('mob',''))}"></div>
+    <div><label for="pn">Your PIN, or the starting code an admin sent you</label><input id="pn" type="password" required inputmode="numeric" autocomplete="current-password"></div>
+    <div class="err" id="ge" role="alert">${esc(msg||'')}</div><button class="btn g">Log in</button>
+    <p><small>Forgot your PIN? Ask an admin to press Reset PIN for you on the Team tab.</small></p>${sw}</form>`;
+    $('#gsw').onclick=()=>{gmode='shared';ls.set('gmode','shared');gate()};
+    $('#mb').focus();
+    $('#g').onsubmit=async e=>{e.preventDefault();const code=$('#pn').value;
+      try{const r=await rpc('team_member_login',{p_mobile:$('#mb').value,p_pin:code});
+        PIN=r.token;ss.set(PIN);ls.set('mob',r.member.mobile);
+        if(r.member.must_change_pin)return newPin(code,r.member.name);await boot();
+      }catch(err){$('#ge').textContent=err.message}};
+    return;
+  }
+  app.innerHTML=set?`<form class="gate" id="g"><h2>Team login with the shared PIN</h2>
     <div><label for="nm">Your name (saved on each step you take)</label><input id="nm" required value="${esc(ME)}" autocomplete="name"></div>
     <div><label for="pn">Team PIN</label><input id="pn" type="password" required autocomplete="current-password"></div>
-    <div class="err" id="ge" role="alert"></div><button class="btn g">Open desk</button></form>`
+    <div class="err" id="ge" role="alert">${esc(msg||'')}</div><button class="btn g">Open desk</button>${sw}</form>`
    :`<form class="gate" id="g"><h2>Set the team PIN</h2><p>No PIN is set yet. Choose one now (at least 6 characters) and share it only with your accounts and dispatch staff. Until a PIN is set, anyone who opens this page could set it.</p>
     <div><label for="nm">Your name</label><input id="nm" required value="${esc(ME)}"></div>
     <div><label for="pn">New team PIN</label><input id="pn" type="password" required minlength="6" autocomplete="new-password"></div>
     <div><label for="pn2">Type it again</label><input id="pn2" type="password" required autocomplete="new-password"></div>
     <div class="err" id="ge" role="alert"></div><button class="btn g">Save PIN and open desk</button></form>`;
+  if($('#gsw'))$('#gsw').onclick=()=>{gmode='me';ls.set('gmode','me');gate()};
   $('#nm').focus();
   $('#g').onsubmit=async e=>{e.preventDefault();const pin=$('#pn').value;ME=$('#nm').value.trim();
     try{
       if(!set){if(pin!==$('#pn2').value)throw new Error('The two PINs do not match');await rpc('team_set_pin',{p_old:null,p_new:pin})}
-      if(!await rpc('team_login',{p_pin:pin}))throw new Error('Wrong PIN');
-      PIN=pin;ss.set(pin);ls.set('name',ME);start();
+      await rpc('team_whoami',{p_pin:pin});
+      PIN=pin;ss.set(pin);ls.set('name',ME);await boot();
     }catch(err){$('#ge').textContent=err.message}};
 }
-function start(){$('#nav').hidden=false;$('#hi').textContent=`Signed in as ${ME}`;show('orders');dealerCount()}
-function show(v){view=v;for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.v===v);
-  clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else if(v==='dealers')dealers();else pinView()}
+function newPin(code,name){
+  app.innerHTML=`<form class="gate" id="np"><h2>Welcome, ${esc(name)}</h2><p>Choose your own PIN now. You'll use it with your mobile number from next time.</p>
+   <div><label for="p1">New PIN (4 to 6 digits)</label><input id="p1" type="password" required inputmode="numeric" pattern="[0-9]{4,6}" autocomplete="new-password"></div>
+   <div><label for="p2">Type it again</label><input id="p2" type="password" required inputmode="numeric" autocomplete="new-password"></div>
+   <div class="err" id="pe" role="alert"></div><button class="btn g">Save PIN and open desk</button></form>`;
+  $('#p1').focus();
+  $('#np').onsubmit=async e=>{e.preventDefault();
+    try{if($('#p1').value!==$('#p2').value)throw new Error('The two PINs do not match');
+      await rpc('team_member_set_pin',{p_token:PIN,p_old:code,p_new:$('#p1').value});await boot();toast('Your PIN is saved')}
+    catch(err){$('#pe').textContent=err.message}};
+}
+async function boot(){
+  const w=await rpc('team_whoami',{p_pin:PIN});
+  ROLE=w.role;SHARED=!!w.shared;SHOFF=!!w.shared_off;
+  if(!SHARED)ME=w.name;
+  if(SHARED&&!ME){PIN=null;ss.set(null);return gate()}
+  start();
+}
+function start(){$('#nav').hidden=false;$('#hi').textContent=`Signed in as ${ME}, ${RL[ROLE]}${SHARED?' (shared PIN)':''}`;
+  for(const b of document.querySelectorAll('.tabs [role=tab]'))b.hidden=!TABS[b.dataset.v]();
+  show('orders');if(TABS.dealers())dealerCount()}
+function show(v){if(!TABS[v]||!TABS[v]())v='orders';view=v;for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.v===v);
+  clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else if(v==='dealers')dealers();else if(v==='team')team();else pinView()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
-$('#out').onclick=()=>{PIN=null;ss.set(null);clearInterval(poll);gate()};
-function fail(e){if(/Wrong PIN|not set/.test(e.message)){PIN=null;ss.set(null);gate()}else toast(e.message)}
+$('#out').onclick=()=>{if(!SHARED&&PIN)rpc('team_member_logout',{p_token:PIN}).catch(()=>{});PIN=null;ss.set(null);clearInterval(poll);gate()};
+function fail(e){if(/Wrong PIN|not set|log in again|set your new PIN first|shared team PIN is switched off/i.test(e.message)){PIN=null;ss.set(null);gate(e.message)}else toast(e.message)}
 
 async function load(quiet){
   if(!quiet)app.innerHTML='<div class="empty">Loading orders…</div>';
@@ -187,21 +229,21 @@ function card(o){
 }
 function actions(o,cases){
   const s=o.status;let h='';
-  if(s==='placed'||s==='hold')h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
+  if((s==='placed'||s==='hold')&&may('admin','sales','accounts'))h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
     <div><label>Payment ref / UTR / cheque</label><input name="payment_ref"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${+o.total_net}"></div>
-    <div><label>Payment date</label><input name="payment_date" type="date" value="${today()}"></div><button class="btn g">Approve order</button></form>
-   <form class="act" data-a="reprice"><h4>Correct margin or CD before approval</h4>
+    <div><label>Payment date</label><input name="payment_date" type="date" value="${today()}"></div><button class="btn g">Approve order</button></form>`;
+  if((s==='placed'||s==='hold')&&may('admin','accounts'))h+=`<form class="act" data-a="reprice"><h4>Correct margin or CD before approval</h4>
     <div><label>Margin %</label><input name="margin_pct" inputmode="decimal" value="${+o.margin_pct}"></div><div><label>CD %</label><input name="cd_pct" inputmode="decimal" value="${+o.cd_pct}"></div>
     <div><label>Reason</label><input name="note"></div><button class="btn ghost">Recalculate prices</button></form>`;
-  if(s==='approved')h+=`<form class="act" data-a="dispatch"><h4>Dispatch</h4>
+  if(s==='approved'&&may('admin','dispatch'))h+=`<form class="act" data-a="dispatch"><h4>Dispatch</h4>
     <div><label>Invoice number</label><input name="invoice_no"></div><div><label>Transporter *</label><input name="transporter" required value="${esc(o.transporter_pref||'')}"></div>
     <div><label>LR number *</label><input name="lr_no" required></div><div><label>LR date</label><input name="lr_date" type="date" value="${today()}"></div>
     <div><label>Cases</label><input name="cases" inputmode="numeric" value="${Math.ceil(cases)}"></div><button class="btn g">Mark dispatched</button></form>`;
-  if(s==='dispatched')h+=`<form class="act" data-a="close"><h4>Close the order</h4><div style="grid-column:span 2"><label>Closing note (delivered, payment settled…)</label><input name="note"></div><button class="btn g">Close order</button></form>`;
+  if(s==='dispatched'&&may('admin','accounts'))h+=`<form class="act" data-a="close"><h4>Close the order</h4><div style="grid-column:span 2"><label>Closing note (delivered, payment settled…)</label><input name="note"></div><button class="btn g">Close order</button></form>`;
   const b=[];
-  if(s==='placed'||s==='approved')b.push(`<button class="btn ghost" data-a="hold">Put on hold</button>`);
-  if(s==='hold'||s==='cancelled')b.push(`<button class="btn ghost" data-a="reopen">Reopen as new</button>`);
-  if(s==='placed'||s==='approved'||s==='hold')b.push(`<button class="btn red" data-a="cancel">Cancel order</button>`);
+  if((s==='placed'||s==='approved')&&may('admin','sales','accounts'))b.push(`<button class="btn ghost" data-a="hold">Put on hold</button>`);
+  if((s==='hold'||s==='cancelled')&&may('admin','accounts'))b.push(`<button class="btn ghost" data-a="reopen">Reopen as new</button>`);
+  if((s==='placed'||s==='approved'||s==='hold')&&may('admin','accounts'))b.push(`<button class="btn red" data-a="cancel">Cancel order</button>`);
   return h+(b.length?`<div class="row">${b.join('')}</div>`:'');
 }
 async function hist(id){
@@ -290,9 +332,10 @@ function dcard(d){
    ${d.instructions?`<p style="margin:4px 0"><b>Instructions:</b> ${esc(d.instructions)}</p>`:''}
    ${d.team_note?`<p style="margin:4px 0"><b>Team note:</b> ${esc(d.team_note)}</p>`:''}
    ${d.approved_by?`<p style="margin:4px 0"><small>Approved by ${esc(d.approved_by)} ${dt(d.approved_at)}</small></p>`:''}
-   ${d.status!=='approved'?`<form class="act" data-da="approve"><h4>Approve this dealer</h4>${terms}<div><label>Note (optional)</label><input name="note"></div><button class="btn g">Approve</button></form>`
+   ${!may('admin','sales')?'':d.status!=='approved'?`<form class="act" data-da="approve"><h4>Approve this dealer</h4>${terms}<div><label>Note (optional)</label><input name="note"></div><button class="btn g">Approve</button></form>`
      :`<form class="act" data-da="terms"><h4>Margin and CD for this dealer</h4>${terms}<button class="btn ghost">Save terms</button></form>`}
-   <div class="row">${d.status==='approved'||d.status==='requested'?`<button class="btn ghost" data-dact="reset_pin">Reset PIN</button>`:''}
+   ${may('admin','sales')?'':'<p><small>Only Admin and Sales can approve dealers or change their terms.</small></p>'}
+   <div class="row" ${may('admin','sales')?'':'hidden'}>${d.status==='approved'||d.status==='requested'?`<button class="btn ghost" data-dact="reset_pin">Reset PIN</button>`:''}
     ${d.status==='requested'?`<button class="btn red" data-dact="reject">Do not approve</button>`:''}
     ${d.status==='approved'?`<button class="btn red" data-dact="block">Pause account</button>`:''}</div>
    </div>`;
@@ -320,6 +363,64 @@ app.addEventListener('click',e=>{
   if((b.dataset.dact==='block'||b.dataset.dact==='reject'||b.dataset.dact==='reset_pin')&&b.dataset.sure!=='1'){const t=b.textContent;b.dataset.sure='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.sure='';b.textContent=t},4000);return}
   dact(b.closest('.dl').dataset.d,b.dataset.dact,{},b)});
 
+let tms=[],tmNote='';
+async function team(){
+  app.innerHTML='<div class="empty">Loading team…</div>';
+  try{tms=await rpc('team_members',{p_pin:PIN})||[];renderTeam()}catch(e){fail(e)}
+}
+function ropts(v){return Object.keys(RL).map(k=>`<option value="${k}"${k===v?' selected':''}>${RL[k]}</option>`).join('')}
+function renderTeam(){
+  const shared=SHARED?`<p><b>Shared team PIN:</b> you're logged in with it now. To switch it off, add yourself as Admin, log out, then log in with your own mobile number and PIN and come back here.</p>`
+    :`<div class="dl"><h4>Shared team PIN is ${SHOFF?'off':'on'}</h4><p>${SHOFF?'Everyone must log in with their own mobile number and PIN.':'Anyone with the shared PIN can still open the desk with full access. Switch it off once your team has their own logins.'}</p>
+      <button class="btn ${SHOFF?'ghost':'red'}" data-tshared="${SHOFF?'on':'off'}">${SHOFF?'Switch shared PIN back on':'Switch off shared PIN'}</button></div>`;
+  app.innerHTML=`<h2 style="margin:16px 0 6px">Team logins</h2>
+   <p>Each person logs in with their own mobile number and PIN and sees only what their role allows. Their name goes on every step they take. Add someone, then send them the starting code on WhatsApp. They choose their own PIN the first time, and the code works for 3 days.</p>
+   <ul>${Object.keys(RL).map(k=>`<li><b>${RL[k]}:</b> ${RD[k]}</li>`).join('')}</ul>
+   ${tmNote}
+   <form class="act" data-ta="add"><h4>Add a team member</h4>
+    <div><label>Name</label><input name="name" required minlength="2" maxlength="60"></div>
+    <div><label>Mobile number</label><input name="mobile" required inputmode="numeric" maxlength="13"></div>
+    <div><label>Role</label><select name="role">${ropts(tms.length?'dispatch':'admin')}</select></div>
+    <button class="btn g">Add and make starting code</button></form>
+   ${tms.length?tms.map(tcard).join(''):'<div class="empty">No one added yet. Add yourself first, as Admin.</div>'}
+   ${shared}`;
+}
+function tcard(m){
+  return `<div class="dl" data-t="${m.id}"><div class="hd"><div><b>${esc(m.name)}</b> · ${esc(m.mobile)}<br><small>${m.last_login?'Last login '+dt(m.last_login):'Not logged in yet'}${m.added_by?' · added by '+esc(m.added_by):''}</small></div>
+   <div><span class="badge s-${m.active?'closed':'cancelled'}">${m.active?RL[m.role]:'No access'}</span>${m.active&&m.must_change_pin?' <span class="badge s-placed">Waiting for first login</span>':''}</div></div>
+   ${m.active?`<form class="act" data-ta="role"><div><label>Role</label><select name="role">${ropts(m.role)}</select></div><button class="btn ghost">Save role</button></form>`:''}
+   <div class="row">${m.active?`<button class="btn ghost" data-tact="reset">Reset PIN</button><button class="btn red" data-tact="off">Remove access</button>`:`<button class="btn ghost" data-tact="on">Give access back</button>`}</div></div>`;
+}
+function codeNote(r){
+  const msg=`Hello ${r.name}, you can now use the GBO dealer order desk. Open https://www.gujaratbio.com/dealer-order/team.html and log in with your mobile number and this starting code: ${r.temp_code}. Then choose your own PIN. The code works for 3 days.`;
+  return `<div class="dl codebox"><h4>Starting code for ${esc(r.name)} (shown only now, works for 3 days)</h4><div class="code">${esc(r.temp_code)}</div><a class="btn g" href="https://wa.me/91${esc(r.mobile)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send code on WhatsApp</a> <button class="btn ghost" data-tnote>Close</button></div>`;
+}
+async function tsave(p,btn,okMsg){
+  if(btn)btn.disabled=true;
+  try{const r=await rpc('team_member_save',{p_pin:PIN,p:{...p,by:ME}});
+    const i=tms.findIndex(x=>x.id==r.id);const{temp_code,...rest}=r;if(i>=0)tms[i]=rest;else tms.push(rest);
+    tmNote=temp_code?codeNote(r):'';renderTeam();toast(okMsg)}
+  catch(e){if(btn)btn.disabled=false;fail(e)}
+}
+app.addEventListener('submit',e=>{const f=e.target.closest('form[data-ta]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+  const d=Object.fromEntries(new FormData(f)),btn=f.querySelector('button');
+  if(f.dataset.ta==='add')return tsave({name:d.name,mobile:d.mobile,role:d.role},btn,'Team member added');
+  const m=tms.find(x=>x.id==f.closest('[data-t]').dataset.t);tsave({id:m.id,name:m.name,role:d.role,active:true},btn,'Role saved');
+},true);
+app.addEventListener('click',async e=>{
+  if(e.target.closest('[data-tnote]')){tmNote='';renderTeam();return}
+  const sh=e.target.closest('[data-tshared]');
+  if(sh){const off=sh.dataset.tshared==='off';
+    if(off&&sh.dataset.sure!=='1'){sh.dataset.sure='1';sh.textContent='Tap again to switch it off';setTimeout(()=>{sh.dataset.sure='';sh.textContent='Switch off shared PIN'},4000);return}
+    try{SHOFF=await rpc('team_shared_pin',{p_pin:PIN,p_off:off});for(const b of document.querySelectorAll('.tabs [role=tab]'))b.hidden=!TABS[b.dataset.v]();renderTeam();toast(off?'Shared PIN switched off':'Shared PIN switched back on')}catch(err){fail(err)}
+    return}
+  const b=e.target.closest('[data-tact]');if(!b)return;
+  const m=tms.find(x=>x.id==b.closest('[data-t]').dataset.t);const a=b.dataset.tact;
+  if((a==='reset'||a==='off')&&b.dataset.sure!=='1'){const t=b.textContent;b.dataset.sure='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.sure='';b.textContent=t},4000);return}
+  if(a==='reset'){b.disabled=true;try{const r=await rpc('team_member_reset',{p_pin:PIN,p_id:m.id});const{temp_code,...rest}=r;tms[tms.indexOf(m)]=rest;tmNote=codeNote(r);renderTeam();toast('New starting code made')}catch(err){b.disabled=false;fail(err)}return}
+  tsave({id:m.id,name:m.name,role:m.role,active:a==='on'},b,a==='on'?'Access given back':'Access removed');
+});
+
 function pinView(){
   app.innerHTML=`<form class="gate" id="cp"><h2>Change team PIN</h2><p>Everyone on the team will need the new PIN the next time they open this page.</p>
    <div><label for="o1">Current PIN</label><input id="o1" type="password" required autocomplete="current-password"></div>
@@ -328,7 +429,7 @@ function pinView(){
   $('#cp').onsubmit=async e=>{e.preventDefault();try{await rpc('team_set_pin',{p_old:$('#o1').value,p_new:$('#n1').value});PIN=$('#n1').value;ss.set(PIN);toast('PIN changed');show('orders')}catch(err){$('#ce').textContent=err.message}};
 }
 
-if(PIN&&ME)rpc('team_login',{p_pin:PIN}).then(ok=>ok?start():gate()).catch(()=>gate());else gate();
+if(PIN)boot().catch(()=>{PIN=null;ss.set(null);gate()});else gate();
 }
 </script>
 </body>
