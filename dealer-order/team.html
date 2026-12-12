@@ -23,6 +23,8 @@ header{background:var(--g);color:#fff;padding:16px 0}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:clamp(24px,4vw,34px)}
 header small{opacity:.85}
+.logo{background:#fff;border-radius:12px;padding:4px;width:54px;height:auto;display:block;flex:none}
+.brandrow{display:flex;align-items:center;gap:12px}
 input,select,textarea{font:16px "Hind Vadodara";padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
 label{font-size:13px;color:var(--mut);display:block}
 .btn{background:var(--acc);color:var(--accInk);border:0;border-radius:10px;padding:10px 16px;font:600 16px "Hind Vadodara";min-height:44px;cursor:pointer;white-space:nowrap}
@@ -88,7 +90,7 @@ th{font-size:13px;color:var(--mut);font-weight:500}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div><h1>Dealer orders</h1><small id="hi">Team desk, Gujarat Bio Organics</small></div>
+<header><div class="wrap"><div class="brandrow"><img class="logo" src="gbo-logo.png" alt="GBO logo" width="54" height="59"><div><h1>Dealer orders</h1><small id="hi">Team desk, Gujarat Bio Organics</small></div></div>
  <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="dealers">Dealers<span class="nb" id="dn" hidden></span></button><button role="tab" aria-selected="false" data-v="prices">Prices and schemes</button><button role="tab" aria-selected="false" data-v="team">Team</button><button role="tab" aria-selected="false" data-v="pin">Shared PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
 </div></header>
 <main class="wrap" id="app"><div class="empty">Loading…</div></main>
@@ -327,7 +329,7 @@ async function proforma(o){
   <div class="noprint bar"><button onclick="print()">Print or save as PDF</button></div>
   ${S.gstin?'':'<div class="noprint warn">GBO\'s GSTIN is not filled in yet. An admin can add it on the team page, Prices tab, Invoice details.</div>'}
   <div class="box"><div style="padding:8px;border-bottom:1px solid #444"><h1>PROFORMA INVOICE</h1></div>
-  <div class="g2" style="border-bottom:1px solid #444"><div><b style="font-size:14px">${esc(S.name)}</b><br>${nl(S.address)}<br>GSTIN: ${esc(S.gstin||'')}${S.phone?'<br>Phone: '+esc(S.phone):''}${S.email?'<br>Email: '+esc(S.email):''}</div>
+  <div class="g2" style="border-bottom:1px solid #444"><div style="display:flex;gap:10px;align-items:flex-start"><img src="${new URL('gbo-logo.png',location.href).href}" alt="GBO logo" style="width:72px;height:auto;flex:none"><div><b style="font-size:14px">${esc(S.name)}</b><br>${nl(S.address)}<br>GSTIN: ${esc(S.gstin||'')}${S.phone?'<br>Phone: '+esc(S.phone):''}${S.email?'<br>Email: '+esc(S.email):''}</div></div>
    <div>Proforma no: <b>PI-${esc(o.order_no)}</b><br>Date: ${new Date().toLocaleDateString('en-IN')}<br>Order no: ${esc(o.order_no)}, ${new Date(o.created_at).toLocaleDateString('en-IN')}<br>Place of supply: ${esc(pos.name||'')}${pos.code?' ('+pos.code+')':''}<br>Margin ${+o.margin_pct}%, CD ${+o.cd_pct}%</div></div>
   <div class="g2" style="border-bottom:1px solid #444"><div><b>Bill to</b><br>${esc(o.firm||o.dealer_name)}${o.firm?'<br>'+esc(o.dealer_name):''}<br>${nl(o.address||'')}${o.city?'<br>'+esc(o.city):''}${o.state?', '+esc(o.state):''}<br>GSTIN: ${o.gst?esc(o.gst):'Unregistered'}<br>Mobile: ${esc(o.phone)}</div>
    <div><b>Ship to</b><br>${nl(o.delivery_address||o.address||'')}${o.transporter_pref?'<br>Transporter: '+esc(o.transporter_pref):''}</div></div>
