@@ -401,11 +401,35 @@ def card(href, title, text, meta="", more="Read the full guide"):
     m = f'<div class="meta">{esc(meta)}</div>' if meta else ""
     return f'<article class="card">{m}<h3><a href="{href}">{esc(title)}</a></h3><p>{esc(text)}</p><a class="more" href="{href}">{esc(more)}</a></article>'
 def pcard(p): return f'<a class="pcard" href="/products/{p["slug"]}">{pimg(p, "thumb")}<span><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p><p class="note" style="margin-top:6px">Price on enquiry &middot; Where to buy</p></span></a>'
-def enquiry_box(crop="", product="", title="Send us your enquiry"):
+def enquiry_box(crop="", product="", title="Send us your enquiry", topic=""):
     q = "?" + "&".join(f"{k}={quote(v)}" for k, v in (("crop", crop), ("product", product)) if v) if (crop or product) else ""
     what = product or (f"my {crop.lower()} crop" if crop else "my crop")
+    msg = wa_topic(topic, crop) if topic else f"Hello Gujarat Bio Organics, I want to know about {what}."
     return sec(f'<p class="prose">Tell us your crop, the problem and your location, and send a photo if you can. Our team replies on WhatsApp or calls you with what to check, which product suits and where to buy it near you.</p>'
-               f'<div class="btns">{btn_enq("Send enquiry", q)}{btn_wa(f"Hello Gujarat Bio Organics, I want to know about {what}.", "WhatsApp a photo")}{btn_call()}</div>', title, tint=True)
+               f'<div class="btns">{btn_enq("Send enquiry", q)}{btn_wa(msg, "WhatsApp a photo")}{btn_call()}</div>', title, tint=True)
+def wa_topic(topic, crop=""):
+    """WhatsApp text that tells our team which page the farmer came from, so the reply can start from there."""
+    return f"Hello Gujarat Bio Organics, I read your page on {topic}. " + (f"My crop is {crop.lower()}. " if crop else "My crop: __ ") + "I am sending a photo."
+# Product and help strip near the top of informational pages (crop problems, guides, knowledge, calculator):
+# the matching Immunity product plus WhatsApp and enquiry, so readers do not have to scroll to the end to ask.
+# Its two lines are translated in i18n/gu.json and hi.json; any new wording here needs those entries too.
+SOIL_WORDS = ("soil", "compost", "humic", "organic", "carbon", "microbial", "compact", "saline", "sodic", "alkaline", "mulch", "moisture",
+              "dap", "urea", "potash", "phosph", "fertilizer", "nutrient", "salty", "degradation", "transition", "npop", "natural-farming")
+def strip_products(slug, crop=None):
+    """Which Immunity products a page points to: the crop's own Special, and Immunity Granules where the page is about soil."""
+    out = []
+    if not crop:
+        for c in ("sugarcane", "mango", "potato", "citrus", "apple", "banana", "cotton", "coconut"):
+            if c in slug: crop = c; break
+    if crop and crop in CBY: out.append(CBY[crop]["product"])
+    if crop == "sugarcane" or any(w in slug for w in SOIL_WORDS): out.append("immunity-granules")
+    if not out: out.append("immunity-gold")
+    return list(dict.fromkeys(x for x in out if x in PBY))[:2]
+def help_strip(topic, prods, crop=""):
+    q = "?" + "&".join(f"{k}={quote(v)}" for k, v in (("crop", CBY[crop]["name"] if crop in CBY else ""), ("product", PBY[prods[0]]["name"] if prods else "")) if v)
+    return sec(f'<div class="grid two">{"".join(pcard(PBY[x]) for x in prods)}</div>'
+               f'<div class="btns" style="margin-top:14px">{btn_wa(wa_topic(topic, CBY[crop]["name"] if crop in CBY else ""), "WhatsApp a photo")}{btn_enq("Send enquiry", q if q != "?" else "")}</div>',
+               "Get the right product for your crop", "Send a photo of your crop on WhatsApp. Our team replies with what to check, which product suits and where to buy it near you.")
 def article_ld(path, headline, desc, date=None):
     _d = {"datePublished": date, "dateModified": date} if date else {}
     return {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc, "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/brand/gbo-logo.png", **_d,
@@ -498,6 +522,11 @@ for c in CROPS:
     body = hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
                 side=media(f"crop-{c['slug']}-hero.webp", f"Wide photo of a healthy {c['name'].lower()} crop in the field, ideally with the farmer, in {c['where'].split(',')[0]}"))
     body += sec(answer(c["intro"]) + f'<p class="prose">Main growing areas: {esc(c["where"])}.</p>' + stages, f"{c['name']} stage by stage")
+    # product box right after the intro (was mid-page), so readers see the formula and WhatsApp before the long sections
+    body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
+                + (f'<p>{esc(p["story"])}</p>' if p["story"] else "") + f'<p><b>Packs:</b> {esc(", ".join(p["packs"]))}</p>'
+                f'<div class="btns"><a class="btn btn-leaf" href="/products/{p["slug"]}">See {esc(p["name"])}</a>{btn_enq("Send enquiry", "?crop=" + quote(c["name"]) + "&product=" + quote(p["name"]))}{btn_wa(wa_topic(c["name"].lower() + " farming", c["name"]), "WhatsApp a photo")}</div><p class="note">{RESULTS}</p></div></div>',
+                f"The Immunity formula for {c['name'].lower()}")
     body += sec(f'<div class="grid two"><div><h3>Problems farmers bring to us</h3>{ul(c["problems"])}</div><div><h3>What to check first</h3>{ul(c["checks"])}</div></div>'
                 + ("<h3>Read more</h3><ul>" + "".join(f'<li><a href="/crop-problems/{x["slug"]}">{esc(cap(x["h1"]))}</a></li>' for x in probs) + "</ul>" if probs else "")
                 + f'<div class="grid" style="margin-top:18px">{media(f"crop-{c["slug"]}-problem-1.webp", f"Close-up photo of a common {c["name"].lower()} problem in the field (for example: {c["problems"][0].lower()})")}'
@@ -508,10 +537,6 @@ for c in CROPS:
     if _mels:
         body += sec('<div class="prose"><p>Many weak-crop problems in ' + esc(c["name"].lower()) + ' trace back to a hidden nutrient shortage. These are the ones to check first:</p></div><div class="chips">' + "".join(f'<a href="/micronutrients/{e["slug"]}">{esc(e["name"].split(" (")[0])}</a>' for e in _mels) + '</div><p class="note" style="margin-top:12px"><a href="/micronutrients/deficiency-symptoms">How to read deficiency symptoms</a> &middot; <a href="/micronutrients">All micronutrients</a></p>', f"Micronutrients to watch in {c['name'].lower()}")
     if c["slug"] == "tea": body += tea_story()
-    body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
-                + (f'<p>{esc(p["story"])}</p>' if p["story"] else "") + f'<p><b>Packs:</b> {esc(", ".join(p["packs"]))}</p>'
-                f'<div class="btns"><a class="btn btn-leaf" href="/products/{p["slug"]}">See {esc(p["name"])}</a>{btn_enq("Send enquiry", "?crop=" + quote(c["name"]) + "&product=" + quote(p["name"]))}</div><p class="note">{RESULTS}</p></div></div>',
-                f"The Immunity formula for {c['name'].lower()}")
     body += sec('<div class="grid">' + media(f"crop-{c['slug']}-farmer-video-1.mp4", f"{c['name']} farmer talking in his field about his crop and what changed", "video")
                 + media(f"crop-{c['slug']}-farmer-video-2.mp4", f"Second {c['name'].lower()} farmer story, filmed in the field", "video")
                 + media(f"crop-{c['slug']}-field-visit.mp4", f"Our team on a field visit to a {c['name'].lower()} farm, checking roots and crop", "video") + "</div>", f"{c['name']} farmers in their own words", tint=True)
@@ -634,6 +659,9 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     inner = (f'<div class="hook"><p class="hook-k">Reality check</p><p>{dp["hook"]}</p></div>' if dp.get("hook") else "") + answer(x["answer"])
     if path in _MCTA: inner += mango_cta(path, "top")
     if dp.get("stats"): inner += '<div class="stats">' + "".join(f'<div class="stat"><b>{esc(n)}</b><span>{esc(l)}</span></div>' for n, l in dp["stats"]) + "</div>"
+    _topic = _cr(x["h1"].split(":")[0], 80).lower()
+    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_topic, strip_products(x["slug"], crop), crop or "")
+    inner = ""
     if x["slug"] in SERIES and path.startswith("/guides/"):
         _n = SERIES.index(x["slug"]) + 1
         inner += f'<p class="note"><strong>Part {_n} of {len(SERIES)}</strong> in the <a href="/plant-science-series">{SERIES_NAME}</a> by Gafar Laiya: plant physiology and biostimulant science, in plain language. Published 30 October 2026.</p>'
@@ -648,7 +676,7 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     if path in _MCTA: inner += mango_cta(path, "end")
     inner += f'<p class="note">Written by Gafar Laiya, founder of {SHORT}, working with farmers since 2006. {RESULTS}</p>'
     _fq = x["faq"] + dp.get("faq", [])
-    body += sec(f'<div class="prose">{inner}</div>') + sec(faq_html(_fq), "Questions", tint=True) + x.get("extra", "") + (ganna_box() if crop == "sugarcane" else mango_box() if crop == "mango" else "") + enquiry_box(CBY[crop]["name"] if crop else "")
+    body += sec(f'<div class="prose">{inner}</div>') + sec(faq_html(_fq), "Questions", tint=True) + x.get("extra", "") + (ganna_box() if crop == "sugarcane" else mango_box() if crop == "mango" else "") + enquiry_box(CBY[crop]["name"] if crop else "", topic=_topic)
     render(path, x["title"] if len(x["title"]) <= 66 else x["title"][:66], x["desc"], body, [faq_ld(_fq), article_ld(path, x["h1"], x["desc"], x.get("date"))],
            [(basename, baseurl), (_cr(x["h1"].split(":")[0]), None)], "0.7")
 
@@ -736,6 +764,10 @@ cf = f"""<form class="form" id="calc" onsubmit="return false">
 ct = hero("Fertilizer dose calculator", "Turn your soil test recommendation (kg of N, P and K per acre) into kilos and bags of urea, DAP or SSP, and MOP.", [("Knowledge", "/knowledge"), ("Fertilizer dose calculator", None)], light=True)
 ct += sec(f'<div class="grid two"><div>{cf}</div><div class="prose"><h3>How to use it</h3><ol><li>Take the N, P2O5 and K2O recommendation from your soil test report or soil health card.</li><li>Enter the amounts per acre and your area.</li><li>Choose DAP or SSP for phosphorus. With DAP, the nitrogen it supplies is subtracted from the urea.</li></ol>'
           f'<p>This calculator only converts nutrients into fertilizer weights. It does not decide how much your crop needs; that comes from a soil test and your crop stage. <a href="/guides/how-to-take-a-soil-sample">How to take a soil sample</a>.</p></div></div>')
+ct += sec('<p class="prose">Growing sugarcane? Read the <a href="/crops/sugarcane">sugarcane farming guide</a> and <a href="/guides/sugarcane-ratoon-management">sugarcane ratoon management</a>.</p>'
+          + f'<div class="grid two" style="margin-top:14px">{pcard(PBY["immunity-sugarcane-special"])}{pcard(PBY["immunity-granules"])}</div>'
+          + f'<div class="btns" style="margin-top:14px">{btn_wa("Hello Gujarat Bio Organics, I used your fertilizer dose calculator. My crop: __ Area: __ acres. I am sending my soil test report.", "WhatsApp a photo")}{btn_enq("Send enquiry")}</div>',
+          "Get the right product for your crop", "Send a photo of your crop on WhatsApp. Our team replies with what to check, which product suits and where to buy it near you.")
 ct += sec('<div class="prose"><p>Each row shows how much of the fertilizer supplies 10 kg of the nutrient on one acre. Multiply by your soil test figure: for 25 kg P2O5 per acre, that is about 54 kg DAP or about 156 kg SSP.</p></div>'
           '<table class="packs" style="max-width:720px"><thead><tr><th>Fertilizer</th><th>Nutrient content</th><th>Fertilizer for 10 kg nutrient per acre</th><th>Also supplies</th></tr></thead><tbody>'
           '<tr><td>Urea</td><td>46% N</td><td>about 22 kg</td><td>None</td></tr>'

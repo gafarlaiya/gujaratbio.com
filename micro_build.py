@@ -31,7 +31,9 @@ def micro_page(path, crumbs, x, extra="", schema_type="Article"):
     toc = [h for h, _ in x["sections"]]
     if len(toc) > 3:
         inner += '<div class="toc"><b>On this page</b><ol>' + "".join(f'<li><a href="#s{i}">{esc(h)}</a></li>' for i, h in enumerate(toc)) + "</ol></div>"
-    inner += "".join(f'<h2 id="s{i}">{esc(h)}</h2>' + body_of(items) for i, (h, items) in enumerate(x["sections"]))
+    # product and WhatsApp strip after the opening answer (build.py help_strip), so readers can ask before the long sections
+    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_cr(x["h1"].split(":")[0], 80).lower(), ["immunity-granules", "immunity-gold"])
+    inner = "".join(f'<h2 id="s{i}">{esc(h)}</h2>' + body_of(items) for i, (h, items) in enumerate(x["sections"]))
     inner += f'<p class="note">Doses depend on the crop, soil and product, so this page gives methods, not amounts. Take the dose from your soil test report, the product label or your local agriculture officer or KVK. {RESULTS}</p>'
     body += sec(f'<div class="prose">{inner}</div>') + extra
     if x.get("faq"): body += sec(faq_html(x["faq"]), "Questions", tint=True)

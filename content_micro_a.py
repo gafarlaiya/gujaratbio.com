@@ -65,7 +65,7 @@ ELEMENTS.append(dict(
       ("Can I mix zinc sulphate with DAP?", "Avoid mixing them in the same bag or tank. Phosphate and zinc can react, and high phosphorus also lowers zinc uptake."),
       ("Is foliar or soil application better for zinc?", "Soil application builds up the field for the season. Foliar spray corrects the new growth quickly. Many growers use soil application where a soil test shows deficiency and foliar spray to correct a standing crop."),
       ("How quickly does a zinc spray work?", "New leaves formed after the spray are normal in size and colour. Old damaged leaves do not recover.")],
- crop_links=["paddy", "maize", "citrus", "cotton", "sugarcane", "groundnut"],
+ crop_links=["paddy", "maize", "citrus", "cotton", "sugarcane", "groundnut", "mango"],
  blog1=dict(slug="zinc-deficiency-symptoms-in-crops", title="Zinc Deficiency Symptoms in Paddy, Wheat, Maize and Citrus | GBO",
    h1="Zinc deficiency symptoms crop by crop",
    desc="How zinc deficiency looks in paddy, wheat, maize, citrus, cotton, sugarcane, banana and mango, what it is often confused with, and how to confirm it.",
