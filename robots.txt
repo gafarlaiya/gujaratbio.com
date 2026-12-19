@@ -1,43 +1,57 @@
 User-agent: Googlebot
+Disallow: /api/
 Allow: /
 
 User-agent: Bingbot
+Disallow: /api/
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /api/
 Allow: /
 
 User-agent: GPTBot
+Disallow: /api/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /api/
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /api/
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /api/
 Allow: /
 
 User-agent: Claude-User
+Disallow: /api/
 Allow: /
 
 User-agent: Claude-SearchBot
+Disallow: /api/
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /api/
 Allow: /
 
 User-agent: Perplexity-User
+Disallow: /api/
 Allow: /
 
 User-agent: Applebot-Extended
+Disallow: /api/
 Allow: /
 
 User-agent: CCBot
+Disallow: /api/
 Allow: /
 
 User-agent: *
+Disallow: /api/
 Allow: /
 
 Sitemap: https://www.gujaratbio.com/sitemap.xml
