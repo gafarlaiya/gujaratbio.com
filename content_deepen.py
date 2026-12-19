@@ -610,6 +610,34 @@ GEN = {
 for _s, _h in GEN.items():
     DEEP[f"/products/{_s}"] = dict(hook=_h, sources=[CSE] if _s == "immunity-granules" else None)
 
+# Dec 2026 ranking push (Gafar's yes, Dec 19): /crops/mango sits at 11-16 for "mango farming"; /hi/crops/cotton at 8 for "kapas ki kheti".
+# Mango facts reuse the mango pillar guide (content_mango.py). Cotton pest facts from ICAR's pink bollworm strategy (2019).
+DEEP["/crops/mango"] = dict(
+  add=[("Starting a mango farm", [
+         "Mango grows best in deep, well-drained soil with a pH of about 5.5 to 7.5, and it needs a cool, dry spell in winter to flower. Test the soil before you plant.",
+         "Plant grafted trees of a variety that sells in your market, from a nursery you trust. Kesar suits Gujarat, Alphonso the Konkan, and Dasheri, Langra and Chausa the north.",
+         "In most of India the best planting time is the start of the monsoon, July to August, so young plants settle in without heat stress.",
+         "Traditional orchards use wide spacing. High density orchards plant closer, about 160 Kesar trees per acre at 5 x 5 m, and need pruning every year.",
+         "Grafted trees usually begin to bear in about three to five years. Full cropping takes longer, and depends on variety, spacing and care.",
+         ("html", '<p>Everything from planting to harvest is in our <a href="/guides/mango-farming-in-india">complete mango farming guide</a>, and the <a href="/guides/high-density-kesar-mango">high density Kesar guide</a> covers close planting.</p>')])],
+  faq=[("How do I start mango farming?", "Test the soil, choose grafted plants of a variety that sells in your market, and plant at the start of the monsoon. Water young trees little and often for the first two to three years, and train them to a strong frame before they carry fruit."),
+       ("How many years does a mango tree take to give fruit?", "Grafted mango trees usually begin to bear in about three to five years. Full cropping takes longer and depends on variety, spacing and care.")])
+DEEP["/crops/cotton"] = dict(hook=HOOK_NEW["cotton"],
+  add=[("Cotton farming through the season", [
+         "Before sowing: test the soil and choose a hybrid or variety recommended for your district. Sowing at the same time as your neighbours, with an early-maturing hybrid, helps the crop escape pink bollworm.",
+         "Early growth: strong roots in the first month carry the crop later. Avoid waterlogging, and walk the field every week to look for sucking pests such as whitefly, jassids and thrips under the leaves.",
+         "Squaring and flowering: this is when the crop sheds most. Keep water steady, avoid a long dry gap followed by flooding, and do not let the crop go hungry.",
+         "Boll development: bolls fill and open. Steady moisture and potash matter most. Pick clean and on time."]),
+       ("Watching for pink bollworm", [
+         "From about 45 days after sowing, use pheromone traps to watch moth numbers. ICAR advises 5 traps per hectare, and action when the traps catch 8 moths each for 3 days in a row.",
+         "Look for rosette flowers, flowers that stay twisted shut, and remove and destroy them. Action is advised when about 10% of flowers are damaged.",
+         "From boll stage, pick 20 green bolls at random across the field and open them. If 2 or more have larvae or exit holes, it is time to act, with advice from your KVK or agriculture department.",
+         "End the crop on time. ICAR advises not to extend cotton beyond January in central and south India (October in the north), and to clear old stalks and half-open bolls from the field."]),
+       ASK],
+  faq=[("How do I start cotton farming?", "Test the soil, choose a hybrid or variety recommended for your district, sow on time along with your neighbours, and plan water for the flowering months, when the crop sheds most. Ask your KVK which hybrids suit your area."),
+       ("How do I control pink bollworm in cotton?", "Sow on time with an early-maturing hybrid, watch moths with pheromone traps from about 45 days, remove rosette flowers, check green bolls, and end the crop on time so the pest has nothing left to feed on. Follow your state agriculture department on any spray.")],
+  sources=[("ICAR: Pink bollworm management strategies (2019)", "https://icar.org.in/sites/default/files/Circulars/PBW-Management-strategies-2019.pdf")])
+
 # Small top-ups for pages just under the bar, reusing text already written and translated
 for _path, _hk in {"/crops/citrus": DEEP["/crop-problems/citrus-dieback"]["hook"], "/crops/onion": HOOK_NEW["onion"],
                    "/crops/cotton": HOOK_NEW["cotton"], "/crop-problems/apple-root-rot": HOOK_NEW["apple"]}.items():

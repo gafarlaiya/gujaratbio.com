@@ -4,12 +4,12 @@
 <url><loc>https://www.gujaratbio.com/crops</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/sugarcane</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/potato</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.gujaratbio.com/crops/mango</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.gujaratbio.com/crops/mango</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/apple</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/banana</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/citrus</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/coconut</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.gujaratbio.com/crops/cotton</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.gujaratbio.com/crops/cotton</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/onion</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/pomegranate</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/paddy</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
@@ -142,7 +142,7 @@
 <url><loc>https://www.gujaratbio.com/guides/urea-and-potash-alternatives</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/guides/dap-shortage-what-to-use-instead</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/guides/potato-early-blight-vs-late-blight</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
-<url><loc>https://www.gujaratbio.com/guides/mango-flowering-care</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+<url><loc>https://www.gujaratbio.com/guides/mango-flowering-care</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/guides/high-density-kesar-mango</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/guides/sugarcane-ratoon-management</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/guides/how-to-increase-sugarcane-tillers</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
@@ -348,9 +348,11 @@
 <url><loc>https://www.gujaratbio.com/gu/guides/what-organic-manures-supply-fym-compost-vermicompost</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/guides/which-biofertilizers-to-use</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/guides/yellow-leaves-despite-fertilizer</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/gu/knowledge</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/knowledge/potato-fertilizer-schedule</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/knowledge/soil-fertility</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/knowledge/soil-health</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/gu/knowledge/sustainability</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/micronutrients</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/micronutrients/boron</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/micronutrients/boron/boron-deficiency-symptoms-in-crops</loc><priority>0.6</priority></url>
@@ -542,9 +544,11 @@
 <url><loc>https://www.gujaratbio.com/hi/guides/what-organic-manures-supply-fym-compost-vermicompost</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/guides/which-biofertilizers-to-use</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/guides/yellow-leaves-despite-fertilizer</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/hi/knowledge</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/knowledge/potato-fertilizer-schedule</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/knowledge/soil-fertility</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/knowledge/soil-health</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/hi/knowledge/sustainability</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/micronutrients</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/micronutrients/boron</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/micronutrients/boron/boron-deficiency-symptoms-in-crops</loc><priority>0.6</priority></url>

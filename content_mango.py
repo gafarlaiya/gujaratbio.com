@@ -235,7 +235,7 @@ MANGO_GUIDES.append(
 # add a short 'more on mango' link block to the existing flowering guide so equity flows to the new pillar
 for _g in SEASON_GUIDES:
     if _g["slug"] == "mango-flowering-care":
-        _g["sections"].append(("More on mango", [("html", '<p>Read the complete <a href="/guides/mango-farming-in-india">mango farming guide</a>, the guide on <a href="/guides/mango-uneven-flowering">uneven mango flowering</a>, and the guides on <a href="/guides/mango-powdery-mildew">powdery mildew</a> and <a href="/guides/mango-diseases-and-pests">mango diseases and pests</a>.</p>')]))
+        _g["sections"].append(("More on mango", [("html", '<p>Start with our <a href="/crops/mango">mango farming guide for growers</a>, read the complete <a href="/guides/mango-farming-in-india">mango farming in India guide</a>, the guide on <a href="/guides/mango-uneven-flowering">uneven mango flowering</a>, and the guides on <a href="/guides/mango-powdery-mildew">powdery mildew</a> and <a href="/guides/mango-diseases-and-pests">mango diseases and pests</a>.</p>')]))
 SEASON_GUIDES = MANGO_GUIDES + SEASON_GUIDES
 
 DEEP.update({
