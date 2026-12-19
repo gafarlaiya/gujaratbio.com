@@ -63,8 +63,6 @@ SEO = {
        "रासायनिक अवशेष मिट्टी में धीमे ज़हर की तरह जमा होते हैं। जानें इससे मिट्टी और पैदावार पर क्या असर पड़ता है और मिट्टी का Detox कैसे शुरू करें।"),
  "/articles/the-adverse-effects-of-root-rot-in-apple-orchards": ("What Apple Root Rot Costs Orchard Families and Villages",
        "How root rot spreads in apple orchards, the losses it causes for orchard families and local economies, and why early prevention matters most."),
- "/articles/unlocking-plant-potential-the-role-of-bio-stimulants-in": ("Biostimulants in a Crop Nutrition Plan: Seaweed and Humic",
-       "What bio stimulants are, how seaweed and humic inputs support roots and stress tolerance, and where they fit in a practical crop nutrition plan."),
  "/articles/understanding-the-factors-affecting-banana-yield-nutrition-gaps-and": ("Low Banana Yield: Nutrition Gaps and Other Common Causes",
        "The main factors behind low banana yield, from nutrition gaps and poor soil to water and pest stress, with practical steps farmers use to close them."),
  "/articles/cotton-5-mistakes-hindi": ("कपास की खेती में 5 आम गलतियाँ जो पैदावार घटाती हैं",

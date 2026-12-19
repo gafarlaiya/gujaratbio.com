@@ -147,9 +147,9 @@ GUIDES = [
            ("How can I tell if my crop has a root problem?", "Dig up a few weak plants and a few healthy ones and compare the roots. Short, brown, slimy or shallow roots, or roots that stop at a hard layer, show a problem."),
            ("Can biostimulants replace fertilizer?", "No. They help the crop use nutrients better, but the crop still needs balanced nutrition."),
            ("How do I know a biostimulant can be sold in India?", "Only products listed in Schedule VI of the Fertiliser Control Order are allowed. Ask the supplier for proof of listing.")]),
- dict(slug="what-are-biostimulants", title="Biostimulants: What They Are, Types, Uses and Rules in India",
+ dict(slug="what-are-biostimulants", title="Biostimulants for Crops: How to Use, Types, Rules in India",
       h1="What are biostimulants? Meaning, types, uses and rules in India",
-      desc="Biostimulants explained: meaning, the nine types in India's Schedule VI, how they differ from fertilizers, how to use them and how to check a product.",
+      desc="How farmers use biostimulants on crops: which type at which stage, the nine types in India's Schedule VI, and how to check a product before you buy.",
       answer="Biostimulants are substances or microorganisms applied to seeds, plants or soil that help a crop use nutrients better, grow stronger roots and cope with stress such as heat, drought or salty soil. They are not fertilizers and not pesticides. In India they are regulated under Schedule VI of the Fertiliser (Control) Order.",
       sections=[
         ("Biostimulant meaning: what the word covers", [
