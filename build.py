@@ -29,7 +29,7 @@ SOCIAL = ["https://www.facebook.com/gujaratbio", "https://www.youtube.com/@Gujar
 OWNER_LINE = f"This website is owned and maintained by {NAME.replace('Pvt. Ltd.', 'Private Limited')} (CIN {CIN}), Bhavnagar, Gujarat, India."
 RESULTS = "Results differ from farm to farm with soil, weather, crop and management. Farmer experiences on this site are their own reports, not a promise of results."
 
-for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "content_knowledge.py", "content_series.py", "content_pages.py", "content_micro_a.py", "content_micro_b.py", "content_micro_general.py", "content_season.py", "content_dap.py", "content_mango.py"):
+for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "content_knowledge.py", "content_series.py", "content_pages.py", "content_micro_a.py", "content_micro_b.py", "content_micro_general.py", "content_season.py", "content_dap.py", "content_mango.py", "content_impact.py"):
     exec(open(os.path.join(ROOT, _f), encoding="utf-8").read())
 SERIES = ["gravitropism-and-root-growth", "auxin-master-regulator-of-growth", "seaweed-extracts-and-plant-physiology", "humic-acid-and-root-zone-development",
           "protein-hydrolysates-and-nutrient-use-efficiency", "biostimulants-for-salinity-and-drought-stress"]
@@ -260,7 +260,7 @@ def video_ld(body):
 # Visible author and last-updated line under the H1 of reading pages (GEO: AI engines and Google look for who wrote
 # a page and when; SEO_AUDIT.md H6). Two fixed strings, translated once in i18n/gu.json and hi.json; the date is
 # digits only, so it needs no translation and Hindi/Gujarati pages do not drop out.
-BYLINE_PREFIXES = ("/products/", "/crops/", "/guides/", "/crop-problems/", "/knowledge/", "/micronutrients/", "/plant-science-series/")
+BYLINE_PREFIXES = ("/our-impact/", "/products/", "/crops/", "/guides/", "/crop-problems/", "/knowledge/", "/micronutrients/", "/plant-science-series/")
 BYLINE_PAGES = {"/organic-fertilizer-manufacturer-gujarat", "/quality", "/factory-and-rd", "/our-story"}
 BY_TXT = f'By <a href="/about">Gafar Laiya</a>, founder of {SHORT}'
 UPD_TXT = "Last updated"
@@ -925,6 +925,8 @@ REACH_TBL = T(["Region", "Crops we serve"], [
 start("/our-impact")
 im = hero("Our impact", "Healthier soil, lower dependence on hazardous chemicals, and more food from the same land.", [("About", "/about"), ("Our impact", None)],
           side=media("impact-hero-healthy-field.webp", "Wide photo of a thriving field with the farmer family, showing healthy crop and soil"))
+im += sec(f'<div class="prose"><div class="hook"><p class="hook-k">What we believe</p><p>{esc(IMPACT_BELIEF)}</p><p class="note">Gafar Laiya, founder, {SHORT}</p></div></div>')
+im += sec('<div class="grid">' + "".join(card(f"/our-impact/{x['slug']}", x["card"], x["desc"], "Our impact", "Read more") for x in IMPACT) + "</div>", "Our work, topic by topic", tint=True)
 im += sec('<div class="stats">' + "".join(f'<div class="stat"><b>{a}</b>{esc(b)}</div>' for a, b in [("2006", "Working with farmers since"), ("20", "Crops served by the Immunity range"), ("Lakhs", "Farmers served across India"), ("Kashmir to Kanyakumari", "From apple orchards to coconut and cardamom farms")]) + "</div>")
 im += sec(f'<p class="prose">{esc("Since 2006, lakhs of farmers from Kashmir to Kanyakumari have used Immunity products on almost every crop: from the mango farms around Somnath to the apple orchards of Himachal Pradesh and Kashmir, the tea estates of Assam and Darjeeling, and the banana, coconut and cardamom farms of Tamil Nadu, Karnataka and Kerala.")}</p>' + body_of([REACH_TBL]), "Farmers we serve", id="reach")
 im += sec('''<div class="grid two"><div class="prose"><h3>Eliminate hunger</h3><p>Food security starts with soil. Tired soil grows less food for more money. By rebuilding soil life and helping crops use nutrients well, farmers can keep producing food from the same land, season after season.</p></div>
@@ -936,6 +938,21 @@ im += sec('<div class="grid">' + media("impact-before-after-soil.webp", "Before 
 im += sec('<div class="grid">' + "".join(card(f"/knowledge/{k['slug']}", k["h1"].split(":")[0], k["desc"], "Read", "Read the full guide") for k in KNOW) + "</div>", "Learn more", tint=True)
 render("/our-impact", "Our Impact: Soil Health, Food Security, Fewer Chemicals | GBO", "How Gujarat Bio Organics works for healthier soil, fewer hazardous chemicals, better farm income and food security.",
        im, None, [("About", "/about"), ("Our impact", None)], "0.6")
+
+for _ip in IMPACT:
+    _p = f"/our-impact/{_ip['slug']}"
+    start(_p)
+    _b = hero(_ip["h1"], _ip["lead"], [("About", "/about"), ("Our impact", "/our-impact"), (_cr(_ip["card"]), None)])
+    _h = answer(_ip["answer"]) + "".join(f"<h2>{esc(t)}</h2>" + body_of(items) for t, items in _ip["sections"])
+    if _ip["voice"]: _h += "<h2>In a farmer's words</h2>" + _ip["voice"]
+    _h += f'<p class="note">{RESULTS}</p>'
+    _h += "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in _ip["sources"]) + "</ul>"
+    _b += sec(f'<div class="prose">{_h}</div>')
+    _b += sec(faq_html(_ip["faq"]), "Questions people ask", tint=True)
+    _b += sec('<div class="grid">' + "".join(card(f"/our-impact/{x['slug']}", x["card"], x["desc"], "Our impact", "Read more") for x in IMPACT if x is not _ip) + "</div>", "More on our impact")
+    _b += sec(f'<div class="prose">{_WA}<div class="btns">{btn_wa("Hello, I read your Our impact page and have a question about my crop.", "Send a photo on WhatsApp")}<a class="btn btn-line" href="/our-impact">Back to Our impact</a></div></div>', tint=True)
+    render(_p, _ip["title"], _ip["desc"], _b, [article_ld(_p, _ip["h1"], _ip["desc"], "2026-12-22"), faq_ld(_ip["faq"])],
+           [("About", "/about"), ("Our impact", "/our-impact"), (_cr(_ip["card"]), None)], "0.6")
 
 start("/quality")
 quality = hero("Quality and approvals", "How we make and check our products, and the approvals we hold.", [("About", "/about"), ("Quality", None)], light=True)
