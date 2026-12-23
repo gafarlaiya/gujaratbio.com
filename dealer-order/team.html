@@ -69,7 +69,7 @@ th{font-size:13px;color:var(--mut);font-weight:500}
 .hist{font-size:14px;color:var(--mut);margin-top:10px}
 .hist li{margin:2px 0}
 .empty{padding:30px;text-align:center;color:var(--mut)}
-.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tabs button{background:transparent;border:0;color:#fff;opacity:.75;font:600 16px "Hind Vadodara";padding:6px 4px;border-bottom:3px solid transparent;min-height:40px;cursor:pointer}
 .tabs button[aria-selected=true]{opacity:1;border-color:var(--acc)}
 .prices td input{max-width:110px;text-align:right}
@@ -92,7 +92,7 @@ th{font-size:13px;color:var(--mut);font-weight:500}
 </head>
 <body>
 <header><div class="wrap"><div class="brandrow"><img class="logo" src="gbo-logo.png" alt="GBO logo" width="54" height="59"><div><h1>Dealer orders</h1><small id="hi">Team desk, Gujarat Bio Organics</small></div></div>
- <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="dealers">Dealers<span class="nb" id="dn" hidden></span></button><button role="tab" aria-selected="false" data-v="prices">Prices and schemes</button><button role="tab" aria-selected="false" data-v="team">Team</button><button role="tab" aria-selected="false" data-v="pin">Shared PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
+ <div id="nav" hidden><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="orders">Orders</button><button role="tab" aria-selected="false" data-v="dealers">Dealers<span class="nb" id="dn" hidden></span></button><button role="tab" aria-selected="false" data-v="regs">Registrations<span class="nb" id="rn" hidden></span></button><button role="tab" aria-selected="false" data-v="prices">Prices and schemes</button><button role="tab" aria-selected="false" data-v="team">Team</button><button role="tab" aria-selected="false" data-v="pin">Shared PIN</button><button class="btn ghost" style="color:#fff" id="out">Log out</button></div></div>
 </div></header>
 <main class="wrap" id="app"><div class="empty">Loading…</div></main>
 <div class="toast" id="toast" role="status"></div>
@@ -121,7 +121,7 @@ let ROLE='admin',SHARED=true,SHOFF=false,gmode=ls.get('gmode','me');
 const RL={admin:'Admin',sales:'Sales',accounts:'Accounts',dispatch:'Dispatch'};
 const RD={admin:'Everything: orders, dealers, prices, schemes and this Team tab',sales:'Approve dealers and set their margin and CD; approve or hold orders',accounts:'Approve orders with payment details, correct prices, close or cancel orders; sees dealers',dispatch:'Sees orders and marks approved ones dispatched with LR details'};
 const may=(...r)=>r.includes(ROLE);
-const TABS={orders:()=>true,dealers:()=>may('admin','sales','accounts'),prices:()=>may('admin'),team:()=>may('admin'),pin:()=>may('admin')&&!SHOFF};
+const TABS={orders:()=>true,dealers:()=>may('admin','sales','accounts'),regs:()=>may('admin','sales','accounts'),prices:()=>may('admin'),team:()=>may('admin'),pin:()=>may('admin')&&!SHOFF};
 const LBL={placed:'New, waiting for accounts',approved:'Accounts OK, ready to dispatch',dispatched:'Dispatched, to close',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
 const SHORT={placed:'New',approved:'Accounts OK',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled',tally:'Tally'};
 
@@ -182,9 +182,9 @@ async function boot(){
 }
 function start(){$('#nav').hidden=false;$('#hi').textContent=`Signed in as ${ME}, ${RL[ROLE]}${SHARED?' (shared PIN)':''}`;
   for(const b of document.querySelectorAll('.tabs [role=tab]'))b.hidden=!TABS[b.dataset.v]();
-  show('orders');if(TABS.dealers()){dealerCount();clearInterval(window._dc);window._dc=setInterval(dealerCount,60000)}}
+  show('orders');if(TABS.dealers()){dealerCount();regCount();clearInterval(window._dc);window._dc=setInterval(()=>{dealerCount();regCount()},60000)}}
 function show(v){if(!TABS[v]||!TABS[v]())v='orders';view=v;for(const b of document.querySelectorAll('.tabs [role=tab]'))b.setAttribute('aria-selected',b.dataset.v===v);
-  clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else if(v==='dealers')dealers();else if(v==='team')team();else pinView()}
+  clearInterval(poll);if(v==='orders'){load();poll=setInterval(()=>{if(!document.hidden&&!app.querySelector('.act :focus'))load(true)},60000)}else if(v==='prices')prices();else if(v==='dealers')dealers();else if(v==='regs')regs();else if(v==='team')team();else pinView()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 $('#out').onclick=()=>{if(!SHARED&&PIN)rpc('team_member_logout',{p_token:PIN}).catch(()=>{});PIN=null;ss.set(null);clearInterval(poll);gate()};
 function fail(e){if(/Wrong PIN|not set|log in again|set your new PIN first|shared team PIN is switched off/i.test(e.message)){PIN=null;ss.set(null);gate(e.message)}else toast(e.message)}
@@ -518,6 +518,128 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-dact]');if(!b)return;
   if((b.dataset.dact==='block'||b.dataset.dact==='reject'||b.dataset.dact==='reset_pin')&&b.dataset.sure!=='1'){const t=b.textContent;b.dataset.sure='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.sure='';b.textContent=t},4000);return}
   dact(b.closest('.dl').dataset.d,b.dataset.dact,{},b)});
+
+// ---------- Registrations (new dealer applications, KYC checks, approve and send access) ----------
+const FN='https://filbmvtclfcrrvxckema.supabase.co/functions/v1/dealer-reg';
+async function fn(body){const r=await fetch(FN,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Could not reach the server. Please try again.');return d}
+let rgs=[],rgf=null,rgq='',rgOpen=null,rgFull={},rgNote={},RGS=null;
+const RST={started:'Started, not finished',submitted:'New, to check',kyc_review:'Checking',on_hold:'On hold',approved:'Approved',rejected:'Not approved'};
+const RBADGE={started:'cancelled',submitted:'placed',kyc_review:'approved',on_hold:'hold',approved:'closed',rejected:'cancelled'};
+const CHK=[['mobile','Mobile and person','Called the mobile number and spoke to the applicant'],['gst','GSTIN','GST portal, Search Taxpayer: Active, name and state match'],
+ ['pan','PAN','Matches GSTIN characters 3 to 12, or PAN card photo matches the name'],['licence','Fertilizer licence','Valid date in future, premises match the shop'],
+ ['bank','Bank account','Cheque or bank letter in the firm or proprietor name'],['shop','Shop','Shop photo with board, map pin, or a field visit'],
+ ['duplicate','No duplicate','No other active record with this mobile, GSTIN or PAN'],['territory','Territory','No clash with an existing partner, or the sales head agreed']];
+const DOCN={shop_photo:'Shop photo',owner_photo:'Owner photo',pan_card:'PAN card',gst_cert:'GST certificate',fert_licence:'Fertilizer licence',cheque:'Cheque / bank letter',constitution_doc:'Deed / certificate',godown_photo:'Godown photo',other:'Other'};
+async function regCount(){try{const d=await rpc('team_registrations',{p_pin:PIN})||[];const n=d.filter(x=>x.status==='submitted').length;const el=$('#rn');if(el){el.hidden=!n;el.textContent=n}}catch(e){}}
+async function regs(quiet){
+  if(!quiet)app.innerHTML='<div class="empty">Loading registrations…</div>';
+  try{rgs=await rpc('team_registrations',{p_pin:PIN})||[];
+    if(may('admin')){try{RGS=await rpc('team_reg_settings',{p_pin:PIN})}catch(e){RGS=null}}
+    if(!rgf)rgf=rgs.some(x=>['submitted','kyc_review'].includes(x.status))?'check':'started';renderRegs();
+    if(rgOpen&&!rgFull[rgOpen])loadReg(rgOpen)}catch(e){fail(e)}
+}
+const rgIn=(x,f)=>f==='all'||(f==='check'?['submitted','kyc_review'].includes(x.status):x.status===f);
+function renderRegs(){
+  const n=rgs.filter(x=>x.status==='submitted').length;const el=$('#rn');if(el){el.hidden=!n;el.textContent=n}
+  const list=rgs.filter(x=>rgIn(x,rgf)&&(!rgq||[x.reg_no,x.firm,x.contact_name,x.mobile,x.city,x.district,x.gst,x.partner_id].join(' ').toLowerCase().includes(rgq)));
+  app.innerHTML=`<h2 style="margin:16px 0 6px">Registrations</h2>
+   <p>New dealers apply on <a href="register.html" target="_blank" rel="noopener">the registration page</a>. Check each application here: tick the KYC checks, save the commercial terms, then press Approve and send access. The dealer gets the portal link and a temporary PIN on WhatsApp.</p>
+   <div class="filters">${[['check','To check'],['on_hold','On hold'],['started','Not finished'],['approved','Approved'],['rejected','Not approved'],['all','All']].map(([k,l])=>`<button class="chip" data-rf="${k}" aria-pressed="${rgf===k}">${l} (${rgs.filter(x=>rgIn(x,k)).length})</button>`).join('')}
+    <input id="rgq" placeholder="Search name, mobile, GST, town" value="${esc(rgq)}"><button class="btn ghost" id="rgrf">Refresh</button></div>
+   ${list.length?list.map(rcard).join(''):'<div class="empty">Nobody here.</div>'}
+   ${may('admin')&&RGS?rgSettings():''}`;
+  if(rgOpen&&!rgFull[rgOpen]&&list.some(x=>x.id===rgOpen))loadReg(rgOpen);
+  const q=$('#rgq');q.oninput=()=>{rgq=q.value.trim().toLowerCase();const pos=q.selectionStart;renderRegs();const q2=$('#rgq');q2.focus();q2.setSelectionRange(pos,pos)};
+}
+function rcard(x){
+  const ck=CHK.filter(([k])=>x.checks&&x.checks[k]&&['ok','na'].includes(x.checks[k].v)).length;
+  return `<details class="order" data-r="${x.id}" ${rgOpen===x.id?'open':''}><summary>
+   <div class="ono">${esc(x.reg_no)}<small>${x.submitted_at?'Sent '+dt(x.submitted_at):'Started '+dt(x.created_at)}</small></div>
+   <div class="who">${esc(x.firm)}<small>${esc(x.contact_name)} · ${esc([x.city,x.district,x.state].filter(Boolean).join(', '))}${x.join_as?' · '+esc(x.join_as):''}</small></div>
+   <div class="note">${x.status==='started'?`Step ${Math.min(x.step,5)} of 5`:`KYC ${ck}/8 · ${x.docs_n} docs`}${x.partner_id?'<br>'+esc(x.partner_id):''}</div>
+   <span class="badge s-${RBADGE[x.status]}">${RST[x.status]}</span></summary><div class="body">${rgOpen===x.id&&rgFull[x.id]?rdetail(rgFull[x.id]):'<div class="empty">Loading…</div>'}</div></details>`;
+}
+async function loadReg(id){try{rgFull[id]=await rpc('team_registration',{p_pin:PIN,p_id:+id});const el=app.querySelector(`[data-r="${id}"] .body`);if(el)el.innerHTML=rdetail(rgFull[id])}catch(e){fail(e)}}
+function kv(l,x){return x==null||x===''||(Array.isArray(x)&&!x.length)?'':`<span><b>${l}:</b> ${esc(Array.isArray(x)?x.join(', '):x)}</span>`}
+function rdetail(r){
+  const d=r.data||{},c=r.commercial||{},canDo=may('admin','sales'),ck=r.checks||{};
+  const done=CHK.every(([k])=>ck[k]&&['ok','na'].includes(ck[k].v));
+  const ppl=(d.people||[]).map(p=>[p.name,p.role,p.mobile,p.pan].filter(Boolean).join(' / ')).join('; ');
+  const wa=r.whatsapp||r.mobile;
+  return `${rgNote[r.id]||''}
+   ${r.duplicates&&r.duplicates.length?`<div class="dl" style="border-color:var(--bad)"><b>Possible duplicate:</b> ${r.duplicates.map(u=>esc(`${u.kind} ${u.ref}, ${u.firm} (${u.status})`)).join('; ')}</div>`:''}
+   ${r.status==='on_hold'||r.status==='rejected'?`<p><b>${r.status==='on_hold'?'On hold':'Not approved'}:</b> ${esc(r.status_reason||'')}</p>`:''}
+   <div class="meta"><span>Mobile <a href="tel:${esc(r.mobile)}">${esc(r.mobile)}</a></span><span>WhatsApp <a href="https://wa.me/91${esc(wa)}" target="_blank" rel="noopener">${esc(wa)}</a></span>${kv('Email',r.email)}${kv('Join as',d.join_as)}</div>
+   <h4 style="margin:10px 0 4px">Shop</h4><div class="meta">${kv('Address',[d.address,d.city,d.taluka,d.district,d.state,d.pincode].filter(Boolean).join(', '))}${kv('Landmark',d.landmark)}${d.geo?`<span><a href="https://maps.google.com/?q=${encodeURIComponent(d.geo)}" target="_blank" rel="noopener">Open map pin</a></span>`:''}${kv('Premises',d.premises)}${kv('Godown',[d.godown,d.godown_address].filter(Boolean).join(', '))}${kv('Registered address',d.reg_address)}${kv('Area wanted',d.territory)}</div>
+   <h4 style="margin:10px 0 4px">Business</h4><div class="meta">${kv('Type',d.constitution)}${kv('Trade name',d.trade_name)}${kv('Since',d.year_est)}${kv('Years in agri-inputs',d.years_agri)}${d.gst?`<span><b>GSTIN:</b> ${esc(d.gst)} <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener">check</a></span>`:'<span>No GST</span>'}${kv('PAN',d.pan)}${kv('Fertilizer licence',[d.fert_licence,d.fert_authority,d.fert_valid?'valid till '+d.fert_valid:''].filter(Boolean).join(', '))}${kv('Pesticide licence',d.pest_licence)}${kv('Seed licence',d.seed_licence)}${kv('Udyam',d.udyam)}${kv('Turnover',d.turnover)}${kv('Expected monthly',d.expected_monthly)}${kv('Crops',d.crops)}${kv('Brands',d.brands)}${kv('Villages',d.villages)}${kv('Farmers',d.farmers)}${kv('Staff',d.staff)}${kv('Vehicles',d.vehicles)}${kv('Storage sq ft',d.storage_sqft)}${kv('Heard from',d.heard_from)}${kv('Language',d.language)}${kv('Contact by',d.contact_pref)}</div>
+   <h4 style="margin:10px 0 4px">People</h4><div class="meta">${kv('Owners',ppl)}${kv('Signs',[d.signatory,d.signatory_desig].filter(Boolean).join(', '))}${kv('Reference 1',[d.ref1_name,d.ref1_firm,d.ref1_mobile].filter(Boolean).join(' / '))}${kv('Reference 2',[d.ref2_name,d.ref2_firm,d.ref2_mobile].filter(Boolean).join(' / '))}</div>
+   <h4 style="margin:10px 0 4px">Bank and documents</h4><div class="meta">${kv('Bank',[d.bank_holder,d.bank_name,d.bank_account,d.bank_ifsc].filter(Boolean).join(' / '))}</div>
+   <div class="row">${Object.keys(r.docs||{}).length?Object.keys(r.docs).map(t=>`<button class="btn ghost" data-doc="${t}">Open ${esc(DOCN[t]||t)}</button>`).join(''):'<span class="note">No documents uploaded yet. Ask the dealer to send them on WhatsApp.</span>'}</div>
+   ${r.status==='started'?`<p class="note">This dealer has not finished the form yet (step ${Math.min(r.step,5)} of 5). Call to help them finish.</p>`:''}
+   <div class="act"><h4>KYC checks (${CHK.filter(([k])=>ck[k]&&['ok','na'].includes(ck[k].v)).length} of 8 done)</h4>
+    <table class="stack" style="grid-column:1/-1"><tbody>${CHK.map(([k,l,how])=>{const x=ck[k];return `<tr><td data-l="Check"><b>${l}</b><br><small class="note">${how}</small></td>
+     <td data-l="Result">${x?`<span class="badge s-${x.v==='ok'?'closed':x.v==='na'?'dispatched':'hold'}">${x.v==='ok'?'OK':x.v==='na'?'Not needed':'Problem'}</span><br><small class="note">${esc(x.by||'')} ${dt(x.at)}${x.note?': '+esc(x.note):''}</small>`:'<span class="note">Not checked</span>'}</td>
+     <td data-l="Mark">${r.status==='approved'?'':`<div class="row" style="margin:0"><button class="btn ghost" data-ck="${k}" data-v="ok">OK</button><button class="btn ghost" data-ck="${k}" data-v="na">Not needed</button><button class="btn red" data-ck="${k}" data-v="fail">Problem</button></div>`}</td></tr>`}).join('')}</tbody></table></div>
+   ${canDo&&r.status!=='approved'&&r.status!=='started'?`<form class="act" data-rc="${r.id}"><h4>Commercial terms</h4>
+    <div><label>Channel</label><select name="channel" required>${['Dealer','Distributor','C&F Associate','Retailer'].map(o=>`<option${(c.channel||(d.join_as==='Other'?'Dealer':d.join_as))===o?' selected':''}>${o}</option>`).join('')}</select></div>
+    <div style="grid-column:span 2"><label>Approved territory</label><input name="territory" value="${esc(c.territory||d.territory||'')}"></div>
+    <div><label>Margin %</label><input name="margin_pct" inputmode="decimal" value="${c.margin_pct??''}" placeholder="Dealer types it"></div>
+    <div><label>CD %</label><input name="cd_pct" inputmode="decimal" value="${c.cd_pct??''}" placeholder="Dealer types it"></div>
+    <div><label>Payment</label><select name="payment">${['Advance','Credit'].map(o=>`<option${(c.payment||'Advance')===o?' selected':''}>${o}</option>`).join('')}</select></div>
+    <div><label>Credit limit ₹</label><input name="credit_limit" inputmode="numeric" value="${c.credit_limit??''}"></div>
+    <div><label>Credit days (max 45)</label><input name="credit_days" inputmode="numeric" value="${c.credit_days??''}"></div>
+    <button class="btn ghost">Save terms</button>${c.by?`<p class="note" style="grid-column:1/-1;margin:0">Saved by ${esc(c.by)} ${dt(c.at)}</p>`:''}</form>`:''}
+   ${r.status==='approved'?`<div class="act"><h4>Approved: ${esc(r.partner_id||'')}</h4><p style="grid-column:1/-1;margin:0">Channel ${esc(c.channel||'')}, margin ${c.margin_pct??'dealer types'}%, CD ${c.cd_pct??'dealer types'}%, ${esc(c.payment||'Advance')}${c.credit_limit?`, credit ₹${esc(c.credit_limit)} for ${esc(c.credit_days||'')} days`:''}. Approved by ${esc(r.decided_by||'')} ${dt(r.decided_at)}.<br>${r.access_sent_at?`Access sent ${dt(r.access_sent_at)}${r.access_info&&/hand/.test(r.access_info)?' (by hand)':''}.`:'Access not sent yet.'}</p>
+     ${canDo?`<button class="btn ghost" data-rapprove="${r.id}">Send a new temporary PIN</button>`:''}</div>`
+   :canDo&&r.status!=='started'?`<div class="act"><h4>Decision</h4>
+     <button class="btn g" data-rapprove="${r.id}" ${done&&c.channel?'':'disabled'} style="grid-column:span 2">Approve and send access</button>
+     <p class="note" style="grid-column:1/-1;margin:0">${done?(c.channel?'Ready. This opens the portal account, gives the Partner ID and sends the login on WhatsApp.':'Save the commercial terms first.'):'Finish all 8 KYC checks first (OK or Not needed).'}</p>
+     <div style="grid-column:span 2"><label>Reason (for hold or not approved)</label><input name="reason" id="rr${r.id}" placeholder="For example: fertilizer licence photo missing"></div>
+     <button class="btn ghost" data-rst="on_hold">Put on hold</button><button class="btn red" data-rst="rejected">Do not approve</button>${r.status==='on_hold'?'<button class="btn ghost" data-rst="kyc_review">Back to checking</button>':''}</div>`:''}
+   <form class="act" data-rn="${r.id}"><h4>Team note</h4><div style="grid-column:1/-1"><input name="note" value="${esc(r.team_note||'')}" maxlength="500"></div><button class="btn ghost">Save note</button></form>
+   <details class="hist"><summary>History (${(r.events||[]).length})</summary><ul>${(r.events||[]).map(e=>`<li>${dt(e.at)} · ${esc(e.by||'')} · ${esc(e.action)}${e.info?': '+esc(e.info):''}</li>`).join('')}</ul></details>`;
+}
+function rgSettings(){const s=RGS;
+  return `<form class="act" id="rgs" style="margin-top:24px"><h4>Settings for registrations (admin)</h4>
+   <div style="grid-column:1/-1"><label>Google Sheet: Apps Script Web app URL</label><input name="sheet_url" value="${esc(s.sheet_url||'')}" placeholder="https://script.google.com/macros/s/.../exec"></div>
+   <p class="note" style="grid-column:1/-1;margin:0">${s.sheet_url?'Each new or changed registration is copied to the Google Sheet within seconds.':'Not connected yet. Paste the Web app URL from the sheet\'s Apps Script to copy every registration to the sheet.'}</p>
+   <div><label>DoubleTick template for access</label><input name="access_template" value="${esc(s.access_template||'')}" placeholder="dealer_access"></div>
+   <div><label>Template language</label><input name="access_lang" value="${esc(s.access_lang||'en')}"></div>
+   <p class="note" style="grid-column:1/-1;margin:0">${s.access_template&&s.wa_ready?'Access messages go out automatically on WhatsApp.':'Until a template is saved, Approve shows the message and a WhatsApp button so your team can send it by hand.'} The template needs 4 blanks in this order: name, firm, Partner ID, temporary PIN.</p>
+   <button class="btn ghost">Save settings</button></form>`}
+async function rgUpdate(id,action,f){
+  try{rgFull[id]=await rpc('team_reg_update',{p_pin:PIN,p_id:+id,p_action:action,f,p_by:ME});const i=rgs.findIndex(x=>x.id==id);
+    if(i>=0)rgs[i]={...rgs[i],status:rgFull[id].status,checks:rgFull[id].checks};renderRegs();
+    toast(action==='check'?'Check saved':action==='commercial'?'Terms saved':action==='note'?'Note saved':'Status changed')}catch(e){fail(e)}
+}
+app.addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details[data-r]');if(!d||e.target!==d)return;
+  if(d.open){rgOpen=+d.dataset.r;if(!rgFull[rgOpen])loadReg(rgOpen);else d.querySelector('.body').innerHTML=rdetail(rgFull[rgOpen])}else if(rgOpen===+d.dataset.r)rgOpen=null},true);
+app.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('[data-rc],[data-rn],#rgs'))return;e.preventDefault();e.stopImmediatePropagation();
+  const b=f.querySelector('button');b.disabled=true;
+  if(f.id==='rgs'){try{RGS=await rpc('team_reg_settings_save',{p_pin:PIN,p:Object.fromEntries(new FormData(f))});renderRegs();toast('Settings saved')}catch(err){fail(err)}b.disabled=false;return}
+  await rgUpdate(f.dataset.rc||f.dataset.rn,f.dataset.rc?'commercial':'note',Object.fromEntries(new FormData(f)));b.disabled=false},true);
+app.addEventListener('click',async e=>{
+  const rf=e.target.closest('[data-rf]');if(rf){rgf=rf.dataset.rf;renderRegs();return}
+  if(e.target.id==='rgrf'){rgFull={};return regs()}
+  const card=e.target.closest('details[data-r]');if(!card)return;const id=+card.dataset.r;
+  const dc=e.target.closest('[data-doc]');if(dc){const w=window.open('about:blank','_blank');try{const r=await fn({action:'file',pin:PIN,id,type:dc.dataset.doc});if(w)w.location=r.url;else location.href=r.url}catch(err){if(w)w.close();fail(err)}return}
+  const ck=e.target.closest('[data-ck]');if(ck){let note='';if(ck.dataset.v==='fail'){note=prompt('What is the problem?')||'';if(!note)return}return rgUpdate(id,'check',{key:ck.dataset.ck,value:ck.dataset.v,note})}
+  const st=e.target.closest('[data-rst]');if(st){const reason=($('#rr'+id)||{}).value||'';if(st.dataset.rst!=='kyc_review'&&!reason.trim()){toast('Please write the reason first');($('#rr'+id)||{}).focus&&$('#rr'+id).focus();return}
+    if(st.dataset.rst==='rejected'&&st.dataset.sure!=='1'){const t=st.textContent;st.dataset.sure='1';st.textContent='Tap again to confirm';setTimeout(()=>{st.dataset.sure='';st.textContent=t},4000);return}
+    return rgUpdate(id,'status',{status:st.dataset.rst,reason})}
+  const ap=e.target.closest('[data-rapprove]');if(ap){if(ap.dataset.sure!=='1'){const t=ap.textContent;ap.dataset.sure='1';ap.textContent='Tap again to confirm';setTimeout(()=>{ap.dataset.sure='';ap.textContent=t},4000);return}
+    ap.disabled=true;ap.textContent='Working…';
+    try{const r=await fn({action:'approve',pin:PIN,id,by:ME});
+      rgNote[id]=r.sent?`<div class="dl codebox"><h4>Approved as ${esc(r.partner_id)}. The login and temporary PIN went to ${esc(r.contact_name)} on WhatsApp.</h4><button type="button" class="btn ghost" data-rgclose="${id}">Close</button></div>`
+       :`<div class="dl codebox"><h4>Approved as ${esc(r.partner_id)}. Send the login to the dealer (temporary PIN shown only now, works 7 days):</h4><div class="code">${esc(r.temp_code)}</div>
+         <a class="btn g" href="https://wa.me/91${esc(r.whatsapp)}?text=${encodeURIComponent(r.message)}" target="_blank" rel="noopener">Send on WhatsApp</a> <button type="button" class="btn ghost" data-rsent="${id}">I sent it</button> <button type="button" class="btn ghost" data-rgclose="${id}">Close</button>
+         <p class="note">${esc(/template/i.test(r.info)?'Automatic sending starts once your DoubleTick template is saved in Settings below.':'Automatic sending did not work this time: '+r.info)}</p></div>`;
+      rgFull[id]=null;rgs=await rpc('team_registrations',{p_pin:PIN})||[];rgf='approved';renderRegs();toast('Dealer approved')}
+    catch(err){ap.disabled=false;ap.textContent='Approve and send access';fail(err)}return}
+  const sn=e.target.closest('[data-rsent]');if(sn){try{rgFull[id]=await rpc('team_reg_mark_sent',{p_pin:PIN,p_id:id,p_by:ME});rgNote[id]='';renderRegs();toast('Marked as sent')}catch(err){fail(err)}return}
+  const cl=e.target.closest('[data-rgclose]');if(cl){rgNote[id]='';renderRegs()}
+});
 
 let tms=[],tmNote='',WA=null;
 async function team(){

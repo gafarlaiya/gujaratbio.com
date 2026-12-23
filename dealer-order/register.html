@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Become an Immunity dealer | Gujarat Bio Organics</title>
+<meta name="claude:search" content="A five-step dealer registration form for Gujarat Bio Organics. Dealers enter their shop name and mobile, then location, business and licences, owners, bank details and document photos, and send the application. Green and marigold mobile-first sign-up wizard with a progress bar.">
+<meta name="description" content="Register as a dealer, distributor or C&F partner of Gujarat Bio Organics (Immunity brand). Five short steps, about 5 minutes.">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly shop-counter helper; one small step at a time
+   COLOUR and TYPE: same as the dealer portal: leaf green, white card, marigold action; Baloo Bhai 2 + Hind Vadodara */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0c1a12);--card:light-dark(#fff,#13261a);--ink:light-dark(#10231a,#e6f2ea);--mut:light-dark(#5b6f62,#9db5a6);--line:light-dark(#dfe8e1,#244233);--g:#14532d;--g2:light-dark(#1f7a45,#6fdc9a);--acc:#f2a516;--accInk:#3b2600;--bad:light-dark(#b42318,#ff8a80);--soft:light-dark(#eef8f1,#173322)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Vadodara",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo Bhai 2","Hind Vadodara",sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--g);color:#fff;padding:16px 0 20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px}
+.logo{background:#fff;border-radius:12px;padding:4px;width:50px;height:auto;display:block}
+header h1{font-size:clamp(26px,6vw,36px);margin:10px 0 2px}
+header p{margin:0;opacity:.92}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.bar span{height:8px;border-radius:99px;background:#ffffff40}
+.bar span.on{background:var(--acc)}
+.stepname{font-size:14px;margin-top:6px;opacity:.95}
+.preview{background:#fff4db;color:#7a4b00;padding:8px 12px;border-radius:10px;margin:12px 0 0;font-size:14px;font-weight:600}
+main{padding:16px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.card h2{font-size:24px;margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+label.l{display:block;font-size:14px;color:var(--mut);margin-bottom:3px}
+.req::after{content:" *";color:var(--bad)}
+.opt{font-size:12px;color:var(--mut);font-weight:400}
+input,select,textarea{width:100%;font:17px "Hind Vadodara";padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+textarea{min-height:76px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,label.pick:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+label.pick{border:1px solid var(--line);border-radius:999px;padding:9px 14px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;background:var(--bg);font-size:15px;min-height:44px}
+label.pick input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--g)}
+label.pick:has(input:checked){background:var(--g);color:#fff;border-color:var(--g)}
+.hint{font-size:13px;color:var(--mut);margin-top:3px}
+.btn{background:var(--acc);color:var(--accInk);border:0;border-radius:14px;padding:13px 20px;font:700 18px "Hind Vadodara";min-height:52px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.small{font-size:15px;min-height:42px;padding:8px 14px}
+.btn:disabled{opacity:.55;cursor:default}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.actions .btn:last-child{flex:1 1 220px}
+.err{color:var(--bad);font-weight:600;min-height:1.4em;margin-top:8px}
+.saved{font-size:13px;color:var(--g2)}
+.person{border:1px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.person h3{font-size:17px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.linkbtn{background:none;border:0;color:var(--g2);font:600 15px "Hind Vadodara";cursor:pointer;padding:6px 0;min-height:40px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.doc:first-of-type{border-top:0}
+.doc b{display:block;font-weight:600}
+.doc small{color:var(--mut)}
+.doc .st{font-size:13px;grid-column:1/-1}
+.doc .st.ok{color:var(--g2);font-weight:600}
+.doc .st.bad{color:var(--bad);font-weight:600}
+.up{position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.review dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;margin:0 0 10px;font-size:15px}
+.review dt{color:var(--mut)}
+.review dd{margin:0;overflow-wrap:anywhere}
+.review h3{font-size:18px;margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer;font-weight:500}
+.tick input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--g)}
+.done{text-align:center}
+.done .big{font:700 30px "Baloo Bhai 2";color:var(--g2);margin:8px 0}
+.next{text-align:left;margin:14px auto 0;max-width:460px}
+.next li{margin:6px 0}
+.hold{background:#fff4db;color:#7a4b00;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600}
+.trust{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:20px 0}
+footer a{color:var(--g2)}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.review dl{grid-template-columns:minmax(0,1fr)}.review dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand"><img class="logo" src="gbo-logo.png" alt="GBO logo" width="50" height="55"><span>Gujarat Bio Organics Pvt. Ltd. · Immunity</span></div>
+  <h1>Become an Immunity dealer</h1>
+  <p id="sub">Five short steps, about 5 minutes. Your answers are saved after every step.</p>
+  <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="stepname" id="stepname" aria-live="polite"></div>
+  <div class="preview" id="pv" hidden>Preview only: nothing you type here is saved.</div>
+ </div>
+</header>
+<main class="wrap" id="app"><div class="card">Loading…</div></main>
+<footer>Questions? Call or WhatsApp <a href="https://wa.me/919978791167">99787 91167</a> · Already a dealer? <a href="./">Log in to order</a></footer>
+
+<script>
+{
+const API='https://filbmvtclfcrrvxckema.supabase.co/rest/v1/rpc/';
+const FN='https://filbmvtclfcrrvxckema.supabase.co/functions/v1/dealer-reg';
+const KEY='sb_publishable_qbndsVEhemxGLYZa6P3PyQ_iDNmsmmT';
+const PREVIEW=!/(^|\.)gujaratbio\.com$/.test(location.hostname);
+const $=s=>document.querySelector(s);const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem('gbor_'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('gbor_'+k):localStorage.setItem('gbor_'+k,v)}catch(e){}}};
+let token=store.get('tok'),D={},DOCS={},STEP=1,STATUS='started',REGNO='',REASON='',maxStep=1;
+const pvStore={};
+async function rpc(fn,body){
+  if(PREVIEW){await new Promise(r=>setTimeout(r,250));
+    if(fn==='reg_save'){if(!body.p_token)return{token:'preview',reg_no:'REG-26-00000',step:2};return{reg_no:'REG-26-00000',step:body.p_step+1}}
+    if(fn==='reg_load')return null;if(fn==='reg_submit')return{reg_no:'REG-26-00000',status:'submitted'};return null}
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((d&&d.message)||'Could not reach our server. Please check your internet and try again.');
+  return d;
+}
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const CROPS=['Mango','Banana','Sugarcane','Cotton','Potato','Apple','Citrus','Coconut','Pomegranate','Groundnut','Wheat','Vegetables','Flowers','Other'];
+const NAMES=['Start','Shop location','Business and licences','People and references','Bank and documents'];
+const DOCTYPES=[
+ ['shop_photo','Photo of your shop with its board','Needed for approval'],
+ ['owner_photo','Photo of the proprietor or the person who signs','Needed for approval'],
+ ['pan_card','PAN card','Needed for approval'],
+ ['gst_cert','GST certificate','If you have GST'],
+ ['fert_licence','Fertilizer licence','If you sell fertilizers'],
+ ['cheque','Cancelled cheque or bank letter','If you gave bank details'],
+ ['constitution_doc','Partnership deed or company certificate','For partnership, LLP or company'],
+ ['godown_photo','Photo of your godown','If you have one']];
+
+// ---------- fields ----------
+const v=k=>D[k]??'';
+const inp=(k,label,o={})=>`<div class="${o.full?'full':''}"><label class="l ${o.req?'req':''}" for="f_${k}">${label}${o.opt?' <span class="opt">(optional)</span>':''}</label>
+  ${o.area?`<textarea id="f_${k}" name="${k}" ${o.req?'required':''} maxlength="${o.max||300}" placeholder="${esc(o.ph||'')}">${esc(v(k))}</textarea>`
+  :`<input id="f_${k}" name="${k}" value="${esc(v(k))}" ${o.req?'required':''} ${o.type?`type="${o.type}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.ac?`autocomplete="${o.ac}"`:''} maxlength="${o.max||120}" placeholder="${esc(o.ph||'')}" ${o.up?'style="text-transform:uppercase"':''}>`}
+  ${o.hint?`<div class="hint">${o.hint}</div>`:''}</div>`;
+const sel=(k,label,opts,o={})=>`<div class="${o.full?'full':''}"><label class="l ${o.req?'req':''}" for="f_${k}">${label}${o.opt?' <span class="opt">(optional)</span>':''}</label>
+  <select id="f_${k}" name="${k}" ${o.req?'required':''}><option value="">Choose</option>${opts.map(x=>`<option${v(k)===x?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+const picks=(k,label,opts,o={})=>`<div class="${o.full===false?'':'full'}"><span class="l ${o.req?'req':''}" id="lb_${k}">${label}</span><div class="picks" role="radiogroup" aria-labelledby="lb_${k}">
+  ${opts.map(x=>`<label class="pick"><input type="radio" name="${k}" value="${esc(x)}" ${v(k)===x?'checked':''} ${o.req?'required':''}>${esc(x)}</label>`).join('')}</div></div>`;
+
+function shell(n,title,lead,body){
+  STEP=n;
+  document.querySelectorAll('#bar span').forEach((s,i)=>s.classList.toggle('on',i<n));
+  $('#stepname').textContent=`Step ${n} of 5: ${NAMES[n-1]}`;
+  app.innerHTML=`${REASON&&STATUS==='on_hold'?`<div class="hold">Our team asked for a change: ${esc(REASON)}</div>`:''}
+  <form class="card" id="f" novalidate><h2>${title}</h2><p class="lead">${lead}</p>${body}
+  <div class="err" id="er" role="alert"></div>
+  <div class="actions">${n>1?`<button type="button" class="btn ghost" id="back">Back</button>`:'<span></span>'}<button class="btn" id="go">${n<5?'Save and continue':'Save and review'}</button></div>
+  ${REGNO?`<div class="saved" style="margin-top:8px">Application no. ${esc(REGNO)}. You can close this page and come back on this phone later.</div>`:''}</form>`;
+  if($('#back'))$('#back').onclick=()=>go(n-1);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function step1(){
+  shell(1,'Tell us who you are','Just four details to start. Our team can help you with the rest on a call.',
+   `<div class="grid">${inp('firm','Shop, firm or company name',{req:1,full:1,ac:'organization',ph:'As on your shop board or GST'})}
+    ${inp('contact_name','Your name',{req:1,ac:'name'})}
+    ${inp('mobile','Mobile number',{req:1,im:'numeric',ac:'tel-national',max:14,ph:'10 digits',hint:'Your login and updates come to this number.'})}
+    ${picks('wa_same','Is WhatsApp on this number?',['Yes','No'],{full:false})}
+    <div id="waBox" ${v('wa_same')==='no'?'':'hidden'}>${inp('whatsapp','WhatsApp number',{im:'numeric',max:14})}</div>
+    ${inp('email','Email',{opt:1,type:'email',ac:'email',full:1})}</div>
+    <div class="trust"><span>✓ No fee to register</span><span>✓ Your details stay with GBO</span><span>✓ About 5 minutes</span></div>`);
+  if(!D.wa_same)document.querySelector('[name=wa_same][value=Yes]').checked=true;
+  else document.querySelector(`[name=wa_same][value=${D.wa_same==='no'?'No':'Yes'}]`).checked=true;
+  document.querySelectorAll('[name=wa_same]').forEach(r=>r.onchange=()=>$('#waBox').hidden=r.value!=='No'||!r.checked);
+  if(token&&D.mobile){$('#f_mobile').readOnly=true;$('#f_mobile').insertAdjacentHTML('afterend','<div class="hint">To use another number, <button type="button" class="linkbtn" id="fresh">start a new registration</button>.</div>');$('#fresh').onclick=()=>{store.set('tok',null);token=null;D={};DOCS={};REGNO='';step1()}}
+  if(!v('firm'))$('#f_firm').focus();
+  $('#f').onsubmit=e=>save(e,1,f=>({firm:f.firm.value,contact_name:f.contact_name.value,mobile:f.mobile.value,wa_same:f.wa_same.value==='No'?'no':'yes',whatsapp:f.whatsapp.value,email:f.email.value,
+    source:(new URLSearchParams(location.search).get('src')||document.referrer||'').slice(0,200)}));
+}
+
+function step2(){
+  shell(2,'Where is your shop?','Type the PIN code first and we fill in the district and state for you.',
+   `<div class="grid">${picks('join_as','I want to join as',['Dealer','Distributor','C&F Associate','Retailer','Other'],{req:1})}
+    ${inp('pincode','PIN code',{req:1,im:'numeric',max:6,ph:'6 digits'})}
+    ${inp('city','Village or city',{req:1,ph:'Type or pick after PIN'})}
+    ${inp('address','Shop address',{req:1,full:1,area:1,ph:'Shop no., market, road'})}
+    ${inp('taluka','Taluka',{opt:1})}${inp('district','District',{req:1})}
+    ${sel('state','State',STATES,{req:1})}${inp('landmark','Landmark',{opt:1})}
+    <div class="full"><button type="button" class="btn ghost small" id="geo">📍 Add my shop location on the map</button> <span class="hint" id="geoSt">${v('geo')?'Location added ✓':''}</span><input type="hidden" name="geo" value="${esc(v('geo'))}"></div>
+    ${picks('premises','The shop is',['Owned','Rented'],{req:1,full:false})}
+    ${picks('godown','Godown',['Own','Rented','Not yet'],{full:false})}
+    <div class="full" id="gdBox" ${v('godown')&&v('godown')!=='Not yet'?'':'hidden'}>${inp('godown_address','Godown address',{area:1,full:1})}</div>
+    ${inp('territory','Talukas or districts you want to cover',{req:1,full:1,area:1,ph:'For example: Mahuva, Talaja, Palitana talukas'})}
+    <details class="full"><summary class="linkbtn">Registered office is at a different address</summary>${inp('reg_address','Registered or permanent address',{area:1,full:1,opt:1})}</details></div>`);
+  if(!v('state'))$('#f_state').value='Gujarat';
+  $('#f_pincode').addEventListener('input',e=>{const p=e.target.value.replace(/\D/g,'');if(p.length===6)pin(p)});
+  document.querySelectorAll('[name=godown]').forEach(r=>r.onchange=()=>$('#gdBox').hidden=r.value==='Not yet');
+  $('#geo').onclick=()=>{if(!navigator.geolocation){$('#geoSt').textContent='Your phone does not allow this. You can skip it.';return}
+    $('#geoSt').textContent='Finding your location…';
+    navigator.geolocation.getCurrentPosition(p=>{document.querySelector('[name=geo]').value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);$('#geoSt').textContent='Location added ✓'},
+      ()=>{$('#geoSt').textContent='Could not get the location. You can skip it.'},{enableHighAccuracy:true,timeout:15000})};
+  $('#f').onsubmit=e=>save(e,2,f=>({join_as:radio(f,'join_as'),pincode:f.pincode.value,address:f.address.value,city:f.city.value,taluka:f.taluka.value,district:f.district.value,state:f.state.value,
+    landmark:f.landmark.value,geo:f.geo.value,premises:radio(f,'premises'),godown:radio(f,'godown'),godown_address:f.godown_address.value,territory:f.territory.value,reg_address:f.reg_address.value}));
+}
+async function pin(p){
+  try{const r=await fetch('https://api.postalpincode.in/pincode/'+p);const d=await r.json();const po=d&&d[0]&&d[0].PostOffice;if(!po||!po.length)return;
+    const a=po[0];if(!$('#f_district').value)$('#f_district').value=a.District||'';
+    const st=STATES.find(s=>s.toLowerCase()===String(a.State||'').toLowerCase());if(st)$('#f_state').value=st;
+    if(!$('#f_taluka').value&&a.Block&&a.Block!=='NA')$('#f_taluka').value=a.Block;
+    const names=[...new Set(po.map(x=>x.Name))];
+    let dl=$('#places');if(!dl){dl=document.createElement('datalist');dl.id='places';document.body.append(dl);$('#f_city').setAttribute('list','places')}
+    dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+    if(!$('#f_city').value&&names.length===1)$('#f_city').value=names[0];
+  }catch(e){}
+}
+const radio=(f,k)=>{const x=f.querySelector(`[name="${k}"]:checked`);return x?x.value:''};
+
+function step3(){
+  const crops=Array.isArray(D.crops)?D.crops:[];
+  shell(3,'Your business','GST and PAN help us check your firm quickly. If you have GST, the PAN fills in by itself.',
+   `<div class="grid">${sel('constitution','Type of business',['Proprietorship','Partnership','LLP','Private Limited','Public Limited','Co-operative or FPO','Other'],{req:1})}
+    ${inp('years_agri','Years in agri-input business',{req:1,im:'numeric',max:3})}
+    ${inp('gst','GST number',{up:1,max:15,ph:'24ABCDE1234F1Z5',hint:'Leave empty if you do not have GST.'})}
+    ${inp('pan','PAN of firm or proprietor',{up:1,max:10,ph:'ABCDE1234F'})}
+    ${inp('fert_licence','Fertilizer licence number',{hint:'Needed to sell fertilizers and biostimulants.'})}
+    ${inp('fert_valid','Licence valid till',{type:'date'})}
+    ${inp('fert_authority','Licence issued by',{opt:1,ph:'For example: District Agriculture Officer, Bhavnagar',full:1})}
+    ${inp('trade_name','Trade name, if different',{opt:1})}${inp('year_est','Year established',{opt:1,im:'numeric',max:4})}
+    <div class="full"><span class="l">Main crops in your area <span class="opt">(tap all that apply)</span></span><div class="picks">${CROPS.map(c=>`<label class="pick"><input type="checkbox" name="crops" value="${c}" ${crops.includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>
+    ${sel('expected_monthly','Expected monthly purchase from GBO',['Below ₹50,000','₹50,000 to ₹2 lakh','₹2 lakh to ₹5 lakh','Above ₹5 lakh'],{opt:1})}
+    ${sel('turnover','Your yearly turnover',['Below ₹25 lakh','₹25 lakh to ₹1 crore','₹1 to ₹5 crore','Above ₹5 crore'],{opt:1})}
+    <details class="full"><summary class="linkbtn">Add more details (helps us support you better)</summary><div class="grid" style="margin-top:10px">
+     ${inp('brands','Brands you sell now',{opt:1,full:1})}
+     ${inp('villages','Villages you cover',{opt:1,im:'numeric',max:6})}${inp('farmers','Farmers you serve (approx.)',{opt:1,im:'numeric',max:7})}
+     ${inp('staff','Staff',{opt:1,im:'numeric',max:4})}${inp('vehicles','Delivery vehicles',{opt:1,im:'numeric',max:4})}
+     ${inp('storage_sqft','Storage space (sq ft)',{opt:1,im:'numeric',max:7})}${inp('udyam','Udyam (MSME) number',{opt:1,up:1})}
+     ${inp('pest_licence','Pesticide licence number',{opt:1})}${inp('seed_licence','Seed licence number',{opt:1})}
+     ${sel('heard_from','How did you hear about GBO?',['GBO staff','A farmer','Another dealer','WhatsApp','Website or Google','Exhibition','Other'],{opt:1})}
+     ${sel('language','Language you prefer',['Gujarati','Hindi','English','Marathi','Punjabi','Other'],{opt:1})}
+     ${sel('contact_pref','Best way to reach you',['Call','WhatsApp','Email'],{opt:1})}</div></details></div>`);
+  $('#f_gst').addEventListener('input',e=>{const g=e.target.value.toUpperCase().replace(/\s/g,'');if(g.length>=12&&!$('#f_pan').value)$('#f_pan').value=g.slice(2,12)});
+  $('#f').onsubmit=e=>save(e,3,f=>{const o={};['constitution','years_agri','gst','pan','fert_licence','fert_valid','fert_authority','trade_name','year_est','expected_monthly','turnover','brands','villages','farmers','staff','vehicles','storage_sqft','udyam','pest_licence','seed_licence','heard_from','language','contact_pref'].forEach(k=>o[k]=f[k].value);
+    o.crops=[...f.querySelectorAll('[name=crops]:checked')].map(x=>x.value);return o});
+}
+
+function step4(){
+  let ppl=Array.isArray(D.people)&&D.people.length?D.people:[{name:D.contact_name||'',role:'',mobile:D.mobile||'',pan:''}];
+  const pcard=(p,i)=>`<div class="person" data-i="${i}"><h3>Person ${i+1}${i?`<button type="button" class="linkbtn" data-rm="${i}">Remove</button>`:''}</h3><div class="grid">
+    <div><label class="l ${i?'':'req'}">Name</label><input data-k="name" value="${esc(p.name||'')}" maxlength="80"></div>
+    <div><label class="l">Role</label><select data-k="role"><option value="">Choose</option>${['Proprietor','Partner','Director','Designated partner','Manager'].map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('')}</select></div>
+    <div><label class="l">Mobile <span class="opt">(optional)</span></label><input data-k="mobile" value="${esc(p.mobile||'')}" inputmode="numeric" maxlength="14"></div>
+    <div><label class="l">PAN <span class="opt">(optional)</span></label><input data-k="pan" value="${esc(p.pan||'')}" maxlength="10" style="text-transform:uppercase"></div></div></div>`;
+  shell(4,'Owners and references','Add the proprietor, or each partner or director. Two references from companies you already buy from help us approve you faster.',
+   `<div id="ppl">${ppl.map(pcard).join('')}</div><button type="button" class="linkbtn" id="addp" ${ppl.length>=4?'hidden':''}>+ Add another partner or director</button>
+    <div class="grid" style="margin-top:10px">${inp('signatory','Who signs for the business?',{req:1,ac:'name'})}${inp('signatory_desig','Their designation',{opt:1,ph:'Proprietor, Partner, Director'})}</div>
+    <h3 style="margin:16px 0 6px;font-size:18px">Trade references <span class="opt">(optional)</span></h3>
+    <div class="grid">${inp('ref1_name','Reference 1: name')}${inp('ref1_firm','Company or firm')}${inp('ref1_mobile','Mobile',{im:'numeric',max:14})}<span></span>
+    ${inp('ref2_name','Reference 2: name')}${inp('ref2_firm','Company or firm')}${inp('ref2_mobile','Mobile',{im:'numeric',max:14})}</div>`);
+  if(!v('signatory')&&D.contact_name)$('#f_signatory').value=D.contact_name;
+  const read=()=>[...document.querySelectorAll('.person')].map(c=>Object.fromEntries([...c.querySelectorAll('[data-k]')].map(x=>[x.dataset.k,x.value])));
+  $('#addp').onclick=()=>{ppl=read();ppl.push({});$('#ppl').innerHTML=ppl.map(pcard).join('');$('#addp').hidden=ppl.length>=4};
+  $('#ppl').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;ppl=read();ppl.splice(+b.dataset.rm,1);$('#ppl').innerHTML=ppl.map(pcard).join('');$('#addp').hidden=ppl.length>=4};
+  $('#f').onsubmit=e=>save(e,4,f=>({people:read(),signatory:f.signatory.value,signatory_desig:f.signatory_desig.value,ref1_name:f.ref1_name.value,ref1_firm:f.ref1_firm.value,ref1_mobile:f.ref1_mobile.value,
+    ref2_name:f.ref2_name.value,ref2_firm:f.ref2_firm.value,ref2_mobile:f.ref2_mobile.value}));
+}
+
+function step5(){
+  shell(5,'Bank details and documents','Take photos with your phone camera, or pick PDFs. You can skip any document now and send it later on WhatsApp.',
+   `<h3 style="font-size:18px;margin:4px 0 8px">Documents</h3><div id="docs">${DOCTYPES.map(docRow).join('')}</div>
+    <details style="margin-top:12px" ${v('bank_account')?'open':''}><summary class="linkbtn">Add bank details <span class="opt">(optional, for payments and refunds)</span></summary>
+    <div class="grid" style="margin-top:10px">${inp('bank_holder','Account holder name',{hint:'Must be your firm or the proprietor.'})}${inp('bank_name','Bank and branch')}
+    ${inp('bank_account','Account number',{im:'numeric',max:18})}${inp('bank_ifsc','IFSC',{up:1,max:11,ph:'SBIN0001234'})}</div></details>`);
+  $('#docs').addEventListener('change',e=>{const i=e.target.closest('input[type=file]');if(i&&i.files[0])upload(i.dataset.t,i.files[0])});
+  $('#f').onsubmit=e=>save(e,5,f=>({bank_holder:f.bank_holder.value,bank_name:f.bank_name.value,bank_account:f.bank_account.value,bank_ifsc:f.bank_ifsc.value}));
+}
+function docRow([t,label,note]){const d=DOCS[t];
+  return `<div class="doc" id="d_${t}"><div><b>${label}</b><small>${note}</small></div>
+   <span class="btn ghost small up">${d?'Change':'Add'}<input type="file" accept="image/*,application/pdf" data-t="${t}" aria-label="${esc(label)}"></span>
+   <div class="st ${d?'ok':''}">${d?'Added ✓':''}</div></div>`}
+async function shrink(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<600000)return file;
+  try{const img=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file}catch(e){return file}
+}
+async function upload(t,file){
+  const row=$('#d_'+t),st=row.querySelector('.st');st.className='st';st.textContent='Uploading…';
+  try{
+    if(!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(file.type)&&!/\.(jpe?g|png|webp|pdf)$/i.test(file.name))throw new Error('Please choose a photo or a PDF');
+    let f=await shrink(file);
+    if(/heic|heif/.test(f.type))throw new Error('Please take the photo again with the camera button, or send it on WhatsApp');
+    if(f.size>6*1024*1024)throw new Error('This file is over 6 MB. Please choose a smaller one.');
+    if(PREVIEW){await new Promise(r=>setTimeout(r,500));DOCS[t]={name:f.name}}
+    else{const fd=new FormData();fd.append('token',token);fd.append('type',t);fd.append('file',f);
+      const r=await fetch(FN,{method:'POST',headers:{apikey:KEY},body:fd});const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(d.message||'Upload failed. Please try again.');DOCS=d.docs||DOCS}
+    row.outerHTML=docRow(DOCTYPES.find(x=>x[0]===t));
+  }catch(e){st.className='st bad';st.textContent=e.message}
+}
+
+function review(){
+  STEP=6;document.querySelectorAll('#bar span').forEach(s=>s.classList.add('on'));$('#stepname').textContent='Last step: check and send';
+  const row=(l,x)=>x?`<dt>${l}</dt><dd>${esc(Array.isArray(x)?x.join(', '):x)}</dd>`:'';
+  const sec=(n,title,body)=>`<h3>${title}<button type="button" class="linkbtn" data-edit="${n}">Edit</button></h3><dl>${body}</dl>`;
+  const ppl=(D.people||[]).map(p=>[p.name,p.role,p.mobile].filter(Boolean).join(', ')).join('; ');
+  app.innerHTML=`${REASON&&STATUS==='on_hold'?`<div class="hold">Our team asked for a change: ${esc(REASON)}</div>`:''}
+  <form class="card review" id="f"><h2>Check your details</h2><p class="lead">Tap Edit to change anything. Then tick the two boxes and send.</p>
+  ${sec(1,'You',row('Firm',D.firm)+row('Name',D.contact_name)+row('Mobile',D.mobile)+row('WhatsApp',D.whatsapp)+row('Email',D.email))}
+  ${sec(2,'Shop',row('Join as',D.join_as)+row('Address',[D.address,D.city,D.taluka,D.district,D.state,D.pincode].filter(Boolean).join(', '))+row('Premises',D.premises)+row('Godown',D.godown)+row('Area to cover',D.territory))}
+  ${sec(3,'Business',row('Type',D.constitution)+row('Years in agri-inputs',D.years_agri)+row('GST',D.gst)+row('PAN',D.pan)+row('Fertilizer licence',D.fert_licence)+row('Valid till',D.fert_valid)+row('Crops',D.crops))}
+  ${sec(4,'People',row('Owners',ppl)+row('Signs',D.signatory)+row('Reference 1',[D.ref1_name,D.ref1_firm].filter(Boolean).join(', '))+row('Reference 2',[D.ref2_name,D.ref2_firm].filter(Boolean).join(', ')))}
+  ${sec(5,'Bank and documents',row('Bank',D.bank_account?[D.bank_name,'A/c ending '+String(D.bank_account).slice(-4),D.bank_ifsc].filter(Boolean).join(', '):'Not given')+row('Documents',Object.keys(DOCS).length?DOCTYPES.filter(x=>DOCS[x[0]]).map(x=>x[1]).join(', '):'None yet, you can send them later on WhatsApp'))}
+  <label class="tick"><input type="checkbox" name="declare" required> I confirm that these details and documents are true and complete, and I will tell GBO about any change.</label>
+  <label class="tick"><input type="checkbox" name="consent" required> I agree that Gujarat Bio Organics may store and use these details to check my business, run my dealer account and contact me by call, WhatsApp and email. I can ask GBO to correct or delete them at any time.</label>
+  <p class="hint">Registration, area, prices and credit start only after GBO approves your application in writing. You will see and accept GBO's dealer terms when you first log in.</p>
+  <div class="err" id="er" role="alert"></div>
+  <div class="actions"><button type="button" class="btn ghost" data-edit="5">Back</button><button class="btn" id="go">Send my application</button></div></form>`;
+  app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>go(+b.dataset.edit));
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('#go');$('#er').textContent='';
+    if(!f.declare.checked||!f.consent.checked){$('#er').textContent='Please tick both boxes to send.';return}
+    b.disabled=true;b.textContent='Sending…';
+    try{const r=await rpc('reg_submit',{p_token:token,p:{declare:true,consent:true}});STATUS=r.status;done()}catch(err){$('#er').textContent=err.message;b.disabled=false;b.textContent='Send my application'}};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function done(){
+  document.querySelectorAll('#bar span').forEach(s=>s.classList.add('on'));$('#stepname').textContent='Sent';$('#sub').textContent='Thank you for applying.';
+  app.innerHTML=`<div class="card done"><h2>Application sent</h2><div class="big">${esc(REGNO)}</div><p>Keep this number. Our team will check your details and call you within 2 working days.</p>
+   <ol class="next"><li>We check your GST, PAN and licence.</li><li>We agree your area, margin and payment terms with you.</li><li>You get your login and a temporary PIN on WhatsApp, and you can start ordering.</li></ol>
+   <p style="margin-top:16px"><a class="btn" href="https://wa.me/919978791167?text=${encodeURIComponent('Hello GBO, I applied to be a dealer. My application no. is '+REGNO)}">Send documents on WhatsApp</a></p></div>`;
+}
+
+async function save(e,n,collect){
+  e.preventDefault();const f=e.target,b=$('#go'),er=$('#er');er.textContent='';
+  const bad=[...f.querySelectorAll('[required]')].find(x=>x.type==='radio'?!f.querySelector(`[name="${x.name}"]:checked`):!x.value.trim());
+  if(bad){const lb=bad.type==='radio'?$('#lb_'+bad.name):f.querySelector(`label[for="${bad.id}"]`);er.textContent='Please fill in: '+(lb?lb.textContent.replace(/\s*\*$/,''):'the marked fields');(bad.type==='radio'?bad:bad).focus();return}
+  const p=collect(f);b.disabled=true;const t=b.textContent;b.textContent='Saving…';
+  try{const r=await rpc('reg_save',{p_token:token,p_step:n,p});
+    if(r.token){token=r.token;store.set('tok',token)}REGNO=r.reg_no||REGNO;maxStep=Math.max(maxStep,r.step||n+1);
+    Object.assign(D,p);if(n===1){D.mobile=String(p.mobile).replace(/\D/g,'').slice(-10);if(p.wa_same==='yes')D.whatsapp=D.mobile}
+    if(n===3&&!D.pan&&D.gst)D.pan=String(D.gst).toUpperCase().slice(2,12);
+    go(n<5?n+1:6);
+  }catch(err){er.textContent=err.message;b.disabled=false;b.textContent=t}
+}
+function go(n){({1:step1,2:step2,3:step3,4:step4,5:step5,6:review})[n]()}
+
+async function boot(){
+  $('#pv').hidden=!PREVIEW;
+  if(token){try{const r=await rpc('reg_load',{p_token:token});
+      if(r){D=r.data||{};DOCS=r.docs||{};STATUS=r.status;REGNO=r.reg_no;REASON=r.status_reason||'';maxStep=r.step;
+        if(D.wa_same==='yes')D.wa_same='yes';
+        if(!['started','on_hold'].includes(STATUS))return done();
+        return go(Math.min(r.step,6))}
+      store.set('tok',null);token=null}catch(e){}}
+  step1();
+}
+boot();
+}
+</script>
+</body>
+</html>
