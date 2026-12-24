@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Become an Immunity dealer | Gujarat Bio Organics</title>
-<meta name="claude:search" content="A five-step dealer registration form for Gujarat Bio Organics. Dealers enter their shop name and mobile, then location, business and licences, owners, bank details and document photos, and send the application. Green and marigold mobile-first sign-up wizard with a progress bar.">
-<meta name="description" content="Register as a dealer, distributor or C&F partner of Gujarat Bio Organics (Immunity brand). Five short steps, about 5 minutes.">
+<title>Become a GBO dealer, distributor or C&amp;F partner | Gujarat Bio Organics</title>
+<meta name="claude:search" content="Partner registration for Gujarat Bio Organics. The applicant picks Dealer, Distributor or C&amp;F, fills a one-minute short form (firm, name, mobile, PIN, town) and sends it. After the team calls and accepts, a WhatsApp link opens four detail steps: shop, business and licences, owners, bank and documents. Green and marigold mobile-first form.">
+<meta name="description" content="Register as a dealer, distributor or C&amp;F partner of Gujarat Bio Organics (Immunity brand). Pick your category and send a one-minute form.">
 <meta name="robots" content="noindex,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ header{background:var(--g);color:#fff;padding:16px 0 20px}
 .logo{background:#fff;border-radius:12px;padding:4px;width:50px;height:auto;display:block}
 header h1{font-size:clamp(26px,6vw,36px);margin:10px 0 2px}
 header p{margin:0;opacity:.92}
-.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:14px}
 .bar span{height:8px;border-radius:99px;background:#ffffff40}
 .bar span.on{background:var(--acc)}
 .stepname{font-size:14px;margin-top:6px;opacity:.95}
@@ -77,6 +77,14 @@ label.pick:has(input:checked){background:var(--g);color:#fff;border-color:var(--
 .next li{margin:6px 0}
 .hold{background:#fff4db;color:#7a4b00;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600}
 .trust{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.cats{display:grid;gap:12px}
+.cat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;min-height:84px}
+.cat:hover,.cat:focus-visible{border-color:var(--g2)}
+.cat .ic{font-size:30px;grid-row:span 2}
+.cat b{font:700 21px "Baloo Bhai 2","Hind Vadodara",sans-serif}
+.cat small{color:var(--mut);font-size:14px;grid-column:2}
+.cat .go{grid-row:span 2;grid-column:3;grid-row-start:1;font-size:22px;color:var(--g2)}
+.chosen{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 14px;font-weight:600}
 footer{text-align:center;font-size:13px;color:var(--mut);padding:20px 0}
 footer a{color:var(--g2)}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.review dl{grid-template-columns:minmax(0,1fr)}.review dt{margin-top:6px}}
@@ -86,15 +94,15 @@ footer a{color:var(--g2)}
 <header>
  <div class="wrap">
   <div class="brand"><img class="logo" src="gbo-logo.png" alt="GBO logo" width="50" height="55"><span>Gujarat Bio Organics Pvt. Ltd. · Immunity</span></div>
-  <h1>Become an Immunity dealer</h1>
-  <p id="sub">Five short steps, about 5 minutes. Your answers are saved after every step.</p>
-  <div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <h1>Become a GBO partner</h1>
+  <p id="sub">Dealer, distributor or C&amp;F. One short form, about 1 minute.</p>
+  <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="stepname" id="stepname" aria-live="polite"></div>
   <div class="preview" id="pv" hidden>Preview only: nothing you type here is saved.</div>
  </div>
 </header>
 <main class="wrap" id="app"><div class="card">Loading…</div></main>
-<footer>Questions? Call or WhatsApp <a href="https://wa.me/919978791167">99787 91167</a> · Already a dealer? <a href="./">Log in to order</a></footer>
+<footer>Questions? Call or WhatsApp <a href="https://wa.me/919978791167">99787 91167</a> · Already a partner? <a href="./">Log in to order</a></footer>
 
 <script>
 {
@@ -105,11 +113,12 @@ const PREVIEW=!/(^|\.)gujaratbio\.com$/.test(location.hostname);
 const $=s=>document.querySelector(s);const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem('gbor_'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('gbor_'+k):localStorage.setItem('gbor_'+k,v)}catch(e){}}};
-let token=store.get('tok'),D={},DOCS={},STEP=1,STATUS='started',REGNO='',REASON='',maxStep=1;
+let token=store.get('tok'),D={},DOCS={},STEP=1,STATUS='started',REGNO='',REASON='',maxStep=1,PHASE=1,CAT='';
 const pvStore={};
 async function rpc(fn,body){
   if(PREVIEW){await new Promise(r=>setTimeout(r,250));
     if(fn==='reg_save'){if(!body.p_token)return{token:'preview',reg_no:'REG-26-00000',step:2};return{reg_no:'REG-26-00000',step:body.p_step+1}}
+    if(fn==='reg_quick')return{token:'preview',reg_no:'REG-26-00000',status:'submitted',phase:1};
     if(fn==='reg_load')return null;if(fn==='reg_submit')return{reg_no:'REG-26-00000',status:'submitted'};return null}
   const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
   const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
@@ -119,6 +128,11 @@ async function rpc(fn,body){
 const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
 const CROPS=['Mango','Banana','Sugarcane','Cotton','Potato','Apple','Citrus','Coconut','Pomegranate','Groundnut','Wheat','Vegetables','Flowers','Other'];
 const NAMES=['Start','Shop location','Business and licences','People and references','Bank and documents'];
+const CATS=[['Dealer','🏪','Dealer','You run a shop and sell to farmers.'],
+ ['Distributor','🚚','Distributor','You supply dealers across a taluka, district or region.'],
+ ['C&F Associate','🏭','C&F (carrying and forwarding)','You keep GBO stock in your godown and dispatch it to dealers and distributors for GBO.']];
+const catName=c=>{const x=CATS.find(k=>k[0]===c);return x?x[2]:(c||'')};
+function setBar(on,total,label){$('#bar').innerHTML=Array.from({length:total},(_,i)=>`<span class="${i<on?'on':''}"></span>`).join('');$('#stepname').textContent=label}
 const DOCTYPES=[
  ['shop_photo','Photo of your shop with its board','Needed for approval'],
  ['owner_photo','Photo of the proprietor or the person who signs','Needed for approval'],
@@ -142,38 +156,65 @@ const picks=(k,label,opts,o={})=>`<div class="${o.full===false?'':'full'}"><span
 
 function shell(n,title,lead,body){
   STEP=n;
-  document.querySelectorAll('#bar span').forEach((s,i)=>s.classList.toggle('on',i<n));
-  $('#stepname').textContent=`Step ${n} of 5: ${NAMES[n-1]}`;
+  setBar(n-1,4,`Step ${n-1} of 4: ${NAMES[n-1]}`);
   app.innerHTML=`${REASON&&STATUS==='on_hold'?`<div class="hold">Our team asked for a change: ${esc(REASON)}</div>`:''}
   <form class="card" id="f" novalidate><h2>${title}</h2><p class="lead">${lead}</p>${body}
   <div class="err" id="er" role="alert"></div>
-  <div class="actions">${n>1?`<button type="button" class="btn ghost" id="back">Back</button>`:'<span></span>'}<button class="btn" id="go">${n<5?'Save and continue':'Save and review'}</button></div>
+  <div class="actions">${n>2?`<button type="button" class="btn ghost" id="back">Back</button>`:'<span></span>'}<button class="btn" id="go">${n<5?'Save and continue':'Save and review'}</button></div>
   ${REGNO?`<div class="saved" style="margin-top:8px">Application no. ${esc(REGNO)}. You can close this page and come back on this phone later.</div>`:''}</form>`;
   if($('#back'))$('#back').onclick=()=>go(n-1);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function step1(){
-  shell(1,'Tell us who you are','Just four details to start. Our team can help you with the rest on a call.',
-   `<div class="grid">${inp('firm','Shop, firm or company name',{req:1,full:1,ac:'organization',ph:'As on your shop board or GST'})}
+function choose(){
+  PHASE=1;setBar(1,2,'Step 1 of 2: Choose how you want to join');
+  app.innerHTML=`<div class="card"><h2>How do you want to join GBO?</h2><p class="lead">Tap one. You can talk it over with our team on the call.</p>
+   <div class="cats">${CATS.map(([k,ic,t,d])=>`<button type="button" class="cat" data-cat="${esc(k)}"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="go" aria-hidden="true">›</span></button>`).join('')}</div>
+   <div class="trust"><span>✓ No fee to register</span><span>✓ Your details stay with GBO</span><span>✓ About 1 minute</span></div></div>`;
+  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{CAT=b.dataset.cat;quick()});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function quick(){
+  PHASE=1;setBar(2,2,'Step 2 of 2: Your details');
+  if(!D.join_as)D.join_as=CAT;
+  app.innerHTML=`${REASON&&STATUS==='on_hold'?`<div class="hold">Our team asked for a change: ${esc(REASON)}</div>`:''}
+  <form class="card" id="f" novalidate><h2>Your details</h2>
+   <div class="chosen"><span>Joining as: ${esc(catName(CAT))}</span><button type="button" class="linkbtn" id="chg">Change</button></div>
+   <p class="lead">That's all for now. GST, licence and documents come later, after our team calls you.</p>
+   <div class="grid">${inp('firm','Shop, firm or company name',{req:1,full:1,ac:'organization',ph:'As on your shop board or GST'})}
     ${inp('contact_name','Your name',{req:1,ac:'name'})}
-    ${inp('mobile','Mobile number',{req:1,im:'numeric',ac:'tel-national',max:14,ph:'10 digits',hint:'Your login and updates come to this number.'})}
+    ${inp('mobile','Mobile number',{req:1,im:'numeric',ac:'tel-national',max:14,ph:'10 digits'})}
     ${picks('wa_same','Is WhatsApp on this number?',['Yes','No'],{full:false})}
     <div id="waBox" ${v('wa_same')==='no'?'':'hidden'}>${inp('whatsapp','WhatsApp number',{im:'numeric',max:14})}</div>
-    ${inp('email','Email',{opt:1,type:'email',ac:'email',full:1})}</div>
-    <div class="trust"><span>✓ No fee to register</span><span>✓ Your details stay with GBO</span><span>✓ About 5 minutes</span></div>`);
-  if(!D.wa_same)document.querySelector('[name=wa_same][value=Yes]').checked=true;
-  else document.querySelector(`[name=wa_same][value=${D.wa_same==='no'?'No':'Yes'}]`).checked=true;
-  document.querySelectorAll('[name=wa_same]').forEach(r=>r.onchange=()=>$('#waBox').hidden=r.value!=='No'||!r.checked);
-  if(token&&D.mobile){$('#f_mobile').readOnly=true;$('#f_mobile').insertAdjacentHTML('afterend','<div class="hint">To use another number, <button type="button" class="linkbtn" id="fresh">start a new registration</button>.</div>');$('#fresh').onclick=()=>{store.set('tok',null);token=null;D={};DOCS={};REGNO='';step1()}}
+    ${inp('pincode','PIN code',{req:1,im:'numeric',max:6,ph:'6 digits',hint:'We fill in the district and state.'})}
+    ${inp('city','Village or city',{req:1,ph:'Type or pick after PIN'})}
+    ${inp('district','District',{req:1})}${sel('state','State',STATES,{req:1})}</div>
+   <label class="tick"><input type="checkbox" name="consent" required ${D.consent_quick?'checked':''}> GBO may call me and send me messages on WhatsApp about this application, and keep these details for it.</label>
+   <div class="err" id="er" role="alert"></div>
+   <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><button class="btn" id="go">Send</button></div></form>`;
+  document.querySelector(`[name=wa_same][value=${D.wa_same==='no'?'No':'Yes'}]`).checked=true;
+  document.querySelectorAll('[name=wa_same]').forEach(r=>r.onchange=()=>$('#waBox').hidden=!(r.value==='No'&&r.checked));
+  if(!v('state'))$('#f_state').value='Gujarat';
+  $('#f_pincode').addEventListener('input',e=>{const p=e.target.value.replace(/\D/g,'');if(p.length===6)pin(p)});
+  $('#chg').onclick=$('#back').onclick=()=>{keep();choose()};
+  const keep=()=>{const f=$('#f');['firm','contact_name','mobile','whatsapp','pincode','city','district','state'].forEach(k=>D[k]=f.elements.namedItem(k).value);D.wa_same=radio(f,'wa_same')==='No'?'no':'yes'};
   if(!v('firm'))$('#f_firm').focus();
-  $('#f').onsubmit=e=>save(e,1,f=>({firm:f.firm.value,contact_name:f.contact_name.value,mobile:f.mobile.value,wa_same:f.wa_same.value==='No'?'no':'yes',whatsapp:f.whatsapp.value,email:f.email.value,
-    source:(new URLSearchParams(location.search).get('src')||document.referrer||'').slice(0,200)}));
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('#go'),er=$('#er');er.textContent='';
+    const bad=[...f.querySelectorAll('input[required]:not([type=checkbox]),select[required]')].find(x=>x.type==='radio'?!f.querySelector(`[name="${x.name}"]:checked`):!x.value.trim());
+    if(bad){const lb=f.querySelector(`label[for="${bad.id}"]`);er.textContent='Please fill in: '+(lb?lb.textContent.replace(/\s*\*$/,''):'the marked fields');bad.focus();return}
+    if(radio(f,'wa_same')==='No'&&!f.whatsapp.value.trim()){er.textContent='Please fill in: WhatsApp number';f.whatsapp.focus();return}
+    if(!f.consent.checked){er.textContent='Please tick the box so our team can call you.';return}
+    keep();b.disabled=true;b.textContent='Sending…';
+    try{const r=await rpc('reg_quick',{p:{join_as:CAT,firm:D.firm,contact_name:D.contact_name,mobile:D.mobile,wa_same:D.wa_same,whatsapp:D.whatsapp,
+        pincode:D.pincode,city:D.city,district:D.district,state:D.state,consent:true,source:(new URLSearchParams(location.search).get('src')||document.referrer||'').slice(0,200)}});
+      token=r.token;store.set('tok',token);REGNO=r.reg_no;STATUS=r.status;PHASE=r.phase||1;done()}
+    catch(err){er.textContent=err.message;b.disabled=false;b.textContent='Send'}};
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function step2(){
   shell(2,'Where is your shop?','Type the PIN code first and we fill in the district and state for you.',
-   `<div class="grid">${picks('join_as','I want to join as',['Dealer','Distributor','C&F Associate','Retailer','Other'],{req:1})}
+   `${D.join_as?`<div class="chosen"><span>Joining as: ${esc(catName(D.join_as))}</span></div>`:''}<div class="grid">${D.join_as?'':picks('join_as','I want to join as',CATS.map(c=>c[0]),{req:1})}
     ${inp('pincode','PIN code',{req:1,im:'numeric',max:6,ph:'6 digits'})}
     ${inp('city','Village or city',{req:1,ph:'Type or pick after PIN'})}
     ${inp('address','Shop address',{req:1,full:1,area:1,ph:'Shop no., market, road'})}
@@ -192,14 +233,14 @@ function step2(){
     $('#geoSt').textContent='Finding your location…';
     navigator.geolocation.getCurrentPosition(p=>{document.querySelector('[name=geo]').value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);$('#geoSt').textContent='Location added ✓'},
       ()=>{$('#geoSt').textContent='Could not get the location. You can skip it.'},{enableHighAccuracy:true,timeout:15000})};
-  $('#f').onsubmit=e=>save(e,2,f=>({join_as:radio(f,'join_as'),pincode:f.pincode.value,address:f.address.value,city:f.city.value,taluka:f.taluka.value,district:f.district.value,state:f.state.value,
+  $('#f').onsubmit=e=>save(e,2,f=>({join_as:D.join_as||radio(f,'join_as'),pincode:f.pincode.value,address:f.address.value,city:f.city.value,taluka:f.taluka.value,district:f.district.value,state:f.state.value,
     landmark:f.landmark.value,geo:f.geo.value,premises:radio(f,'premises'),godown:radio(f,'godown'),godown_address:f.godown_address.value,territory:f.territory.value,reg_address:f.reg_address.value}));
 }
 async function pin(p){
   try{const r=await fetch('https://api.postalpincode.in/pincode/'+p);const d=await r.json();const po=d&&d[0]&&d[0].PostOffice;if(!po||!po.length)return;
     const a=po[0];if(!$('#f_district').value)$('#f_district').value=a.District||'';
     const st=STATES.find(s=>s.toLowerCase()===String(a.State||'').toLowerCase());if(st)$('#f_state').value=st;
-    if(!$('#f_taluka').value&&a.Block&&a.Block!=='NA')$('#f_taluka').value=a.Block;
+    if($('#f_taluka')&&!$('#f_taluka').value&&a.Block&&a.Block!=='NA')$('#f_taluka').value=a.Block;
     const names=[...new Set(po.map(x=>x.Name))];
     let dl=$('#places');if(!dl){dl=document.createElement('datalist');dl.id='places';document.body.append(dl);$('#f_city').setAttribute('list','places')}
     dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
@@ -292,20 +333,20 @@ async function upload(t,file){
 }
 
 function review(){
-  STEP=6;document.querySelectorAll('#bar span').forEach(s=>s.classList.add('on'));$('#stepname').textContent='Last step: check and send';
+  STEP=6;setBar(4,4,'Last step: check and send');
   const row=(l,x)=>x?`<dt>${l}</dt><dd>${esc(Array.isArray(x)?x.join(', '):x)}</dd>`:'';
-  const sec=(n,title,body)=>`<h3>${title}<button type="button" class="linkbtn" data-edit="${n}">Edit</button></h3><dl>${body}</dl>`;
+  const sec=(n,title,body)=>`<h3>${title}${n>1?`<button type="button" class="linkbtn" data-edit="${n}">Edit</button>`:''}</h3><dl>${body}</dl>`;
   const ppl=(D.people||[]).map(p=>[p.name,p.role,p.mobile].filter(Boolean).join(', ')).join('; ');
   app.innerHTML=`${REASON&&STATUS==='on_hold'?`<div class="hold">Our team asked for a change: ${esc(REASON)}</div>`:''}
   <form class="card review" id="f"><h2>Check your details</h2><p class="lead">Tap Edit to change anything. Then tick the two boxes and send.</p>
-  ${sec(1,'You',row('Firm',D.firm)+row('Name',D.contact_name)+row('Mobile',D.mobile)+row('WhatsApp',D.whatsapp)+row('Email',D.email))}
-  ${sec(2,'Shop',row('Join as',D.join_as)+row('Address',[D.address,D.city,D.taluka,D.district,D.state,D.pincode].filter(Boolean).join(', '))+row('Premises',D.premises)+row('Godown',D.godown)+row('Area to cover',D.territory))}
+  ${sec(1,'You',row('Joining as',catName(D.join_as))+row('Firm',D.firm)+row('Name',D.contact_name)+row('Mobile',D.mobile)+row('WhatsApp',D.whatsapp)+row('Email',D.email))}
+  ${sec(2,'Shop',row('Address',[D.address,D.city,D.taluka,D.district,D.state,D.pincode].filter(Boolean).join(', '))+row('Premises',D.premises)+row('Godown',D.godown)+row('Area to cover',D.territory))}
   ${sec(3,'Business',row('Type',D.constitution)+row('Years in agri-inputs',D.years_agri)+row('GST',D.gst)+row('PAN',D.pan)+row('Fertilizer licence',D.fert_licence)+row('Valid till',D.fert_valid)+row('Crops',D.crops))}
   ${sec(4,'People',row('Owners',ppl)+row('Signs',D.signatory)+row('Reference 1',[D.ref1_name,D.ref1_firm].filter(Boolean).join(', '))+row('Reference 2',[D.ref2_name,D.ref2_firm].filter(Boolean).join(', ')))}
   ${sec(5,'Bank and documents',row('Bank',D.bank_account?[D.bank_name,'A/c ending '+String(D.bank_account).slice(-4),D.bank_ifsc].filter(Boolean).join(', '):'Not given')+row('Documents',Object.keys(DOCS).length?DOCTYPES.filter(x=>DOCS[x[0]]).map(x=>x[1]).join(', '):'None yet, you can send them later on WhatsApp'))}
   <label class="tick"><input type="checkbox" name="declare" required> I confirm that these details and documents are true and complete, and I will tell GBO about any change.</label>
   <label class="tick"><input type="checkbox" name="consent" required> I agree that Gujarat Bio Organics may store and use these details to check my business, run my dealer account and contact me by call, WhatsApp and email. I can ask GBO to correct or delete them at any time.</label>
-  <p class="hint">Registration, area, prices and credit start only after GBO approves your application in writing. You will see and accept GBO's dealer terms when you first log in.</p>
+  <p class="hint">Your account, area, prices and credit start only after GBO approves your application in writing. You will see and accept GBO's partner terms when you first log in.</p>
   <div class="err" id="er" role="alert"></div>
   <div class="actions"><button type="button" class="btn ghost" data-edit="5">Back</button><button class="btn" id="go">Send my application</button></div></form>`;
   app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>go(+b.dataset.edit));
@@ -316,10 +357,21 @@ function review(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function done(){
-  document.querySelectorAll('#bar span').forEach(s=>s.classList.add('on'));$('#stepname').textContent='Sent';$('#sub').textContent='Thank you for applying.';
-  app.innerHTML=`<div class="card done"><h2>Application sent</h2><div class="big">${esc(REGNO)}</div><p>Keep this number. Our team will check your details and call you within 2 working days.</p>
+  $('#sub').textContent='Thank you for applying.';
+  if(STATUS==='rejected'){setBar(0,2,'');
+    app.innerHTML=`<div class="card done"><h2>Application ${esc(REGNO)}</h2><p>Our team could not take this application forward for now. Call or WhatsApp 99787 91167 to talk about it.</p><p><button type="button" class="btn ghost" id="again">Apply again</button></p></div>`;
+    $('#again').onclick=()=>{store.set('tok',null);token=null;D={};DOCS={};REGNO='';STATUS='started';REASON='';CAT='';choose()};return}
+  if(PHASE===1){setBar(2,2,'Sent');
+    app.innerHTML=`<div class="card done"><h2>Application sent</h2><div class="big">${esc(REGNO)}</div>
+     <p>Keep this number. Our team will call you within 2 working days${CAT||D.join_as?` about joining as a ${esc(catName(CAT||D.join_as))}`:''}.</p>
+     <ol class="next"><li>We call you and talk about your area and business.</li><li>If we go ahead, we send you a link on WhatsApp to add your shop, GST, licence and documents.</li><li>We check them, agree your terms, and send your login.</li></ol>
+     ${PREVIEW?'<p style="margin-top:16px"><button type="button" class="btn ghost" id="pv2">Preview: open the details link</button></p>':''}</div>`;
+    if(PREVIEW)$('#pv2').onclick=()=>{PHASE=2;D=Object.assign({join_as:CAT||'Dealer',firm:'Shree Krishna Agro',contact_name:'Ramesh Patel',mobile:'9800000000',pincode:'364001',city:'Bhavnagar',district:'Bhavnagar',state:'Gujarat'},D);go(2)};
+    return}
+  setBar(4,4,'Sent');
+  app.innerHTML=`<div class="card done"><h2>Details sent</h2><div class="big">${esc(REGNO)}</div><p>Thank you. Our team will check your details and call you within 2 working days.</p>
    <ol class="next"><li>We check your GST, PAN and licence.</li><li>We agree your area, margin and payment terms with you.</li><li>You get your login and a temporary PIN on WhatsApp, and you can start ordering.</li></ol>
-   <p style="margin-top:16px"><a class="btn" href="https://wa.me/919978791167?text=${encodeURIComponent('Hello GBO, I applied to be a dealer. My application no. is '+REGNO)}">Send documents on WhatsApp</a></p></div>`;
+   <p style="margin-top:16px"><a class="btn" href="https://wa.me/919978791167?text=${encodeURIComponent('Hello GBO, I sent my partner details. My application no. is '+REGNO)}">Send documents on WhatsApp</a></p></div>`;
 }
 
 async function save(e,n,collect){
@@ -329,22 +381,26 @@ async function save(e,n,collect){
   const p=collect(f);b.disabled=true;const t=b.textContent;b.textContent='Saving…';
   try{const r=await rpc('reg_save',{p_token:token,p_step:n,p});
     if(r.token){token=r.token;store.set('tok',token)}REGNO=r.reg_no||REGNO;maxStep=Math.max(maxStep,r.step||n+1);
-    Object.assign(D,p);if(n===1){D.mobile=String(p.mobile).replace(/\D/g,'').slice(-10);if(p.wa_same==='yes')D.whatsapp=D.mobile}
+    Object.assign(D,p);
     if(n===3&&!D.pan&&D.gst)D.pan=String(D.gst).toUpperCase().slice(2,12);
     go(n<5?n+1:6);
   }catch(err){er.textContent=err.message;b.disabled=false;b.textContent=t}
 }
-function go(n){({1:step1,2:step2,3:step3,4:step4,5:step5,6:review})[n]()}
+function go(n){PHASE=2;$('#sub').textContent='Four short steps, about 5 minutes. Your answers are saved after every step.';({2:step2,3:step3,4:step4,5:step5,6:review})[Math.max(2,n)]()}
 
 async function boot(){
   $('#pv').hidden=!PREVIEW;
+  const m=location.hash.match(/k=([0-9a-f]{48})/);
+  if(m){token=m[1];store.set('tok',token);history.replaceState(null,'',location.pathname+location.search)}
   if(token){try{const r=await rpc('reg_load',{p_token:token});
-      if(r){D=r.data||{};DOCS=r.docs||{};STATUS=r.status;REGNO=r.reg_no;REASON=r.status_reason||'';maxStep=r.step;
-        if(D.wa_same==='yes')D.wa_same='yes';
+      if(r){D=r.data||{};DOCS=r.docs||{};STATUS=r.status;REGNO=r.reg_no;REASON=r.status_reason||'';maxStep=r.step;PHASE=r.phase||2;CAT=r.join_as||D.join_as||'';
         if(!['started','on_hold'].includes(STATUS))return done();
+        if(PHASE===1)return quick();
         return go(Math.min(r.step,6))}
       store.set('tok',null);token=null}catch(e){}}
-  step1();
+  const as={dealer:'Dealer',distributor:'Distributor',cnf:'C&F Associate'}[(new URLSearchParams(location.search).get('as')||'').toLowerCase()];
+  if(as){CAT=as;return quick()}
+  choose();
 }
 boot();
 }

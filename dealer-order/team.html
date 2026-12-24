@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ono{font-weight:700}.amt small{display:block;font-weight:400;color:var(--mut);font-size:12px}.note{color:var(--mut);font-size:14px}
 .ono small,.who small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .who{font-weight:600}
+.who b.cat{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;background:var(--acc);color:#3b2600;border-radius:99px;padding:1px 8px;margin-right:4px;vertical-align:1px}
 .amt{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .badge{font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
 .s-placed{background:#fff1d6;color:#7a4a00}.s-approved{background:#dbeafe;color:#1e3a8a}.s-dispatched{background:#e0e7ff;color:#3730a3}.s-closed{background:#dcfce7;color:#14532d}.s-hold{background:#fee2e2;color:#991b1b}.s-cancelled{background:#e5e7eb;color:#374151}
@@ -523,9 +524,13 @@ app.addEventListener('click',e=>{
 const FN='https://filbmvtclfcrrvxckema.supabase.co/functions/v1/dealer-reg';
 async function fn(body){const r=await fetch(FN,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Could not reach the server. Please try again.');return d}
-let rgs=[],rgf=null,rgq='',rgOpen=null,rgFull={},rgNote={},RGS=null;
+let rgs=[],rgf=null,rgq='',rgc='',rgOpen=null,rgFull={},rgNote={},RGS=null;
 const RST={started:'Started, not finished',submitted:'New, to check',kyc_review:'Checking',on_hold:'On hold',approved:'Approved',rejected:'Not approved'};
 const RBADGE={started:'cancelled',submitted:'placed',kyc_review:'approved',on_hold:'hold',approved:'closed',rejected:'cancelled'};
+const CATN={'Dealer':'Dealer','Distributor':'Distributor','C&F Associate':'C&F'};
+const catOf=x=>CATN[x.join_as]||x.join_as||'';
+const rlabel=x=>x.phase===1&&['submitted','kyc_review'].includes(x.status)?'New, call first':x.status==='started'&&x.details_asked_at?'Filling details':RST[x.status];
+const waLink=(no,name,cat,link)=>`https://wa.me/91${no}?text=${encodeURIComponent(`Namaste ${name}, thank you for applying to join Gujarat Bio Organics${cat?' as a '+cat:''}. Please add your shop, GST, licence and documents on this link: ${link}\nFor help, call or WhatsApp 99787 91167.`)}`;
 const CHK=[['mobile','Mobile and person','Called the mobile number and spoke to the applicant'],['gst','GSTIN','GST portal, Search Taxpayer: Active, name and state match'],
  ['pan','PAN','Matches GSTIN characters 3 to 12, or PAN card photo matches the name'],['licence','Fertilizer licence','Valid date in future, premises match the shop'],
  ['bank','Bank account','Cheque or bank letter in the firm or proprietor name'],['shop','Shop','Shop photo with board, map pin, or a field visit'],
@@ -542,23 +547,25 @@ async function regs(quiet){
 const rgIn=(x,f)=>f==='all'||(f==='check'?['submitted','kyc_review'].includes(x.status):x.status===f);
 function renderRegs(){
   const n=rgs.filter(x=>x.status==='submitted').length;const el=$('#rn');if(el){el.hidden=!n;el.textContent=n}
-  const list=rgs.filter(x=>rgIn(x,rgf)&&(!rgq||[x.reg_no,x.firm,x.contact_name,x.mobile,x.city,x.district,x.gst,x.partner_id].join(' ').toLowerCase().includes(rgq)));
+  const list=rgs.filter(x=>rgIn(x,rgf)&&(!rgc||x.join_as===rgc)&&(!rgq||[x.reg_no,x.firm,x.contact_name,x.mobile,x.city,x.district,x.gst,x.partner_id].join(' ').toLowerCase().includes(rgq)));
   app.innerHTML=`<h2 style="margin:16px 0 6px">Registrations</h2>
-   <p>New dealers apply on <a href="register.html" target="_blank" rel="noopener">the registration page</a>. Check each application here: tick the KYC checks, save the commercial terms, then press Approve and send access. The dealer gets the portal link and a temporary PIN on WhatsApp.</p>
+   <p>Dealers, distributors and C&amp;F partners apply on <a href="register.html" target="_blank" rel="noopener">the registration page</a> with a short form. Call each new one, then press Accept and send details link. Once they send their details, tick the KYC checks, save the commercial terms and press Approve and send access.</p>
    <div class="filters">${[['check','To check'],['on_hold','On hold'],['started','Not finished'],['approved','Approved'],['rejected','Not approved'],['all','All']].map(([k,l])=>`<button class="chip" data-rf="${k}" aria-pressed="${rgf===k}">${l} (${rgs.filter(x=>rgIn(x,k)).length})</button>`).join('')}
+    <select id="rgc" aria-label="Category"><option value="">All categories</option>${Object.entries(CATN).map(([k,l])=>`<option value="${esc(k)}"${rgc===k?' selected':''}>${l} (${rgs.filter(x=>rgIn(x,rgf)&&x.join_as===k).length})</option>`).join('')}</select>
     <input id="rgq" placeholder="Search name, mobile, GST, town" value="${esc(rgq)}"><button class="btn ghost" id="rgrf">Refresh</button></div>
    ${list.length?list.map(rcard).join(''):'<div class="empty">Nobody here.</div>'}
    ${may('admin')&&RGS?rgSettings():''}`;
   if(rgOpen&&!rgFull[rgOpen]&&list.some(x=>x.id===rgOpen))loadReg(rgOpen);
+  $('#rgc').onchange=e=>{rgc=e.target.value;renderRegs()};
   const q=$('#rgq');q.oninput=()=>{rgq=q.value.trim().toLowerCase();const pos=q.selectionStart;renderRegs();const q2=$('#rgq');q2.focus();q2.setSelectionRange(pos,pos)};
 }
 function rcard(x){
   const ck=CHK.filter(([k])=>x.checks&&x.checks[k]&&['ok','na'].includes(x.checks[k].v)).length;
   return `<details class="order" data-r="${x.id}" ${rgOpen===x.id?'open':''}><summary>
    <div class="ono">${esc(x.reg_no)}<small>${x.submitted_at?'Sent '+dt(x.submitted_at):'Started '+dt(x.created_at)}</small></div>
-   <div class="who">${esc(x.firm)}<small>${esc(x.contact_name)} · ${esc([x.city,x.district,x.state].filter(Boolean).join(', '))}${x.join_as?' · '+esc(x.join_as):''}</small></div>
-   <div class="note">${x.status==='started'?`Step ${Math.min(x.step,5)} of 5`:`KYC ${ck}/8 · ${x.docs_n} docs`}${x.partner_id?'<br>'+esc(x.partner_id):''}</div>
-   <span class="badge s-${RBADGE[x.status]}">${RST[x.status]}</span></summary><div class="body">${rgOpen===x.id&&rgFull[x.id]?rdetail(rgFull[x.id]):'<div class="empty">Loading…</div>'}</div></details>`;
+   <div class="who">${catOf(x)?`<b class="cat">${esc(catOf(x))}</b> `:''}${esc(x.firm)}<small>${esc(x.contact_name)} · ${esc([x.city,x.district,x.state].filter(Boolean).join(', '))}</small></div>
+   <div class="note">${x.phase===1?'Short form only':x.status==='started'?(x.details_asked_at?`Details: step ${Math.max(0,Math.min(x.step,6)-2)} of 4 done`:`Step ${Math.min(x.step,5)} of 5`):`KYC ${ck}/8 · ${x.docs_n} docs`}${x.partner_id?'<br>'+esc(x.partner_id):''}</div>
+   <span class="badge s-${RBADGE[x.status]}">${rlabel(x)}</span></summary><div class="body">${rgOpen===x.id&&rgFull[x.id]?rdetail(rgFull[x.id]):'<div class="empty">Loading…</div>'}</div></details>`;
 }
 async function loadReg(id){try{rgFull[id]=await rpc('team_registration',{p_pin:PIN,p_id:+id});const el=app.querySelector(`[data-r="${id}"] .body`);if(el)el.innerHTML=rdetail(rgFull[id])}catch(e){fail(e)}}
 function kv(l,x){return x==null||x===''||(Array.isArray(x)&&!x.length)?'':`<span><b>${l}:</b> ${esc(Array.isArray(x)?x.join(', '):x)}</span>`}
@@ -567,16 +574,30 @@ function rdetail(r){
   const done=CHK.every(([k])=>ck[k]&&['ok','na'].includes(ck[k].v));
   const ppl=(d.people||[]).map(p=>[p.name,p.role,p.mobile,p.pan].filter(Boolean).join(' / ')).join('; ');
   const wa=r.whatsapp||r.mobile;
+  const cat=CATN[r.join_as||d.join_as]||r.join_as||d.join_as||'';
+  if(r.phase===1&&r.status!=='rejected')return `${rgNote[r.id]||''}
+   ${r.duplicates&&r.duplicates.length?`<div class="dl" style="border-color:var(--bad)"><b>Possible duplicate:</b> ${r.duplicates.map(u=>esc(`${u.kind} ${u.ref}, ${u.firm} (${u.status})`)).join('; ')}</div>`:''}
+   ${r.status==='on_hold'?`<p><b>On hold:</b> ${esc(r.status_reason||'')}</p>`:''}
+   <div class="meta"><span><b>Wants to join as:</b> ${esc(cat||'Not chosen')}</span><span>Mobile <a href="tel:${esc(r.mobile)}">${esc(r.mobile)}</a></span><span>WhatsApp <a href="https://wa.me/91${esc(wa)}" target="_blank" rel="noopener">${esc(wa)}</a></span>${kv('Town',[d.city,d.district,d.state,d.pincode].filter(Boolean).join(', '))}</div>
+   <p class="note">Short form only. GST, licence, owners, bank and documents come in the details step.</p>
+   ${canDo?`<div class="act"><h4>First step: call, then accept</h4>
+     <button class="btn g" data-rask="${r.id}" style="grid-column:span 2">Accept and send details link</button>
+     <p class="note" style="grid-column:1/-1;margin:0">After your call. This makes a private link for ${esc(r.contact_name)} to add shop, GST, licence, owners, bank and documents. You send it on WhatsApp.</p>
+     <div style="grid-column:span 2"><label>Reason (for hold or not approved)</label><input name="reason" id="rr${r.id}" placeholder="For example: area already has a distributor"></div>
+     <button class="btn ghost" data-rst="on_hold">Put on hold</button><button class="btn red" data-rst="rejected">Do not approve</button></div>`:''}
+   <form class="act" data-rn="${r.id}"><h4>Team note</h4><div style="grid-column:1/-1"><input name="note" value="${esc(r.team_note||'')}" maxlength="500"></div><button class="btn ghost">Save note</button></form>
+   <details class="hist"><summary>History (${(r.events||[]).length})</summary><ul>${(r.events||[]).map(e=>`<li>${dt(e.at)} · ${esc(e.by||'')} · ${esc(e.action)}${e.info?': '+esc(e.info):''}</li>`).join('')}</ul></details>`;
   return `${rgNote[r.id]||''}
    ${r.duplicates&&r.duplicates.length?`<div class="dl" style="border-color:var(--bad)"><b>Possible duplicate:</b> ${r.duplicates.map(u=>esc(`${u.kind} ${u.ref}, ${u.firm} (${u.status})`)).join('; ')}</div>`:''}
    ${r.status==='on_hold'||r.status==='rejected'?`<p><b>${r.status==='on_hold'?'On hold':'Not approved'}:</b> ${esc(r.status_reason||'')}</p>`:''}
-   <div class="meta"><span>Mobile <a href="tel:${esc(r.mobile)}">${esc(r.mobile)}</a></span><span>WhatsApp <a href="https://wa.me/91${esc(wa)}" target="_blank" rel="noopener">${esc(wa)}</a></span>${kv('Email',r.email)}${kv('Join as',d.join_as)}</div>
+   <div class="meta"><span>Mobile <a href="tel:${esc(r.mobile)}">${esc(r.mobile)}</a></span><span>WhatsApp <a href="https://wa.me/91${esc(wa)}" target="_blank" rel="noopener">${esc(wa)}</a></span>${kv('Email',r.email)}${kv('Category',CATN[r.join_as||d.join_as]||r.join_as||d.join_as)}</div>
    <h4 style="margin:10px 0 4px">Shop</h4><div class="meta">${kv('Address',[d.address,d.city,d.taluka,d.district,d.state,d.pincode].filter(Boolean).join(', '))}${kv('Landmark',d.landmark)}${d.geo?`<span><a href="https://maps.google.com/?q=${encodeURIComponent(d.geo)}" target="_blank" rel="noopener">Open map pin</a></span>`:''}${kv('Premises',d.premises)}${kv('Godown',[d.godown,d.godown_address].filter(Boolean).join(', '))}${kv('Registered address',d.reg_address)}${kv('Area wanted',d.territory)}</div>
    <h4 style="margin:10px 0 4px">Business</h4><div class="meta">${kv('Type',d.constitution)}${kv('Trade name',d.trade_name)}${kv('Since',d.year_est)}${kv('Years in agri-inputs',d.years_agri)}${d.gst?`<span><b>GSTIN:</b> ${esc(d.gst)} <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener">check</a></span>`:'<span>No GST</span>'}${kv('PAN',d.pan)}${kv('Fertilizer licence',[d.fert_licence,d.fert_authority,d.fert_valid?'valid till '+d.fert_valid:''].filter(Boolean).join(', '))}${kv('Pesticide licence',d.pest_licence)}${kv('Seed licence',d.seed_licence)}${kv('Udyam',d.udyam)}${kv('Turnover',d.turnover)}${kv('Expected monthly',d.expected_monthly)}${kv('Crops',d.crops)}${kv('Brands',d.brands)}${kv('Villages',d.villages)}${kv('Farmers',d.farmers)}${kv('Staff',d.staff)}${kv('Vehicles',d.vehicles)}${kv('Storage sq ft',d.storage_sqft)}${kv('Heard from',d.heard_from)}${kv('Language',d.language)}${kv('Contact by',d.contact_pref)}</div>
    <h4 style="margin:10px 0 4px">People</h4><div class="meta">${kv('Owners',ppl)}${kv('Signs',[d.signatory,d.signatory_desig].filter(Boolean).join(', '))}${kv('Reference 1',[d.ref1_name,d.ref1_firm,d.ref1_mobile].filter(Boolean).join(' / '))}${kv('Reference 2',[d.ref2_name,d.ref2_firm,d.ref2_mobile].filter(Boolean).join(' / '))}</div>
    <h4 style="margin:10px 0 4px">Bank and documents</h4><div class="meta">${kv('Bank',[d.bank_holder,d.bank_name,d.bank_account,d.bank_ifsc].filter(Boolean).join(' / '))}</div>
    <div class="row">${Object.keys(r.docs||{}).length?Object.keys(r.docs).map(t=>`<button class="btn ghost" data-doc="${t}">Open ${esc(DOCN[t]||t)}</button>`).join(''):'<span class="note">No documents uploaded yet. Ask the dealer to send them on WhatsApp.</span>'}</div>
-   ${r.status==='started'?`<p class="note">This dealer has not finished the form yet (step ${Math.min(r.step,5)} of 5). Call to help them finish.</p>`:''}
+   ${r.status==='started'?(r.details_asked_at?`<div class="act"><h4>Waiting for details</h4><p style="grid-column:1/-1;margin:0">Details link made ${dt(r.details_asked_at)}. ${esc(r.contact_name)} has done ${Math.max(0,Math.min(r.step,6)-2)} of 4 detail steps.</p>${canDo?`<button class="btn ghost" data-rask="${r.id}">Make a new details link</button><p class="note" style="grid-column:1/-1;margin:0">Use this if they lost the link. The old link stops working.</p>`:''}</div>`
+     :`<p class="note">This dealer has not finished the form yet (step ${Math.min(r.step,5)} of 5). Call to help them finish.</p>`):''}
    <div class="act"><h4>KYC checks (${CHK.filter(([k])=>ck[k]&&['ok','na'].includes(ck[k].v)).length} of 8 done)</h4>
     <table class="stack" style="grid-column:1/-1"><tbody>${CHK.map(([k,l,how])=>{const x=ck[k];return `<tr><td data-l="Check"><b>${l}</b><br><small class="note">${how}</small></td>
      <td data-l="Result">${x?`<span class="badge s-${x.v==='ok'?'closed':x.v==='na'?'dispatched':'hold'}">${x.v==='ok'?'OK':x.v==='na'?'Not needed':'Problem'}</span><br><small class="note">${esc(x.by||'')} ${dt(x.at)}${x.note?': '+esc(x.note):''}</small>`:'<span class="note">Not checked</span>'}</td>
@@ -637,6 +658,14 @@ app.addEventListener('click',async e=>{
          <p class="note">${esc(/template/i.test(r.info)?'Automatic sending starts once your DoubleTick template is saved in Settings below.':'Automatic sending did not work this time: '+r.info)}</p></div>`;
       rgFull[id]=null;rgs=await rpc('team_registrations',{p_pin:PIN})||[];rgf='approved';renderRegs();toast('Dealer approved')}
     catch(err){ap.disabled=false;ap.textContent='Approve and send access';fail(err)}return}
+  const ak=e.target.closest('[data-rask]');if(ak){ak.disabled=true;const t=ak.textContent;ak.textContent='Working…';
+    try{const r=await rpc('team_reg_ask_details',{p_pin:PIN,p_id:id,p_by:ME});const cat=CATN[r.join_as]||r.join_as||'';
+      rgNote[id]=`<div class="dl codebox"><h4>Details link for ${esc(r.contact_name)}. Send it on WhatsApp now:</h4><div class="code" style="font-size:14px;overflow-wrap:anywhere">${esc(r.details_link)}</div>
+       <a class="btn g" href="${esc(waLink(r.whatsapp||r.mobile,r.contact_name,cat,r.details_link))}" target="_blank" rel="noopener">Send on WhatsApp</a> <button type="button" class="btn ghost" data-rcopy="${esc(r.details_link)}">Copy link</button> <button type="button" class="btn ghost" data-rgclose="${id}">Close</button>
+       <p class="note">The link is shown only now. If it gets lost, open this application and make a new one.</p></div>`;
+      rgFull[id]=r;rgs=await rpc('team_registrations',{p_pin:PIN})||[];if(rgf==='check')rgf='started';renderRegs();toast('Accepted. Send the link.')}
+    catch(err){ak.disabled=false;ak.textContent=t;fail(err)}return}
+  const cp=e.target.closest('[data-rcopy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.rcopy);toast('Link copied')}catch(err){toast('Press and hold the link to copy it')}return}
   const sn=e.target.closest('[data-rsent]');if(sn){try{rgFull[id]=await rpc('team_reg_mark_sent',{p_pin:PIN,p_id:id,p_by:ME});rgNote[id]='';renderRegs();toast('Marked as sent')}catch(err){fail(err)}return}
   const cl=e.target.closest('[data-rgclose]');if(cl){rgNote[id]='';renderRegs()}
 });
