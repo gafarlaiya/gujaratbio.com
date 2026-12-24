@@ -71,7 +71,7 @@ for lg in LANGS:
         m = missing(s, DICT[lg])
         if m:
             REPORT.setdefault(lg, {})[p] = len(m)
-            if os.environ.get("I18N_DEBUG"): print("MISSING", lg, p, m[:4])
+            if os.environ.get("I18N_DEBUG"): print("MISSING", lg, p, json.dumps(m, ensure_ascii=False) if os.environ.get("I18N_ALL") else m[:4])
         else: DONE[lg].add(p)
 
 for lg in LANGS:
