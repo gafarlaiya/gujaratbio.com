@@ -676,7 +676,7 @@ for p in PRODUCTS:
     body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
     if p["slug"] != "immunity-mango-special": body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
-    body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
+    if p["slug"] != "immunity-mango-special" or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
     pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
@@ -685,7 +685,7 @@ for p in PRODUCTS:
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
     if p["slug"] in ("immunity-sugarcane-special", "immunity-granules", "immunity-gold"): body += ganna_box()
     if p["slug"] == "immunity-mango-special":
-        body += mango_box(); pfaq = MANGO_FAQ + [x for x in pfaq if x[0].startswith("What is ") or x[0].startswith("What pack")]
+        body += mango_box(); pfaq = MANGO_FAQ + [x for x in pfaq if (x[0].startswith("What is ") and "price" not in x[0]) or x[0].startswith("What pack")]
     _pr = [x for x in PROBLEMS if c and x["crop"] == c["slug"]]
     if _pr: body += sec('<div class="grid">' + "".join(card(f"/crop-problems/{x['slug']}", cap(x["h1"]), x["desc"], CBY[x["crop"]]["name"]) for x in _pr) + "</div>", "Crop problems", tint=True)
     body += sec(faq_html(pfaq), "Questions") + enquiry_box(c["name"] if c else "", p["name"])
