@@ -136,11 +136,14 @@ def mango_hero(path, kind):
             f'<p class="lead">Mango farming is not like general farming. The right nutrition at the right stage decides the crop. Answer 5 short questions and see what may be happening in your orchard.</p>'
             f'<div class="btns mcta"><a class="btn btn-sun" href="{MF_CHECK.format(m=med, c="hero")}" data-ev="mango_check_click" data-mf="1" rel="noopener">Free orchard check — 2 minutes</a>{m_wa("photo", "Send orchard photo on WhatsApp")}</div>'
             f'<p class="trust">Gujarat Bio Organics, Bhavnagar &middot; working with farmers since 2006</p></div><div class="mside">{side}</div></div></div></section>')
+MANGO_VOICES = [("Has used Immunity Mango Special and Immunity Gold in his orchard for 15 years, and his income from it has grown year after year.", "Salim Bhai Juma", "Mango grower, Gir Gadhada, Gujarat. Reported to us"),
+                ("Gave Immunity Granules and Mango Special after harvest, then sprayed Mango Special + Gold. Fruit had set in his orchard by early December 2026.", "Devayatbhai Bhuva", "Mango grower, near Jesar, Gujarat. Seen on our orchard visit")]
 def mango_proof():
     return ('<section class="sec mproof"><div class="wrap"><div class="proofcard">'
             '<video controls preload="none" playsinline poster="/assets/media/mango/divyesh-poster.webp" src="/assets/media/mango/divyesh.mp4" aria-label="Divyeshbhai, Valsad, walks through his fruiting mango orchard"></video>'
             '<div><p class="kick">In the farmer\'s own words</p><h3>Divyeshbhai, Valsad</h3><p>A walk through his fruiting mango orchard, in his own words.</p>'
-            '<p class="note">The farmer\'s own experience. Results differ with soil, weather and care.</p></div></div></div></section>')
+            '<p class="note">The farmer\'s own experience. Results differ with soil, weather and care.</p></div></div>'
+            + '<div class="grid" style="margin-top:16px">' + "".join(quote_card(*v) for v in MANGO_VOICES) + '</div></div></section>')
 def mango_stakes():
     return sec('<div class="grid two"><div><h3>When the cause is not found</h3><ul class="ticks"><li>Flowers and young fruit can drop, and that season\'s crop is smaller.</li><li>Trees can slip into a good year, poor year cycle.</li><li>Money goes on sprays and fertilizer that the tree cannot use.</li></ul></div>'
                '<div><h3>When nutrition is managed well</h3><ul class="ticks"><li>The tree has the reserves to carry flowers and fruit through the season.</li><li>Many growers tell us they see better fruit size and quality at harvest.</li><li>A mango tree is an asset for decades, and healthy trees keep giving year after year.</li></ul></div></div>'
@@ -152,19 +155,22 @@ def mango_pair(kind):
     dose = ('<table class="packs ptab"><tbody>'
             '<tr><td>Flowering trees, or trees brought into flower</td><td><b>40 ml Mango Special + 40 ml Gold per 15 litre pump</b></td></tr>'
             '<tr><td>No flowers yet, young trees, at fruit set</td><td><b>50 ml + 50 ml per 15 litre pump</b></td></tr>'
-            '<tr><td>Large tanks</td><td><b>250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres</b></td></tr></tbody></table>')
+            '<tr><td>20 litre pump, at every stage</td><td><b>50 ml + 50 ml</b></td></tr>'
+            '<tr><td>Large tanks</td><td><b>250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres, 2 litres in 2,000 litres</b></td></tr></tbody></table>')
     price = ('<table class="packs ptab"><tbody>'
              '<tr><td>500 ml + 500 ml</td><td><b>Rs 1,400 + courier</b></td></tr>'
              '<tr class="best"><td>1 litre + 1 litre</td><td><b>Rs 1,860, free delivery</b></td></tr>'
              '<tr><td>5 litre + 5 litre</td><td><b>Rs 8,150, free delivery</b></td></tr></tbody></table>')
     return sec(f'<div class="pairgrid"><div class="pp"><div class="pshot">{pimg(ms)}</div><h3>Immunity Mango Special</h3><p>{esc(ms["line"])}</p></div>'
                f'<div class="pp"><div class="pshot">{pimg(gd)}</div><h3>Immunity Gold</h3><p>{esc(gd["line"])} For mango it goes in the same pump as Mango Special.</p></div></div>'
+               '<p><strong>FCO approved.</strong> <a href="/quality">See our approvals</a></p>'
                f'<h3>Dose, each product in the same pump</h3>{dose}'
                '<p class="note">Three spray rounds are regular. For an extraordinary crop, a fourth round may be suggested for better fruit size and quality. For young mango trees, repeat every 15 to 25 days. For trees under 1 year, ask our mango expert before you buy.</p>'
                '<p class="warn">Do not spray chlorpyrifos or cypermethrin during active flowering.</p>'
                '<p>Immunity Mango Special and Immunity Gold are gentle and safe on mango leaves, flowers and fruit.</p>'
                f'<h3>Pair prices</h3>{price}'
                '<p><b>Better value: the 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free.</b></p>'
+               '<p>Buy the 500 ml pair together with a 1 litre pair and its delivery is free too.</p>'
                '<p class="note">Payment: advance by UPI or QR, send the screenshot, then we dispatch. There is no COD, because the scheme price is for advance UPI payment. COD charges go to the courier company and benefit neither the farmer nor us.</p>'
                '<p class="note">For soil and roots, our team sometimes also suggests Immunity Granules (applied in a ring around the tree) and Immunity NPK Biofertilizer (in drenching water). With the pair, these four make the Immunity Mango Kit.</p>'
                f'<div class="btns"><a class="btn btn-sun" href="{MF_CHECK.format(m=med, c="pair")}" data-ev="mango_check_click" data-mf="1" rel="noopener">Free orchard check — 2 minutes</a>{m_wa("order", "Order on WhatsApp")}</div>'
@@ -173,10 +179,10 @@ def mango_pair(kind):
 def mango_expert():
     return sec(f'<div class="prose"><p>Expert time is limited and the season is running. Write to us on WhatsApp first, or pick a time that suits you.</p></div><div class="btns">{m_wa("expert", "Ask for a time on WhatsApp")}<a class="btn btn-line" href="{CAL_EXPERT}" data-ev="expert_booking_click" rel="noopener">Pick a time online</a></div>',
                "Large orchard? Talk to our mango expert")
-MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 litre pump: 40 ml of each when trees are flowering, and 50 ml of each when there are no flowers yet, for young trees and at fruit set. In large tanks: 250 ml of each in 200 litres, 500 ml in 500 litres and 1,000 ml in 1,000 litres."),
+MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 litre pump: 40 ml of each when trees are flowering, and 50 ml of each when there are no flowers yet, for young trees and at fruit set. In a 20 litre pump: 50 ml of each at every stage. In large tanks: 250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres and 2 litres in 2,000 litres."),
              ("How many spray rounds?", "Three spray rounds are regular. For an extraordinary crop a fourth round may be suggested for better fruit size and quality. For young trees, repeat every 15 to 25 days."),
              ("Can I spray during flowering?", "Immunity Mango Special and Immunity Gold are gentle on mango flowers. Do not spray chlorpyrifos or cypermethrin during active flowering. Ask us on WhatsApp before mixing with any other spray."),
-             ("Which pack should I choose?", "The free orchard check works out the quantity for your pumps and rounds. The 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free."),
+             ("Which pack should I choose?", "The free orchard check works out the quantity for your pumps and rounds. The 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free. Buy the 500 ml pair together with a 1 litre pair and its delivery is free too."),
              ("How do I pay, and is there COD?", "Pay in advance by UPI or QR and send the screenshot; we then dispatch. There is no COD, because the scheme price is for advance UPI payment."),
              ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
 
