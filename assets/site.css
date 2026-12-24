@@ -205,3 +205,4 @@ html[lang=gu] body{font-family:"Mukta","Noto Sans Gujarati","Shruti",sans-serif}
 .mhero .mside .media{max-width:none}.mhero .mside .slot,.mhero .mside img{max-height:170px;width:100%;object-fit:cover}.pairpics img{height:120px}.mhero .crumbs{display:none}
 .mcta{display:flex;flex-direction:column;gap:8px}.mcta .btn{width:100%;justify-content:center;min-height:50px}
 .mproof .proofcard{grid-template-columns:1fr}.mproof video{max-height:340px}.pairgrid{grid-template-columns:1fr 1fr;gap:8px}.pp .pshot img{height:110px}}
+.calc td b{font-size:1.15em;color:var(--leafd)}.calc-out td:first-child{font-weight:600}

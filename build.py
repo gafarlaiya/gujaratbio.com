@@ -5,6 +5,7 @@ Photos/videos: put files with the exact names listed in MEDIA_LIST.csv into asse
 import os, json, html as H, re, csv, subprocess, hashlib
 from seo_overrides import SEO
 from content_deepen import DEEP
+from content_calc import CALC, CALC_JS  # calculators + answer sections for pages at positions 6 to 11 (Dec 2026)
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -300,6 +301,7 @@ JS = ("document.querySelector('.menu-btn')?.addEventListener('click',function(){
       "var lg=document.documentElement.lang,U={gu:'યુરિયા',hi:'यूरिया'}[lg]||'Urea',B=function(n,s){return lg==='gu'?s+' kgની '+n+' થેલી':lg==='hi'?s+' kg के '+n+' बोरे':n+' bags of '+s+' kg'};"
       "if(src==='dap'){var dap=P/0.46,urea=Math.max(0,N-dap*0.18)/0.46;o=[['DAP (18-46-0)',dap,50],[U+' (46% N)',urea,45]]}else{o=[['SSP (16% P2O5)',P/0.16,50],[U+' (46% N)',N/0.46,45]]}"
       "o.push(['MOP (60% K2O)',K/0.6,50]);document.getElementById('cout').innerHTML=o.map(function(x){var kg=x[1]*A;return '<tr><td>'+x[0]+'</td><td>'+kg.toFixed(1)+' kg</td><td>'+B((kg/x[2]).toFixed(1),x[2])+'</td></tr>'}).join('')}")
+JS += CALC_JS
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": NAME, "legalName": "Gujarat Bio Organics Private Limited", "alternateName": ["Gujarat Bio Organics", "GBO"], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": CIN},
        "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2006", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
@@ -387,6 +389,8 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
     body, _vld = enhance(path, body)
     if path in DEEP and 'class="hook"' not in body:  # deeper content for pages that were thin (content_deepen.py)
         body, schemas = deep_inject(path, body, list(schemas or []))
+    if path in CALC and 'class="calc' not in body:
+        body, schemas = calc_inject(path, body, list(schemas or []))
     url = SITE + path
     ld = [ORG]  # company facts on every page, so AI answer engines see them wherever they land (SEO_AUDIT.md H4)
     if crumbs:
@@ -452,6 +456,48 @@ def deep_inject(path, body, schemas):
     i = body.find("</section>")
     if path.startswith("/products/") and body.find("</section>", i + 10) > 0: i = body.find("</section>", i + 10)  # after the product box
     body = body[:i + 10] + top + body[i + 10:] if i >= 0 else top + body
+    return body, schemas
+def calc_inject(path, body, schemas):
+    """Calculator under the hero, extra answer sections and questions before the last section (content_calc.py).
+    Both blocks carry data-xl: a Hindi or Gujarati page leaves out a block it has no full translation for."""
+    cf = CALC[path]; c = cf.get("calc"); k = re.sub(r"[^a-z0-9]", "", path.rsplit("/", 1)[-1])[:12] or "c"
+    if c:
+        f = ""
+        for var, label, val in c["inputs"]:
+            iid = f"q{k}-{var}"
+            if isinstance(val, list): ctl = f'<select id="{iid}" data-v="{var}">' + "".join(f'<option value="{o}">{esc(t)}</option>' for o, t in val) + "</select>"
+            else: ctl = f'<input id="{iid}" data-v="{var}" type="number" min="0" step="any" value="{val}" inputmode="decimal">'
+            f += f'<div><label for="{iid}">{esc(label)}</label>{ctl}</div>'
+        th = ("<thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in c["head"]) + "</tr></thead>") if c.get("head") else ""
+        rows = ""
+        for lab, cells in c["rows"]:
+            tds = ""
+            for cell in cells:
+                expr, d, unit = cell[:3]
+                sg = ' data-s="1"' if len(cell) > 3 else ""
+                tds += f'<td><b data-f="{esc(expr)}" data-d="{d}"{sg}>-</b></td>' + (f"<td>{esc(unit)}</td>" if unit else "")
+            rows += f"<tr><td>{esc(lab)}</td>{tds}</tr>"
+        tw = ('<div class="tablewrap">', '</div>') if len(c.get("head") or []) > 2 else ("", "")
+        box = (f'<section class="sec tint" id="calculator" data-xl="1"><div class="wrap"><h2>{esc(c["title"])}</h2><p class="sub">{esc(c["intro"])}</p>'
+               f'<div class="calc grid two" data-calc="{k}"><form class="form" onsubmit="return false">{f}</form>'
+               f'<div>{tw[0]}<table class="packs calc-out">{th}<tbody>{rows}</tbody></table>{tw[1]}<p class="note">{esc(c["note"])}</p></div></div></div></section>')
+        i = body.find("</section>")
+        j = body.find("</section>", i + 10)
+        if i >= 0 and j > 0 and 'class="hook"' in body[i:j]: i = j
+        body = body[:i + 10] + box + body[i + 10:] if i >= 0 else box + body
+    h = "".join(f"<h2>{esc(t)}</h2>{x}" for t, x in cf.get("add", []))
+    if cf.get("faq"):
+        h += "<h2>Your questions answered</h2>" + faq_html(cf["faq"])
+        fl = [x for x in schemas if isinstance(x, dict) and x.get("@type") == "FAQPage"]
+        if fl: fl[0]["mainEntity"] = fl[0]["mainEntity"] + faq_ld(cf["faq"])["mainEntity"]
+        else: schemas.append(faq_ld(cf["faq"]))
+    if cf.get("sources"): h += "<h3>Sources</h3><ul>" + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in cf["sources"]) + "</ul>"
+    if h:
+        block = f'<section class="sec" data-xl="1"><div class="wrap"><div class="prose">{h}</div></div></section>'
+        j = body.rfind("<section")
+        body = body[:j] + block + body[j:] if j > 0 else body + block
+    if c: schemas.append({"@context": "https://schema.org", "@type": "WebApplication", "name": c["title"], "url": SITE + path + "#calculator",
+                          "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}})
     return body, schemas
 def hero(title, lead, crumbs=None, light=False, side=""):
     cr = ""

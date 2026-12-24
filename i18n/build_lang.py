@@ -61,13 +61,31 @@ def ld_tr(o, d):
         t = tr_text(d, o); return t if t is not None else o
     return o
 
+# Optional blocks (data-xl, from content_calc.py): kept on a language page only when every line in them is translated,
+# so new English sections never take a translated page offline. Their FAQ entries leave the JSON-LD with them.
+try:
+    sys.path.insert(0, ROOT); from content_calc import XLQ
+except Exception: XLQ = set()
+def prune(s, d):
+    for blk in s.select("[data-xl]"):
+        if missing(blk, d): blk.decompose()
+    for sc in s.find_all("script", type="application/ld+json"):
+        try: o = json.loads(sc.string)
+        except Exception: continue
+        if not isinstance(o, dict): continue
+        if o.get("@type") == "FAQPage" and XLQ:
+            me = [q for q in o.get("mainEntity", []) if q.get("name") not in XLQ or tr_text(d, q["name"]) is not None]
+            if len(me) != len(o.get("mainEntity", [])): o["mainEntity"] = me; sc.string = json.dumps(o, ensure_ascii=False)
+        if o.get("@type") == "WebApplication" and str(o.get("url", "")).endswith("#calculator") and not s.select_one(".calc"): sc.decompose()
+    return s
+
 PAGES = json.load(open(os.path.join(ROOT, "i18n", "pages.json")))
 DICT = {lg: load(lg) for lg in LANGS}
 DONE = {lg: set() for lg in LANGS}
 REPORT = {}
 for lg in LANGS:
     for p in PAGES:
-        s = BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml")
+        s = prune(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), DICT[lg])
         m = missing(s, DICT[lg])
         if m:
             REPORT.setdefault(lg, {})[p] = len(m)
@@ -77,7 +95,7 @@ for lg in LANGS:
 for lg in LANGS:
     d = DICT[lg]
     for p in sorted(DONE[lg]):
-        s = BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml")
+        s = prune(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), d)
         for u in units(s):
             h = inner(u)
             if h in d:

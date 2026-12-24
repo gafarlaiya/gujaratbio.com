@@ -1,0 +1,410 @@
+### /crops/banana
+0	Banana plants per acre calculator
+1	Enter your spacing in metres to see how many plants or tissue culture plants you need.
+2	Your land
+3	Unit
+4	Acre
+5	Hectare
+6	Bigha (Gujarat, 16 guntha)
+7	Guntha
+8	Row to row spacing (m)
+9	Plant to plant spacing (m)
+10	Extra for gap filling (%)
+11	Plants per acre
+12	Plants for your land
+13	Plants to arrange (with extra for gap filling)
+14	At 1.8 by 1.8 metres one acre holds about 1,250 plants.
+15	Banana spacing and plants per acre
+16	Plants per hectare
+17	Plants per acre
+18	1.5 x 1.5 m (dwarf Cavendish)
+19	about 4,440
+20	about 1,800
+21	1.8 x 1.8 m (Robusta, Nendran)
+22	about 3,080
+23	about 1,250
+24	2.1 x 2.1 m (tall varieties)
+25	about 2,260
+26	about 915
+27	Paired rows 1.2 x 1.2 x 2.0 m
+28	about 5,200
+29	about 2,100
+30	Spacings and plants per hectare as given by Tamil Nadu Agricultural University; per acre is divided by 2.47.
+31	Banana cultivation period
+32	Bunches are usually ready 12 to 15 months after planting, depending on the variety, the season and care. A bunch matures about 100 to 150 days after the flower comes out. With tissue culture plants, the crop comes up evenly, so most bunches are harvested in a shorter window.
+33	Your questions answered
+34	How long does banana take from planting to harvest?
+35	Usually 12 to 15 months. The bunch itself matures about 100 to 150 days after flowering.
+36	How many banana plants per acre?
+37	At 1.8 by 1.8 metres about 1,250; at 1.5 by 1.5 metres about 1,800; with paired rows about 2,100.
+38	<a href="https://agritech.tnau.ac.in/horticulture/horti_fruits_banana.html" rel="noopener" target="_blank">Tamil Nadu Agricultural University: banana</a>
+### /crops/chilli
+39	Chilli (mirchi) plants and nursery seed calculator
+40	Enter your spacing and seed details to see how many seedlings you need and how much seed to sow in the nursery.
+41	Row to row spacing (cm)
+42	Plant to plant spacing (cm)
+43	Seeds per gram (from the packet)
+44	Germination (%)
+45	Extra seedlings for gap filling (%)
+46	Seedlings for your land
+47	Nursery seed for your land
+48	grams
+49	Hybrid seed is costly, so count it before you sow. Seed packets list germination; seeds per gram differ by variety.
+50	How many days chilli takes to give fruit
+51	Chilli seedlings are usually ready to transplant at about 35 to 45 days in the nursery. After transplanting, plants start flowering in about a month, and the first green chillies are usually picked roughly 60 to 75 days after transplanting, depending on the variety and the weather. Red, dry chillies take longer. The days printed on your seed packet are the best guide for your variety.
+52	Mirchi ka paudha: a healthy plant
+53	A healthy chilli plant has dark green leaves that lie flat, many side branches and flowers at every branch joint. Curled, puckered leaves point to leaf curl or sucking pests; flowers that drop in hot, dry wind point to water stress. See the problems on this page before you spray.
+54	In how many days does a chilli plant give fruit?
+55	Usually the first green chillies are picked about 60 to 75 days after transplanting, depending on the variety. Check the days on your seed packet.
+56	How many chilli plants are there in one acre?
+57	At 60 by 45 cm, about 15,000 plants per acre.
+### /crops/coconut
+58	Coconut palms per acre calculator
+59	Enter your spacing in metres and the layout to see how many palms or seedlings you need.
+60	Spacing between palms (m)
+61	Layout
+62	Square
+63	Triangle
+64	Palms per acre
+65	Palms for your land
+66	Seedlings to buy
+67	Tamil Nadu Agricultural University advises 7.5 by 7.5 metres, which is 175 palms per hectare or about 71 per acre.
+68	How many years a coconut tree takes to give fruit
+69	<strong>Dwarf varieties:</strong> about 3 to 4 years from planting to first flowering.
+70	<strong>Hybrids:</strong> about 4 to 5 years to bearing.
+71	<strong>Tall varieties:</strong> later; one tall variety released by CPCRI flowers about 67 months, or 5 and a half years, after planting.
+72	Improved varieties then give roughly 80 to 130 nuts per palm per year, depending on the variety and care. Good feeding and water in the first years bring the first bunch sooner.
+73	How many years does a coconut tree take to give fruit?
+74	Dwarf varieties about 3 to 4 years, hybrids about 4 to 5 years, and tall varieties about 5 to 6 years or more.
+75	How many coconut palms per acre?
+76	At 7.5 by 7.5 metres in a square, about 71 palms per acre. In a triangle at the same distance, about 83.
+77	<a href="https://cpcri.icar.gov.in/page/article/Coconut_Varieties" rel="noopener" target="_blank">ICAR-CPCRI: coconut varieties</a>
+78	<a href="https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_spacing.html" rel="noopener" target="_blank">Tamil Nadu Agricultural University: coconut spacing and planting</a>
+### /crops/cumin
+79	Cumin (jeera) seed and yield calculator
+80	See how much seed your land needs and what your expected yield comes to.
+81	Seed rate (kg per hectare)
+82	Expected yield (quintals per hectare)
+83	Seed per acre
+84	kg
+85	Seed for your land
+86	kg
+87	Expected yield for your land
+88	quintals
+89	The Spices Board gives a seed rate of 10 to 12 kg per hectare, and average yields of about 5 to 7 quintals per hectare for the main varieties.
+90	Jeera sowing time, seed rate and spacing
+91	<strong>Sowing:</strong> in November, in the cool weather; late sowing pushes flowering into riskier weather.
+92	<strong>Seed rate:</strong> 10 to 12 kg per hectare, about 4 to 5 kg per acre.
+93	<strong>Spacing:</strong> rows 25 cm apart, plants about 10 cm apart, seed no deeper than 1.5 cm.
+94	<strong>Water:</strong> usually 4 to 6 light irrigations in the season.
+95	Jeera harvesting time
+96	Gujarat Cumin-2 matures in about 100 days and Gujarat Cumin-1 in 105 to 110 days; some Rajasthan varieties take 120 to 140 days. A crop sown in mid-November is usually harvested from late February into March. Harvest when the plants and seeds turn yellowish brown, and dry the seed to 8 to 9% moisture before storing it.
+97	Cumin yield per acre
+98	The Spices Board lists average yields of about 5 to 7 quintals per hectare for the main varieties, which is about 2 to 2.8 quintals per acre. Weather at flowering moves this more than anything else.
+99	What is the seed rate of cumin per hectare?
+100	10 to 12 kg per hectare, which is about 4 to 5 kg per acre.
+101	When is jeera harvested?
+102	About 100 to 110 days after sowing for the Gujarat varieties, so a mid-November crop is usually harvested from late February into March.
+103	What is the yield of cumin per acre?
+104	The Spices Board lists about 5 to 7 quintals per hectare for the main varieties, about 2 to 2.8 quintals per acre.
+105	<a href="https://www.indianspices.com/sites/default/files/cultivation_practices-CUMIN-1.pdf" rel="noopener" target="_blank">Spices Board India: cultivation practices for cumin</a>
+### /crops/mango
+106	Mango trees per acre calculator
+107	Enter your spacing in metres and the layout to see how many trees fit in your land.
+108	Tree to tree spacing (m)
+109	Square or rectangle
+110	Triangle (hexagonal)
+111	Trees for your land
+112	The triangle layout fits about 15% more trees at the same distance between trees.
+113	How many mango trees per acre
+114	Traditional orchards are planted wide, such as 10 by 10 metres, which is about 40 trees per acre. High-density blocks use closer spacing such as 5 by 5 metres, about 160 trees per acre, and need regular pruning so light reaches every tree. Closer planting gives more fruit in the early years; wider planting suits large, long-lived trees with less pruning.
+115	How many mango trees can be planted in one acre?
+116	About 40 at 10 by 10 metres, about 70 at 7.5 by 7.5 metres and about 160 at 5 by 5 metres in high-density planting.
+### /crops/onion
+117	Onion plants per acre calculator
+118	Enter your spacing to see how many seedlings you need to transplant.
+119	Seedlings to raise (with extra)
+120	The National Horticulture Board gives 15 by 10 cm for kharif and 10 by 10 cm for rabi transplanting.
+121	Best soil for onions
+122	Onion does best in loose, well-drained loam or sandy loam with plenty of organic matter. Bulbs stay small and misshapen in hard, heavy clay, and rot where water stands. Raised beds help on heavy soil. Mix well-rotted manure in before transplanting, and avoid fresh manure, which brings soil pests.
+123	How often to water onions
+124	Irrigate right after transplanting, so the seedlings settle.
+125	After that, water lightly and often; onion roots are shallow, so the top few inches must stay moist, especially while bulbs swell.
+126	Do not flood the field; standing water rots the bulbs.
+127	Stop watering when the tops start to bend and fall over, so the necks close and bulbs store well.
+128	Which soil is best for onion?
+129	Loose, well-drained loam or sandy loam with organic matter. Heavy clay and waterlogged soil give small or rotting bulbs.
+130	How often should onions be watered?
+131	Lightly and often, keeping the top soil moist while bulbs grow. Stop when the tops fall over before harvest.
+132	How many onion plants per acre?
+133	At 15 by 10 cm about 2.7 lakh plants per acre; at 10 by 10 cm about 4 lakh.
+134	<a href="https://nhb.gov.in/pdf/vegetable/onion/oni010.pdf" rel="noopener" target="_blank">National Horticulture Board: onion, planting</a>
+### /crops/pomegranate
+135	Pomegranate plants per acre calculator
+136	Enter your spacing in metres to see how many plants you need.
+137	At 4.5 by 3 metres one acre holds about 300 plants.
+138	Why so many pomegranate flowers fall: male and fertile flowers
+139	A pomegranate plant carries two kinds of flowers. Bell-shaped flowers, narrow at the base, are functionally male: they drop without setting fruit. Vase-shaped flowers, with a broad, swollen base, are the fertile ones that become fruit. Male flowers can be more than 60 to 70% of all flowers, depending on the variety and season.
+140	So heavy flower drop is not always a problem. Before you spray, pick 20 fallen flowers and look at the base. If most are bell-shaped, the drop is normal. If many vase-shaped flowers or small fruits are falling, look for water stress, thrips or a nutrient gap.
+141	The three bahars
+142	Growers choose one flowering season (bahar) per year: <strong>Ambe bahar</strong> with flowering around January and February, <strong>Mrig bahar</strong> around June and July, and <strong>Hasta bahar</strong> around September and October. Water and care follow the bahar you choose, so the plant rests before it.
+143	Why are my pomegranate flowers falling?
+144	Most falling flowers are usually bell-shaped male flowers, which never set fruit. If vase-shaped flowers or small fruits fall, check for water stress, pests or a nutrient gap.
+145	How do I tell male and female pomegranate flowers apart?
+146	Male flowers are bell-shaped with a narrow base. Fertile flowers are vase-shaped with a broad, swollen base that becomes the fruit.
+147	How many pomegranate plants per acre?
+148	At 4.5 by 3 metres, about 300 plants per acre.
+149	<a href="https://crec.ifas.ufl.edu/media/crecifasufledu/extension/pomegranates/pdf/JASHS_Pom_Floral_Biology-Wetzstein_UGA.pdf" rel="noopener" target="_blank">Wetzstein and others, floral biology of pomegranate, University of Georgia</a>
+### /crops/potato
+150	Seed potato calculator
+151	Enter your spacing and the average weight of one seed tuber. See how many tubers and how many quintals of seed you need.
+152	Tuber to tuber spacing (cm)
+153	Average seed tuber weight (grams)
+154	Seed tubers per acre
+155	50 kg bags for your land
+156	bags
+157	At 60 by 20 cm, one acre holds about 33,700 seed tubers. Heavier seed tubers mean more quintals for the same number of plants.
+158	How much seed potato per acre
+159	Seed is often the biggest single cost in potato, so count it before you buy. The number of tubers depends on spacing; the quintals depend on tuber size. At 60 by 20 cm, 40 gram tubers come to about 13.5 quintals per acre, and 50 gram tubers to about 17 quintals.
+160	Use healthy, sprouted seed of even size, so the crop comes up together. Tubers that are too small give weak plants; very large tubers raise the seed bill. See <a href="/crop-problems/potato-small-tubers">why potatoes stay small</a> and the <a href="/knowledge/potato-fertilizer-schedule">potato fertilizer schedule</a>.
+161	How much seed potato is needed for one acre?
+162	At 60 by 20 cm spacing with 40 gram tubers, about 13.5 quintals. With larger tubers you need more; the calculator above works it out for your spacing and tuber size.
+163	How many potato plants are there in one acre?
+164	At 60 cm between rows and 20 cm between tubers, about 33,700 plants per acre.
+### /crops/sugarcane
+165	Sugarcane yield estimate: count canes in your field
+166	Count the millable canes in 10 metres of row at three or four spots, weigh a few canes, and enter the averages.
+167	Millable canes in 10 metres of row
+168	Average weight of one cane (kg)
+169	Price your factory pays per tonne (₹)
+170	Canes per acre
+171	Estimated yield per acre
+172	tonnes
+173	Estimated yield for your land
+174	tonnes
+175	Estimated value for your land
+176	Count only canes that will be cut, not late tillers. Weigh at least five canes after removing tops and leaves.
+177	Sugarcane in Hindi and Gujarati
+178	Sugarcane is <strong>ganna</strong> (गन्ना) in Hindi and <strong>sherdi</strong> (શેરડી) in Gujarati. Its botanical name is <em>Saccharum officinarum</em>. It is a long-duration commercial crop: it is planted from pieces of cane (setts), stays in the field for about a year or more, and can be kept for one or more ratoon crops after the first harvest.
+179	Tillers in sugarcane
+180	After the buds sprout, each mother shoot sends out side shoots called tillers, mostly in the second to fourth month after planting. Not every tiller becomes a cane: the late, shaded ones die off as the crop closes. Final yield depends on how many tillers survive to be millable canes, and how heavy each one gets.
+181	Even germination and gap filling give an even stand of tillers.
+182	Earthing up after tillering stops late, weak tillers.
+183	Water stress in the tillering months cuts the cane count for the whole crop.
+184	What is sugarcane called in Hindi and Gujarati?
+185	Ganna (गन्ना) in Hindi and sherdi (શેરડી) in Gujarati.
+186	Which type of crop is sugarcane?
+187	A long-duration commercial (cash) crop. It is planted from setts, stays about a year or more, and can give ratoon crops.
+188	How can I estimate my sugarcane yield before harvest?
+189	Count millable canes in 10 metres of row at a few spots, weigh a few canes, and multiply. The calculator above does the arithmetic.
+### /crops/vegetables
+190	Vegetable plants and seed calculator
+191	Enter the spacing and seed details from your seed packet to see how many plants and how much seed you need.
+192	For crops sown straight in the field, add more for birds and poor emergence.
+193	Plants per acre at common spacings
+194	45 x 30 cm
+195	about 30,000
+196	45 x 45 cm
+197	about 20,000
+198	60 x 45 cm
+199	about 15,000
+200	75 x 60 cm
+201	about 9,000
+202	90 x 60 cm
+203	about 7,500
+204	Vegetable farming by season in Gujarat
+205	<strong>Kharif (June to October):</strong> okra, chilli, brinjal, cluster bean and gourds.
+206	<strong>Rabi (October to February):</strong> cabbage, cauliflower, tomato, onion, potato, peas, carrot and leafy vegetables.
+207	<strong>Summer (February to June):</strong> okra, cucumber, gourds, watermelon and cluster bean, with assured water.
+208	Growing two or three vegetables with different seasons spreads your income and your risk through the year.
+209	How do I calculate plants per acre for vegetables?
+210	Divide 4,047 square metres by the area each plant takes (row spacing times plant spacing, in metres). At 60 by 45 cm that is about 15,000 plants.
+211	Which vegetables can be grown in rabi in Gujarat?
+212	Cabbage, cauliflower, tomato, onion, potato, peas, carrot and leafy vegetables do well in the cool season.
+### /crop-problems/mango-fruit-drop
+213	Mango fruit drop counter
+214	Tag a few panicles at pea stage and count the fruits. Count again a week or two later and enter both counts here.
+215	Panicles tagged
+216	Fruits on them at the first count
+217	Fruits on them now
+218	Fruits per panicle now
+219	Fruits kept since the first count
+220	Fruits dropped since the first count
+221	Tag panicles on all four sides of a few trees. Compare trees that get different water or care; the difference tells you more than one number.
+222	How to count fruit drop in your orchard
+223	At pea stage, tie a coloured thread on 20 panicles spread over four or five trees, on all sides.
+224	Count the fruits on those panicles and write the number down.
+225	Count again after 7 to 15 days, and once more at marble stage.
+226	If a well-watered tree keeps clearly more fruit than a dry one, water is your problem; if all trees drop the same and hoppers are present, look at pests.
+227	Most panicles end with only a few fruits each, and much of the early drop is natural. Counting tells you whether your drop is normal or worse than in your neighbour's orchard.
+228	How many mangoes per panicle is normal?
+229	A panicle has hundreds of flowers but usually keeps only a few fruits to harvest. Compare your count with well-cared trees nearby rather than with the number of flowers.
+### /crop-problems/potato-small-tubers
+230	Potato dig test: estimate your yield
+231	Dig 5 to 10 plants from different parts of the field. Count the tubers and weigh them, then enter the averages here.
+232	Tubers per plant (average)
+233	Average tuber weight (grams)
+234	This assumes every spot in the field has a plant. Missing plants lower the real yield, so count gaps in a few rows too. Dig again after two weeks to see how fast the tubers are growing.
+235	Will small potatoes get bigger?
+236	Yes, as long as the leaves stay green and healthy. Tubers keep filling while the plant can make food, so most of the weight is added in the bulking weeks. Growth stops when the leaves die from blight or frost, when the crop runs short of water, or when the haulms are cut.
+237	That is why a dig test two weeks apart tells you more than one dig: if the average tuber weight is still rising, protect the leaves and keep the water even. If it has stopped and the leaves are yellowing, the crop is close to its final size.
+238	Do small potatoes get bigger if left in the ground?
+239	Only while the leaves are green. Once the haulms die or are cut, tubers stop growing; they only harden their skin.
+240	How can I estimate potato yield before harvest?
+241	Dig 5 to 10 plants from different spots, count and weigh the tubers, and multiply the average weight per plant by the number of plants per acre. The calculator above does it for you.
+### /knowledge/potato-fertilizer-schedule
+242	Potato fertilizer calculator: how much at each stage
+243	Enter the nitrogen, phosphorus and potash your soil test advises per acre. The calculator splits it into what goes in at planting and what goes in at earthing up.
+244	Nitrogen (N), kg per acre
+245	Phosphorus (P2O5), kg per acre
+246	Potash (K2O), kg per acre
+247	Share of nitrogen at planting (%)
+248	Phosphorus from
+249	At planting (basal)
+250	Kilos for your land
+251	MOP (potash)
+252	Urea at planting
+253	Urea at earthing up (25 to 30 days)
+254	The starting figures are only an example within the published range for the plains; replace them with your soil test. Urea 46% N, DAP 18% N and 46% P2O5, SSP 16% P2O5, MOP 60% K2O. Urea comes in 45 kg bags, the others in 50 kg bags.
+255	How much fertilizer potato needs per acre
+256	The National Horticulture Board gives these ranges per hectare. Divided by 2.47, they come to about this much per acre:
+257	Nitrogen (N)
+258	Phosphorus (P2O5)
+259	Potash (K2O)
+260	Alluvial plains (north India, north Gujarat)
+261	73 to 97 kg
+262	24 to 36 kg
+263	34 to 53 kg
+264	Black soils, plateau
+265	49 to 61 kg
+266	20 kg
+267	20 kg
+268	Hills
+269	40 to 61 kg
+270	40 to 61 kg
+271	20 to 40 kg
+272	The board advises two-thirds of the nitrogen at planting with all the phosphorus and potash, and the rest at earthing up. Many growers use half and half. Set the share in the calculator to match the advice you follow.
+273	Potato irrigation: how many days apart
+274	The first irrigation should be light, about 5 to 7 days after planting. After that, potato needs water every 7 to 15 days, depending on the weather and the soil: sandy soil and warm weeks need the shorter gap, heavy soil and cold weeks the longer one.
+275	Never let the ridges dry out from tuber initiation (about 35 days) onwards.
+276	Let the water rise only part of the way up the ridge, so the tubers do not sit in wet soil.
+277	Stop about 10 to 15 days before harvest, so the skins set.
+278	How much NPK does potato need per acre?
+279	On the alluvial plains, the published range works out to about 73 to 97 kg nitrogen, 24 to 36 kg phosphorus and 34 to 53 kg potash per acre. Your soil test decides the exact amount.
+280	After how many days should potato be irrigated?
+281	Give the first light irrigation about 5 to 7 days after planting, then every 7 to 15 days depending on soil and weather.
+282	Should potash be given in one dose or split?
+283	Usually all the potash goes in at planting. On light, sandy soil some growers give part of it again at earthing up.
+284	<a href="https://www.nhb.gov.in/pdf/vegetable/potato/pot007.pdf" rel="noopener" target="_blank">National Horticulture Board: potato, manures and fertilizers</a>
+285	<a href="https://nhb.gov.in/pdf/vegetable/potato/pot006.pdf" rel="noopener" target="_blank">National Horticulture Board: potato, irrigation</a>
+### /articles/potato-bulking-stage-water-and-care
+286	Irrigation water and pump time calculator
+287	Enter how deep you want to wet the field and how much your pump gives. See the litres needed and how long to run the pump.
+288	Water depth for one irrigation (mm)
+289	Pump output (litres per minute)
+290	Water for one irrigation
+291	litres
+292	Pump running time
+293	hours
+294	1 mm of water on one acre is about 4,047 litres. To measure your pump, time how long it takes to fill a 200 litre drum: 200 divided by the seconds, times 60, gives litres per minute.
+295	Measure your pump once, then irrigate by the clock
+296	In the bulking weeks the aim is even moisture, not big floods. Measure your pump's output once with a drum and a watch, decide how deep you want to wet the ridges, and run the pump for the time the calculator shows. Light, regular irrigations keep tubers growing without waterlogging the ridge.
+297	On drip, check that every dripper works; a blocked line leaves a strip of dry ridges and small tubers.
+298	How many litres of water does one acre need for one irrigation?
+299	About 4,047 litres for every millimetre of water. A light 25 mm irrigation is about 1 lakh litres per acre.
+### /guides/dap-shortage-what-to-use-instead
+300	DAP replacement calculator
+301	Enter how many DAP bags you planned. See how much of each other bag gives the same phosphorus, and how to change your urea and potash.
+302	DAP bags you planned (50 kg each)
+303	Instead of DAP
+304	Bags (50 kg)
+305	Urea change (kg)
+306	Potash (MOP) change (kg)
+307	SSP (16% P2O5)
+308	TSP (46% P2O5)
+309	Plus means add that much urea or MOP; minus means you can use that much less. Worked out from the grade printed on each bag: DAP 18% N and 46% P2O5, urea 46% N, MOP 60% K2O.
+310	Zincated DAP: what it is and when it helps
+311	Zincated DAP is DAP with a small amount of zinc added. One company's zincated DAP, for example, is labelled 18% nitrogen, 46% phosphorus and 0.5% zinc. At 0.5%, a 50 kg bag carries about 250 grams of zinc.
+312	It gives the same phosphorus as plain DAP, so it does not help when DAP itself is short. It is useful where your soil test shows low zinc, which often shows up as small, pale new leaves in wheat, paddy and maize. Where zinc is very low, your agriculture office may advise zinc sulphate at sowing in place of, or as well as, zincated DAP.
+313	What is zincated DAP?
+314	It is DAP with a little zinc added. One brand's label reads 18% nitrogen, 46% phosphorus and 0.5% zinc, which is about 250 grams of zinc in a 50 kg bag.
+315	Is zincated DAP better than DAP?
+316	It gives the same nitrogen and phosphorus. The added zinc helps only where your soil is low in zinc, so check your soil test first.
+317	What is the DAP dose per acre?
+318	It comes from your soil test. One 50 kg DAP bag gives 23 kg of phosphorus, so a crop that needs 23 kg of phosphorus per acre needs one bag per acre.
+319	<a href="https://www.coromandel.biz/godavari-ultra-dap/" rel="noopener" target="_blank">Coromandel International: Godavari Ultra DAP (18% N, 46% P2O5, 0.5% zinc)</a>
+### /guides/potato-early-blight-vs-late-blight
+320	Spray mix calculator for blight sprays
+321	Enter your area, the spray water you use per acre and the dose on the label of the product your agriculture office advised. See how many pumps you need and how much product to buy.
+322	Spray water per acre, litres
+323	Pump size, litres
+324	Label dose per litre (grams or ml)
+325	Pumps for your land
+326	Product in each pump
+327	g or ml
+328	Product for your land
+329	kg or litres
+330	Always use the dose printed on the label and wear gloves and a mask. Spray before a foggy spell, not after it.
+331	Early blight and late blight in Hindi
+332	In Hindi, early blight is <strong>agheti jhulsa</strong> (अगेती झुलसा) and late blight is <strong>pachheti jhulsa</strong> (पछेती झुलसा). Whatever the name, the signs are the same: dry ringed spots on old leaves for early blight, and dark wet patches with white mould for late blight.
+333	Same field, both diseases
+334	A field can have both at once: early blight on the old, stressed lower leaves and late blight spreading in the canopy after foggy nights. If you see dark, wet patches anywhere, treat it as late blight first, because it moves much faster.
+335	What is early blight of potato called in Hindi?
+336	Agheti jhulsa (अगेती झुलसा). Late blight is pachheti jhulsa (पछेती झुलसा).
+337	Can early blight and late blight occur together?
+338	Yes. Early blight often sits on older lower leaves while late blight spreads after cool, foggy nights. Act on late blight first.
+### /crops/castor
+339	Castor (erandi) plants and seed calculator
+340	Enter your spacing and seed details to see how many plants fit in your field and how much seed to buy.
+341	Weight of 100 seeds (grams)
+342	Weigh 100 seeds from your own packet; hybrid seed size differs. The germination figure is printed on certified seed bags.
+343	Erandi in English: castor
+344	Erandi (एरंडी, एरंड) is <strong>castor</strong> in English; in Gujarati it is <strong>divela</strong> (દિવેલા). Its botanical name is <em>Ricinus communis</em>. It is grown for its seed, which is crushed for castor oil, used in medicines, lubricants, paints and many industrial products. Gujarat grows most of India's castor.
+345	The seed is poisonous to eat because it contains ricin. Keep seed and cake away from children and animals.
+346	What is erandi called in English?
+347	Castor. In Gujarati it is divela, and its botanical name is Ricinus communis.
+348	Are castor seeds poisonous?
+349	Yes. The seeds contain ricin and should never be eaten. Keep seed and castor cake away from children and animals.
+350	How many castor plants per acre?
+351	At 120 by 60 cm, about 5,600 plants per acre. Use the calculator above for your own spacing.
+### /crops/tobacco
+352	Tobacco plants per acre calculator
+353	Enter your spacing to see how many plants fit in your field and how many nursery seedlings to raise.
+354	Seedlings to raise (with extra for gap filling)
+355	Change the spacing to the one you use; your variety and soil decide it.
+356	Tobacco farming in Gujarat
+357	Gujarat grows about 89% of India's bidi tobacco area, mostly in middle Gujarat: Anand, Kheda and Vadodara, with smaller areas in Panchmahal and Dahod. The bidi tobacco season runs roughly from August to April. An ICAR status paper puts India's average bidi tobacco yield at about 2,460 kg per hectare, or about 10 quintals per acre.
+358	In Hindi, tobacco farming is <strong>tambaku ki kheti</strong> (तंबाकू की खेती); in Gujarati, <strong>tamaku</strong> (તમાકુ).
+359	Why plant count matters in tobacco
+360	Leaf weight per acre comes from the number of plants and the size of each leaf. Gaps from seedlings that die after transplanting are lost yield for the whole season, so raise extra seedlings and fill gaps within the first two weeks.
+361	Which districts of Gujarat grow tobacco?
+362	Mainly Anand, Kheda and Vadodara in middle Gujarat, with smaller areas in Panchmahal and Dahod.
+363	How many tobacco plants are there in one acre?
+364	At 90 by 90 cm, about 5,000 plants. At closer spacing there are more; use the calculator above with your spacing.
+365	What is the average yield of bidi tobacco?
+366	An ICAR status paper puts it at about 2,460 kg per hectare, which is about 10 quintals per acre. Good fields give more.
+367	<a href="https://krishi.icar.gov.in/jspui/bitstream/123456789/76531/1/Status%20Paper%20-%20Indian%20Bidi%20Tobacco.pdf" rel="noopener" target="_blank">ICAR: Status paper on Indian bidi tobacco</a>
+### /guides/dap-token-booking-online
+368	How many DAP bags to book: calculator
+369	Work out how many 50 kg DAP bags your land needs before you book a token, so you book once and do not travel twice.
+370	Phosphorus (P2O5) your crop needs, kg per acre
+371	Printed price per bag (₹)
+372	DAP needed
+373	50 kg bags to book
+374	Cost at the printed price
+375	Nitrogen this DAP also gives
+376	One 50 kg DAP bag holds 23 kg phosphorus (P2O5) and 9 kg nitrogen. Your soil health card or agriculture office gives the phosphorus your crop needs; the token app decides how many bags it allows.
+377	Urea to book along with DAP
+378	DAP already gives some nitrogen, so subtract it before you book urea. A 45 kg urea bag holds about 20.7 kg nitrogen (46% N), and each DAP bag gives 9 kg. If your crop needs 40 kg nitrogen per acre and you put one DAP bag per acre, about 31 kg nitrogen is left, which is about 67 kg urea, or one and a half bags per acre.
+379	For the exact kilos of urea, DAP or SSP and MOP from your soil test, use the <a href="/tools/fertilizer-dose-calculator">fertilizer dose calculator</a>. If DAP is not available at all, see <a href="/guides/dap-shortage-what-to-use-instead">what to use instead of DAP</a>.
+380	Before your booking window opens
+381	Count the bags for the area you will really sow this season, crop by crop.
+382	Check that the land area in your land record matches what you farm; the app uses the record.
+383	Keep the mobile number linked to your Aadhaar with you, for the OTP.
+384	Keep the printed price ready in cash or UPI, and take a bill for every bag.
+385	How many DAP bags do I need per acre?
+386	Divide the phosphorus (P2O5) your soil test advises per acre by 23, because one 50 kg DAP bag gives 23 kg of phosphorus. If your crop needs 23 kg per acre, one bag per acre is enough.
+387	Does DAP give nitrogen too?
+388	Yes. One 50 kg bag of DAP gives about 9 kg of nitrogen along with 23 kg of phosphorus, so you need less urea later.
+389	How many bags can I book on one DAP token?
+390	That depends on your state's rule, your land record and the crop you choose. The app or portal shows the number when you enter the crop and area.
