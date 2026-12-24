@@ -180,7 +180,17 @@ MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 lit
              ("How do I pay, and is there COD?", "Pay in advance by UPI or QR and send the screenshot; we then dispatch. There is no COD, because the scheme price is for advance UPI payment."),
              ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
 
-GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)]
+GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)] + [
+    ("field-17", "Groundnut plants pulled from the field, with pods on the roots"),
+    ("field-18", "Freshly dug red potatoes in a grower's hands, in the field"),
+    ("field-19", "Potato plant dug up with its tubers and roots"),
+    ("field-20", "Freshly dug potatoes laid on the soil beside the plant"),
+    ("field-21", "Gafar Laiya with growers in a potato field, holding up potato plants"),
+    ("field-22", "Young mango fruits on a branch in an orchard"),
+    ("field-23", "Mango tree carrying many fruits in an orchard"),
+    ("field-24", "Large green mangoes hanging on the tree"),
+    ("field-25", "Gafar Laiya with a farmer during a field visit"),
+    ("field-26", "Freshly dug turmeric plant with its rhizomes")]
 GAL_E = [(f"expo-{i:02d}", "Farmers at the Immunity stall at a farmer fair") for i in range(1, 15)]
 def gallery(items):
     return '<div class="gal">' + "".join(f'<a href="/assets/media/gallery/{n}.webp"><img src="/assets/media/gallery/{n}-t.webp" alt="{esc(d)}" loading="lazy" width="480" height="360"></a>' for n, d in items) + "</div>"
