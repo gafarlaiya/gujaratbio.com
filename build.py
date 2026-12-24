@@ -101,7 +101,7 @@ MANGO = "https://mangofarming.in"
 def mango_box():
     u = "?utm_source=gujaratbio_farmer_site&amp;utm_medium=referral&amp;utm_campaign=mango"
     return sec(f'''<div class="prose"><h3>Mango grower? Try the free orchard check</h3><p>mangofarming.in is our mango website in Gujarati, Hindi and English. Answer a few questions about your trees and get a per-tree plan for this month, plus a month-by-month mango calendar and stories from mango growers.</p>
-<div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" rel="noopener">Free orchard check</a><a class="btn btn-line" href="{MANGO}/calendar/{u}" rel="noopener">Mango calendar</a></div></div>''', tint=True)
+<div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" data-mf="1" rel="noopener">Free orchard check</a><a class="btn btn-line" href="{MANGO}/calendar/{u}" rel="noopener">Mango calendar</a></div></div>''', tint=True)
 # Mango guides: free orchard check card (links to mangofarming.in/check, problem pre-selected, tracked)
 _MCTA = {"/guides/mango-farming-in-india": None, "/guides/mango-diseases-and-pests": "pest", "/guides/mango-powdery-mildew": "pest",
          "/guides/mango-flowering-care": "flowering", "/guides/mango-uneven-flowering": "flowering", "/crop-problems/mango-fruit-drop": "drop", "/crop-problems/mango-alternate-bearing": "alternate"}
@@ -112,6 +112,74 @@ def mango_cta(path, pos):
     if pos == "top":
         return f'''<div class="hook"><p class="hook-k">Free mango orchard check</p><p>Tell us your tree age and what you see in the orchard. Two minutes, no cost, and you get a plan for this month.</p><div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" rel="noopener">Start the free check</a></div></div>'''
     return f'''<h2>Get a plan for your own orchard</h2><p>Every orchard is different. The free check at <a href="{MANGO}/check/{u}" rel="noopener">mangofarming.in</a> asks about your tree age, variety and what you see, then gives a plan for this month. It is also available in Gujarati and Hindi. If you want product support for the flowering and fruit set stage, see <a href="/products/immunity-mango-special">Immunity Mango Special</a> or the <a href="{MANGO}/mango-kit/{k}" rel="noopener">Immunity Mango Kit</a>, always used as per the label.</p><p>For the soil fertilizer dose by tree age from NHB, TNAU and KAU, with a calculator for your orchard, see the <a href="{MANGO}/en/mango-fertilizer/" rel="noopener">mango fertilizer schedule by tree age</a>.</p><div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" rel="noopener">Start the free check</a><a class="btn btn-line" href="https://wa.me/919978791167">Ask on WhatsApp</a></div>'''
+# ---- Mango conversion blocks (24 Dec 2026). Dose, price ladder and payment terms confirmed by the owner; do not change without him.
+MF_CHECK = MANGO + "/check/?lang=en&amp;utm_source=gujaratbio_www&amp;utm_medium={m}&amp;utm_campaign=mango&amp;utm_content={c}"
+CAL_EXPERT = "https://cal.com/gujaratbio/mango-expert-call"
+MANGO_PAGES = ("/crops/mango", "/products/immunity-mango-special")
+def m_wa(key, label, cls="btn btn-wa"):
+    # data-wak: the message is chosen in the page language at click time (JS), with the page and campaign reference
+    return f'<a class="{cls}" href="{wa(MWA[key])}" data-ev="click_whatsapp" data-wak="{key}">{WA_SVG}{esc(label)}</a>'
+MWA = {"photo": "Namaste, I am sending a photo of my mango orchard. Crop: mango. Please guide me.",
+       "order": "Namaste, I want Immunity Mango Special + Immunity Gold for my mango orchard. Trees: / Pack: / Village:",
+       "expert": "Namaste, I have a large mango orchard and would like a time to speak with your mango expert. Trees: / Village:"}
+def mango_hero(path, kind):
+    med = "crop_page" if kind == "crop" else "product_page"
+    if kind == "crop":
+        cr = [("Crops", "/crops"), ("Mango", None)]; kick = "Mango farming guide"
+        side = media("crop-mango-hero.webp", "Mango orchard in Gujarat with healthy trees and fruit")
+    else:
+        cr = [("Products", "/products"), ("Mango Special", None)]; kick = "Immunity Mango Special, used with Immunity Gold"
+        side = '<div class="pairpics">' + pimg(PBY["immunity-mango-special"]) + pimg(PBY["immunity-gold"]) + "</div>"
+    crumbs = '<div class="crumbs"><a href="/">Home</a>' + "".join(f' / <a href="{u}">{esc(n)}</a>' if u else f' / {esc(n)}' for n, u in cr) + "</div>"
+    return (f'<section class="hero mhero"><div class="wrap"><div class="hero-grid"><div>{crumbs}<p class="kick">{esc(kick)}</p>'
+            f'<h1>Few flowers? Fruit dropping? Understand the cause first, then decide the treatment.</h1>'
+            f'<p class="lead">Mango farming is not like general farming. The right nutrition at the right stage decides the crop. Answer 5 short questions and see what may be happening in your orchard.</p>'
+            f'<div class="btns mcta"><a class="btn btn-sun" href="{MF_CHECK.format(m=med, c="hero")}" data-ev="mango_check_click" data-mf="1" rel="noopener">Free orchard check — 2 minutes</a>{m_wa("photo", "Send orchard photo on WhatsApp")}</div>'
+            f'<p class="trust">Gujarat Bio Organics, Bhavnagar &middot; working with farmers since 2006</p></div><div class="mside">{side}</div></div></div></section>')
+def mango_proof():
+    return ('<section class="sec mproof"><div class="wrap"><div class="proofcard">'
+            '<video controls preload="none" playsinline poster="/assets/media/mango/divyesh-poster.webp" src="/assets/media/mango/divyesh.mp4" aria-label="Divyeshbhai, Valsad, walks through his fruiting mango orchard"></video>'
+            '<div><p class="kick">In the farmer\'s own words</p><h3>Divyeshbhai, Valsad</h3><p>A walk through his fruiting mango orchard, in his own words.</p>'
+            '<p class="note">The farmer\'s own experience. Results differ with soil, weather and care.</p></div></div></div></section>')
+def mango_stakes():
+    return sec('<div class="grid two"><div><h3>When the cause is not found</h3><ul class="ticks"><li>Flowers and young fruit can drop, and that season\'s crop is smaller.</li><li>Trees can slip into a good year, poor year cycle.</li><li>Money goes on sprays and fertilizer that the tree cannot use.</li></ul></div>'
+               '<div><h3>When nutrition is managed well</h3><ul class="ticks"><li>The tree has the reserves to carry flowers and fruit through the season.</li><li>Many growers tell us they see better fruit size and quality at harvest.</li><li>A mango tree is an asset for decades, and healthy trees keep giving year after year.</li></ul></div></div>'
+               '<p class="note">Many farmers never get this information, because mango farming is not like general farming. No result is guaranteed: it depends on soil, weather and care.</p>',
+               "Why the cause matters this season", tint=True)
+def mango_pair(kind):
+    med = "crop_page" if kind == "crop" else "product_page"
+    ms, gd = PBY["immunity-mango-special"], PBY["immunity-gold"]
+    dose = ('<table class="packs ptab"><tbody>'
+            '<tr><td>Flowering trees, or trees brought into flower</td><td><b>40 ml Mango Special + 40 ml Gold per 15 litre pump</b></td></tr>'
+            '<tr><td>No flowers yet, young trees, at fruit set</td><td><b>50 ml + 50 ml per 15 litre pump</b></td></tr>'
+            '<tr><td>Large tanks</td><td><b>250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres</b></td></tr></tbody></table>')
+    price = ('<table class="packs ptab"><tbody>'
+             '<tr><td>500 ml + 500 ml</td><td><b>Rs 1,400 + courier</b></td></tr>'
+             '<tr class="best"><td>1 litre + 1 litre</td><td><b>Rs 1,860, free delivery</b></td></tr>'
+             '<tr><td>5 litre + 5 litre</td><td><b>Rs 8,150, free delivery</b></td></tr></tbody></table>')
+    return sec(f'<div class="pairgrid"><div class="pp"><div class="pshot">{pimg(ms)}</div><h3>Immunity Mango Special</h3><p>{esc(ms["line"])}</p></div>'
+               f'<div class="pp"><div class="pshot">{pimg(gd)}</div><h3>Immunity Gold</h3><p>{esc(gd["line"])} For mango it goes in the same pump as Mango Special.</p></div></div>'
+               f'<h3>Dose, each product in the same pump</h3>{dose}'
+               '<p class="note">Three spray rounds are regular. For an extraordinary crop, a fourth round may be suggested for better fruit size and quality. For young mango trees, repeat every 15 to 25 days. For trees under 1 year, ask our mango expert before you buy.</p>'
+               '<p class="warn">Do not spray chlorpyrifos or cypermethrin during active flowering.</p>'
+               '<p>Immunity Mango Special and Immunity Gold are gentle and safe on mango leaves, flowers and fruit.</p>'
+               f'<h3>Pair prices</h3>{price}'
+               '<p><b>Better value: the 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free.</b></p>'
+               '<p class="note">Payment: advance by UPI or QR, send the screenshot, then we dispatch. There is no COD, because the scheme price is for advance UPI payment. COD charges go to the courier company and benefit neither the farmer nor us.</p>'
+               '<p class="note">For soil and roots, our team sometimes also suggests Immunity Granules (applied in a ring around the tree) and Immunity NPK Biofertilizer (in drenching water). With the pair, these four make the Immunity Mango Kit.</p>'
+               f'<div class="btns"><a class="btn btn-sun" href="{MF_CHECK.format(m=med, c="pair")}" data-ev="mango_check_click" data-mf="1" rel="noopener">Free orchard check — 2 minutes</a>{m_wa("order", "Order on WhatsApp")}</div>'
+               f'<p class="note">{RESULTS}</p>',
+               "Immunity Mango Special + Immunity Gold: the mango pair", id="pair")
+def mango_expert():
+    return sec(f'<div class="prose"><p>Expert time is limited and the season is running. Write to us on WhatsApp first, or pick a time that suits you.</p></div><div class="btns">{m_wa("expert", "Ask for a time on WhatsApp")}<a class="btn btn-line" href="{CAL_EXPERT}" data-ev="expert_booking_click" rel="noopener">Pick a time online</a></div>',
+               "Large orchard? Talk to our mango expert")
+MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 litre pump: 40 ml of each when trees are flowering, and 50 ml of each when there are no flowers yet, for young trees and at fruit set. In large tanks: 250 ml of each in 200 litres, 500 ml in 500 litres and 1,000 ml in 1,000 litres."),
+             ("How many spray rounds?", "Three spray rounds are regular. For an extraordinary crop a fourth round may be suggested for better fruit size and quality. For young trees, repeat every 15 to 25 days."),
+             ("Can I spray during flowering?", "Immunity Mango Special and Immunity Gold are gentle on mango flowers. Do not spray chlorpyrifos or cypermethrin during active flowering. Ask us on WhatsApp before mixing with any other spray."),
+             ("Which pack should I choose?", "The free orchard check works out the quantity for your pumps and rounds. The 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free."),
+             ("How do I pay, and is there COD?", "Pay in advance by UPI or QR and send the screenshot; we then dispatch. There is no COD, because the scheme price is for advance UPI payment."),
+             ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
+
 GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)]
 GAL_E = [(f"expo-{i:02d}", "Farmers at the Immunity stall at a farmer fair") for i in range(1, 15)]
 def gallery(items):
@@ -210,6 +278,13 @@ JS = ("document.querySelector('.menu-btn')?.addEventListener('click',function(){
       "F.addEventListener('submit',function(e){e.preventDefault();var d={},fd=new FormData(F),m='Hello Gujarat Bio Organics, I am sending an enquiry from your website.';"
       "fd.forEach(function(v,k){if(v){d[k]=v;m+='\\n'+k.charAt(0).toUpperCase()+k.slice(1)+': '+v}});window.dataLayer=window.dataLayer||[];var eid='gbo-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);d.event_id=eid;d.vid=ld('gbo_vid');try{var pd=String(d.phone||'').replace(/\\D/g,'');if(pd.length===10)pd='91'+pd;if(pd.length>=11&&window.crypto&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(pd)).then(function(b){st('gbo_ph',Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join(''))})}catch(e){}dataLayer.push({event:'generate_lead',form_name:'farmer_site_'+(d.type||'enquiry').toLowerCase().replace(/[^a-z]+/g,'_'),lead_channel:'whatsapp',enquiry_type:d.type||'',event_id:eid});"
       "var go=function(){location.href='https://wa.me/919978791167?text='+encodeURIComponent(m)};var t=setTimeout(go,1500);save(d).then(function(){clearTimeout(t);go()},function(){clearTimeout(t);go()})})}"
+      "(function(){var lg=document.documentElement.lang||'en';lg=(lg==='gu'||lg==='hi')?lg:'en';var u=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];"
+      "var M={photo:{en:'Namaste, I am sending a photo of my mango orchard. Crop: mango. Please guide me.',gu:'નમસ્તે, હું મારા આંબાના બગીચાનો ફોટો મોકલું છું. પાક: કેરી. કૃપા કરીને માર્ગદર્શન આપો.',hi:'नमस्ते, मैं अपने आम के बाग की फोटो भेज रहा हूँ। फसल: आम। कृपया मार्गदर्शन करें।'},"
+      "order:{en:'Namaste, I want Immunity Mango Special + Immunity Gold for my mango orchard. Trees: / Pack: / Village:',gu:'નમસ્તે, મારા આંબાના બગીચા માટે મને ઇમ્યુનિટી મેંગો સ્પેશિયલ + ઇમ્યુનિટી ગોલ્ડ જોઈએ છે. ઝાડ: / પેક: / ગામ:',hi:'नमस्ते, मुझे अपने आम के बाग के लिए इम्युनिटी मैंगो स्पेशल + इम्युनिटी गोल्ड चाहिए। पेड़: / पैक: / गाँव:'},"
+      "expert:{en:'Namaste, I have a large mango orchard and would like a time to speak with your mango expert. Trees: / Village:',gu:'નમસ્તે, મારો આંબાનો મોટો બગીચો છે. તમારા કેરી નિષ્ણાત સાથે વાત કરવા માટે સમય જોઈએ છે. ઝાડ: / ગામ:',hi:'नमस्ते, मेरा आम का बड़ा बाग है। आपके आम विशेषज्ञ से बात करने के लिए समय चाहिए। पेड़: / गाँव:'}};"
+      "var R={en:'Ref',gu:'સંદર્ભ',hi:'संदर्भ'}[lg];function ref(){return location.pathname+(ld('gbo_utm_source')?' • '+[ld('gbo_utm_source'),ld('gbo_utm_campaign'),ld('gbo_utm_content')].filter(Boolean).join('/'):'')}"
+      "document.querySelectorAll('a[data-mf]').forEach(function(a){try{var x=new URL(a.href);x.searchParams.set('lang',lg);if(ld('gbo_utm_source')){u.forEach(function(k){var v=ld('gbo_'+k);if(v)x.searchParams.set(k,v);else x.searchParams.delete(k)});x.searchParams.set('from','gbo'+location.pathname.replace(/\\//g,'_'))}a.href=x.toString()}catch(e){}});"
+      "document.querySelectorAll('a[data-wak]').forEach(function(a){var m=M[a.dataset.wak];if(m)a.href='https://wa.me/919978791167?text='+encodeURIComponent(m[lg]+'\\n'+R+': '+ref())})})();"
       "var C=document.getElementById('calc');if(C){C.addEventListener('input',calc);calc()}"
       "function calc(){var g=function(i){return Math.max(0,parseFloat(document.getElementById(i).value)||0)},N=g('cn'),P=g('cp'),K=g('ck'),A=g('ca')||1,src=document.getElementById('cs').value,o=[];"
       "var lg=document.documentElement.lang,U={gu:'યુરિયા',hi:'यूरिया'}[lg]||'Urea',B=function(n,s){return lg==='gu'?s+' kgની '+n+' થેલી':lg==='hi'?s+' kg के '+n+' बोरे':n+' bags of '+s+' kg'};"
@@ -331,6 +406,12 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
 <link rel="preload" href="/assets/fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>{ldh}</head><body{' data-nf="1"' if path == "/404" else ""}><noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {header(path)}<main id="main">{body}</main>{footer()}<script>{JS}</script></body></html>'''
+    if path in MANGO_PAGES:
+        out = out.replace(f'<a class="c" href="tel:{TEL}" data-ev="click_phone">Call</a><a class="w" href="{wa("Hello Gujarat Bio Organics, I need help with my crop.")}" data-ev="click_whatsapp">WhatsApp</a>',
+                          f'<a class="c" href="{MF_CHECK.format(m="sticky", c=path.rsplit("/", 1)[1])}" data-ev="mango_check_click" data-mf="1">Free check</a><a class="w" href="{wa(MWA["photo"])}" data-ev="click_whatsapp" data-wak="photo">WhatsApp</a>')
+        bm = re.search(r'<p class="note byline">.*?</p>', out, re.S)
+        if bm and '<p class="trust">' in out:
+            bl = bm.group(0); out = out.replace(bl, "", 1); t = out.index('<p class="trust">'); t = out.index("</p>", t) + 4; out = out[:t] + bl + out[t:]
     if not SHOW_SLOTS:
         for _ in range(3):
             out = re.sub(r'<div class="(?:grid|media-row|gallery)[^"]*"(?: style="[^"]*")?>\s*</div>', "", out)
@@ -514,11 +595,12 @@ for c in CROPS:
     p = PBY[c["product"]]
     probs = [x for x in PROBLEMS if x["crop"] == c["slug"]]
     stages = '<ol class="stages">' + "".join(f'<li><h3>{esc(n)}</h3><div class="when">{esc(w)}</div><p>{esc(t)}</p></li>' for n, w, t in c["stages"]) + "</ol>"
-    body = hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
+    body = mango_hero(path, "crop") + mango_proof() if c["slug"] == "mango" else hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
                 side=media(f"crop-{c['slug']}-hero.webp", f"Wide photo of a healthy {c['name'].lower()} crop in the field, ideally with the farmer, in {c['where'].split(',')[0]}"))
     body += sec(answer(c["intro"]) + f'<p class="prose">Main growing areas: {esc(c["where"])}.</p>' + stages, f"{c['name']} stage by stage")
     # product box right after the intro (was mid-page), so readers see the formula and WhatsApp before the long sections
-    body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
+    if c["slug"] == "mango": body += mango_stakes() + mango_pair("crop") + mango_expert()
+    else: body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
                 + (f'<p>{esc(p["story"])}</p>' if p["story"] else "") + f'<p><b>Packs:</b> {esc(", ".join(p["packs"]))}</p>'
                 f'<div class="btns"><a class="btn btn-leaf" href="/products/{p["slug"]}">See {esc(p["name"])}</a>{btn_enq("Send enquiry", "?crop=" + quote(c["name"]) + "&product=" + quote(p["name"]))}{btn_wa(wa_topic(c["name"].lower() + " farming", c["name"]), "WhatsApp a photo")}</div><p class="note">{RESULTS}</p></div></div>',
                 f"The Immunity formula for {c['name'].lower()}")
@@ -582,16 +664,19 @@ for p in PRODUCTS:
     q = "?product=" + quote(p["name"]) + ("&crop=" + quote(c["name"]) if c else "")
     crop_line = f'<p><b>Made for:</b> <a href="/crops/{c["slug"]}">{c["name"]}</a></p>' if c else f'<p><b>Range:</b> {esc(GNAME[p["group"]])}</p>'
     if p.get("also"): crop_line += f'<p><b>Also used on:</b> {esc(p["also"])}</p>'
-    body = hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
-    body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
+    if p["slug"] == "immunity-mango-special":
+        body = mango_hero(path, "product") + mango_proof() + mango_pair("product") + mango_expert()
+    else:
+      body = hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
+      body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
 <p><b>Price:</b> send an enquiry or call us for the price.</p>
 <div class="btns">{btn_enq("Send enquiry for price", q)}{btn_call("Call for price")}{btn_wa(f"Hello Gujarat Bio Organics, please send the price of {p['name']}. Pack size: / Location:", "Ask price on WhatsApp")}<a class="btn btn-line" href="/where-to-buy">Where to buy</a></div></div></div>''')
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
     story = f'<div class="prose"><h3>How it was developed</h3><p>{esc(p["story"])}</p></div>' if p["story"] else f'<div class="prose"><h3>Ask us</h3><p>Send your crop, its stage and your location, and our team will tell you how {esc(p["name"])} fits your programme.</p></div>'
     body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
-    body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
+    if p["slug"] != "immunity-mango-special": body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
-    body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
+    if p["slug"] != "immunity-mango-special" or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
     pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
@@ -599,7 +684,8 @@ for p in PRODUCTS:
             (f"What is the price of {p['name']}?", "Prices are shared on enquiry, together with the nearest place to buy. Send an enquiry or WhatsApp us."),
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
     if p["slug"] in ("immunity-sugarcane-special", "immunity-granules", "immunity-gold"): body += ganna_box()
-    if p["slug"] == "immunity-mango-special": body += mango_box()
+    if p["slug"] == "immunity-mango-special":
+        body += mango_box(); pfaq = MANGO_FAQ + [x for x in pfaq if (x[0].startswith("What is ") and "price" not in x[0]) or x[0].startswith("What pack")]
     _pr = [x for x in PROBLEMS if c and x["crop"] == c["slug"]]
     if _pr: body += sec('<div class="grid">' + "".join(card(f"/crop-problems/{x['slug']}", cap(x["h1"]), x["desc"], CBY[x["crop"]]["name"]) for x in _pr) + "</div>", "Crop problems", tint=True)
     body += sec(faq_html(pfaq), "Questions") + enquiry_box(c["name"] if c else "", p["name"])
