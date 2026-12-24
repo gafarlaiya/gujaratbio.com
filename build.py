@@ -101,7 +101,7 @@ MANGO = "https://mangofarming.in"
 def mango_box():
     u = "?utm_source=gujaratbio_farmer_site&amp;utm_medium=referral&amp;utm_campaign=mango"
     return sec(f'''<div class="prose"><h3>Mango grower? Try the free orchard check</h3><p>mangofarming.in is our mango website in Gujarati, Hindi and English. Answer a few questions about your trees and get a per-tree plan for this month, plus a month-by-month mango calendar and stories from mango growers.</p>
-<div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" rel="noopener">Free orchard check</a><a class="btn btn-line" href="{MANGO}/calendar/{u}" rel="noopener">Mango calendar</a></div></div>''', tint=True)
+<div class="btns"><a class="btn btn-leaf" href="{MANGO}/check/{u}" data-mf="1" rel="noopener">Free orchard check</a><a class="btn btn-line" href="{MANGO}/calendar/{u}" rel="noopener">Mango calendar</a></div></div>''', tint=True)
 # Mango guides: free orchard check card (links to mangofarming.in/check, problem pre-selected, tracked)
 _MCTA = {"/guides/mango-farming-in-india": None, "/guides/mango-diseases-and-pests": "pest", "/guides/mango-powdery-mildew": "pest",
          "/guides/mango-flowering-care": "flowering", "/guides/mango-uneven-flowering": "flowering", "/crop-problems/mango-fruit-drop": "drop", "/crop-problems/mango-alternate-bearing": "alternate"}
