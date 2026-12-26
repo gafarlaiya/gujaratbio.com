@@ -1,9 +1,9 @@
 # Topical authority hubs (Dec 2026): eight topics Gafar wants GBO to own.
 # Wave 1 guides are in content_topics_bio/_bst/_org/_hort.py. Hub pages are built by topics_build.py at /topics/<slug>.
 # Organic farming keeps its existing hub at /articles/topic/organic; natural farming is added to its "Start here" list in build.py.
-for _f in ("content_topics_bio.py", "content_topics_bst.py", "content_topics_org.py", "content_topics_hort.py"):
+for _f in ("content_topics_bio.py", "content_topics_bst.py", "content_topics_org.py", "content_topics_hort.py", "content_topics_w2.py"):
     exec(open(os.path.join(ROOT, _f), encoding="utf-8").read())
-TOPIC_GUIDES = TOPIC_BIO + TOPIC_BST + TOPIC_ORG + TOPIC_CROP + TOPIC_HORT
+TOPIC_GUIDES = TOPIC_BIO + TOPIC_BST + TOPIC_ORG + TOPIC_CROP + TOPIC_HORT + TOPIC_W2
 
 # hub slug -> (name in a sentence, hub page data). "start" = (url, title, text) cards, in reading order.
 TOPICS = {
@@ -98,8 +98,10 @@ TOPICS = {
    more=[("/crops", "All crop guides"), ("https://b2b.gujaratbio.com/crops", "Crop programmes in bulk (business site)")]),
 }
 # Natural farming joins the existing organic farming hub (/articles/topic/organic) rather than a new one.
-TOPIC_ORG_HUB_ADD = ("/guides/natural-farming", "Natural farming", "Jeevamrut, mulching, mixed crops and how to start on one plot.")
-
+TOPIC_ORG_HUB_ADD = [("/guides/natural-farming", "Natural farming", "Jeevamrut, mulching, mixed crops and how to start on one plot."),
+                     ("/guides/jeevamrut", "Jeevamrut", "How to make it, how to apply it, and what it does not supply."),
+                     ("/guides/organic-farming-schemes-india", "Organic and natural farming schemes", "PKVY, the National Mission on Natural Farming, and how to join."),
+                     ("/guides/benefits-of-organic-farming", "Benefits of organic farming", "For the soil, the farmer and the food, and the trade-offs.")]
 # A short "More on this topic" block at the end of every wave 1 guide: hub first, then the other guides in the hub.
 for _g in TOPIC_GUIDES:
     _t = _g.get("topic")
@@ -111,5 +113,16 @@ for _g in TOPIC_GUIDES:
                   '<a href="/guides/organic-vs-natural-farming">Organic vs natural farming</a>', '<a href="/guides/converting-to-organic-farming-transition-years">Converting to organic farming</a>']
     else: continue
     _g["sections"] = _g["sections"] + [("More on this topic", _links)]
+
+# Wave 2 guides join the end of their hubs' "Start here" lists (wave 1 guides keep their "More on this topic" links).
+TOPICS["crop-nutrition"]["start"][5:5] = [("/guides/fertilizer-for-citrus", "Fertilizer for citrus", "Lemon, mosambi, orange and kinnow, around the bahar."),
+    ("/guides/fertilizer-for-papaya", "Fertilizer for papaya", "Frequent splits, potash, and boron for fruit shape."),
+    ("/guides/fertilizer-for-tomato", "Fertilizer for tomato", "Stage-wise needs, blossom end rot and cracking."),
+    ("/guides/dragon-fruit-farming", "Dragon fruit farming", "Posts, drainage and feeding through the year.")]
+TOPICS["horticulture"]["start"][5:5] = [("/guides/fruit-tree-fertilizer-by-age", "Fruit tree fertilizer by age", "From the planting pit to old trees."),
+    ("/guides/high-density-planting", "High-density planting", "More trees per acre, pruning and drip."),
+    ("/guides/polyhouse-farming", "Polyhouse farming", "Types, crops, fertigation and the 2025 subsidy norms.")]
+TOPICS["biostimulants"]["start"][5:5] = [("/guides/biostimulants-by-crop-stage", "Biostimulants by crop stage", "Which type helps at sowing, flowering, fruit set and stress.")]
+
 
 SEASON_GUIDES = TOPIC_GUIDES + SEASON_GUIDES

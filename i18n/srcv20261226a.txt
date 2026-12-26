@@ -1,0 +1,86 @@
+### /knowledge
+0	<a href="/guides/jeevamrut">Jeevamrut: how to make it on the farm, how to apply it, and what it can and cannot do</a>
+1	Jeevamrut step by step for farmers: the ingredients most trainers teach, how long to ferment it, how to give it with irrigation or as a spray, ghanjeevamrut, common mistakes, and what jeevamrut does not supply.
+2	<a href="/guides/organic-farming-schemes-india">Government schemes for organic and natural farming in India: PKVY, the National Mission on Natural Farming and more</a>
+3	The main central schemes that support organic and natural farming: PKVY and its Rs 31,500 per hectare over three years, the National Mission on Natural Farming, PGS-India certification, MOVCDC for the North East, and how farmers join.
+4	<a href="/guides/benefits-of-organic-farming">Benefits of organic farming: what it does for the soil, the farmer and the food, and what it costs</a>
+5	The real benefits of organic farming for Indian farmers: soil organic carbon, soil life and water holding, lower input bills, residue-free produce and markets, and the honest trade-offs in yield, labour and the conversion years.
+6	<a href="/guides/fertilizer-for-papaya">Fertilizer for papaya: what the plant needs, how often to feed it, and why boron matters</a>
+7	Papaya nutrition for farmers: a fast, hungry crop that needs nitrogen and potash in frequent splits, organic manure in the pit, boron and calcium for fruit, drip and drainage, and the common mistakes.
+8	<a href="/guides/fertilizer-for-tomato">Fertilizer for tomato: what the crop needs at each stage, and how to stop blossom end rot and cracking</a>
+9	Tomato nutrition for farmers: organic manure and phosphorus at transplanting, nitrogen for growth, potash and calcium for fruit, boron for flowers, drip fertigation, and the nutrition causes of blossom end rot, cracking and flower drop.
+10	<a href="/guides/fertilizer-for-citrus">Fertilizer for citrus trees: lemon, mosambi, orange and kinnow, what to give and when</a>
+11	Citrus nutrition for farmers: organic manure and NPK by tree age, zinc, iron and manganese on alkaline soils, feeding around the bahar, how to apply in the basin without hurting roots, and links to citrus dieback.
+12	<a href="/guides/dragon-fruit-farming">Dragon fruit farming in India: planting on posts, care through the year, and nutrition</a>
+13	Dragon fruit for Indian farmers: a climbing cactus grown on posts, well-drained soil, organic manure, modest nitrogen and more potash for fruiting, pruning, night flowering and hand pollination, and what to avoid.
+14	<a href="/guides/polyhouse-farming">Polyhouse farming in India: the types, the crops that pay, the running costs and the subsidy</a>
+15	Polyhouse and protected cultivation for Indian farmers: naturally ventilated polyhouses, shade net and insect net houses, crops such as capsicum, cucumber and gerbera, fertigation, soil sickness and salt build-up, and the MIDH 2025 cost norms.
+16	<a href="/guides/high-density-planting">High-density planting of fruit trees: how it works, which crops suit it, and what it needs</a>
+17	High-density and meadow orchards for Indian farmers: more trees per acre with closer spacing, dwarfing varieties and rootstocks, pruning to keep trees small, drip and fertigation, earlier yields, and the costs and risks.
+18	<a href="/guides/fruit-tree-fertilizer-by-age">Fruit tree fertilizer by age: how feeding changes from the planting pit to a bearing tree and an old orchard</a>
+19	How fruit tree nutrition changes with age: the planting pit, young trees building their frame, the first crops, full bearing trees and old orchards, where to apply as the canopy grows, and why leaf tests matter for bearing trees.
+20	<a href="/guides/biostimulants-by-crop-stage">Biostimulants by crop stage: which type helps at sowing, growth, flowering, fruit set and stress</a>
+21	A stage-by-stage guide to biostimulants for farmers: humic acid and biofertilizers at sowing, seaweed and amino acids at transplanting and stress, seaweed with boron and calcium at flowering, potash support at fruit filling, and what not to expect.
+### /guides/mango-flowering-care
+22	Best biostimulant for mango flowering: what to use, and when
+23	No biostimulant can make a mango tree flower on its own. Flowers come from mature shoots and a cool, dry spell in winter. What a biostimulant can do is help a ready tree use that window well: humic products before flowering for roots and soil, and seaweed or amino acid products at panicle emergence and fruit set, when cold, fog and heat stress the tree. So the best biostimulant is the one that matches the stage your orchard is at.
+24	What the tree needs
+25	Biostimulant that fits
+26	What it does not replace
+27	After harvest to October
+28	New shoots that grow and mature, and active roots
+29	Humic or fulvic acid through the soil or drip; amino acids after pruning
+30	Pruning, balanced feeding, irrigation
+31	Mature shoots, no new leaves, roots alive in dry soil
+32	Usually nothing. Avoid any product that carries nitrogen
+33	Holding back water and nitrogen
+34	Panicles that grow evenly through cold nights, fog and mist
+35	Seaweed extract, amino acids
+36	Hopper and powdery mildew protection
+37	Pollination by bees and flies
+38	No sprays
+39	Nothing
+40	Fruit set to pea size
+41	Holding young fruit through heat and wind
+42	Seaweed extract, amino acids
+43	Light, regular irrigation
+44	Biostimulant, growth regulator or fertiliser?
+45	In India, biostimulants are their own category under Schedule VI of the Fertiliser Control Order: seaweed extracts, humic and fulvic acids, protein hydrolysates and amino acids, and plant extracts. The best-known flowering products are not biostimulants.
+46	<strong>Paclobutrazol</strong> is a plant growth regulator. It slows leafy growth so the tree flowers (see the section on paclobutrazol above).
+47	<strong>Potassium nitrate</strong> is a fertiliser salt, used mostly in warm tropical areas to bring on bloom.
+48	<strong>Boron and zinc</strong> are micronutrients. Use them only where a soil or leaf test shows a shortage.
+49	Each does a different job. A bottle that promises more flowers without saying what is inside is a warning sign.
+50	How to choose a biostimulant for mango flowering
+51	<strong>Read the label.</strong> It should name the ingredient and its Schedule VI grade, for example a seaweed extract or potassium humate with its percentage.
+52	<strong>Pick the type for the stage</strong>, using the table above.
+53	<strong>For humic products, ask for potassium humate, not sodium humate.</strong> Sodium added again and again harms the soil. Read <a href="https://b2b.gujaratbio.com/resources/sodium-humate-fco-risk-for-biostimulant-brands">why sodium humate is a risk</a>.
+54	<strong>Ask whether it mixes</strong> with your hopper and mildew round. Do a jar test first and follow both labels.
+55	<strong>Try it on a few trees first.</strong> Spray some trees, leave some in the same row unsprayed, and compare panicles and fruit set. Mango has on and off years, so judge over more than one season.
+56	Our <a href="/products/immunity-mango-special">Immunity Mango Special</a> is made for mango trees. Send a photo of your panicles on WhatsApp at 9978791167 and our team will tell you which stage your orchard is at and what suits it. Results differ by orchard, variety, weather and care. Farmers' results with any product are their own experiences, not promises.
+57	Which is the best biostimulant for mango flowering?
+58	There is no single best one. Seaweed extract is the most used at panicle emergence and fruit set, and humic products work best before flowering, through the roots and soil. Choose by the stage your orchard is at.
+59	Can a biostimulant make my mango tree flower?
+60	No. Flowering needs mature shoots and a cool, dry spell. A biostimulant can help a ready tree flower evenly and hold its flowers through cold, fog and heat.
+61	Is paclobutrazol a biostimulant?
+62	No. Paclobutrazol is a plant growth regulator. Biostimulants in India are a separate category under Schedule VI of the Fertiliser Control Order.
+63	When should I spray seaweed extract on mango?
+64	At panicle emergence and again at fruit set. Do not spray at full bloom, because bees and flies need the flowers.
+### /topics/biostimulants
+65	<a href="/guides/biostimulants-by-crop-stage">Biostimulants by crop stage</a>
+66	Which type helps at sowing, flowering, fruit set and stress.
+### /topics/crop-nutrition
+67	<a href="/guides/fertilizer-for-citrus">Fertilizer for citrus</a>
+68	Lemon, mosambi, orange and kinnow, around the bahar.
+69	<a href="/guides/fertilizer-for-papaya">Fertilizer for papaya</a>
+70	Frequent splits, potash, and boron for fruit shape.
+71	<a href="/guides/fertilizer-for-tomato">Fertilizer for tomato</a>
+72	Stage-wise needs, blossom end rot and cracking.
+73	<a href="/guides/dragon-fruit-farming">Dragon fruit farming</a>
+74	Posts, drainage and feeding through the year.
+### /topics/horticulture
+75	<a href="/guides/fruit-tree-fertilizer-by-age">Fruit tree fertilizer by age</a>
+76	From the planting pit to old trees.
+77	<a href="/guides/high-density-planting">High-density planting</a>
+78	More trees per acre, pruning and drip.
+79	<a href="/guides/polyhouse-farming">Polyhouse farming</a>
+80	Types, crops, fertigation and the 2025 subsidy norms.

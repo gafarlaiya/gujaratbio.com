@@ -957,7 +957,7 @@ TOPIC_HUB = {
           ("/guides/how-to-start-composting", "How to start composting", "The base of an organic farm: materials, moisture, turning and when compost is ready."),
           ("/guides/biological-pest-and-disease-control", "Biological pest and disease control", "Prevention first, then the biological tools that fit it."),
           ("/guides/reduce-chemical-fertilizer-without-yield-loss", "Reduce chemical fertilizer step by step", "Test, cut what is not needed, build organic matter, and change one plot first."),
-          TOPIC_ORG_HUB_ADD]),
+          *TOPIC_ORG_HUB_ADD]),
  "soil": dict(
    title="Soil Health: Start Here, Guides and Articles | GBO",
    desc="Soil health for Indian farmers: how to take a soil sample, organic matter, soil life, hard soil, locked phosphorus and compost, with guides and articles.",

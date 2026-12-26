@@ -252,7 +252,7 @@
 "/articles/topic/organic": [
 "2026-11-08",
 "2026-12-26",
-"1a82e45ac678"
+"e1500992871f"
 ],
 "/articles/topic/soil": [
 "2026-11-09",
@@ -482,7 +482,7 @@
 "/guides": [
 "2026-10-21",
 "2026-12-26",
-"a07cf2b2808e"
+"01b1b7b04044"
 ],
 "/guides/amino-acid-fertilizer": [
 "2026-12-26",
@@ -498,6 +498,11 @@
 "2026-12-26",
 "2026-12-26",
 "2a844337a036"
+],
+"/guides/benefits-of-organic-farming": [
+"2026-12-26",
+"2026-12-26",
+"71b10e63a78a"
 ],
 "/guides/biofertilizers": [
 "2026-12-26",
@@ -518,6 +523,11 @@
 "2026-12-26",
 "2026-12-26",
 "34e0e251d6c1"
+],
+"/guides/biostimulants-by-crop-stage": [
+"2026-12-26",
+"2026-12-26",
+"ccbdf1320ed8"
 ],
 "/guides/biostimulants-for-salinity-and-drought-stress": [
 "2026-10-30",
@@ -554,6 +564,11 @@
 "2026-12-24",
 "d3eaf637b1dc"
 ],
+"/guides/dragon-fruit-farming": [
+"2026-12-26",
+"2026-12-26",
+"4f2b50a52b1b"
+],
 "/guides/farming-without-dap": [
 "2026-11-22",
 "2026-12-18",
@@ -569,6 +584,11 @@
 "2026-12-26",
 "b82eca3117c4"
 ],
+"/guides/fertilizer-for-citrus": [
+"2026-12-26",
+"2026-12-26",
+"0b1241aedd71"
+],
 "/guides/fertilizer-for-coconut-tree": [
 "2026-12-26",
 "2026-12-26",
@@ -578,6 +598,16 @@
 "2026-12-26",
 "2026-12-26",
 "63d62cde38f7"
+],
+"/guides/fertilizer-for-papaya": [
+"2026-12-26",
+"2026-12-26",
+"d8f8e4fbe175"
+],
+"/guides/fertilizer-for-tomato": [
+"2026-12-26",
+"2026-12-26",
+"9295d139fc32"
 ],
 "/guides/flower-drop-before-fruit-set": [
 "2026-11-18",
@@ -598,6 +628,11 @@
 "2026-11-22",
 "2026-12-18",
 "8c38061574ea"
+],
+"/guides/fruit-tree-fertilizer-by-age": [
+"2026-12-26",
+"2026-12-26",
+"9e63a9b044e2"
 ],
 "/guides/fulvic-acid-uses": [
 "2026-12-26",
@@ -623,6 +658,11 @@
 "2026-11-18",
 "2026-12-18",
 "8f879d65ce91"
+],
+"/guides/high-density-planting": [
+"2026-12-26",
+"2026-12-26",
+"deb77bb07af5"
 ],
 "/guides/high-ph-soil-alkaline-calcareous": [
 "2026-11-30",
@@ -663,6 +703,11 @@
 "2026-11-30",
 "2026-12-18",
 "74b2de462cc7"
+],
+"/guides/jeevamrut": [
+"2026-12-26",
+"2026-12-26",
+"560bb69ebb03"
 ],
 "/guides/liquid-biofertilizer-and-how-to-apply": [
 "2026-12-26",
@@ -739,6 +784,11 @@
 "2026-12-18",
 "4fd5f7870466"
 ],
+"/guides/organic-farming-schemes-india": [
+"2026-12-26",
+"2026-12-26",
+"6b3b79ad12e2"
+],
 "/guides/organic-fertilizer": [
 "2026-12-26",
 "2026-12-26",
@@ -758,6 +808,11 @@
 "2026-11-18",
 "2026-12-18",
 "22c562606561"
+],
+"/guides/polyhouse-farming": [
+"2026-12-26",
+"2026-12-26",
+"6cd3cb00aa43"
 ],
 "/guides/potato-early-blight-vs-late-blight": [
 "2026-11-18",
@@ -897,7 +952,7 @@
 "/knowledge": [
 "2026-10-21",
 "2026-12-26",
-"aca9e5ea053a"
+"acab434c7959"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
@@ -1452,12 +1507,12 @@
 "/topics/biostimulants": [
 "2026-12-26",
 "2026-12-26",
-"1a3cde4a3066"
+"c92f7f05e0bb"
 ],
 "/topics/crop-nutrition": [
 "2026-12-26",
 "2026-12-26",
-"1110ee3bcf60"
+"885ff0253820"
 ],
 "/topics/granules": [
 "2026-12-26",
@@ -1467,7 +1522,7 @@
 "/topics/horticulture": [
 "2026-12-26",
 "2026-12-26",
-"e164b9efae96"
+"5ee22a0219ac"
 ],
 "/topics/organic-fertilizer": [
 "2026-12-26",
