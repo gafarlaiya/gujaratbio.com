@@ -165,7 +165,7 @@ TOPIC_BST = [
          ("html", "<p>Send your crop, stage and what you want to achieve on <a href=\"https://wa.me/919978791167\">WhatsApp +91 99787 91167</a>. Our team will tell you where a biostimulant such as <a href=\"/products/immunity-gold\">Immunity Gold</a> or your crop's Immunity Special fits, and when a question is better taken to your local agricultural university. More in <a href=\"/guides/what-are-biostimulants\">biostimulants for crops</a>.</p>")]),
       ],
       faq=[("Is a biostimulant a plant growth regulator?", "No. A PGR directly switches a plant process on or off. A biostimulant supports the plant's own processes. They are regulated under different laws in India."),
-           ("Is paclobutrazol a biostimulant?", "No. Paclobutrazol is a synthetic plant growth regulator, registered under the Insecticides Act in India."),
+           ("Is paclobutrazol a biostimulant or a growth regulator?", "It is a growth regulator, not a biostimulant. Paclobutrazol is a synthetic plant growth regulator, registered under the Insecticides Act in India."),
            ("Is seaweed extract a growth regulator?", "No. Seaweed extract is a biostimulant. It naturally carries small amounts of plant hormones, but it is not a synthetic PGR."),
            ("Is GA3 a biostimulant?", "No. Gibberellic acid (GA3) is a plant growth regulator."),
            ("Can biostimulants and PGRs be used together?", "Sometimes, but plan it with care. Get the PGR dose and timing from your local agricultural university, and do a jar test before any mix."),
