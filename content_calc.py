@@ -354,6 +354,30 @@ CALC = {
  "faq": [("How do I calculate plants per acre for vegetables?", "Divide 4,047 square metres by the area each plant takes (row spacing times plant spacing, in metres). At 60 by 45 cm that is about 15,000 plants."),
          ("Which vegetables can be grown in rabi in Gujarat?", "Cabbage, cauliflower, tomato, onion, potato, peas, carrot and leafy vegetables do well in the cool season.")]},
 
+"/guides/mango-flowering-care": {
+ "add": [
+  ("Best biostimulant for mango flowering: what to use, and when",
+   "<p>No biostimulant can make a mango tree flower on its own. Flowers come from mature shoots and a cool, dry spell in winter. What a biostimulant can do is help a ready tree use that window well: humic products before flowering for roots and soil, and seaweed or amino acid products at panicle emergence and fruit set, when cold, fog and heat stress the tree. So the best biostimulant is the one that matches the stage your orchard is at.</p>"
+   + '<div class="tablewrap"><table class="packs"><thead><tr><th>Stage</th><th>What the tree needs</th><th>Biostimulant that fits</th><th>What it does not replace</th></tr></thead><tbody><tr><td>After harvest to October</td><td>New shoots that grow and mature, and active roots</td><td>Humic or fulvic acid through the soil or drip; amino acids after pruning</td><td>Pruning, balanced feeding, irrigation</td></tr><tr><td>November to December, before panicles</td><td>Mature shoots, no new leaves, roots alive in dry soil</td><td>Usually nothing. Avoid any product that carries nitrogen</td><td>Holding back water and nitrogen</td></tr><tr><td>Panicle emergence</td><td>Panicles that grow evenly through cold nights, fog and mist</td><td>Seaweed extract, amino acids</td><td>Hopper and powdery mildew protection</td></tr><tr><td>Full bloom</td><td>Pollination by bees and flies</td><td>No sprays</td><td>Nothing</td></tr><tr><td>Fruit set to pea size</td><td>Holding young fruit through heat and wind</td><td>Seaweed extract, amino acids</td><td>Light, regular irrigation</td></tr></tbody></table></div>'),
+  ("Biostimulant, growth regulator or fertiliser?",
+   "<p>In India, biostimulants are their own category under Schedule VI of the Fertiliser Control Order: seaweed extracts, humic and fulvic acids, protein hydrolysates and amino acids, and plant extracts. The best-known flowering products are not biostimulants.</p>"
+   "<ul><li><strong>Paclobutrazol</strong> is a plant growth regulator. It slows leafy growth so the tree flowers (see the section on paclobutrazol above).</li>"
+   "<li><strong>Potassium nitrate</strong> is a fertiliser salt, used mostly in warm tropical areas to bring on bloom.</li>"
+   "<li><strong>Boron and zinc</strong> are micronutrients. Use them only where a soil or leaf test shows a shortage.</li></ul>"
+   "<p>Each does a different job. A bottle that promises more flowers without saying what is inside is a warning sign.</p>"),
+  ("How to choose a biostimulant for mango flowering",
+   "<ol><li><strong>Read the label.</strong> It should name the ingredient and its Schedule VI grade, for example a seaweed extract or potassium humate with its percentage.</li>"
+   "<li><strong>Pick the type for the stage</strong>, using the table above.</li>"
+   "<li><strong>For humic products, ask for potassium humate, not sodium humate.</strong> Sodium added again and again harms the soil. Read <a href=\"https://b2b.gujaratbio.com/resources/sodium-humate-fco-risk-for-biostimulant-brands\">why sodium humate is a risk</a>.</li>"
+   "<li><strong>Ask whether it mixes</strong> with your hopper and mildew round. Do a jar test first and follow both labels.</li>"
+   "<li><strong>Try it on a few trees first.</strong> Spray some trees, leave some in the same row unsprayed, and compare panicles and fruit set. Mango has on and off years, so judge over more than one season.</li></ol>"
+   "<p>Our <a href=\"/products/immunity-mango-special\">Immunity Mango Special</a> is made for mango trees. Send a photo of your panicles on WhatsApp at 9978791167 and our team will tell you which stage your orchard is at and what suits it. Results differ by orchard, variety, weather and care. Farmers' results with any product are their own experiences, not promises.</p>")],
+ "faq": [
+  ("Which is the best biostimulant for mango flowering?", "There is no single best one. Seaweed extract is the most used at panicle emergence and fruit set, and humic products work best before flowering, through the roots and soil. Choose by the stage your orchard is at."),
+  ("Can a biostimulant make my mango tree flower?", "No. Flowering needs mature shoots and a cool, dry spell. A biostimulant can help a ready tree flower evenly and hold its flowers through cold, fog and heat."),
+  ("Is paclobutrazol a biostimulant?", "No. Paclobutrazol is a plant growth regulator. Biostimulants in India are a separate category under Schedule VI of the Fertiliser Control Order."),
+  ("When should I spray seaweed extract on mango?", "At panicle emergence and again at fruit set. Do not spray at full bloom, because bees and flies need the flowers.")]},
+
 "/crop-problems/mango-fruit-drop": {
  "calc": {"title": "Mango fruit drop counter",
   "intro": "Tag a few panicles at pea stage and count the fruits. Count again a week or two later and enter both counts here.",

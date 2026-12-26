@@ -232,7 +232,7 @@ def header(path):
 
 def footer():
     crops = "".join(f'<li><a href="/crops/{c["slug"]}">{c["name"]}</a></li>' for c in CRP[:10])
-    return f'''<div class="biz"><div class="wrap"><h2>Bulk buyer, manufacturer or brand?</h2><p>Need bulk supply, OEM or private label? Our business site has grades, specifications and export terms.</p>
+    return f'''<div class="biz"><div class="wrap"><h2>Bulk buyer, manufacturer or brand?</h2><p>Need bulk supply, OEM or private label? Our business site has grades, specifications and export terms.</p><div data-xl="1"><p>For business buyers: <a href="{B2B}/organic-fertilizer-manufacturer-india">organic fertilizer manufacturer in India</a>, <a href="{B2B}/humic-acid-manufacturer-india">humic acid manufacturer in India</a> and <a href="{B2B}/biostimulants-manufacturer-india">agricultural biostimulant suppliers</a>.</p></div>
 <div class="btns"><a class="btn" href="/bulk-buyers">Bulk buyers</a><a class="btn" href="/dealers">Become a dealer</a><a class="btn" href="{B2B}/private-label-oem?utm_source=agriculture.gujaratbio.com&amp;utm_medium=referral&amp;utm_campaign=farmer_site">OEM and private label</a></div></div></div>
 <footer class="foot"><div class="wrap" data-nosnippet><div class="cols">
 <div><img src="/assets/img/brand/gbo-logo-96.webp" alt="" width="70" height="70" loading="lazy" style="background:#fff;border-radius:12px;padding:4px"><h2>{NAME}</h2><p>Biostimulants, biofertilizers and organic fertilizers, made in Bhavnagar, Gujarat. Working with farmers since 2006.</p>
