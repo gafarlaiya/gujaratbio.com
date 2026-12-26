@@ -30,7 +30,7 @@ SOCIAL = ["https://www.facebook.com/gujaratbio", "https://www.youtube.com/@Gujar
 OWNER_LINE = f"This website is owned and maintained by {NAME.replace('Pvt. Ltd.', 'Private Limited')} (CIN {CIN}), Bhavnagar, Gujarat, India."
 RESULTS = "Results differ from farm to farm with soil, weather, crop and management. Farmer experiences on this site are their own reports, not a promise of results."
 
-for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "content_knowledge.py", "content_series.py", "content_pages.py", "content_micro_a.py", "content_micro_b.py", "content_micro_general.py", "content_season.py", "content_dap.py", "content_mango.py", "content_impact.py"):
+for _f in ("content_products.py", "content_crops.py", "content_crops2.py", "content_knowledge.py", "content_series.py", "content_pages.py", "content_micro_a.py", "content_micro_b.py", "content_micro_general.py", "content_season.py", "content_dap.py", "content_mango.py", "content_impact.py", "content_topics.py"):
     exec(open(os.path.join(ROOT, _f), encoding="utf-8").read())
 SERIES = ["gravitropism-and-root-growth", "auxin-master-regulator-of-growth", "seaweed-extracts-and-plant-physiology", "humic-acid-and-root-zone-development",
           "protein-hydrolysates-and-nutrient-use-efficiency", "biostimulants-for-salinity-and-drought-stress"]
@@ -797,7 +797,7 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     if path in _MCTA: inner += mango_cta(path, "top")
     if dp.get("stats"): inner += '<div class="stats">' + "".join(f'<div class="stat"><b>{esc(n)}</b><span>{esc(l)}</span></div>' for n, l in dp["stats"]) + "</div>"
     _topic = _cr(x["h1"].split(":")[0], 80).lower()
-    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_topic, strip_products(x["slug"], crop), crop or "")
+    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_topic, x.get("prods") or strip_products(x["slug"], crop), crop or "")
     inner = ""
     if x["slug"] in SERIES and path.startswith("/guides/"):
         _n = SERIES.index(x["slug"]) + 1
@@ -856,11 +856,12 @@ render("/crop-problems", "Crop Problems: Causes, Signs and What to Do | GBO",
        + enquiry_box(), None, [("Knowledge", "/knowledge"), ("Crop problems", None)], "0.8")
 for x in PROBLEMS: article_page(f"/crop-problems/{x['slug']}", "Crop problems", "/crop-problems", x, x["crop"], [(f"problem-{x['slug']}.webp", f"Clear field photo showing {x['h1'].split(':')[0].lower()}")])
 exec(open(os.path.join(ROOT, "micro_build.py"), encoding="utf-8").read())
+exec(open(os.path.join(ROOT, "topics_build.py"), encoding="utf-8").read())  # topic hubs (content_topics.py)
 start("/guides")
 render("/guides", "Farming Guides: Biostimulants, Compost, Soil Tests | GBO",
        "Plain farming guides from Gujarat Bio Organics: biostimulants, tired soil, compost and humic acid, and how to take a soil sample.",
        hero("Farming guides", "Plain answers to the questions farmers ask us most.", [("Knowledge", "/knowledge"), ("Guides", None)]) + sec('<p class="answer">New: the <a href="/plant-science-series">Plant Science Series</a>, six guides on roots, plant hormones and biostimulant science by Gafar Laiya.</p>')
-       + sec('<div class="grid">' + "".join(card(f"/guides/{g['slug']}", g["h1"], g["desc"], "Guide") for g in GUIDES) + "</div>") + enquiry_box(), None, [("Knowledge", "/knowledge"), ("Guides", None)], "0.7")
+       + TOPIC_CHIPS + sec('<div class="grid">' + "".join(card(f"/guides/{g['slug']}", g["h1"], g["desc"], "Guide") for g in GUIDES) + "</div>") + enquiry_box(), None, [("Knowledge", "/knowledge"), ("Guides", None)], "0.7")
 _B2BL = {  # topic guides -> matching business pages on b2b (keyword anchors, one short block)
     "which-biofertilizers-to-use": [("biofertilisers-manufacturer-india", "Biofertiliser manufacturer in India: bulk, private label and export"), ("resources/types-of-biofertilizers", "Types of biofertilizers and what each one does")],
     "compost-and-humic-acid": [("humic-acid-manufacturer-india", "Humic acid manufacturer in India: powder, granules and liquid"), ("resources/humic-acid-uses-in-agriculture", "Humic acid uses in agriculture")],
@@ -955,7 +956,8 @@ TOPIC_HUB = {
           ("/guides/organic-vs-natural-farming", "Organic vs natural farming", "Inputs, certification, conversion period and markets side by side."),
           ("/guides/how-to-start-composting", "How to start composting", "The base of an organic farm: materials, moisture, turning and when compost is ready."),
           ("/guides/biological-pest-and-disease-control", "Biological pest and disease control", "Prevention first, then the biological tools that fit it."),
-          ("/guides/reduce-chemical-fertilizer-without-yield-loss", "Reduce chemical fertilizer step by step", "Test, cut what is not needed, build organic matter, and change one plot first.")]),
+          ("/guides/reduce-chemical-fertilizer-without-yield-loss", "Reduce chemical fertilizer step by step", "Test, cut what is not needed, build organic matter, and change one plot first."),
+          TOPIC_ORG_HUB_ADD]),
  "soil": dict(
    title="Soil Health: Start Here, Guides and Articles | GBO",
    desc="Soil health for Indian farmers: how to take a soil sample, organic matter, soil life, hard soil, locked phosphorus and compost, with guides and articles.",

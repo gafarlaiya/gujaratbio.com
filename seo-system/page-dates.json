@@ -1,8 +1,8 @@
 {
 "/": [
 "2026-10-21",
-"2026-12-24",
-"4bd82a312e98"
+"2026-12-26",
+"149f9b473f97"
 ],
 "/404": [
 "2026-11-13",
@@ -251,8 +251,8 @@
 ],
 "/articles/topic/organic": [
 "2026-11-08",
-"2026-12-19",
-"dea50ec79cd5"
+"2026-12-26",
+"1a82e45ac678"
 ],
 "/articles/topic/soil": [
 "2026-11-09",
@@ -481,13 +481,28 @@
 ],
 "/guides": [
 "2026-10-21",
-"2026-12-19",
-"17fb6af76363"
+"2026-12-26",
+"a07cf2b2808e"
+],
+"/guides/amino-acid-fertilizer": [
+"2026-12-26",
+"2026-12-26",
+"b7888852f199"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
 "2026-12-18",
 "11f6b2337cb4"
+],
+"/guides/azotobacter-biofertilizer": [
+"2026-12-26",
+"2026-12-26",
+"2a844337a036"
+],
+"/guides/biofertilizers": [
+"2026-12-26",
+"2026-12-26",
+"c6eca8bd3066"
 ],
 "/guides/biofertilizers-what-they-can-and-cannot-do": [
 "2026-11-30",
@@ -498,6 +513,11 @@
 "2026-11-18",
 "2026-12-18",
 "b269c6bf8dc2"
+],
+"/guides/biostimulant-vs-plant-growth-regulator": [
+"2026-12-26",
+"2026-12-26",
+"355d078e2229"
 ],
 "/guides/biostimulants-for-salinity-and-drought-stress": [
 "2026-10-30",
@@ -519,6 +539,11 @@
 "2026-12-18",
 "27abb811e14f"
 ],
+"/guides/crop-specific-fertilizers": [
+"2026-12-26",
+"2026-12-26",
+"796624654184"
+],
 "/guides/dap-shortage-what-to-use-instead": [
 "2026-11-18",
 "2026-12-24",
@@ -533,6 +558,26 @@
 "2026-11-22",
 "2026-12-18",
 "a3a539733b4b"
+],
+"/guides/fertigation": [
+"2026-12-26",
+"2026-12-26",
+"a56cee38b2c8"
+],
+"/guides/fertilizer-for-banana": [
+"2026-12-26",
+"2026-12-26",
+"b82eca3117c4"
+],
+"/guides/fertilizer-for-coconut-tree": [
+"2026-12-26",
+"2026-12-26",
+"c9bedd6e7d8c"
+],
+"/guides/fertilizer-for-mango-tree": [
+"2026-12-26",
+"2026-12-26",
+"63d62cde38f7"
 ],
 "/guides/flower-drop-before-fruit-set": [
 "2026-11-18",
@@ -554,6 +599,16 @@
 "2026-12-18",
 "8c38061574ea"
 ],
+"/guides/fulvic-acid-uses": [
+"2026-12-26",
+"2026-12-26",
+"e569a0a9ecca"
+],
+"/guides/granular-fertilizer-and-soil-conditioner": [
+"2026-12-26",
+"2026-12-26",
+"07cd6e51d203"
+],
 "/guides/gravitropism-and-root-growth": [
 "2026-10-30",
 "2026-12-18",
@@ -573,6 +628,11 @@
 "2026-11-30",
 "2026-12-18",
 "94599087422d"
+],
+"/guides/horticulture-in-india": [
+"2026-12-26",
+"2026-12-26",
+"b4329d6f626a"
 ],
 "/guides/how-much-do-crops-remove-nutrients-per-tonne": [
 "2026-11-30",
@@ -603,6 +663,11 @@
 "2026-11-30",
 "2026-12-18",
 "74b2de462cc7"
+],
+"/guides/liquid-biofertilizer-and-how-to-apply": [
+"2026-12-26",
+"2026-12-26",
+"5b4937f43a7e"
 ],
 "/guides/mango-diseases-and-pests": [
 "2026-11-23",
@@ -644,6 +709,16 @@
 "2026-12-18",
 "ced95d371122"
 ],
+"/guides/mycorrhiza-vam-biofertilizer": [
+"2026-12-26",
+"2026-12-26",
+"5c95d68af508"
+],
+"/guides/natural-farming": [
+"2026-12-26",
+"2026-12-26",
+"982edbca5cce"
+],
 "/guides/npop-allowed-restricted-prohibited-inputs": [
 "2026-11-30",
 "2026-12-18",
@@ -663,6 +738,11 @@
 "2026-11-30",
 "2026-12-18",
 "4fd5f7870466"
+],
+"/guides/organic-fertilizer": [
+"2026-12-26",
+"2026-12-26",
+"e25095ba5f87"
 ],
 "/guides/organic-food-labels-india-fssai-rules": [
 "2026-11-30",
@@ -684,15 +764,30 @@
 "2026-12-24",
 "9b820c37bafe"
 ],
+"/guides/prom-phosphate-rich-organic-manure": [
+"2026-12-26",
+"2026-12-26",
+"e9c2079466b3"
+],
 "/guides/protein-hydrolysates-and-nutrient-use-efficiency": [
 "2026-10-30",
 "2026-12-18",
 "72336ed90194"
 ],
+"/guides/psb-kmb-zsb-biofertilizers": [
+"2026-12-26",
+"2026-12-26",
+"73609df9b78d"
+],
 "/guides/reduce-chemical-fertilizer-without-yield-loss": [
 "2026-11-18",
 "2026-12-18",
 "4212f583869c"
+],
+"/guides/rhizobium-biofertilizer": [
+"2026-12-26",
+"2026-12-26",
+"b578c4d1c830"
 ],
 "/guides/saline-soil-white-crust-salt-affected": [
 "2026-11-30",
@@ -708,6 +803,11 @@
 "2026-10-30",
 "2026-12-18",
 "27fb600d00d1"
+],
+"/guides/seaweed-fertilizer": [
+"2026-12-26",
+"2026-12-26",
+"4b3f03d30776"
 ],
 "/guides/sodic-soil-gypsum-reclamation": [
 "2026-11-30",
@@ -754,6 +854,11 @@
 "2026-12-18",
 "3d64e22e0ee2"
 ],
+"/guides/vermicompost": [
+"2026-12-26",
+"2026-12-26",
+"993c157eb38a"
+],
 "/guides/what-are-biostimulants": [
 "2026-10-21",
 "2026-12-19",
@@ -784,10 +889,15 @@
 "2026-12-18",
 "7f01827607ad"
 ],
+"/guides/zyme-granules": [
+"2026-12-26",
+"2026-12-26",
+"ccc903081bc1"
+],
 "/knowledge": [
 "2026-10-21",
-"2026-12-19",
-"65661f3b6ea1"
+"2026-12-26",
+"aca9e5ea053a"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
@@ -1333,6 +1443,36 @@
 "2026-10-21",
 "2026-12-18",
 "78d820db4a90"
+],
+"/topics/biofertilizers": [
+"2026-12-26",
+"2026-12-26",
+"93d8ad53e6bb"
+],
+"/topics/biostimulants": [
+"2026-12-26",
+"2026-12-26",
+"1a3cde4a3066"
+],
+"/topics/crop-nutrition": [
+"2026-12-26",
+"2026-12-26",
+"1110ee3bcf60"
+],
+"/topics/granules": [
+"2026-12-26",
+"2026-12-26",
+"fccb6450ff3c"
+],
+"/topics/horticulture": [
+"2026-12-26",
+"2026-12-26",
+"e164b9efae96"
+],
+"/topics/organic-fertilizer": [
+"2026-12-26",
+"2026-12-26",
+"256f05504014"
 ],
 "/where-to-buy": [
 "2026-10-21",
