@@ -1,0 +1,118 @@
+### /crops/mango
+0	<a href="/articles/biostimulants-for-mango-flowering">Which biostimulant helps mango flowering and fruit set, and what does the research say?</a>
+1	Seaweed, humic, fulvic and amino acids on mango: what trials found for flowering and fruit set, when each fits, what to avoid at bloom, how
+### /articles/biostimulants-for-mango-flowering
+2	Which biostimulant helps mango flowering? What research says
+3	Seaweed, humic, fulvic and amino acids on mango: what trials found for flowering and fruit set, when each fits, what to avoid at bloom, how to check.
+4	<a href="/">Home</a> / <a href="/articles">Articles</a> / Which biostimulant helps mango flowering and...
+5	Which biostimulant helps mango flowering and fruit set, and what does the research say?
+6	Seaweed, humic, fulvic and amino acids on mango: what trials found for flowering and fruit set, when each fits, what to avoid at bloom, how to check.
+7	Shoot age, cool nights, dry soil, low nitrogen and tree reserves decide mango flowering first. Biostimulants come second. In single-season Indian trials, seaweed extract and humic acid sprayed before panicles appeared were followed by better flowering or fruit retention. Amino acid results are mixed. Spray nothing at full bloom, and buy only Schedule VI products.
+8	Updated 2026-12-26
+9	Every winter, growers ask which spray will bring more mango flowers. The honest answer has two parts. First, the tree itself decides most of it. Second, a few biostimulant types have been tested on mango, and the results are useful but limited. This page covers what those studies found and where each type fits. For the month-by-month schedule, see <a href="/guides/mango-flowering-care">mango flowering care</a>. For the next few weeks of water and nitrogen, see <a href="/articles/mango-before-flowering-next-30-days">mango before flowering</a>.
+10	What decides flowering before any spray
+11	A biostimulant works on a tree that is already able to flower. These come first:
+12	<strong>Shoot age.</strong> A <a href="https://www.scielo.br/j/bjpp/a/M3wyHvkcRMyrBrkTrzvzjyz/?lang=en" rel="noopener" target="_blank">review of mango reproductive physiology</a> calls the age of the last flush "the critical component" for flowering in the tropics. Stems generally need to rest for about four to five months. Young stems tend to give leafy shoots.
+13	<strong>Cool nights.</strong> The same review says flowering in the subtropics is mainly governed by chilling temperatures.
+14	<strong>Dry soil.</strong> Mild water stress discourages new shoots, so the existing shoots can keep resting.
+15	<strong>Low nitrogen.</strong> High nitrogen promotes frequent leafy flushes, which delay flowering.
+16	<strong>Tree reserves.</strong> A <a href="https://publish.csiro.au/FP/FP23195" rel="noopener" target="_blank">review on carbohydrates in mango</a> reports that flowering and fruiting are limited by stored sugars and starch, more so after a heavy crop. A heavy crop also slows the refilling of starch.
+17	Fruit set has its own limits. A <a href="https://agritech.tnau.ac.in/horticulture/pdf/Management%20of%20Production%20Problems%20in%20Tropical%20Fruit%20Crops.pdf" rel="noopener" target="_blank">TNAU chapter on mango</a> says a panicle may carry 1,000 to 6,000 flowers, and that in nature more than half of mango flowers receive no pollen. Cloudy, humid weather slows the insects that carry pollen.
+18	So no spray can turn a young shoot into a flowering one, or replace cold nights. If part of your orchard flowers late, read <a href="/guides/mango-uneven-flowering">uneven flowering</a> first. For the full year on mango, see the <a href="/crops/mango">mango crop page</a>.
+19	What studies on mango report
+20	These are the studies we could open and read. Each result is what that one study found, on that variety and in that place.
+21	Study
+22	When it was applied
+23	What that study found
+24	<a href="https://plantarchives.org/article/241%20IMPACT-OF-VARIOUS-NUTRIENT-SUBSTANCES-THROUGH-FOLIAR-SPRAY-ON-GROWTH-AND-REPRODUCTIVE-ATTRIBUTES-IN-MANGO-%28MANGIFERA-INDICA-L.%29-CV.-MALLIKA.pdf" rel="noopener" target="_blank">Mallika, Arabhavi, Karnataka, 2023-24</a>
+25	Foliar, 1% and 2%, in October and December before panicles came, then at pea and lemon size
+26	At 2%, flowering came 85 days after the first spray, against 102 with a water spray. Panicles per tree were 81 against 56. Hermaphrodite flowers were 25.5% against 18.3%. Fruit set was 11.4% against 6.0%
+27	One season. Another organic liquid in the same trial did better
+28	<a href="https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/492762" rel="noopener" target="_blank">Kesar, Navsari Agricultural University, 2012-13</a>
+29	Foliar, 0.1 to 0.3%, third week of October, at flower bud initiation
+30	0.1% humic acid came close behind the top treatment for fruit retention and gave the highest yield, on par with salicylic acid
+31	One season. A thesis, not a journal paper
+32	Humic and fulvic
+33	<a href="https://www.scielo.br/j/fruit/a/ccN8wwm6T5kKc43GLGYN8qr/?ilang=es" rel="noopener" target="_blank">Tommy Atkins, Petrolina, Brazil</a>
+34	Through drip, in four splits from the end of the natural fruit drop
+35	Yield rose by about 14 to 15% at the top-performing doses. Fruit weight rose 5 to 8%
+36	Flowering was not measured. Applied after fruit set
+37	Fulvic acid
+38	<a href="https://journals.ekb.eg/article_308356_25002987f68a535f5d63c5ec6cf4cc76.pdf" rel="noopener" target="_blank">Taimour, Sohag, Egypt</a>
+39	Foliar, before flowering, after fruit set and a month later
+40	For yield, fulvic acid alone did less than NAA, a plant growth regulator, alone. The two together gave the highest yield
+41	Flowering not measured. Some figures in the paper conflict
+42	Amino acids
+43	<a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/157024/1/Amino-acids-on-mango-yield-and-fruit-quality-at-Submedio-Sao-Francisco-region-Brazil..pdf" rel="noopener" target="_blank">Tommy Atkins, Brazil</a>
+44	Foliar, on panicles about 5 cm long
+45	In one of two experiments, panicles grew 12 to 21% longer. More fruit per tree, but not a significant difference
+46	Short conference paper. No effect in the first experiment
+47	Amino acids with micronutrients
+48	<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8540748/" rel="noopener" target="_blank">Fagri Kalan, Egypt</a>
+49	Foliar, four times, starting at full bloom
+50	The top combined spray raised fruit set by about 20% over untreated trees
+51	Cannot separate the amino acids from the micronutrients
+52	Three points stand out. In the Indian studies, seaweed extract and humic acid were sprayed before panicles appeared. The amino acid results are mixed. And most trials ran for one or two seasons in one orchard. Treat them as reasons to test on a few trees, not as proof.
+53	When each type fits in the season
+54	Where the studies above placed a biostimulant
+55	Watch out for
+56	Before panicles appear
+57	Mature shoots resting, buds forming
+58	Seaweed extract and humic acid sprays in the Indian trials
+59	Amino acid products carry some nitrogen. High nitrogen promotes leafy flushes
+60	Panicle emergence and lengthening
+61	Panicles pushing out
+62	Amino acids on young panicles in the Brazil trial
+63	This is also when hopper and mildew protection happens. Do not add products to that tank without checking
+64	Flowers open, insects pollinate
+65	None in Indian guidance
+66	See the next section
+67	Fruit set to marble size
+68	Small fruits hold or drop
+69	Seaweed at pea and lemon size; humic and fulvic through drip after the natural drop
+70	Rain, heat and water swings also cause drop
+71	Timing shifts with region, variety and year. Count from your own flowering date, not a neighbour's. For how each type works inside the plant, see <a href="/guides/what-are-biostimulants">what are biostimulants</a> and <a href="/guides/seaweed-extracts-and-plant-physiology">seaweed extracts and plant physiology</a>.
+72	What not to do at full bloom
+73	<strong>Do not spray during flower opening and pollination.</strong> The national <a href="https://agritech.tnau.ac.in/horticulture/pdf/tech_bulletin/national/IPM-Mango-Revised-Sept2011.pdf" rel="noopener" target="_blank">IPM schedule for mango</a> says insecticide and fungicide sprays should be avoided at this stage, and spraying should be avoided during full bloom. It also advises keeping bee hives in the orchard. One Egyptian trial above sprayed at full bloom. The Indian schedule advises against it, so ask your KVK before any bloom spray.
+74	<strong>Do not mix many products in one tank.</strong> A <a href="https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-122.html" rel="noopener" target="_blank">Purdue University guide</a> warns that mixing can cause gels and clogging, crop injury a few hours to several days later, and weaker action. Sometimes weaker action is the only sign. Do a jar test with the same water before you fill the tank, and follow the labels.
+75	<strong>Do not judge a spray by one season.</strong> TNAU notes that rain at flowering washes away pollen and brings hoppers. A bad year can hide a good product, and a good year can flatter a poor one.
+76	<strong>Do not try to rescue a late flush with extra sprays.</strong> The shoots need time, not more products.
+77	How to judge a product before you buy
+78	Since 23 February 2021, biostimulants in India have been regulated under the Fertiliser (Control) Order, according to the <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081" rel="noopener" target="_blank">Ministry of Agriculture</a>. Schedule VI has nine categories, including botanical extracts (which include seaweed extracts), protein hydrolysates and amino acids, and humic and fulvic acids. Provisional registrations became invalid from 17 June 2025. In September 2025 the Ministry said only 146 products had been included in Schedule VI. Check with your state agriculture department for the current list.
+79	Before you pay:
+80	Read the label. Find the Schedule VI category and the contents it claims.
+81	Ask the seller for the test report of the batch you are buying.
+82	Ask which stage the label recommends, and why that stage.
+83	Ask whether it can be mixed with your hopper or mildew spray. If the label does not say, keep them apart.
+84	Try it first on a few trees, with a few untreated trees beside them, and note flowering date, panicle count and fruit held.
+85	From our plant at Shihor
+86	Gujarat Bio Organics has worked with mango growers since 2006. We make our biostimulants in our own plant at GIDC Shihor, Bhavnagar, and extract seaweed and humic in-house by a mild process, without harsh chemicals, very high pH or heat.
+87	Send your variety, tree age, the date of the last flush and what you plan to spray to +91 99787 91167 (call or WhatsApp). We will tell you what to check first.
+88	<a href="https://www.scielo.br/j/bjpp/a/M3wyHvkcRMyrBrkTrzvzjyz/?lang=en" rel="noopener" target="_blank">Davenport (2007), Reproductive physiology of mango, Brazilian Journal of Plant Physiology</a>
+89	<a href="https://publish.csiro.au/FP/FP23195" rel="noopener" target="_blank">Rossouw et al., The roles of non-structural carbohydrates in fruiting: a review focusing on mango, Functional Plant Biology</a>
+90	<a href="https://agritech.tnau.ac.in/horticulture/pdf/Management%20of%20Production%20Problems%20in%20Tropical%20Fruit%20Crops.pdf" rel="noopener" target="_blank">TNAU Agritech: Management of production problems in tropical fruit crops</a>
+91	<a href="https://agritech.tnau.ac.in/horticulture/pdf/tech_bulletin/national/IPM-Mango-Revised-Sept2011.pdf" rel="noopener" target="_blank">National Horticulture Mission: IPM schedule for mango pests</a>
+92	<a href="https://plantarchives.org/article/241%20IMPACT-OF-VARIOUS-NUTRIENT-SUBSTANCES-THROUGH-FOLIAR-SPRAY-ON-GROWTH-AND-REPRODUCTIVE-ATTRIBUTES-IN-MANGO-%28MANGIFERA-INDICA-L.%29-CV.-MALLIKA.pdf" rel="noopener" target="_blank">Kavyashree et al. (2025), Foliar nutrient substances on mango cv. Mallika, Plant Archives</a>
+93	<a href="https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/492762" rel="noopener" target="_blank">Ngullie (2014), Salicylic acid and humic acid on flowering and fruiting of mango cv. Kesar, Navsari Agricultural University thesis</a>
+94	<a href="https://www.scielo.br/j/fruit/a/ccN8wwm6T5kKc43GLGYN8qr/?ilang=es" rel="noopener" target="_blank">Martins et al. (2026), Tommy Atkins mango with humic substance-based biostimulants, Fruit Crops Science Journal</a>
+95	<a href="https://journals.ekb.eg/article_308356_25002987f68a535f5d63c5ec6cf4cc76.pdf" rel="noopener" target="_blank">Hussein et al. (2023), NAA and fulvic acid spray on Taimour mango, Alexandria Science Exchange Journal</a>
+96	<a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/157024/1/Amino-acids-on-mango-yield-and-fruit-quality-at-Submedio-Sao-Francisco-region-Brazil..pdf" rel="noopener" target="_blank">Mouco et al. (2005), Amino acids on mango yield and fruit quality, Brazil, Embrapa</a>
+97	<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8540748/" rel="noopener" target="_blank">Kheir et al. (2021), Micronutrients and amino acids on mango in arid regions, Plants</a>
+98	<a href="https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-122.html" rel="noopener" target="_blank">Purdue Extension PPP-122: Avoid tank mixing errors</a>
+99	<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2165081" rel="noopener" target="_blank">PIB, Ministry of Agriculture: Regulation of biostimulant products under FCO, 1985 (9 Sep 2025)</a>
+100	<a href="#what-decides-flowering-before-any-spray">What decides flowering before any spray</a>
+101	<a href="#what-studies-on-mango-report">What studies on mango report</a>
+102	<a href="#when-each-type-fits-in-the-season">When each type fits in the season</a>
+103	<a href="#what-not-to-do-at-full-bloom">What not to do at full bloom</a>
+104	<a href="#how-to-judge-a-product-before-you-buy">How to judge a product before you buy</a>
+105	<a href="#from-our-plant-at-shihor">From our plant at Shihor</a>
+106	Can a biostimulant make a late-flushed shoot flower?
+107	None of the studies we read shows that. A review of mango physiology says the age of the last flush is critical for flowering in the tropics, and young stems tend to give leafy shoots. Give late shoots time, and keep water and nitrogen off.
+108	Is one good trial enough to choose a product?
+109	No. The Indian seaweed and humic acid trials each ran for one season in one place. Results can change with variety, soil and weather. Test on a few trees beside untreated ones before you treat the whole orchard.
+110	Can I mix a biostimulant with my hopper or mildew spray?
+111	Only if both labels allow it. Mixing can cause gels, crop injury or weaker action, and weaker action may be the only sign. Do a jar test with your own water first.
+112	Is humic acid through drip useful at flowering?
+113	The Brazil drip study applied humic and fulvic products after the natural fruit drop, and it did not measure flowering. It reported larger yield and fruit weight, so it speaks to fruit fill, not to flowering.
+114	How do I know a biostimulant is legal to sell?
+115	It must be included in Schedule VI of the Fertiliser (Control) Order. The Ministry of Agriculture runs a farmer helpline, 1800-180-1551. Check with your state agriculture department for the current list.

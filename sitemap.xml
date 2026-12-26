@@ -4,7 +4,7 @@
 <url><loc>https://www.gujaratbio.com/crops</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/sugarcane</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/potato</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.gujaratbio.com/crops/mango</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.gujaratbio.com/crops/mango</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/apple</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/banana</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/citrus</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
@@ -187,15 +187,16 @@
 <url><loc>https://www.gujaratbio.com/tools/fertilizer-dose-calculator</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/topic/soil</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/topic/organic</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://www.gujaratbio.com/articles</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://www.gujaratbio.com/articles/apple-leaf-fall-before-dormancy</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/articles</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
+<url><loc>https://www.gujaratbio.com/articles/biostimulants-for-mango-flowering</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/articles/apple-leaf-fall-before-dormancy</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/ascophyllum-sargassum-kappaphycus-difference</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/cumin-sowing-seed-rate-spacing-first-irrigation</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/frost-potato-cumin-what-to-do</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-<url><loc>https://www.gujaratbio.com/articles/grapes-after-october-pruning-first-45-days</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-<url><loc>https://www.gujaratbio.com/articles/mango-before-flowering-next-30-days</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/articles/grapes-after-october-pruning-first-45-days</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/articles/mango-before-flowering-next-30-days</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/mild-vs-harsh-seaweed-extraction</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-<url><loc>https://www.gujaratbio.com/articles/potato-bulking-stage-water-and-care</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/articles/potato-bulking-stage-water-and-care</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/read-irrigation-water-test-before-rabi</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/when-to-spray-seaweed-extract</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/articles/is-poor-soil-making-banana-farming-harder-than-it</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
@@ -266,6 +267,7 @@
 <url><loc>https://www.gujaratbio.com/gu/about</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/articles/apple-leaf-fall-before-dormancy</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/articles/ascophyllum-sargassum-kappaphycus-difference</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/gu/articles/biostimulants-for-mango-flowering</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/articles/cumin-sowing-seed-rate-spacing-first-irrigation</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/articles/frost-potato-cumin-what-to-do</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/articles/grapes-after-october-pruning-first-45-days</loc><priority>0.6</priority></url>
@@ -468,6 +470,7 @@
 <url><loc>https://www.gujaratbio.com/hi/about</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/articles/apple-leaf-fall-before-dormancy</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/articles/ascophyllum-sargassum-kappaphycus-difference</loc><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/hi/articles/biostimulants-for-mango-flowering</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/articles/cumin-sowing-seed-rate-spacing-first-irrigation</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/articles/frost-potato-cumin-what-to-do</loc><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/articles/grapes-after-october-pruning-first-45-days</loc><priority>0.6</priority></url>
