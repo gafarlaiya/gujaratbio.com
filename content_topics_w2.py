@@ -87,7 +87,7 @@ TOPIC_W2 = [
          "It aims to start natural farming on 7.5 lakh hectares in 15,000 clusters and reach 1 crore farmers.",
          "It plans 10,000 bio-input resource centres where farmers can buy ready preparations such as jeevamrut, and 30,000 Krishi Sakhis to train and support farmers.",
          "About 2,000 model farms are planned at KVKs, agricultural universities and on farmers' fields.",
-         ("html", "Details and guidelines are on the <a href=\"https://naturalfarming.dac.gov.in/\" rel=\"noopener\" target=\"_blank\">National Mission on Natural Farming portal</a>. For the method itself, see <a href=\"/guides/natural-farming\">natural farming</a> and <a href=\"/guides/jeevamrut\">jeevamrut</a>.")]),
+         ("html", "<p>Details and guidelines are on the <a href=\"https://naturalfarming.dac.gov.in/\" rel=\"noopener\" target=\"_blank\">National Mission on Natural Farming portal</a>. For the method itself, see <a href=\"/guides/natural-farming\">natural farming</a> and <a href=\"/guides/jeevamrut\">jeevamrut</a>.</p>")]),
        ("How a farmer joins", [
          "Talk to your district agriculture office, the ATMA office or your KVK and ask which organic or natural farming cluster is open in your area this year.",
          "Most support goes through groups, so it helps to join with neighbouring farmers whose fields are close together.",
@@ -128,7 +128,7 @@ TOPIC_W2 = [
          "Food without synthetic pesticide residues.",
          "More birds, pollinators and natural enemies of pests on the farm.",
          "Less nitrate washing into wells and rivers.",
-         ("html", "At Gujarat Bio Organics we believe every person should have clean, healthy, residue-free food, and that we must hand fertile soil to the next generation. Read <a href=\"/our-impact\">our impact</a>.")]),
+         ("html", "<p>At Gujarat Bio Organics we believe every person should have clean, healthy, residue-free food, and that we must hand fertile soil to the next generation. Read <a href=\"/our-impact\">our impact</a>.</p>")]),
        ("The trade-offs to plan for", [
          ("html", _TH([
            ["Yield", "Can dip in the first seasons on soil used to heavy chemicals, then recover as the soil improves", "<a href=\"/guides/organic-vs-conventional-yields-what-studies-find\">What studies find on yields</a>"],
@@ -393,7 +393,7 @@ TOPIC_W2 = [
          "Skilled pruning labour every year.",
          "Weaker results on poor soil or with salty water.",
          "Converting an old orchard is not the same thing; old trees can be rejuvenated by heavy pruning, but that is a separate practice.",
-         ("html", "Support for new orchards and drip is available through MIDH and state horticulture departments. See <a href=\"/guides/horticulture-in-india\">horticulture in India</a>.")]),
+         ("html", "<p>Support for new orchards and drip is available through MIDH and state horticulture departments. See <a href=\"/guides/horticulture-in-india\">horticulture in India</a>.</p>")]),
        ("Feeding high-density orchards with Gujarat Bio Organics", [
          ("html", "<p>Our liquid formulas, such as <a href=\"/products/immunity-fruit-special\">Immunity Fruit Special</a>, your crop's Immunity Special and <a href=\"/products/immunity-npk-consortia\">Immunity NPK Consortia</a>, go through drip as part of a stage-wise programme. Send your crop, spacing, tree age and drip system on " + _WAH + ". See also <a href=\"/guides/fruit-tree-fertilizer-by-age\">fruit tree fertilizer by age</a>.</p>")]),
       ],
@@ -453,7 +453,7 @@ TOPIC_W2 = [
        ("Stage by stage", [
          ("html", _TH([
            ["Sowing or planting", "Roots and soil life", "Humic acid, biofertilizers, mycorrhiza", "<a href=\"/guides/humic-acid-and-root-zone-development\">Humic acid and roots</a>"],
-           ["Transplanting", "New roots, less shock", "Seaweed extract, amino acids", "<a href=\"/guides/seaweed-fertilizer\">Seaweed fertilizer</a>"],
+           ["Transplanting", "New roots, less shock", "Seaweed extract and amino acids", "<a href=\"/guides/seaweed-fertilizer\">Seaweed fertilizer</a>"],
            ["Vegetative growth", "Healthy leaves, nutrient uptake", "Fulvic acid with micronutrients; amino acids", "<a href=\"/guides/fulvic-acid-uses\">Fulvic acid uses</a>"],
            ["Before and at flowering", "Even flowering, pollen", "Seaweed extract, with boron where short", "<a href=\"/articles/when-to-spray-seaweed-extract\">When to spray seaweed</a>"],
            ["Fruit set", "Holding the set", "Seaweed extract, amino acids, with calcium where needed", "<a href=\"/guides/flower-drop-before-fruit-set\">Flower drop</a>"],
