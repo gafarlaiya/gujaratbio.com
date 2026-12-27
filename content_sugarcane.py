@@ -21,16 +21,16 @@ SC_GANNA = {"/crops/sugarcane": "https://ganna.in/", "/products/immunity-sugarca
 SC_DOSE = [
     ("With every fertilizer dose", "Immunity Granules", "1 bag (8 kg)", "2.5 bags (20 kg)", "Mix evenly with your regular fertilizer",
      "Each of the 4 fertilizer doses: 4 bags per vigha, 10 bags per acre in a season"),
-    ("Root zone, 1st", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone",
+    ("Root zone, 1st", "Immunity Sugarcane Special", "500 ml", "1 litre", "Drip fertigation or soil drench, evenly near the root zone",
      "New planting: right after planting, or as soon as possible. Ratoon: after cutting the old crop and the first irrigation"),
-    ("Root zone, 2nd", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone", "After the 2nd fertilizer dose"),
-    ("Root zone, 3rd", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone", "After the 3rd fertilizer dose"),
+    ("Root zone, 2nd", "Immunity Sugarcane Special", "500 ml", "1 litre", "Drip fertigation or soil drench, evenly near the root zone", "After the 2nd fertilizer dose"),
+    ("Root zone, 3rd", "Immunity Sugarcane Special", "500 ml", "1 litre", "Drip fertigation or soil drench, evenly near the root zone", "After the 3rd fertilizer dose"),
     ("Foliar sprays, 3 to 4", "Sugarcane Special + Immunity Gold", "50 ml + 50 ml per 15 litre pump", "50 ml + 50 ml per 15 litre pump; the total depends on how many pumps you use",
      "Foliar spray, early morning or late afternoon", "1st spray after 25 days, 2nd after 60 days, 3rd and 4th by crop stage and need"),
 ]
-SC_TOTAL = ("For one acre in a season: Immunity Granules 10 bags (8 kg each); Immunity Sugarcane Special 3.75 litres near the root zone "
-            "(1.5 litres per vigha), plus 50 ml for every 15 litre spray pump; Immunity Gold 50 ml for every spray pump.")
-SC_ANSWER = ("For one acre (2.5 Gujarat vigha), apply 500 ml of Immunity Sugarcane Special per vigha (1.25 litres per acre) near the root zone, "
+SC_TOTAL = ("For one acre in a season: Immunity Granules 10 bags (8 kg each); Immunity Sugarcane Special 3 litres near the root zone "
+            "(500 ml per vigha each time), plus 50 ml for every 15 litre spray pump; Immunity Gold 50 ml for every spray pump.")
+SC_ANSWER = ("For one acre (2.5 Gujarat vigha), apply 500 ml of Immunity Sugarcane Special per vigha (1 litre per acre) near the root zone, "
              "by drip or drench, 3 times a season: right after planting (in ratoon, after cutting and the first irrigation), after the 2nd "
              "fertilizer dose and after the 3rd. Spray 50 ml Sugarcane Special + 50 ml Immunity Gold per 15 litre pump, 3 to 4 times.")
 SC_HERB = ("Immunity Granules can be used with chemical fertilizers and biofertilizers. Mix Sugarcane Special and Gold with a fertilizer, "
@@ -178,8 +178,8 @@ def sc_product_first():
         return f'{esc(pk)} &middot; price on WhatsApp'
     opts = "".join(f'<label><input type="radio" name="scpack" value="{esc(pk)}"{" checked" if pk == "1 L" else ""}><span>{lab(pk)}</span></label>' for pk in SC_PACKS)
     return sec(f'<h3>Choose a pack</h3><div class="scpacks" role="radiogroup" aria-label="Pack size">{opts}</div>'
-               '<p><b>Coverage:</b> 1 litre is enough for one root-zone application on 2 vigha (500 ml per vigha). '
-               'One acre needs 3.75 litres for the 3 root-zone applications in a season, so a 5 litre pack covers them with 1.25 litres left for sprays at 50 ml per pump.</p>'
+               '<p><b>Coverage:</b> 1 litre is enough for one root-zone application on 1 acre (500 ml per vigha). '
+               'One acre needs 3 litres for the 3 root-zone applications in a season, so a 5 litre pack covers them with 2 litres left for sprays at 50 ml per pump.</p>'
                + (f"<p><b>Delivery:</b> {esc(SC_DELIVERY)}</p>" if SC_DELIVERY else '<p><b>Where to get it:</b> most co-operative societies (mandali) in Surat and Navsari districts, or order on WhatsApp.</p>')
                + f'<div class="btns">{sc_wa("sc_order", "Order on WhatsApp")}<a class="btn btn-line" href="#dose">Dose table</a></div>')
 
