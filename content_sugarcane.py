@@ -82,7 +82,8 @@ def sc_hero(path, kind):
     pr = _price_txt(SC_PRICE, "1 L")
     price = f"1 litre: {pr}" if pr else "Packs 250 ml, 500 ml, 1 L and 5 L. Today's price on WhatsApp"
     v = SC_PROOF[0]
-    return (f'<section class="hero mhero schero"><div class="wrap"><div class="hero-grid"><div>{crumbs}'
+    return (f'<section class="hero mhero schero"><div class="wrap"><div class="hero-grid"><div>{crumbs}' +
+            (f'<div class="scthumb">{pimg(PBY["immunity-sugarcane-special"])}</div>' if kind != "crop" else "") +
             f'<p class="kick">Immunity Sugarcane Programme: Sugarcane Special + Granules + Gold</p><h1>{esc(h1)}</h1><p class="lead"></p>'
             '<ul class="scdose"><li><b>20–30 kg</b><span>Granules per acre at planting</span></li>'
             '<li><b>1.25–1.75 L</b><span>Sugarcane Special per acre, first drench</span></li>'
@@ -196,6 +197,7 @@ SC_CSS = (".schero .scdose{list-style:none;padding:0;margin:4px 0 10px;display:g
           ".scpacks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.scpacks label{cursor:pointer}.scpacks input{position:absolute;opacity:0}"
           ".scpacks span{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}.scpacks input:checked+span{border-color:var(--leaf);background:var(--turl)}"
           ".scpacks input:focus-visible+span{outline:2px solid var(--leafd)}"
-          "@media(max-width:820px){.scproofs{grid-template-columns:1fr}}"
+          ".scthumb{display:none}@media(max-width:820px){.scproofs{grid-template-columns:1fr}}"
           "@media(max-width:720px){.schero .scdose{gap:6px}.schero .scdose li{padding:6px 7px}.schero .scdose b{font-size:1.02rem}.schero .scdose span{font-size:.74rem}"
-          ".schero .scproof{font-size:.86rem;margin-bottom:10px}.schero .mside{display:none}.schero .trust{display:none}}")
+          ".schero .scproof{font-size:.86rem;margin-bottom:10px}.schero .mside{display:none}.schero .trust{display:none}"
+          ".scthumb{display:block;float:right;width:64px;margin:0 0 6px 10px}.scthumb img{width:64px;height:auto;max-height:150px;object-fit:contain;background:#fff;border-radius:8px}}")
