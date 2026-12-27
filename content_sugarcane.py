@@ -17,10 +17,10 @@ SC_PAGES = ("/crops/sugarcane", "/products/immunity-sugarcane-special", "/crop-p
 SC_GANNA = {"/crops/sugarcane": "https://ganna.in/", "/products/immunity-sugarcane-special": "https://ganna.in/products/immunity-sugarcane-special/",
             "/crop-problems/sugarcane-poor-germination": "https://ganna.in/blog/sugarcane-germination-gap/"}
 
-# Dose schedule: (stage, product, per vigha, per acre, method, timing). 1 acre = 2.5 Gujarat vigha.
+# Dose schedule: (stage, product, per vigha, per acre, method, timing). Owner: no vigha-acre conversion on the pages.
 SC_DOSE = [
-    ("With every fertilizer dose", "Immunity Granules", "1 bag (8 kg)", "2.5 bags (20 kg)", "Mix evenly with your regular fertilizer",
-     "Each of the 4 fertilizer doses: 4 bags per vigha, 10 bags per acre in a season"),
+    ("With every fertilizer dose", "Immunity Granules", "1 bag (8 kg)", "", "Mix evenly with your regular fertilizer",
+     "Each of the 4 fertilizer doses: 4 bags per vigha in a season"),
     ("Root zone, 1st", "Immunity Sugarcane Special", "500 ml", "1 litre", "Drip fertigation or soil drench, evenly near the root zone",
      "New planting: right after planting, or as soon as possible. Ratoon: after cutting the old crop and the first irrigation"),
     ("Root zone, 2nd", "Immunity Sugarcane Special", "500 ml", "1 litre", "Drip fertigation or soil drench, evenly near the root zone", "After the 2nd fertilizer dose"),
@@ -28,9 +28,9 @@ SC_DOSE = [
     ("Foliar sprays, 3 to 4", "Sugarcane Special + Immunity Gold", "50 ml + 50 ml per 15 litre pump", "50 ml + 50 ml per 15 litre pump; the total depends on how many pumps you use",
      "Foliar spray, early morning or late afternoon", "1st spray after 25 days, 2nd after 60 days, 3rd and 4th by crop stage and need"),
 ]
-SC_TOTAL = ("For one acre in a season: Immunity Granules 10 bags (8 kg each); Immunity Sugarcane Special 3 litres near the root zone "
-            "(500 ml per vigha each time), plus 50 ml for every 15 litre spray pump; Immunity Gold 50 ml for every spray pump.")
-SC_ANSWER = ("For one acre (2.5 Gujarat vigha), apply 500 ml of Immunity Sugarcane Special per vigha (1 litre per acre) near the root zone, "
+SC_TOTAL = ("For one acre in a season: Immunity Sugarcane Special 3 litres near the root zone, plus spray quantity by the number of pumps "
+            "(50 ml Sugarcane Special + 50 ml Immunity Gold per 15 litre pump). Immunity Granules: 1 bag per vigha with each fertilizer dose.")
+SC_ANSWER = ("Apply 500 ml of Immunity Sugarcane Special per vigha (1 litre per acre) near the root zone, "
              "by drip or drench, 3 times a season: right after planting (in ratoon, after cutting and the first irrigation), after the 2nd "
              "fertilizer dose and after the 3rd. Spray 50 ml Sugarcane Special + 50 ml Immunity Gold per 15 litre pump, 3 to 4 times.")
 SC_HERB = ("Immunity Granules can be used with chemical fertilizers and biofertilizers. Mix Sugarcane Special and Gold with a fertilizer, "
@@ -52,7 +52,7 @@ SC_DISC = "One farmer's own experience, not a promise. Results vary with soil, w
 
 SC_FAQ = [
     ("How much Immunity Sugarcane Special per acre?", SC_ANSWER),
-    ("How much Immunity Granules per acre?", "1 bag (8 kg) per vigha with every fertilizer dose, mixed evenly with your regular fertilizer. With 4 fertilizer doses that is 4 bags per vigha, or 10 bags per acre, in a season. Granules can be used with chemical fertilizers and biofertilizers."),
+    ("How much Immunity Granules per acre?", "1 bag (8 kg) per vigha with every fertilizer dose, mixed evenly with your regular fertilizer. With 4 fertilizer doses that is 4 bags per vigha in a season. Granules can be used with chemical fertilizers and biofertilizers."),
     ("When do I apply Sugarcane Special near the root zone?", "Three times a season, 500 ml per vigha each time, by drip fertigation or soil drench, evenly near the root zone. New planting: right after planting, or as soon as possible. Ratoon: after cutting the old crop and the first irrigation. Then after the 2nd and after the 3rd fertilizer dose."),
     ("When should I spray Sugarcane Special and Gold?", "Mix 50 ml Sugarcane Special and 50 ml Immunity Gold in each 15 litre pump. Give 3 to 4 sprays a season: the 1st after 25 days, the 2nd after 60 days, and the 3rd and 4th by crop stage and need. Spray early in the morning or late in the afternoon."),
     ("Can I mix it with fertilizers and pesticides?", SC_HERB),
@@ -106,7 +106,7 @@ def sc_answer_box():
 def sc_dose_table():
     rows = "".join(f"<tr><td>{esc(s)}</td><td>{esc(p)}</td><td>{esc(v)}</td><td>{esc(a)}</td><td>{esc(m)}</td><td>{esc(t)}</td></tr>" for s, p, v, a, m, t in SC_DOSE)
     return ('<div class="tablewrap"><table class="packs sctab"><thead><tr><th>Stage</th><th>Product</th><th>Per vigha</th><th>Per acre</th><th>Method</th><th>Timing</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div><p class="note">Programme for {esc(SC_REGION)}. 1 acre = 2.5 Gujarat vigha. {esc(SC_HERB)}</p>')
+            f'<tbody>{rows}</tbody></table></div><p class="note">Programme for {esc(SC_REGION)}. {esc(SC_HERB)}</p>')
 
 def sc_stage_chips():
     return ('<p class="scq2">What stage is your sugarcane at? One tap opens WhatsApp with your stage typed in.</p><div class="chips scchips">'
