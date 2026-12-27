@@ -103,13 +103,8 @@ DEEP = {
   hook="Every gap in a sugarcane row is a clump that never pays you back, for the plant crop and every ratoon after it. Gaps are cheapest to prevent on planting day and most expensive to ignore.",
   add=[("Why a gap costs more than it looks", [
          ("html", "<p>Sugarcane is a long crop, and a ratoon grows back from the same stubble. A gap in the plant crop stays a gap in the first and second ratoon unless it is filled early. Neighbouring clumps do send out more tillers into the space, but rarely enough to make up the loss, and late tillers often die before harvest.</p>")]),
-       ("Planting-day checklist", [
-         "Take setts from a healthy nursery crop that is about 8 to 10 months old. Old, mature cane germinates more slowly.",
-         "Plant within a day of cutting; setts that dry in the sun lose buds.",
-         "Check buds before planting: plump, firm buds with no damage. Discard setts with dried, split or red-rotted tissue.",
-         "Plant into soil that is moist but not muddy; irrigate lightly soon after if the soil is dry.",
-         "Do not plant too deep; a light soil cover is enough.",
-         "Treat setts as recommended by your sugar factory or agriculture office against sett rot and termites."]),
+       ("Planting-day checklist", [  # table since 27 Dec 2026 (sugarcane funnel); row texts keep their translations
+         ("html", '<div class="tablewrap"><table class="packs"><thead><tr><th>Check</th><th>What to do on planting day</th></tr></thead><tbody><tr><td>Seed cane</td><td>Take setts from a healthy nursery crop that is about 8 to 10 months old. Old, mature cane germinates more slowly.</td></tr><tr><td>Cutting to planting</td><td>Plant within a day of cutting; setts that dry in the sun lose buds.</td></tr><tr><td>Buds</td><td>Check buds before planting: plump, firm buds with no damage. Discard setts with dried, split or red-rotted tissue.</td></tr><tr><td>Soil moisture</td><td>Plant into soil that is moist but not muddy; irrigate lightly soon after if the soil is dry.</td></tr><tr><td>Planting depth</td><td>Do not plant too deep; a light soil cover is enough.</td></tr><tr><td>Sett treatment</td><td>Treat setts as recommended by your sugar factory or agriculture office against sett rot and termites.</td></tr><tr><td>Immunity at planting</td><td>Immunity Granules 8–12 kg per vigha in the furrow; Immunity Sugarcane Special 0.5–0.7 litre per vigha as a drench after the first irrigation.</td></tr></tbody></table></div>')]),
        ("Newer planting methods worth asking about", [
          ("html", "<p>Single-bud setts and nursery-raised seedlings (settlings) are used more widely now. They need less seed cane, and transplanting healthy seedlings gives a more even stand. Ask your sugar factory's cane department whether they supply seedlings in your area.</p>")]),
        ("Gap filling: the 30-day rule", [

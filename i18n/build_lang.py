@@ -43,9 +43,14 @@ def switcher(cur, p, avail):
         items.append(a)
     return '<div class="langsw" aria-label="Language">' + "".join(items) + "</div>"
 
+# Sugarcane: the Gujarati version lives on ganna.in (our Gujarati sugarcane site), so gujaratbio.com and ganna.in do not
+# compete. hreflang gu points there and the /gu/ copy here carries a canonical to it (27 Dec 2026).
+SC_GANNA = {"/crops/sugarcane": "https://ganna.in/", "/products/immunity-sugarcane-special": "https://ganna.in/products/immunity-sugarcane-special/",
+            "/crop-problems/sugarcane-poor-germination": "https://ganna.in/blog/sugarcane-germination-gap/"}
+def alt_url(lg, p): return SC_GANNA[p] if lg == "gu" and p in SC_GANNA else f"{SITE}{lpath(lg, p)}"
 def alt_links(p, avail):
     s = f'<link rel="alternate" hreflang="en-IN" href="{SITE}{p}"><link rel="alternate" hreflang="x-default" href="{SITE}{p}">'
-    for lg in avail: s += f'<link rel="alternate" hreflang="{LOCALE[lg]}" href="{SITE}{lpath(lg, p)}">'
+    for lg in avail: s += f'<link rel="alternate" hreflang="{LOCALE[lg]}" href="{alt_url(lg, p)}">'
     return s
 
 def put_switcher(s, html):
@@ -115,7 +120,7 @@ for lg in LANGS:
             if m.get("name") == "description" or m.get("property") in ("og:title", "og:description"):
                 m["content"] = tr_text(d, m["content"]) or m["content"]
             if m.get("property") == "og:url": m["content"] = SITE + lpath(lg, p)
-        for c in s.find_all("link", rel="canonical"): c["href"] = SITE + lpath(lg, p)
+        for c in s.find_all("link", rel="canonical"): c["href"] = alt_url(lg, p)
         for sc in s.find_all("script", type="application/ld+json"):
             try: sc.string = json.dumps(ld_tr(json.loads(sc.string), d), ensure_ascii=False).replace('"inLanguage": "en-IN"', f'"inLanguage": "{LOCALE[lg]}"')
             except Exception: pass
@@ -149,7 +154,7 @@ for p in PAGES:
 sm_f = os.path.join(ROOT, "sitemap.xml")
 if os.path.exists(sm_f) and any(DONE.values()):
     sm = open(sm_f, encoding="utf-8").read()
-    add = "".join(f'<url><loc>{SITE}{lpath(lg, p)}</loc><priority>0.6</priority></url>\n' for lg in LANGS for p in sorted(DONE[lg]))
+    add = "".join(f'<url><loc>{SITE}{lpath(lg, p)}</loc><priority>0.6</priority></url>\n' for lg in LANGS for p in sorted(DONE[lg]) if alt_url(lg, p).startswith(SITE))
     sm = sm.replace("</urlset>", add + "</urlset>")
     open(sm_f, "w", encoding="utf-8").write(sm)
 print("languages:", {lg: len(DONE[lg]) for lg in LANGS}, "incomplete:", {lg: len(v) for lg, v in REPORT.items()})

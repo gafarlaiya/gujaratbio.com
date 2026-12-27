@@ -35,6 +35,8 @@ SEO = {
 "/tools/fertilizer-dose-calculator": ("Fertilizer Dose per Acre Calculator: DAP, Urea, SSP, MOP Bags",
        "Enter the N, P and K your crop needs per acre and get kilos and bags of DAP or SSP, urea and MOP. Uses DAP 18-46-0, urea 46% N and MOP 60% K2O."),
 
+"/crop-problems/sugarcane-poor-germination": ("Sugarcane Poor Germination: Causes, Fixes, Planting Dose | GBO",
+       "Why sugarcane setts fail to germinate and how to get an even stand: planting-day checklist, gap filling, and the Immunity dose per vigha at planting."),
 "/crop-problems/citrus-dieback": ("Dieback of Citrus: Causal Organism, Symptoms, What to Do",
        "Dieback of citrus and lemon: causal organism Colletotrichum gloeosporioides, Phytophthora root rot, greening, zinc/iron deficiency. Signs and a rescue plan."),
 

@@ -1,13 +1,15 @@
 # YouTube videos from the Gujarat Bio Organics channels, mapped to the pages they belong on.
 # (video id, upload date, ISO duration, caption shown on the page (the video's own title, cleaned), pages)
 # Farmer videos are their own accounts; captions keep the farmer's words and do not add claims.
+# 27 Dec 2026: the sugarcane hub, product and germination pages show three named farmer videos from content_sugarcane.py instead;
+# the '99% germination' video is not placed on pages because its title is an absolute claim.
 YT = [
- ("6lyzRwnubrQ", "2026-10-24", "PT3M32S", "શેરડીનું મુહૂર્ત કટિંગ: ફાલ્ગુનીબેન પટેલ, નવસારી", ["/farmer-stories", "/crops/sugarcane", "/guides/urea-and-potash-alternatives"]),
- ("FI413yXiuzw", "2026-10-16", "PT3M22S", "गन्ने की खेती में इम्यूनिटी शुगरकेन स्पेशल का महत्व", ["/products/immunity-sugarcane-special"]),
- ("sAP7TRPSLUw", "2026-10-08", "PT4M16S", "Sugarcane Farming: गन्ने में 99% जर्मिनेशन का सीक्रेट", ["/crop-problems/sugarcane-poor-germination"]),
- ("v6fzlCLp2q8", "2026-10-08", "PT1M20S", "86032 sugarcane germination with Immunity Sugarcane Special", ["/crops/sugarcane", "/products/immunity-sugarcane-special"]),
+ ("6lyzRwnubrQ", "2026-10-24", "PT3M32S", "શેરડીનું મુહૂર્ત કટિંગ: ફાલ્ગુનીબેન પટેલ, નવસારી", ["/farmer-stories", "/guides/urea-and-potash-alternatives"]),
+ ("FI413yXiuzw", "2026-10-16", "PT3M22S", "गन्ने की खेती में इम्यूनिटी शुगरकेन स्पेशल का महत्व", []),
+ ("sAP7TRPSLUw", "2026-10-08", "PT4M16S", "Sugarcane Farming: गन्ने में 99% जर्मिनेशन का सीक्रेट", []),
+ ("v6fzlCLp2q8", "2026-10-08", "PT1M20S", "86032 sugarcane germination with Immunity Sugarcane Special", ["/farmer-stories"]),
  ("hztJ_tVMAHU", "2025-12-11", "PT1M", "13013 શેરડી: વાવાઝોડામાં રોપેલી શેરડીનું જર્મિનેશન", ["/crop-problems/sugarcane-poor-germination"]),
- ("5emEYu06iwg", "2025-12-27", "PT5M49S", "707 શેરડી: એક જ છોડમાંથી 15 મજબૂત ફૂટ, ગણદેવીના નિમેશ પટેલ", ["/guides/how-to-increase-sugarcane-tillers", "/crops/sugarcane"]),
+ ("5emEYu06iwg", "2025-12-27", "PT5M49S", "707 શેરડી: એક જ છોડમાંથી 15 મજબૂત ફૂટ, ગણદેવીના નિમેશ પટેલ", ["/guides/how-to-increase-sugarcane-tillers"]),
  ("f6K-x71PFTQ", "2025-12-10", "PT56S", "શેરડીની ફૂટ કેવી રીતે વધે? મુનાફભાઈનો અનુભવ", ["/guides/how-to-increase-sugarcane-tillers"]),
  ("4Yq3bmLdSlg", "2025-01-02", "PT59S", "गन्ना 86002: 7 महीने का रटून, विपुल भाई की कहानी", ["/guides/sugarcane-ratoon-management"]),
  ("3pKQAbrBjKw", "2026-09-03", "PT41S", "DAP વગર શેરડીનો વિકાસ", ["/guides/dap-shortage-what-to-use-instead", "/guides/organic-alternative-to-dap"]),

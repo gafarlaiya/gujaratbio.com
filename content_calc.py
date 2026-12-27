@@ -405,4 +405,4 @@ CALC_JS = ("document.querySelectorAll('.calc').forEach(function(c){var I=c.query
            "o.textContent=(typeof r=='number'&&isFinite(r))?(o.dataset.s&&r>0.5?'+':'')+Math.round(r*Math.pow(10,+(o.dataset.d||0)))/Math.pow(10,+(o.dataset.d||0)):'-';"
            "if(o.textContent!='-')o.textContent=o.textContent.replace(/^([+-]?)(\\d+)/,function(m,s,d){return s+(+d).toLocaleString('en-IN')})})}"
            "function ev(){run();if(!u){u=1;(window.dataLayer=window.dataLayer||[]).push({event:'calculator_use',calculator:c.dataset.calc||''})}}"
-           "c.addEventListener('input',ev);c.addEventListener('change',ev);run()});")
+           "var dn=0;c.addEventListener('input',ev);c.addEventListener('change',function(){ev();if(u&&!dn){dn=1;(window.dataLayer=window.dataLayer||[]).push({event:'calculator_complete',calculator:c.dataset.calc||'',page_path:location.pathname})}});run()});")

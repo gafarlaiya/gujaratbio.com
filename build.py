@@ -67,8 +67,8 @@ def btn_enq(label="Send enquiry", q=""): return f'<a class="btn btn-leaf" href="
 MEDIA = []  # (file, kind, description, page)
 _CUR = {"page": "/"}
 # Slots filled by one shared file (field videos from ganna.in), with the poster image shown before play
-ALIAS = {"crop-sugarcane-farmer-video-1.mp4": "sugarcane-farmer-field.mp4", "home-video-sugarcane-farmer.mp4": "sugarcane-farmer-field.mp4",
-         "story-sugarcane-1.mp4": "sugarcane-farmer-field.mp4", "crop-sugarcane-field-visit.mp4": "sugarcane-field-walk.mp4",
+# 27 Dec 2026: sugarcane-farmer-field.mp4 is no longer shown: at about 37-45 s the farmer holds a bag with the old Plantonics branding.
+ALIAS = {"crop-sugarcane-field-visit.mp4": "sugarcane-field-walk.mp4",
          "immunity-sugarcane-special-farmer-story.mp4": "sugarcane-field-walk.mp4", "story-sugarcane-2.mp4": "sugarcane-field-walk.mp4"}
 POSTER = {"sugarcane-farmer-field.mp4": "gallery/farmer-field-poster.webp", "sugarcane-field-walk.mp4": "gallery/field-walk-poster.webp"}
 SHOW_SLOTS = os.environ.get("SHOW_SLOTS") == "1"
@@ -180,6 +180,8 @@ MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 lit
              ("Which pack should I choose?", "The free orchard check works out the quantity for your pumps and rounds. The 1 litre pair costs only Rs 460 more than the 500 ml pair, for double the quantity, and delivery is free."),
              ("How do I pay, and is there COD?", "Pay in advance by UPI or QR and send the screenshot; we then dispatch. There is no COD, because the scheme price is for advance UPI payment."),
              ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
+
+exec(open(os.path.join(ROOT, "content_sugarcane.py"), encoding="utf-8").read())  # sugarcane funnel blocks (27 Dec 2026)
 
 GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)] + [
     ("field-17", "Groundnut plants pulled from the field, with pods on the roots"),
@@ -301,7 +303,8 @@ JS = ("document.querySelector('.menu-btn')?.addEventListener('click',function(){
       "var lg=document.documentElement.lang,U={gu:'યુરિયા',hi:'यूरिया'}[lg]||'Urea',B=function(n,s){return lg==='gu'?s+' kgની '+n+' થેલી':lg==='hi'?s+' kg के '+n+' बोरे':n+' bags of '+s+' kg'};"
       "if(src==='dap'){var dap=P/0.46,urea=Math.max(0,N-dap*0.18)/0.46;o=[['DAP (18-46-0)',dap,50],[U+' (46% N)',urea,45]]}else{o=[['SSP (16% P2O5)',P/0.16,50],[U+' (46% N)',N/0.46,45]]}"
       "o.push(['MOP (60% K2O)',K/0.6,50]);document.getElementById('cout').innerHTML=o.map(function(x){var kg=x[1]*A;return '<tr><td>'+x[0]+'</td><td>'+kg.toFixed(1)+' kg</td><td>'+B((kg/x[2]).toFixed(1),x[2])+'</td></tr>'}).join('')}")
-JS += CALC_JS
+JS += CALC_JS + SC_JS
+CSS += SC_CSS
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": NAME, "legalName": "Gujarat Bio Organics Private Limited", "alternateName": ["Gujarat Bio Organics", "GBO"], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": CIN},
        "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2006", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
@@ -426,6 +429,12 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
         bm = re.search(r'<p class="note byline">.*?</p>', out, re.S)
         if bm and '<p class="trust">' in out:
             bl = bm.group(0); out = out.replace(bl, "", 1); t = out.index('<p class="trust">'); t = out.index("</p>", t) + 4; out = out[:t] + bl + out[t:]
+    if path in SC_PAGES:
+        out = out.replace(f'<a class="c" href="tel:{TEL}" data-ev="click_phone">Call</a><a class="w" href="{wa("Hello Gujarat Bio Organics, I need help with my crop.")}" data-ev="click_whatsapp">WhatsApp</a>',
+                          f'<a class="c" href="{"#dose" if path != "/crop-problems/sugarcane-poor-germination" else "/crops/sugarcane#dose"}" data-ev="sc_dose_click">Dose &amp; price</a><a class="w" href="{wa(sc_msg())}" data-ev="click_whatsapp" data-wak="sc">WhatsApp</a>')
+        bm = re.search(r'<p class="note byline">.*?</p>', out, re.S)
+        if bm and '<p class="trust">' in out:
+            bl = bm.group(0); out = out.replace(bl, "", 1); t = out.index('<p class="trust">'); t = out.index("</p>", t) + 4; out = out[:t] + bl + out[t:]
     if not SHOW_SLOTS:
         for _ in range(3):
             out = re.sub(r'<div class="(?:grid|media-row|gallery)[^"]*"(?: style="[^"]*")?>\s*</div>', "", out)
@@ -436,6 +445,7 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
     if path != "/404" and path not in HOLD: PAGES.append((path, prio))
 
 def start(path): _CUR["page"] = path
+def xl(h): return h.replace('<section class="sec', '<section data-xl="1" class="sec', 1)  # optional on Hindi/Gujarati pages until translated
 
 # ---------------------------------------------------------------- building blocks
 def deep_inject(path, body, schemas):
@@ -484,7 +494,8 @@ def calc_inject(path, body, schemas):
         i = body.find("</section>")
         j = body.find("</section>", i + 10)
         if i >= 0 and j > 0 and 'class="hook"' in body[i:j]: i = j
-        body = body[:i + 10] + box + body[i + 10:] if i >= 0 else box + body
+        if "<!--calc-->" in body: body = body.replace("<!--calc-->", box, 1)  # page chose where the calculator goes
+        else: body = body[:i + 10] + box + body[i + 10:] if i >= 0 else box + body
     h = "".join(f"<h2>{esc(t)}</h2>{x}" for t, x in cf.get("add", []))
     if cf.get("faq"):
         h += "<h2>Your questions answered</h2>" + faq_html(cf["faq"])
@@ -651,12 +662,15 @@ for c in CROPS:
     p = PBY[c["product"]]
     probs = [x for x in PROBLEMS if x["crop"] == c["slug"]]
     stages = '<ol class="stages">' + "".join(f'<li><h3>{esc(n)}</h3><div class="when">{esc(w)}</div><p>{esc(t)}</p></li>' for n, w, t in c["stages"]) + "</ol>"
-    body = mango_hero(path, "crop") + mango_proof() if c["slug"] == "mango" else hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
+    if c["slug"] == "sugarcane":  # sales funnel: dose, price and proof first; calculator after them (27 Dec 2026)
+        body = sc_hero(path, "crop") + xl(sc_dose_section("crop")) + xl(sc_proof_section()) + "<!--calc-->"
+    elif c["slug"] == "mango": body = mango_hero(path, "crop") + mango_proof()
+    else: body = hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
                 side=media(f"crop-{c['slug']}-hero.webp", f"Wide photo of a healthy {c['name'].lower()} crop in the field, ideally with the farmer, in {c['where'].split(',')[0]}"))
     body += sec(answer(c["intro"]) + f'<p class="prose">Main growing areas: {esc(c["where"])}.</p>' + stages, f"{c['name']} stage by stage")
     # product box right after the intro (was mid-page), so readers see the formula and WhatsApp before the long sections
     if c["slug"] == "mango": body += mango_stakes() + mango_pair("crop") + mango_expert()
-    else: body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
+    elif c["slug"] != "sugarcane": body += sec(f'<div class="pbox"><div class="pshot">{pimg(p)}</div><div class="prose"><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p>'
                 + (f'<p>{esc(p["story"])}</p>' if p["story"] else "") + f'<p><b>Packs:</b> {esc(", ".join(p["packs"]))}</p>'
                 f'<div class="btns"><a class="btn btn-leaf" href="/products/{p["slug"]}">See {esc(p["name"])}</a>{btn_enq("Send enquiry", "?crop=" + quote(c["name"]) + "&product=" + quote(p["name"]))}{btn_wa(wa_topic(c["name"].lower() + " farming", c["name"]), "WhatsApp a photo")}</div><p class="note">{RESULTS}</p></div></div>',
                 f"The Immunity formula for {c['name'].lower()}")
@@ -670,7 +684,7 @@ for c in CROPS:
     if _mels:
         body += sec('<div class="prose"><p>Many weak-crop problems in ' + esc(c["name"].lower()) + ' trace back to a hidden nutrient shortage. These are the ones to check first:</p></div><div class="chips">' + "".join(f'<a href="/micronutrients/{e["slug"]}">{esc(e["name"].split(" (")[0])}</a>' for e in _mels) + '</div><p class="note" style="margin-top:12px"><a href="/micronutrients/deficiency-symptoms">How to read deficiency symptoms</a> &middot; <a href="/micronutrients">All micronutrients</a></p>', f"Micronutrients to watch in {c['name'].lower()}")
     if c["slug"] == "tea": body += tea_story()
-    body += sec('<div class="grid">' + media(f"crop-{c['slug']}-farmer-video-1.mp4", f"{c['name']} farmer talking in his field about his crop and what changed", "video")
+    if c["slug"] != "sugarcane": body += sec('<div class="grid">' + media(f"crop-{c['slug']}-farmer-video-1.mp4", f"{c['name']} farmer talking in his field about his crop and what changed", "video")
                 + media(f"crop-{c['slug']}-farmer-video-2.mp4", f"Second {c['name'].lower()} farmer story, filmed in the field", "video")
                 + media(f"crop-{c['slug']}-field-visit.mp4", f"Our team on a field visit to a {c['name'].lower()} farm, checking roots and crop", "video") + "</div>", f"{c['name']} farmers in their own words", tint=True)
     carts = [a for a in ARTICLES if a["crop"] == c["slug"]]
@@ -691,12 +705,21 @@ for c in CROPS:
                     '<li><a href="/guides/mango-powdery-mildew">Mango powdery mildew</a></li><li><a href="/guides/mango-diseases-and-pests">Mango diseases and pests</a></li>'
                     '<li><a href="/crop-problems/mango-fruit-drop">Mango fruit drop</a></li><li><a href="/crop-problems/mango-alternate-bearing">Alternate bearing in mango</a></li></ul>', "Mango care calendar and guides")
         body += mango_box()
-    body += sec(faq_html(c["faq"]), f"{c['name']} questions", tint=not carts) + enquiry_box(c["name"], p["name"])
+    _cfaq = c["faq"]
+    if c["slug"] == "sugarcane":
+        _cfaq = SC_FAQ + [x for x in c["faq"] if "Which Immunity product" not in x[0]]
+        body += xl(sec(f'<div class="prose"><p>Related: <a href="/products/immunity-sugarcane-special">Immunity Sugarcane Special</a> &middot; <a href="/crop-problems/sugarcane-poor-germination">poor germination and gaps</a> &middot; <a href="/guides/how-to-increase-sugarcane-tillers">more tillers</a> &middot; <a href="/guides/sugarcane-ratoon-management">ratoon care</a> &middot; <a href="{GANNA}/?utm_source=gujaratbio_farmer_site&amp;utm_medium=referral&amp;utm_campaign=sugarcane" rel="noopener">ganna.in in Gujarati</a></p></div>'))
+        body += xl(sec(faq_html(SC_FAQ), "Dose, price and buying questions", tint=True))
+        _cfaq_vis = [x for x in c["faq"] if "Which Immunity product" not in x[0]]
+        body += sec(faq_html(_cfaq_vis), f"{c['name']} questions") + enquiry_box(c["name"], p["name"])
+    else: body += sec(faq_html(c["faq"]), f"{c['name']} questions", tint=not carts) + enquiry_box(c["name"], p["name"])
     title = f"{c['name']} Farming Guide: Stages, Problems & Care | GBO"
     if c["slug"] == "mango": title = "Mango Farming in India: Care Calendar, Flowering, Diseases | GBO"
+    if c["slug"] == "sugarcane": title = "Sugarcane Farming: Immunity Dose per Acre, Price, Results | GBO"
     if len(title) > 66: title = f"{c['name']} Guide: Stages, Problems & Care | GBO"
-    render(path, title, ("Mango farming guide for growers: month-by-month care, flowering and fruit set, powdery mildew, hoppers, fruit drop and alternate bearing." if c["slug"] == "mango" else f"{c['name']} guide for growers: stage-by-stage care, common problems, what to check, and how farmers use {p['name']} through the season."),
-           body, [faq_ld(c["faq"]), article_ld(path, f"{c['name']} farming guide", c["intro"])], [("Crops", "/crops"), (c["name"], None)], "0.8",
+    render(path, title, ("Mango farming guide for growers: month-by-month care, flowering and fruit set, powdery mildew, hoppers, fruit drop and alternate bearing." if c["slug"] == "mango" else
+           "Immunity Sugarcane Special dose per acre: 1.25-1.75 L drench, then Special + Gold 625 ml each per spray. Stage table, packs, price on WhatsApp, farmer videos." if c["slug"] == "sugarcane" else f"{c['name']} guide for growers: stage-by-stage care, common problems, what to check, and how farmers use {p['name']} through the season."),
+           body, [faq_ld(_cfaq), article_ld(path, f"{c['name']} farming guide", c["intro"])] + (sc_video_ld() if c["slug"] == "sugarcane" else []), [("Crops", "/crops"), (c["name"], None)], "0.8",
            og=(f"/assets/media/crop-{c['slug']}-hero.webp" if os.path.exists(os.path.join(ROOT, "assets", "media", f"crop-{c['slug']}-hero.webp")) else f"/assets/img/products/{p['slug']}.webp"))
 
 # ---------------------------------------------------------------- products
@@ -722,6 +745,8 @@ for p in PRODUCTS:
     if p.get("also"): crop_line += f'<p><b>Also used on:</b> {esc(p["also"])}</p>'
     if p["slug"] == "immunity-mango-special":
         body = mango_hero(path, "product") + mango_proof() + mango_pair("product") + mango_expert()
+    elif p["slug"] == "immunity-sugarcane-special":  # sales funnel (27 Dec 2026)
+        body = sc_hero(path, "product") + xl(sc_product_first()) + xl(sc_dose_section("product")) + xl(sc_proof_section()) + xl(sc_label_facts())
     else:
       body = hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
       body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
@@ -730,9 +755,9 @@ for p in PRODUCTS:
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
     story = f'<div class="prose"><h3>How it was developed</h3><p>{esc(p["story"])}</p></div>' if p["story"] else f'<div class="prose"><h3>Ask us</h3><p>Send your crop, its stage and your location, and our team will tell you how {esc(p["name"])} fits your programme.</p></div>'
     body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
-    if p["slug"] != "immunity-mango-special": body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
+    if p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special"): body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
-    if p["slug"] != "immunity-mango-special" or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
+    if p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special") or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
     pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
@@ -742,6 +767,9 @@ for p in PRODUCTS:
     if p["slug"] in ("immunity-sugarcane-special", "immunity-granules", "immunity-gold"): body += ganna_box()
     if p["slug"] == "immunity-mango-special":
         body += mango_box(); pfaq = MANGO_FAQ + [x for x in pfaq if (x[0].startswith("What is ") and "price" not in x[0]) or x[0].startswith("What pack")]
+    if p["slug"] == "immunity-sugarcane-special":
+        pfaq = [x for x in pfaq if (x[0].startswith("What is ") and "price" not in x[0]) or x[0].startswith("What pack")]
+        body += xl(sec(faq_html(SC_FAQ), "Dose, price and buying questions"))
     _pr = [x for x in PROBLEMS if c and x["crop"] == c["slug"]]
     if _pr: body += sec('<div class="grid">' + "".join(card(f"/crop-problems/{x['slug']}", cap(x["h1"]), x["desc"], CBY[x["crop"]]["name"]) for x in _pr) + "</div>", "Crop problems", tint=True)
     body += sec(faq_html(pfaq), "Questions") + enquiry_box(c["name"] if c else "", p["name"])
@@ -757,8 +785,14 @@ for p in PRODUCTS:
     _og = f"/assets/img/products/{p['slug']}.webp" if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")) else None
     # No Product markup: prices are on enquiry and there are no public reviews, so Google would flag an invalid Product item
     # (missing offers / review / aggregateRating). FAQ and breadcrumb markup stay.
+    if p["slug"] == "immunity-sugarcane-special": t = "Immunity Sugarcane Special: Dose per Acre, Packs, Price | GBO"
     _ip = {"@context": "https://schema.org", "@type": "ItemPage", "url": SITE + path, "name": p["name"], "inLanguage": "en-IN", "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"}}
-    render(path, t, f"{p['line']} Pack sizes, who it is for, how farmers use it, and how to send an enquiry on WhatsApp.", body, [faq_ld(pfaq), _ip], [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
+    _pd = f"{p['line']} Pack sizes, who it is for, how farmers use it, and how to send an enquiry on WhatsApp."
+    _xld = []
+    if p["slug"] == "immunity-sugarcane-special":
+        _pd = "Immunity Sugarcane Special: 1.25-1.75 L per acre drench, 625 ml per acre spray with Gold. Packs 250 ml to 5 L, price on WhatsApp, farmer videos."
+        pfaq = pfaq + SC_FAQ; _xld = sc_video_ld() + sc_offer_ld()
+    render(path, t, _pd, body, [faq_ld(pfaq), _ip] + _xld, [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
 
 # ---------------------------------------------------------------- farmer stories
 start("/farmer-stories")
@@ -794,6 +828,8 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     body = hero(cap(x["h1"]), x["desc"], [(basename, baseurl), (_cr(x["h1"].split(":")[0]), None)], light=True)
     dp = DEEP.get(path, {})
     inner = (f'<div class="hook"><p class="hook-k">Reality check</p><p>{dp["hook"]}</p></div>' if dp.get("hook") else "") + answer(x["answer"])
+    if path in SC_PAGES:  # direct answer first, then the reality check (27 Dec 2026)
+        inner = answer(x["answer"]) + (f'<div class="hook"><p class="hook-k">Reality check</p><p>{dp["hook"]}</p></div>' if dp.get("hook") else "")
     if path in _MCTA: inner += mango_cta(path, "top")
     if dp.get("stats"): inner += '<div class="stats">' + "".join(f'<div class="stat"><b>{esc(n)}</b><span>{esc(l)}</span></div>' for n, l in dp["stats"]) + "</div>"
     _topic = _cr(x["h1"].split(":")[0], 80).lower()
@@ -803,7 +839,9 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
         _n = SERIES.index(x["slug"]) + 1
         inner += f'<p class="note"><strong>Part {_n} of {len(SERIES)}</strong> in the <a href="/plant-science-series">{SERIES_NAME}</a> by Gafar Laiya: plant physiology and biostimulant science, in plain language. Published 30 October 2026.</p>'
     for fn, ds in (hero_media or []): inner += media(fn, ds)
-    inner += "".join(f"<h2>{esc(h)}</h2>" + body_of(items) for h, items in x["sections"] + dp.get("add", []))
+    _secs = [f"<h2>{esc(h)}</h2>" + body_of(items) for h, items in x["sections"] + dp.get("add", [])]
+    if path in SC_PAGES and len(_secs) > 2: _secs.insert(2, '<div data-xl="1">' + sc_mid() + "</div>")  # product and dose box mid-page
+    inner += "".join(_secs)
     if dp.get("sources"): inner += "<h2>Sources</h2><ul>" + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in dp["sources"]) + "</ul>"
     if "__IMG__" in inner:
         inner = inner.replace("__IMG__", media("gravitropism-root-stages.webp", "Illustration of a germinating seed, a seedling and a vegetative plant, showing the root growing down and the shoot growing up at each stage", cls="diagram") + '<p class="note">Illustration of the first three crop stages: the root grows down (positive gravitropism) and the shoot grows up (negative gravitropism).</p>')
@@ -813,8 +851,8 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     if path in _MCTA: inner += mango_cta(path, "end")
     inner += f'<p class="note">Written by Gafar Laiya, founder of {SHORT}, working with farmers since 2006. {RESULTS}</p>'
     _fq = x["faq"] + dp.get("faq", [])
-    body += sec(f'<div class="prose">{inner}</div>') + sec(faq_html(_fq), "Questions", tint=True) + x.get("extra", "") + (ganna_box() if crop == "sugarcane" else mango_box() if crop == "mango" else "") + enquiry_box(CBY[crop]["name"] if crop else "", topic=_topic)
-    render(path, x["title"] if len(x["title"]) <= 66 else x["title"][:66], x["desc"], body, [faq_ld(_fq), article_ld(path, x["h1"], x["desc"], x.get("date"))],
+    body += sec(f'<div class="prose">{inner}</div>') + (xl(sc_proof_section(3)) if path in SC_PAGES else "") + sec(faq_html(_fq), "Questions", tint=True) + x.get("extra", "") + (ganna_box() if crop == "sugarcane" else mango_box() if crop == "mango" else "") + enquiry_box(CBY[crop]["name"] if crop else "", topic=_topic)
+    render(path, x["title"] if len(x["title"]) <= 66 else x["title"][:66], x["desc"], body, [faq_ld(_fq), article_ld(path, x["h1"], x["desc"], x.get("date"))] + (sc_video_ld() if path in SC_PAGES else []),
            [(basename, baseurl), (_cr(x["h1"].split(":")[0]), None)], "0.7")
 
 _BL = {"gravitropism-and-root-growth": ["what-is-a-biostimulant", "fco-schedule-vi-biostimulants"],
@@ -1415,6 +1453,9 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 - This file was last generated on {TODAY}.
 - Related websites of the same company: https://b2b.gujaratbio.com (bulk, OEM, export), https://ganna.in (sugarcane, Gujarati), https://mangofarming.in (mango growers: free orchard check).
 
+## Sugarcane: Immunity Sugarcane Programme (dose per acre, same on ganna.in)
+- Programme: Immunity Sugarcane Special + Immunity Granules + Immunity Gold. Pages: {SITE}/crops/sugarcane#dose and {SITE}/products/immunity-sugarcane-special; Gujarati: https://ganna.in/sugarcane-dosage-schedule/
+""" + "".join(f"- {st}: {pr}, {va} per vigha, {ac} per acre; {me}; {ti}.\n" for st, pr, va, ac, me, ti in SC_DOSE) + f"- 1 acre = 2.5 Gujarat vigha. {SC_HERB}\n- Prices: today's price on WhatsApp {PHONE}. Available at most co-operative societies in Surat and Navsari districts.\n" + f"- Farmer experiences (their own words, not promises): " + "; ".join(f"{v['name']}, {v['place']}, variety {v['variety']}: {v['short']}" for v in SC_PROOF) + "\n" + """
 ## Immunity products
 """ + "".join(f"- [{p['name']}]({SITE}/products/{p['slug']}): {p['line']}\n" for p in PRODUCTS) + "\n## Crop guides\n" +
     "".join(f"- [{c['name']}]({SITE}/crops/{c['slug']}): {c['hook']}\n" for c in CRP) + "\n## Knowledge\n" +

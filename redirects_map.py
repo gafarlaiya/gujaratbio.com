@@ -42,7 +42,7 @@ OLD = {
  "/improved-shelf-life-of-potato-with-potato-special-organic-fertilizer": "/products/immunity-potato-special",
  "/organic-farmer-client-success-stories/organic-fertilizer-for-fruit-crops-organic-fertilizer-manufacturer-in-india": "/farmer-stories",
  "/soft-soil-using-organics-fertilizer/soft-soil": "/knowledge/soil-health", "/soft-soil-using-organics-fertilizer": "/knowledge/soil-health",
- "/blog-post37": "/crops/sugarcane", "/mlp": "/", "/home": "/", "/privacy": "/privacy-policy", "/page": "/", "/page12": "/", "/111": "/", "/landing1": "/", "/landing2": "/", "/landing3": "/", "/deletion": "/privacy-policy", "/classic-cap-hpeszv": "/products",
+ "/blog-post37": "/crops/sugarcane", "/mlp": "/", "/home": "/", "/privacy": "/privacy-policy", "/page": "/", "/page12": "/", "/111": "/", "/landing1": "/", "/landing2": "/", "/landing3": "/", "/deletion": "/privacy-policy", "/classic-cap-hpeszv": "/products/immunity-sugarcane-special",
 }
 # Old URLs flagged by Bing Webmaster (Nov 2026) that now 404
 OLD.update({
