@@ -356,7 +356,7 @@ BY_TXT = f'By <a href="/about">Gafar Laiya</a>, founder of {SHORT}'
 UPD_TXT = "Last updated"
 def byline(path, body, mod):
     if not (path.startswith(BYLINE_PREFIXES) or path in BYLINE_PAGES) or 'class="note byline"' in body: return body
-    m = re.search(r'<p class="lead">.*?</p>', body, re.S)
+    m = re.search(r'<!--b1end-->', body) or re.search(r'<p class="lead">.*?</p>', body, re.S)  # batch 1 pages: after the answer and its button
     if not m: return body
     bl = f'<p class="note byline"><span>{BY_TXT}</span> &middot; <span>{UPD_TXT}</span> <time datetime="{mod}">{mod}</time></p>'
     return body[:m.end()] + bl + body[m.end():]

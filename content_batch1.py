@@ -56,7 +56,7 @@ B1D = {"/guides/organic-alternative-to-dap": "What can stand in for DAP: Immunit
 def b1_apply(path, body, schemas):
     c = B1[path]
     links = "".join(f'<p class="b1-link">{_b1_link(h, t)}</p>' for h, t in c.get("links", []))
-    lead = f'<p class="lead b1-answer">{esc(c["answer"])}</p><div class="btns b1-cta">{btn_wa(c["wa_msg"], c["wa_label"])}</div>{links}'
+    lead = f'<p class="lead b1-answer">{esc(c["answer"])}</p><div class="btns b1-cta">{btn_wa(c["wa_msg"], c["wa_label"])}</div>{links}<!--b1end-->'
     body = _re1.sub(r'<p class="lead">.*?</p>', lambda m: lead, body, count=1, flags=_re1.S)
     top = ""
     if c.get("top_h2"):
