@@ -718,7 +718,7 @@ for c in CROPS:
     if c["slug"] == "sugarcane": title = "Sugarcane Farming: Immunity Dose per Acre, Price, Results | GBO"
     if len(title) > 66: title = f"{c['name']} Guide: Stages, Problems & Care | GBO"
     render(path, title, ("Mango farming guide for growers: month-by-month care, flowering and fruit set, powdery mildew, hoppers, fruit drop and alternate bearing." if c["slug"] == "mango" else
-           "Immunity Sugarcane Special dose per acre: 1.25-1.75 L drench, then Special + Gold 625 ml each per spray. Stage table, packs, price on WhatsApp, farmer videos." if c["slug"] == "sugarcane" else f"{c['name']} guide for growers: stage-by-stage care, common problems, what to check, and how farmers use {p['name']} through the season."),
+           "Immunity sugarcane programme for South Gujarat: Granules 1 bag per vigha with each fertilizer dose, Special 500 ml per vigha near roots, prices, farmer videos." if c["slug"] == "sugarcane" else f"{c['name']} guide for growers: stage-by-stage care, common problems, what to check, and how farmers use {p['name']} through the season."),
            body, [faq_ld(_cfaq), article_ld(path, f"{c['name']} farming guide", c["intro"])] + (sc_video_ld() if c["slug"] == "sugarcane" else []), [("Crops", "/crops"), (c["name"], None)], "0.8",
            og=(f"/assets/media/crop-{c['slug']}-hero.webp" if os.path.exists(os.path.join(ROOT, "assets", "media", f"crop-{c['slug']}-hero.webp")) else f"/assets/img/products/{p['slug']}.webp"))
 
@@ -790,7 +790,7 @@ for p in PRODUCTS:
     _pd = f"{p['line']} Pack sizes, who it is for, how farmers use it, and how to send an enquiry on WhatsApp."
     _xld = []
     if p["slug"] == "immunity-sugarcane-special":
-        _pd = "Immunity Sugarcane Special: 1.25-1.75 L per acre drench, 625 ml per acre spray with Gold. Packs 250 ml to 5 L, price on WhatsApp, farmer videos."
+        _pd = "Immunity Sugarcane Special: 500 ml per vigha near the roots 3 times, 50 ml + 50 ml Gold per pump. 1 L Rs 940 (MRP Rs 1,440), 5 L Rs 4,350 (MRP Rs 6,700)."
         pfaq = pfaq + SC_FAQ; _xld = sc_video_ld() + sc_offer_ld()
     render(path, t, _pd, body, [faq_ld(pfaq), _ip] + _xld, [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
 
@@ -1453,9 +1453,9 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 - This file was last generated on {TODAY}.
 - Related websites of the same company: https://b2b.gujaratbio.com (bulk, OEM, export), https://ganna.in (sugarcane, Gujarati), https://mangofarming.in (mango growers: free orchard check).
 
-## Sugarcane: Immunity Sugarcane Programme (dose per acre, same on ganna.in)
-- Programme: Immunity Sugarcane Special + Immunity Granules + Immunity Gold. Pages: {SITE}/crops/sugarcane#dose and {SITE}/products/immunity-sugarcane-special; Gujarati: https://ganna.in/sugarcane-dosage-schedule/
-""" + "".join(f"- {st}: {pr}, {va} per vigha, {ac} per acre; {me}; {ti}.\n" for st, pr, va, ac, me, ti in SC_DOSE) + f"- 1 acre = 2.5 Gujarat vigha. {SC_HERB}\n- Prices: today's price on WhatsApp {PHONE}. Available at most co-operative societies in Surat and Navsari districts.\n" + f"- Farmer experiences (their own words, not promises): " + "; ".join(f"{v['name']}, {v['place']}, variety {v['variety']}: {v['short']}" for v in SC_PROOF) + "\n" + """
+## Sugarcane: Immunity Sugarcane Programme (owner-confirmed 27 Dec 2026, South and Central Gujarat)
+- Programme: Immunity Sugarcane Special + Immunity Granules + Immunity Gold. Pages: {SITE}/crops/sugarcane#dose and {SITE}/products/immunity-sugarcane-special
+""" + "".join(f"- {st}: {pr}, {va} per vigha, {ac} per acre; {me}; {ti}.\n" for st, pr, va, ac, me, ti in SC_DOSE) + f"- 1 acre = 2.5 Gujarat vigha. {SC_HERB}\n- {SC_TOTAL}\n- Prices: Immunity Sugarcane Special {sc_price_line()}; Immunity Granules 8 kg bag MRP Rs 1,240, our price Rs 940, offer Rs 790 while stock lasts; 250 ml and 500 ml packs and Immunity Gold: price on WhatsApp {PHONE}. Available at most co-operative societies in Surat and Navsari districts.\n" + f"- Farmer experiences (their own words, not promises): " + "; ".join(f"{v['name']}, {v['place']}, variety {v['variety']}: {v['short']}" for v in SC_PROOF) + "\n" + """
 ## Immunity products
 """ + "".join(f"- [{p['name']}]({SITE}/products/{p['slug']}): {p['line']}\n" for p in PRODUCTS) + "\n## Crop guides\n" +
     "".join(f"- [{c['name']}]({SITE}/crops/{c['slug']}): {c['hook']}\n" for c in CRP) + "\n## Knowledge\n" +

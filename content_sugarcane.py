@@ -1,18 +1,16 @@
 # Sugarcane sales funnel blocks (27 Dec 2026) for /crops/sugarcane, /products/immunity-sugarcane-special and
 # /crop-problems/sugarcane-poor-germination. exec'd by build.py after the mango blocks; uses build.py helpers.
 #
-# ONE SOURCE FOR NUMBERS. Every dose below is copied from ganna.in/sugarcane-dosage-schedule/ (the owner's
-# current programme), so gujaratbio.com, ganna.in and WhatsApp replies say the same thing. Change a dose here and
-# on ganna.in together, never one alone.
-# PRICES: None means "not approved by the owner for the website yet": the page then shows "today's price on
-# WhatsApp" and no Product/Offer markup. Fill in owner-approved rupee amounts only (ints), then rebuild.
-SC_PRICE = {  # Immunity Sugarcane Special, farmer price in rupees per pack  [OWNER CONFIRM]
-    "250 ml": None, "500 ml": None, "1 L": None, "5 L": None}
-SC_PRICE_GOLD = {"250 ml": None, "500 ml": None, "1 L": None, "5 L": None}   # [OWNER CONFIRM]
-SC_PRICE_GRAN = {"8 kg": None}                                                # [OWNER CONFIRM]
-SC_DELIVERY = None   # e.g. "Free delivery on orders of Rs ___ and above; courier extra below that"  [OWNER CONFIRM]
-SC_PAY = None        # e.g. "Advance by UPI or QR"  [OWNER CONFIRM]
+# ONE SOURCE FOR NUMBERS. Dose and prices below are the owner-confirmed programme for South and Central Gujarat
+# (Gafar Laiya, 27 Dec 2026). ganna.in still carries the older schedule until the owner asks for it to be changed.
+# PRICES: None means "not given by the owner yet": that pack then shows "price on WhatsApp" and gets no Offer markup.
+SC_MRP = {"250 ml": None, "500 ml": None, "1 L": 1440, "5 L": 6700}       # Immunity Sugarcane Special, MRP in rupees
+SC_PRICE = {"250 ml": None, "500 ml": None, "1 L": 940, "5 L": 4350}      # our price in rupees
+SC_GRAN = dict(pack="8 kg bag", mrp=1240, price=940, offer=790)          # Immunity Granules; offer while stock lasts
+SC_DELIVERY = None   # [OWNER CONFIRM]
+SC_PAY = None        # [OWNER CONFIRM]
 SC_BUY_URL = None    # online checkout link (Razorpay or shop), if the owner wants one  [OWNER CONFIRM]
+SC_REGION = "South and Central Gujarat: Surat, Navsari, Valsad, Bharuch and Tapi"
 SC_PACKS = ["250 ml", "500 ml", "1 L", "5 L"]
 SC_PAGES = ("/crops/sugarcane", "/products/immunity-sugarcane-special", "/crop-problems/sugarcane-poor-germination")
 # Gujarati equivalents on ganna.in (hreflang gu, and canonical of the gujaratbio.com /gu/ copies)
@@ -21,16 +19,22 @@ SC_GANNA = {"/crops/sugarcane": "https://ganna.in/", "/products/immunity-sugarca
 
 # Dose schedule: (stage, product, per vigha, per acre, method, timing). 1 acre = 2.5 Gujarat vigha.
 SC_DOSE = [
-    ("At planting", "Immunity Granules", "8–12 kg", "20–30 kg", "Apply in the furrow, in the root zone", "At planting"),
-    ("Early drench", "Immunity Sugarcane Special", "0.5–0.7 litre", "1.25–1.75 litres", "Drench to the root zone with irrigation water", "After the first irrigation, or 3–4 days after herbicide"),
-    ("First spray", "Sugarcane Special + Immunity Gold", "250 ml + 250 ml (4–5 pumps)", "625 ml + 625 ml (10–12 pumps)", "Foliar spray, 45–50 ml of each in a 15 litre pump", "2–4 leaf stage"),
-    ("Repeat sprays", "Sugarcane Special + Immunity Gold", "Same as first spray", "Same as first spray", "Foliar spray", "Every 15–25 days, 2–3 more sprays as the crop needs"),
-    ("With fertilizer doses", "Immunity Granules", "1 bag", "1 bag (as per the programme)", "With each main fertilizer dose", "As per the programme"),
+    ("With every fertilizer dose", "Immunity Granules", "1 bag (8 kg)", "2.5 bags (20 kg)", "Mix evenly with your regular fertilizer",
+     "Each of the 4 fertilizer doses: 4 bags per vigha, 10 bags per acre in a season"),
+    ("Root zone, 1st", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone",
+     "New planting: right after planting, or as soon as possible. Ratoon: after cutting the old crop and the first irrigation"),
+    ("Root zone, 2nd", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone", "After the 2nd fertilizer dose"),
+    ("Root zone, 3rd", "Immunity Sugarcane Special", "500 ml", "1.25 litres", "Drip fertigation or soil drench, evenly near the root zone", "After the 3rd fertilizer dose"),
+    ("Foliar sprays, 3 to 4", "Sugarcane Special + Immunity Gold", "50 ml + 50 ml per 15 litre pump", "50 ml + 50 ml per 15 litre pump; the total depends on how many pumps you use",
+     "Foliar spray, early morning or late afternoon", "1st spray after 25 days, 2nd after 60 days, 3rd and 4th by crop stage and need"),
 ]
-SC_ANSWER = ("For one acre (2.5 Gujarat vigha), drench 1.25 to 1.75 litres of Immunity Sugarcane Special after the first irrigation, "
-             "or 3 to 4 days after herbicide. At the 2 to 4 leaf stage, spray 625 ml Sugarcane Special with 625 ml Immunity Gold, "
-             "45 to 50 ml of each per 15 litre pump, and repeat every 15 to 25 days.")
-SC_HERB = "If herbicide was applied, drench 3 to 4 days after it. The programme can be used with chemical fertilizers, fungicides and pesticides; call us first about any specific tank mix."
+SC_TOTAL = ("For one acre in a season: Immunity Granules 10 bags (8 kg each); Immunity Sugarcane Special 3.75 litres near the root zone "
+            "(1.5 litres per vigha), plus 50 ml for every 15 litre spray pump; Immunity Gold 50 ml for every spray pump.")
+SC_ANSWER = ("For one acre (2.5 Gujarat vigha), apply 500 ml of Immunity Sugarcane Special per vigha (1.25 litres per acre) near the root zone, "
+             "by drip or drench, 3 times a season: right after planting (in ratoon, after cutting and the first irrigation), after the 2nd "
+             "fertilizer dose and after the 3rd. Spray 50 ml Sugarcane Special + 50 ml Immunity Gold per 15 litre pump, 3 to 4 times.")
+SC_HERB = ("Immunity Granules can be used with chemical fertilizers and biofertilizers. Mix Sugarcane Special and Gold with a fertilizer, "
+           "pesticide or fungicide only after a jar compatibility test, and follow that product's label.")
 
 # Farmer proof: only what the farmer says in his or her own video on our YouTube channel (transcripts read 27 Dec 2026).
 SC_PROOF = [
@@ -48,16 +52,17 @@ SC_DISC = "One farmer's own experience, not a promise. Results vary with soil, w
 
 SC_FAQ = [
     ("How much Immunity Sugarcane Special per acre?", SC_ANSWER),
-    ("How much Immunity Granules per acre at planting?", "20 to 30 kg per acre (8 to 12 kg per vigha) at planting, and then 1 bag with each main fertilizer dose, as per the programme."),
-    ("How long after herbicide should I drench?", "Drench Immunity Sugarcane Special 3 to 4 days after the herbicide (weedicide) application."),
-    ("Can I mix it with fertilizers and pesticides?", "The programme can be used with chemical fertilizers, fungicides and pesticides. Call us before you mix it with any specific product in one tank."),
+    ("How much Immunity Granules per acre?", "1 bag (8 kg) per vigha with every fertilizer dose, mixed evenly with your regular fertilizer. With 4 fertilizer doses that is 4 bags per vigha, or 10 bags per acre, in a season. Granules can be used with chemical fertilizers and biofertilizers."),
+    ("When do I apply Sugarcane Special near the root zone?", "Three times a season, 500 ml per vigha each time, by drip fertigation or soil drench, evenly near the root zone. New planting: right after planting, or as soon as possible. Ratoon: after cutting the old crop and the first irrigation. Then after the 2nd and after the 3rd fertilizer dose."),
+    ("When should I spray Sugarcane Special and Gold?", "Mix 50 ml Sugarcane Special and 50 ml Immunity Gold in each 15 litre pump. Give 3 to 4 sprays a season: the 1st after 25 days, the 2nd after 60 days, and the 3rd and 4th by crop stage and need. Spray early in the morning or late in the afternoon."),
+    ("Can I mix it with fertilizers and pesticides?", SC_HERB),
     ("Where can I buy it in Surat and Navsari?", "Immunity products are available at most co-operative societies (mandali) in Surat and Navsari districts. WhatsApp us your village and we will tell you the nearest one."),
-    ("What is the price of Immunity Sugarcane Special?", "Send your pack size and village on WhatsApp and we will reply with today's price and the nearest place to buy."),
+    ("What is the price of Immunity Sugarcane Special?", "1 litre: MRP Rs 1,440, our price Rs 940. 5 litres: MRP Rs 6,700, our price Rs 4,350. For 250 ml and 500 ml packs, WhatsApp us for the price."),
 ]
 
 # ------------------------------------------------------------------ WhatsApp
-SC_STAGES = [("plant", "Planting pending"), ("planted", "Planting done"), ("irr", "First irrigation due"),
-             ("herb", "Herbicide applied"), ("leaf", "2–4 leaves"), ("grown", "Grown cane or ratoon")]
+SC_STAGES = [("plant", "Planting pending"), ("planted", "Planting done"), ("ratoon", "Ratoon: cut and first irrigation done"),
+             ("fert2", "2nd fertilizer dose"), ("fert3", "3rd fertilizer dose"), ("spray", "Spray due (25 or 60 days)")]
 def sc_msg(stage="___"):
     return f"SUGARCANE, stage: {stage}, acres: ___, village/district: ___ (source=gujaratbio.com)"
 def sc_wa(key, label, cls="btn btn-wa"):
@@ -68,7 +73,9 @@ def sc_wa(key, label, cls="btn btn-wa"):
 def _price_txt(d, pk):
     v = d.get(pk)
     return f"Rs {v:,}" if v else None
-def sc_price_known(): return all(SC_PRICE.get(p) for p in SC_PACKS)
+def sc_price_known(): return any(SC_PRICE.get(p) for p in SC_PACKS)
+def sc_price_line():
+    return " · ".join(f"{pk}: MRP Rs {SC_MRP[pk]:,}, our price Rs {SC_PRICE[pk]:,}" for pk in SC_PACKS if SC_PRICE.get(pk) and SC_MRP.get(pk))
 
 # ------------------------------------------------------------------ blocks
 def sc_hero(path, kind):
@@ -79,16 +86,15 @@ def sc_hero(path, kind):
         cr = [("Products", "/products"), ("Sugarcane Special", None)]; h1 = "Immunity Sugarcane Special"
         side = '<div class="pairpics">' + pimg(PBY["immunity-sugarcane-special"]) + "</div>"
     crumbs = '<div class="crumbs"><a href="/">Home</a>' + "".join(f' / <a href="{u}">{esc(n)}</a>' if u else f' / {esc(n)}' for n, u in cr) + "</div>"
-    pr = _price_txt(SC_PRICE, "1 L")
-    price = f"1 litre: {pr}" if pr else "Packs 250 ml, 500 ml, 1 L and 5 L. Today's price on WhatsApp"
+    price = sc_price_line() or "Packs 250 ml, 500 ml, 1 L and 5 L"
     v = SC_PROOF[0]
     return (f'<section class="hero mhero schero"><div class="wrap"><div class="hero-grid"><div>{crumbs}' +
             (f'<div class="scthumb">{pimg(PBY["immunity-sugarcane-special"])}</div>' if kind != "crop" else "") +
             f'<p class="kick">Immunity Sugarcane Programme: Sugarcane Special + Granules + Gold</p><h1>{esc(h1)}</h1><p class="lead"></p>'
-            '<ul class="scdose"><li><b>20–30 kg</b><span>Granules per acre at planting</span></li>'
-            '<li><b>1.25–1.75 L</b><span>Sugarcane Special per acre, first drench</span></li>'
-            '<li><b>625 + 625 ml</b><span>Special + Gold per acre, each spray</span></li></ul>'
-            f'<p class="scprice">{esc(price)}</p>'
+            '<ul class="scdose"><li><b>1 bag (8 kg)</b><span>Granules per vigha with every fertilizer dose</span></li>'
+            '<li><b>500 ml</b><span>Sugarcane Special per vigha near the roots, 3 times</span></li>'
+            '<li><b>50 + 50 ml</b><span>Special + Gold per 15 litre pump, 3 to 4 sprays</span></li></ul>'
+            f'<p class="scprice">Sugarcane Special {esc(price)}</p>'
             f'<p class="scproof">{esc(v["name"])}, {esc(v["place"])}: {esc(v["short"])} <span>{esc(SC_DISC)}</span></p>'
             f'<div class="btns mcta">{sc_wa("sc", "Get my dose on WhatsApp")}<a class="btn btn-line" href="#dose" data-ev="sc_dose_click">See dose &amp; price</a></div>'
             f'<p class="trust">Gujarat Bio Organics, Bhavnagar &middot; working with sugarcane growers in South Gujarat since 2006</p></div>'
@@ -100,7 +106,7 @@ def sc_answer_box():
 def sc_dose_table():
     rows = "".join(f"<tr><td>{esc(s)}</td><td>{esc(p)}</td><td>{esc(v)}</td><td>{esc(a)}</td><td>{esc(m)}</td><td>{esc(t)}</td></tr>" for s, p, v, a, m, t in SC_DOSE)
     return ('<div class="tablewrap"><table class="packs sctab"><thead><tr><th>Stage</th><th>Product</th><th>Per vigha</th><th>Per acre</th><th>Method</th><th>Timing</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div><p class="note">1 acre = 2.5 Gujarat vigha. {esc(SC_HERB)}</p>')
+            f'<tbody>{rows}</tbody></table></div><p class="note">Programme for {esc(SC_REGION)}. 1 acre = 2.5 Gujarat vigha. {esc(SC_HERB)}</p>')
 
 def sc_stage_chips():
     return ('<p class="scq2">What stage is your sugarcane at? One tap opens WhatsApp with your stage typed in.</p><div class="chips scchips">'
@@ -109,14 +115,20 @@ def sc_stage_chips():
 def sc_price_block():
     rows = ""
     for pk in SC_PACKS:
-        t = _price_txt(SC_PRICE, pk) or "Today's price on WhatsApp"
-        rows += f"<tr><td>{esc(pk)}</td><td><b>{esc(t)}</b></td></tr>"
-    prog = ('<p><b>Full programme for one acre</b> (worked out from the dose table): about 3.1 to 4.25 litres of Sugarcane Special, '
-            '1.9 to 2.5 litres of Immunity Gold, and 20 to 30 kg of Granules at planting plus 1 bag with each main fertilizer dose.</p>')
+        if SC_PRICE.get(pk):
+            rows += f"<tr><td>Sugarcane Special {esc(pk)}</td><td>MRP Rs {SC_MRP[pk]:,}</td><td><b>Rs {SC_PRICE[pk]:,}</b></td></tr>"
+        else:
+            rows += f"<tr><td>Sugarcane Special {esc(pk)}</td><td>-</td><td>Price on WhatsApp</td></tr>"
+    g = SC_GRAN
+    rows += (f"<tr><td>Immunity Granules {esc(g['pack'])}</td><td>MRP Rs {g['mrp']:,}</td>"
+             f"<td><b>Rs {g['price']:,}</b>; offer Rs {g['offer']:,} while stock lasts</td></tr>")
+    rows += "<tr><td>Immunity Gold</td><td>-</td><td>Price on WhatsApp</td></tr>"
+    prog = f'<p><b>Full programme for one acre:</b> {esc(SC_TOTAL)}</p>'
     deliv = f"<p>{esc(SC_DELIVERY)}</p>" if SC_DELIVERY else ""
     pay = f'<p class="note">{esc(SC_PAY)}</p>' if SC_PAY else ""
     buy = f'<a class="btn btn-sun" href="{esc(SC_BUY_URL)}" data-ev="add_to_cart" rel="noopener">Buy online</a>' if SC_BUY_URL else ""
-    return (f'<h3>Immunity Sugarcane Special: packs and price</h3><table class="packs ptab"><tbody>{rows}</tbody></table>{prog}'
+    return ('<h3>Packs and price</h3><div class="tablewrap"><table class="packs ptab"><thead><tr><th>Pack</th><th>MRP</th><th>Our price</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>{prog}'
             '<p>Available at most co-operative societies (mandali) in Surat and Navsari districts. WhatsApp us your village for the nearest one.</p>'
             f'{deliv}{pay}<div class="btns">{buy}{sc_wa("sc_order", "Order on WhatsApp")}{btn_call()}</div>')
 
@@ -136,9 +148,9 @@ def sc_proof_section(n=3):
 
 def sc_mid():
     """Compact product and dose box for the middle of the germination page."""
-    return ('<div class="scmid"><p class="scq">At planting: the Immunity programme</p><ul>'
-            '<li>Immunity Granules <b>8–12 kg per vigha</b> (20–30 kg per acre) in the furrow at planting.</li>'
-            '<li>Immunity Sugarcane Special <b>0.5–0.7 litre per vigha</b> (1.25–1.75 litres per acre) as a drench after the first irrigation, or 3–4 days after herbicide.</li></ul>'
+    return ('<div class="scmid"><p class="scq">From planting: the Immunity programme</p><ul>'
+            '<li>Immunity Granules <b>1 bag (8 kg) per vigha</b> with every fertilizer dose, mixed evenly with your regular fertilizer.</li>'
+            '<li>Immunity Sugarcane Special <b>500 ml per vigha</b> near the root zone, by drip or drench, right after planting or as soon as possible.</li></ul>'
             f'<div class="btns">{sc_wa("sc_planted", "WhatsApp my stage")}<a class="btn btn-line" href="/crops/sugarcane#dose">Full dose table and price</a></div>'
             f'<p class="note">{RESULTS}</p></div>')
 
@@ -149,24 +161,27 @@ def sc_video_ld():
              "transcript": v["said"], "inLanguage": "gu", "publisher": {"@id": SITE + "/#org"}} for v in SC_PROOF]
 
 def sc_offer_ld():
-    """Product + Offer markup only when every pack has an owner-approved price."""
+    """Product + Offer markup for the packs that have an owner-given price."""
     if not sc_price_known(): return []
     p = PBY["immunity-sugarcane-special"]
     return [{"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
              "manufacturer": {"@id": SITE + "/#org"}, "image": f"{SITE}/assets/img/products/{p['slug']}.webp",
              "offers": [{"@type": "Offer", "name": pk, "price": str(SC_PRICE[pk]), "priceCurrency": "INR", "availability": "https://schema.org/InStock",
-                         "url": SITE + "/products/immunity-sugarcane-special", "seller": {"@id": SITE + "/#org"}} for pk in SC_PACKS]}]
+                         "priceSpecification": [{"@type": "UnitPriceSpecification", "price": str(SC_PRICE[pk]), "priceCurrency": "INR"},
+                                                {"@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": str(SC_MRP[pk]), "priceCurrency": "INR"}],
+                         "url": SITE + "/products/immunity-sugarcane-special", "seller": {"@id": SITE + "/#org"}} for pk in SC_PACKS if SC_PRICE.get(pk)]}]
 
 def sc_product_first():
-    """Product page first screen under the hero: pack selector, coverage, dose summary, delivery, order."""
-    opts = "".join(f'<label><input type="radio" name="scpack" value="{esc(pk)}"{" checked" if pk == "1 L" else ""}><span>{esc(pk)}'
-                   + (f' &middot; {esc(_price_txt(SC_PRICE, pk))}' if _price_txt(SC_PRICE, pk) else "") + "</span></label>" for pk in SC_PACKS)
-    return sec(f'<div class="grid two"><div><h3>Choose a pack</h3><div class="scpacks" role="radiogroup" aria-label="Pack size">{opts}</div>'
-               + ("" if sc_price_known() else "<p>Today's price for each pack on WhatsApp.</p>") +
-               '<p><b>Coverage:</b> 1 litre covers the first drench on about 1.4 to 2 vigha (0.6 to 0.8 acre). One acre needs about 3.1 to 4.25 litres for the full programme of one drench and 3 to 4 sprays.</p>'
+    """Product page first screen under the hero: pack selector with price, coverage, where to buy, order. The dose lives once, in #dose."""
+    def lab(pk):
+        if SC_PRICE.get(pk): return f'{esc(pk)} &middot; Rs {SC_PRICE[pk]:,} <s>MRP Rs {SC_MRP[pk]:,}</s>'
+        return f'{esc(pk)} &middot; price on WhatsApp'
+    opts = "".join(f'<label><input type="radio" name="scpack" value="{esc(pk)}"{" checked" if pk == "1 L" else ""}><span>{lab(pk)}</span></label>' for pk in SC_PACKS)
+    return sec(f'<h3>Choose a pack</h3><div class="scpacks" role="radiogroup" aria-label="Pack size">{opts}</div>'
+               '<p><b>Coverage:</b> 1 litre is enough for one root-zone application on 2 vigha (500 ml per vigha). '
+               'One acre needs 3.75 litres for the 3 root-zone applications in a season, so a 5 litre pack covers them with 1.25 litres left for sprays at 50 ml per pump.</p>'
                + (f"<p><b>Delivery:</b> {esc(SC_DELIVERY)}</p>" if SC_DELIVERY else '<p><b>Where to get it:</b> most co-operative societies (mandali) in Surat and Navsari districts, or order on WhatsApp.</p>')
-               + f'<div class="btns">{sc_wa("sc_order", "Order on WhatsApp")}<a class="btn btn-line" href="#dose">Dose table</a></div></div>'
-               f'<div><h3>Dose in short</h3>{sc_answer_box()}<p class="note">{esc(SC_HERB)}</p></div></div>')
+               + f'<div class="btns">{sc_wa("sc_order", "Order on WhatsApp")}<a class="btn btn-line" href="#dose">Dose table</a></div>')
 
 def sc_label_facts():
     p = PBY["immunity-sugarcane-special"]
@@ -179,8 +194,8 @@ def sc_label_facts():
                '</tbody></table>', "Label facts", tint=True)
 
 SC_JS = ("(function(){var lg=document.documentElement.lang||'en';lg=(lg==='gu'||lg==='hi')?lg:'en';"
-         "var S={plant:['Planting pending','રોપણી બાકી','रोपाई बाकी'],planted:['Planting done','રોપણી થઈ ગઈ','रोपाई हो गई'],irr:['First irrigation due','પ્રથમ પિયત બાકી','पहली सिंचाई बाकी'],"
-         "herb:['Herbicide applied','ઘાસ મારવાની દવા આપી','खरपतवारनाशी डाला'],leaf:['2–4 leaves','2–4 પાન','2–4 पत्ते'],grown:['Grown cane or ratoon','મોટી શેરડી અથવા ખૂંટ','बड़ा गन्ना या पेड़ी']};"
+         "var S={plant:['Planting pending','રોપણી બાકી','रोपाई बाकी'],planted:['Planting done','રોપણી થઈ ગઈ','रोपाई हो गई'],ratoon:['Ratoon: cut and first irrigation done','ખૂંટ: કાપણી અને પ્રથમ પિયત થઈ ગયું','पेड़ी: कटाई और पहली सिंचाई हो गई'],"
+         "fert2:['2nd fertilizer dose','ખાતરનો 2જો ડોઝ','खाद की दूसरी खुराक'],fert3:['3rd fertilizer dose','ખાતરનો 3જો ડોઝ','खाद की तीसरी खुराक'],spray:['Spray due (25 or 60 days)','છંટકાવનો સમય (25 કે 60 દિવસ)','छिड़काव का समय (25 या 60 दिन)']};"
          "var i={en:0,gu:1,hi:2}[lg],pack='1 L';"
          "function msg(k){var st=k.slice(3);if(k==='sc_order')return ['SUGARCANE, order: Immunity Sugarcane Special, pack: '+pack+', acres: ___, village/district: ___','શેરડી, ઓર્ડર: ઇમ્યુનિટી શુગરકેન સ્પેશિયલ, પેક: '+pack+', એકર: ___, ગામ/જિલ્લો: ___','गन्ना, ऑर्डर: इम्युनिटी शुगरकेन स्पेशल, पैक: '+pack+', एकड़: ___, गाँव/जिला: ___'][i];"
          "var s=S[st]?S[st][i]:'___';return ['SUGARCANE, stage: '+s+', acres: ___, village/district: ___','શેરડી, સ્ટેજ: '+s+', એકર: ___, ગામ/જિલ્લો: ___','गन्ना, स्टेज: '+s+', एकड़: ___, गाँव/जिला: ___'][i]}"
@@ -195,7 +210,7 @@ SC_CSS = (".schero .scdose{list-style:none;padding:0;margin:4px 0 10px;display:g
           ".scproofs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sccard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}.sccard h3{margin:10px 0 2px}.scmeta{margin:0 0 8px;color:var(--ink2);font-size:.92rem}"
           ".scmid{border:2px solid var(--leaf);border-radius:var(--r);padding:14px 16px;margin:18px 0;background:#fff}"
           ".scpacks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.scpacks label{cursor:pointer}.scpacks input{position:absolute;opacity:0}"
-          ".scpacks span{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}.scpacks input:checked+span{border-color:var(--leaf);background:var(--turl)}"
+          ".scpacks s{font-weight:400;opacity:.7;margin-left:4px}.scpacks span{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700}.scpacks input:checked+span{border-color:var(--leaf);background:var(--turl)}"
           ".scpacks input:focus-visible+span{outline:2px solid var(--leafd)}"
           ".scthumb{display:none}@media(max-width:820px){.scproofs{grid-template-columns:1fr}}"
           "@media(max-width:720px){.schero .scdose{gap:6px}.schero .scdose li{padding:6px 7px}.schero .scdose b{font-size:1.02rem}.schero .scdose span{font-size:.74rem}"
