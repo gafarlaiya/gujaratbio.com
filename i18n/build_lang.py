@@ -84,13 +84,19 @@ def prune(s, d):
         if o.get("@type") == "WebApplication" and str(o.get("url", "")).endswith("#calculator") and not s.select_one(".calc"): sc.decompose()
     return s
 
+# Language-only blocks (data-only="hi"): kept on that language's page only, removed from English and the others (28 Dec 2026).
+def only(s, lg):
+    for blk in s.select("[data-only]"):
+        if blk.get("data-only") != lg: blk.decompose()
+    return s
+
 PAGES = json.load(open(os.path.join(ROOT, "i18n", "pages.json")))
 DICT = {lg: load(lg) for lg in LANGS}
 DONE = {lg: set() for lg in LANGS}
 REPORT = {}
 for lg in LANGS:
     for p in PAGES:
-        s = prune(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), DICT[lg])
+        s = prune(only(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), lg), DICT[lg])
         m = missing(s, DICT[lg])
         if m:
             REPORT.setdefault(lg, {})[p] = len(m)
@@ -100,7 +106,7 @@ for lg in LANGS:
 for lg in LANGS:
     d = DICT[lg]
     for p in sorted(DONE[lg]):
-        s = prune(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), d)
+        s = prune(only(BeautifulSoup(open(page_file(p), encoding="utf-8").read(), "lxml"), lg), d)
         for u in units(s):
             h = inner(u)
             if h in d:
@@ -143,8 +149,11 @@ for lg in LANGS:
 # English pages: add hreflang and the switcher where a translation exists
 for p in PAGES:
     avail = [x for x in LANGS if p in DONE[x]]
-    if not avail: continue
     f = page_file(p); s = BeautifulSoup(open(f, encoding="utf-8").read(), "lxml")
+    if s.select("[data-only]"):
+        only(s, "en")
+        if not avail: open(f, "w", encoding="utf-8").write(str(s))
+    if not avail: continue
     s.head.append(BeautifulSoup(alt_links(p, avail), "lxml").head)
     if s.head.head: s.head.head.unwrap()
     put_switcher(s, switcher("en", p, avail))

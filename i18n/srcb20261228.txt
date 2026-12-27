@@ -1,0 +1,78 @@
+### /crops/chilli
+0	Mirch ki kheti is won in the nursery, weeks before the first flower: raise healthy, virus-free seedlings. Thrips and whiteflies carry leaf curl, and once a plant is curled it rarely bears well again.
+1	Mirch ki kheti kaise karein?
+2	Chilli is picked over a long season, so the plant must keep flowering and fruiting for months. Start with healthy seedlings, free of virus. Strong branches in the first 1 to 2 months after transplanting carry more fruit later. Stress at flowering causes flower drop, and steady feeding keeps the plant bearing through picking.
+### /tools/fertilizer-dose-calculator
+3	Enter the N, P2O5 and K2O your soil test advises per acre, and the calculator gives kilos and bags of urea, DAP or SSP, and MOP. Bags: urea 45 kg; DAP, SSP and MOP 50 kg.
+4	<a class="btn btn-leaf" href="/crops">Pick your crop for a full programme</a>
+5	How much DAP per acre?
+6	About 22 kg of DAP (46% P2O5) supplies 10 kg of P2O5 on one acre, and also gives about 4 kg of nitrogen. Multiply by your soil test figure: for 25 kg P2O5 per acre, that is about 54 kg DAP.
+7	MOP dose per acre?
+8	About 17 kg of MOP (60% K2O) supplies 10 kg of K2O on one acre. Multiply by the potash figure in your soil test report.
+9	SSP dose per acre?
+10	About 62 kg of SSP (16% P2O5) supplies 10 kg of P2O5 on one acre, and also gives sulphur and calcium. For 25 kg P2O5 per acre, that is about 156 kg SSP.
+### /crop-problems/citrus-dieback
+11	Citrus dieback, where branches dry from the tip, is caused by the fungus Colletotrichum gloeosporioides, Phytophthora root rot, greening, or zinc and iron deficiency. Alkaline and salty soils make it worse.
+### /crop-problems/potato-small-tubers
+12	The number of potato tubers is decided at tuber initiation (about 5 to 8 weeks after planting) and their size during bulking (the next 6 to 8 weeks). At initiation, avoid dry soil, heat or a big push of nitrogen; during bulking, avoid water stress and leaf loss, because healthy leaves fill the tubers.
+### /knowledge/potato-fertilizer-schedule
+13	Potato Fertilizer Schedule per Acre, by Days: Planting to Harvest
+14	Give the basal dose at sowing, nitrogen at earthing up (25 to 30 days after planting), and potash at tuber initiation (35 to 50 days) and bulking (50 to 80 days). The calculator below turns your soil-test figures into bags per acre.
+15	<a href="/crop-problems/potato-small-tubers">how to increase potato tuber size</a>
+16	<a href="/assets/docs/potato-fertilizer-schedule-gujarat-bio-organics.pdf">Printable potato fertilizer schedule (PDF)</a>
+### /guides/dap-shortage-what-to-use-instead
+17	How Many Bags of SSP or 12:32:16 Equal One DAP Bag? DAP Shortage Calculator
+18	About 3 bags of SSP, 1.5 bags of NPK 12:32:16, 1.8 bags of NPK 10:26:26 or 1 bag of TSP give the phosphorus of one 50 kg DAP bag. With SSP or TSP, add about 20 kg of urea for the nitrogen DAP would have given.
+19	<a href="/guides/organic-alternative-to-dap">DAP alternative</a>
+### /guides/mango-flowering-care
+20	Mango Flowering Spray Schedule (Kesar): What to Spray and When, Nov to Fruit Set
+21	Do not water mango trees before flowering. At flowering, mix Immunity Mango Special 40 ml + Immunity Gold 40 ml per 15-litre pump, about 3 spray rounds.
+22	<a href="/products/immunity-mango-special">Mango Special dose and price</a>
+23	500 ml pair Rs 1,400 + courier · 1 litre pair Rs 1,860, free delivery
+24	Best biostimulant for mango flowering: what to use, and when
+25	No biostimulant can make a mango tree flower on its own. Flowers come from mature shoots and a cool, dry spell in winter. What a biostimulant can do is help a ready tree use that window well: humic products before flowering for roots and soil, and seaweed or amino acid products at panicle emergence and fruit set, when cold, fog and heat stress the tree. So the best biostimulant is the one that matches the stage your orchard is at.
+26	What the tree needs
+27	Biostimulant that fits
+28	What it does not replace
+29	After harvest to October
+30	New shoots that grow and mature, and active roots
+31	Humic or fulvic acid through the soil or drip; amino acids after pruning
+32	Pruning, balanced feeding, irrigation
+33	Mature shoots, no new leaves, roots alive in dry soil
+34	Usually nothing. Avoid any product that carries nitrogen
+35	Holding back water and nitrogen
+36	Panicles that grow evenly through cold nights, fog and mist
+37	Seaweed extract, amino acids
+38	Hopper and powdery mildew protection
+39	Pollination by bees and flies
+40	No sprays
+41	Nothing
+42	Fruit set to pea size
+43	Holding young fruit through heat and wind
+44	Seaweed extract, amino acids
+45	Light, regular irrigation
+46	Biostimulant, growth regulator or fertiliser?
+47	In India, biostimulants are their own category under Schedule VI of the Fertiliser Control Order: seaweed extracts, humic and fulvic acids, protein hydrolysates and amino acids, and plant extracts. The best-known flowering products are not biostimulants.
+48	<strong>Paclobutrazol</strong> is a plant growth regulator. It slows leafy growth so the tree flowers (see the section on paclobutrazol above).
+49	<strong>Potassium nitrate</strong> is a fertiliser salt, used mostly in warm tropical areas to bring on bloom.
+50	<strong>Boron and zinc</strong> are micronutrients. Use them only where a soil or leaf test shows a shortage.
+51	Each does a different job. A bottle that promises more flowers without saying what is inside is a warning sign.
+52	How to choose a biostimulant for mango flowering
+53	<strong>Read the label.</strong> It should name the ingredient and its Schedule VI grade, for example a seaweed extract or potassium humate with its percentage.
+54	<strong>Pick the type for the stage</strong>, using the table above.
+55	<strong>For humic products, ask for potassium humate, not sodium humate.</strong> Sodium added again and again harms the soil. Read <a href="https://b2b.gujaratbio.com/resources/sodium-humate-fco-risk-for-biostimulant-brands">why sodium humate is a risk</a>.
+56	<strong>Ask whether it mixes</strong> with your hopper and mildew round. Do a jar test first and follow both labels.
+57	<strong>Try it on a few trees first.</strong> Spray some trees, leave some in the same row unsprayed, and compare panicles and fruit set. Mango has on and off years, so judge over more than one season.
+58	Our <a href="/products/immunity-mango-special">Immunity Mango Special</a> is made for mango trees. Send a photo of your panicles on WhatsApp at 9978791167 and our team will tell you which stage your orchard is at and what suits it. Results differ by orchard, variety, weather and care. Farmers' results with any product are their own experiences, not promises.
+59	Which is the best biostimulant for mango flowering?
+60	There is no single best one. Seaweed extract is the most used at panicle emergence and fruit set, and humic products work best before flowering, through the roots and soil. Choose by the stage your orchard is at.
+61	Can a biostimulant make my mango tree flower?
+62	No. Flowering needs mature shoots and a cool, dry spell. A biostimulant can help a ready tree flower evenly and hold its flowers through cold, fog and heat.
+63	Is paclobutrazol a biostimulant?
+64	No. Paclobutrazol is a plant growth regulator. Biostimulants in India are a separate category under Schedule VI of the Fertiliser Control Order.
+65	When should I spray seaweed extract on mango?
+66	At panicle emergence and again at fruit set. Do not spray at full bloom, because bees and flies need the flowers.
+### /guides/organic-alternative-to-dap
+67	What can stand in for DAP: Immunity Granules at sowing, your crop's Immunity Special through water or drip, and Immunity Gold as a spray. Crop plans for this rabi.
+68	No organic product carries 23 kg of phosphorus in a bag the way DAP does. An organic programme helps the crop use the phosphorus already in your soil, with Immunity Granules at sowing, your crop's Immunity Special through water or drip, and Immunity Gold as a spray.
+69	<a href="/guides/dap-shortage-what-to-use-instead">DAP shortage</a>

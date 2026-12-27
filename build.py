@@ -389,11 +389,14 @@ def entity_refs(path, body):
     return {"about": about, "mentions": ment}
 def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang="en", og=None):
     if path in SEO: title, desc = SEO[path]
+    if path in B1T: title = B1T[path]
+    if path in B1D: desc = B1D[path]
     body, _vld = enhance(path, body)
     if path in DEEP and 'class="hook"' not in body:  # deeper content for pages that were thin (content_deepen.py)
         body, schemas = deep_inject(path, body, list(schemas or []))
     if path in CALC and 'class="calc' not in body:
         body, schemas = calc_inject(path, body, list(schemas or []))
+    if path in B1: body, schemas = b1_apply(path, body, list(schemas or []))
     url = SITE + path
     ld = [ORG]  # company facts on every page, so AI answer engines see them wherever they land (SEO_AUDIT.md H4)
     if crumbs:
@@ -413,9 +416,9 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
             if _ents["about"] and "about" not in x: x["about"] = _ents["about"]
             if _ents["mentions"] and "mentions" not in x: x["mentions"] = _ents["mentions"]
     ldh = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    if len(desc) > 160: desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    if len(desc) > 160 and path not in B1D: desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     robots = "noindex,follow" if TRIAL or path in HOLD else "index,follow,max-image-preview:large"
-    assert len(title) <= 66, (path, len(title), title)
+    assert len(title) <= 66 or path in B1T, (path, len(title), title)
     out = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">{tracking()}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SHORT}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{og or "/assets/img/brand/gbo-logo.png"}"><meta name="twitter:card" content="summary_large_image">
@@ -523,6 +526,7 @@ def sec(inner, title=None, sub=None, tint=False, id=None):
     i = f' id="{id}"' if id else ""
     return f'<section class="sec{" tint" if tint else ""}"{i}><div class="wrap">{t}{s}{inner}</div></section>'
 exec(open(os.path.join(ROOT, "design_v3.py"), encoding="utf-8").read())
+exec(open(os.path.join(ROOT, "content_batch1.py"), encoding="utf-8").read())  # SEO edits batch 1 (owner, 28 Dec 2026)
 def ul(items, cls="ticks"): return f'<ul class="{cls}">' + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
 def _li(i):  # escape text, but keep simple <a href> links
     t = re.sub(r"&lt;a href=&quot;([^&\"]+)&quot;&gt;(.*?)&lt;/a&gt;", r'<a href="\1">\2</a>', esc(i))

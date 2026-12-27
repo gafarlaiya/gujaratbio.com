@@ -2,7 +2,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const GZ = new Map();  // in-memory gzip cache
 const ROOT = __dirname, PORT = process.env.PORT || 3000;
-const MIME = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.xml':'application/xml','.txt':'text/plain; charset=utf-8','.json':'application/json','.ico':'image/x-icon','.woff2':'font/woff2','.mp4':'video/mp4'};
+const MIME = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.xml':'application/xml','.txt':'text/plain; charset=utf-8','.json':'application/json','.ico':'image/x-icon','.woff2':'font/woff2','.mp4':'video/mp4','.pdf':'application/pdf'};
 // Meta pixel upgrade for pages built before it (visitor id, ViewContent, click event ids). Rebuilt pages already
 // contain it, so these edits then find nothing to change. Safe to delete px-patch.json after the next full rebuild.
 let PXP = []; try { PXP = JSON.parse(fs.readFileSync(path.join(__dirname, 'px-patch.json'), 'utf8')); } catch (e) {}
