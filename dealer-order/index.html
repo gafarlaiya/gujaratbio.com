@@ -321,12 +321,13 @@ const STAGES=[['placed','Placed'],['approved','Approved'],['dispatched','Dispatc
 const LABEL={placed:'Placed',approved:'Approved',dispatched:'Dispatched',closed:'Closed',hold:'On hold',cancelled:'Cancelled'};
 const fmtD=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
 
+let ownOnly=false;
 let token=store.get('tok',null),me=null,cat=[],cart=store.get('cart2',{}),only=false,onlyS=false,lastPin='';
 
 /* ---------- views ---------- */
 function show(view){
   $('#auth').hidden=view!=='auth';$('#setpin').hidden=view!=='setpin';$('#app').hidden=view!=='app';$('#accterms').hidden=view!=='accterms';
-  $('#pricebox').hidden=view!=='app';$('#who').hidden=view==='auth';
+  $('#pricebox').hidden=view!=='app'||ownOnly;$('#who').hidden=view==='auth';
   $('#intro').textContent=view==='app'?'Your own prices are shown below. Pick cases or packs, check the totals at the bottom and send the order.':
     view==='setpin'||view==='accterms'?'Almost there.':'Log in with your mobile number to see your prices and place orders. New dealers can ask for an account below.';
   updateBar();
@@ -342,7 +343,7 @@ $$('#app [data-t]').forEach(b=>b.onclick=()=>appTab(b.dataset.t));
 
 function signOut(msg){
   if(token)rpc('dealer_logout',{p_token:token}).catch(()=>{});
-  token=null;me=null;store.del('tok');authTab('login');show('auth');
+  token=null;me=null;cat=[];ownOnly=false;store.del('tok');authTab('login');show('auth');
   if(msg)$('#lErr').textContent=msg;
 }
 $('#logout').onclick=()=>signOut();
@@ -436,10 +437,10 @@ function setupTerms(){
 }
 const r2=v=>Math.round(v*100)/100;
 function line(p,unit,n){
-  const q=unit==='case'?n*p.per_case:n,m=M(),cd=CD(),afterM=p.sp*(1-m/100);
-  const bcd=p.special_price!=null?Math.min(afterM,Number(p.special_price)):afterM;
-  const net=Math.round(bcd*(1-cd/100));
-  const free=(p.scheme_buy>0&&p.scheme_free>0)?Math.floor(q/p.scheme_buy)*p.scheme_free:0;
+  const q=unit==='case'?n*p.per_case:n,own=p.own_price!=null,m=M(),cd=CD(),afterM=p.sp*(1-m/100);
+  const bcd=own?Number(p.own_price):p.special_price!=null?Math.min(afterM,Number(p.special_price)):afterM;
+  const net=own?bcd:Math.round(bcd*(1-cd/100));
+  const free=(!own&&p.scheme_buy>0&&p.scheme_free>0)?Math.floor(q/p.scheme_buy)*p.scheme_free:0;
   const gp=p.gst_pct!=null?Number(p.gst_pct):5,gst=r2(net*q*gp/100);
   return {q,bcd,net,free,amt_mrp:p.mrp*q,amt_sp:p.sp*q,amt_sch:Math.round(bcd*q*100)/100,amount:net*q,gp,gst,amt_gst:r2(net*q+gst)};
 }
@@ -451,7 +452,8 @@ for(const id of ['#m','#cd'])$(id).addEventListener('input',()=>{store.set('m',$
 
 /* ---------- catalogue ---------- */
 async function loadCat(){
-  try{cat=await rpc('dealer_catalogue',{});
+  try{cat=token?await rpc('dealer_catalogue2',{p_token:token}):await rpc('dealer_catalogue',{});
+    ownOnly=cat.length>0&&cat.every(p=>p.own_price!=null);if(!$('#app').hidden)$('#pricebox').hidden=ownOnly;
     for(const id of Object.keys(cart))if(!cat.some(p=>String(p.id)===id))delete cart[id];
     store.set('cart2',cart);showPct();render()}
   catch(e){$('#list').innerHTML=`<div class="empty">${esc(e.message)} <button class="btn small" onclick="loadCat()">Try again</button></div>`}
@@ -477,7 +479,7 @@ function render(pricesOnly){
     for(const p of ps){const c=cart[p.id],unit=c?c.unit:(store.get('unit_'+p.id,'case'));
       h+=`<div class="row${c?' on':''}" data-id="${p.id}">
        <div class="pk">${esc(p.pack)}<small>${p.per_case} per case</small></div>
-       <div><span class="mrp">MRP ${inr(p.mrp)}</span><span class="sp">SP ${inr(p.sp)}</span>${p.scheme_till?`<span class="badge">${schemeText(p)}</span>`:''}</div>
+       <div><span class="mrp">MRP ${inr(p.mrp)}</span>${p.own_price!=null?'<span class="badge">Your fixed price, GST extra</span>':`<span class="sp">SP ${inr(p.sp)}</span>`}${p.scheme_till?`<span class="badge">${schemeText(p)}</span>`:''}</div>
        <div class="num"><span class="lab">Your price / pack</span><span class="net">${inr(line(p,'pack',1).net)}</span></div>
        <div class="ctl"><div class="unit" role="group" aria-label="Order by"><button type="button" data-u="case" aria-pressed="${unit==='case'}">Case</button><button type="button" data-u="pack" aria-pressed="${unit==='pack'}">Pack</button></div>
         <div class="qty"><button type="button" data-d="-1" aria-label="Less ${esc(p.name+' '+p.pack)}">−</button><input inputmode="numeric" value="${c?c.n:''}" placeholder="0" aria-label="${esc(p.name+' '+p.pack)} quantity in ${unit}s"><button type="button" data-d="1" aria-label="More ${esc(p.name+' '+p.pack)}">+</button></div></div>
@@ -530,7 +532,7 @@ $('#review').onclick=()=>{
   const ls=cartLines(),t=sums(ls);if(!ls.length)return;
   const rows=ls.map(({p,c,l})=>({name:p.name,pack:p.pack,unit:c.unit,n:c.n,qty:l.q,free:l.free,scheme:p.scheme_till?(p.scheme_name||'Scheme'):'',amt_mrp:l.amt_mrp,amt_sp:l.amt_sp,amt_scheme:l.amt_sch,amount:l.amount,net:l.net,gp:l.gp,gst:l.gst,amt_gst:l.amt_gst}));
   openSheet(`<h2 id="sheetH">Check your order</h2>
-   <p class="note">${esc(me.firm)} · Margin ${M()}% · CD ${CD()}% · GST as ${gstWords()}. Prices are checked again by our system when you send.</p>
+   <p class="note">${esc(me.firm)} · ${ownOnly?'Your fixed prices':`Margin ${M()}% · CD ${CD()}%`} · GST as ${gstWords()}. Prices are checked again by our system when you send.</p>
    ${itemsTable(rows,t)}
    <form class="form" id="placeForm">
     <div class="full"><label for="oDel">Deliver to</label><textarea id="oDel">${esc(me.delivery_address||me.address||'')}</textarea></div>
