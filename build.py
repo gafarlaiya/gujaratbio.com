@@ -182,6 +182,7 @@ MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 lit
              ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
 
 exec(open(os.path.join(ROOT, "content_sugarcane.py"), encoding="utf-8").read())  # sugarcane funnel blocks (27 Dec 2026)
+exec(open(os.path.join(ROOT, "content_product_deep.py"), encoding="utf-8").read())  # thin product pages rebuilt in the mango pattern (29 Dec 2026)
 
 GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)] + [
     ("field-17", "Groundnut plants pulled from the field, with pods on the roots"),
@@ -752,22 +753,29 @@ for p in PRODUCTS:
     elif p["slug"] == "immunity-sugarcane-special":  # sales funnel (27 Dec 2026)
         body = sc_hero(path, "product") + xl(sc_product_first()) + xl(sc_dose_section("product")) + xl(sc_proof_section()) + xl(sc_label_facts())
     else:
-      body = hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
+      body = pd_hero(p) if (p["slug"] in PD or p["slug"] in PD_LIGHT) else hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
       body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
 <p><b>Price:</b> send an enquiry or call us for the price.</p>
-<div class="btns">{btn_enq("Send enquiry for price", q)}{btn_call("Call for price")}{btn_wa(f"Hello Gujarat Bio Organics, please send the price of {p['name']}. Pack size: / Location:", "Ask price on WhatsApp")}<a class="btn btn-line" href="/where-to-buy">Where to buy</a></div></div></div>''')
+<div class="btns">{btn_enq("Send enquiry for price", q)}{btn_call("Call for price")}{btn_wa(f"Hello Gujarat Bio Organics, please send the price of {p['name']}. Pack size: / Location:", "Ask price on WhatsApp")}<a class="btn btn-line" href="/where-to-buy">Where to buy</a></div></div></div>''', id="buy")
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
     story = f'<div class="prose"><h3>How it was developed</h3><p>{esc(p["story"])}</p></div>' if p["story"] else f'<div class="prose"><h3>Ask us</h3><p>Send your crop, its stage and your location, and our team will tell you how {esc(p["name"])} fits your programme.</p></div>'
-    body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=True)
-    if p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special"): body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
+    _deep = p["slug"] in PD
+    if _deep: body += '<!--pd-proof-->' + pd_stakes(p) + pd_signs(p)
+    body += sec(f'<div class="grid two">{left}{story}</div>', "Who it is for", tint=not _deep)
+    if _deep: body += pd_moments(p) + pd_schedule(p) + pd_mistakes(p) + pd_isnot(p) + (pd_big(p) if PD[p["slug"]].get("big") else "")
+    elif p["slug"] in PD_LIGHT: body += pd_schedule(p) + pd_isnot(p)
+    if p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special") and not _deep: body += sec(f'<div class="prose"><p>The right amount and timing depend on your crop, its stage and your soil. Every pack carries the label dose. Send us your crop, stage and location and our team will send a schedule for your field.</p></div><div class="btns">{btn_wa(f"Hello Gujarat Bio Organics, please send the schedule for {p['name']}. Crop: / Stage: / Location:", "Get a schedule on WhatsApp")}</div>', "How to use it")
     if p["slug"] == "immunity-tea-special": body += tea_story(gal=False)
-    if p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special") or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
+    if _deep and not SHOW_SLOTS:  # keep the photo and video wish-list (MEDIA_LIST.csv) without showing an empty section
+        media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video"); media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video"); media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions")
+    if (p["slug"] not in ("immunity-mango-special", "immunity-sugarcane-special") and not _deep) or SHOW_SLOTS: body += sec('<div class="grid">' + media(f"{p['slug']}-farmer-story.mp4", f"Farmer who used {p['name']} talking in his field about his crop", "video")
                 + media(f"{p['slug']}-how-to-apply.mp4", f"Short video showing how {p['name']} is mixed and applied in the field", "video")
                 + media(f"{p['slug']}-label.webp", f"Clear photo of the back label of {p['name']} showing composition and directions") + f'</div><p class="note" style="margin-top:14px">{RESULTS}</p>', "Farmer videos and label", tint=True)
     pfaq = [(f"What is {p['name']}?", f"{p['line']} It is made by {NAME} in Bhavnagar, Gujarat."),
             (f"What pack sizes does {p['name']} come in?", packs + "."),
             (f"What is the price of {p['name']}?", "Prices are shared on enquiry, together with the nearest place to buy. Send an enquiry or WhatsApp us."),
             ("How much should I use?", "The dose depends on crop, stage and soil. Follow the label, or ask us for a schedule for your field.")]
+    if _deep: pfaq = PD[p["slug"]]["faq"] + pfaq
     if p["slug"] in ("immunity-sugarcane-special", "immunity-granules", "immunity-gold"): body += ganna_box()
     if p["slug"] == "immunity-mango-special":
         body += mango_box(); pfaq = MANGO_FAQ + [x for x in pfaq if (x[0].startswith("What is ") and "price" not in x[0]) or x[0].startswith("What pack")]

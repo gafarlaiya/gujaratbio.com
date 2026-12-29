@@ -16,7 +16,7 @@ YT = [
  ("s3F7ubm6Hlo", "2025-01-04", "PT1M29S", "Cotton (કપાસ, कपास) with 0% DAP", ["/guides/dap-shortage-what-to-use-instead", "/crops/cotton", "/guides/organic-alternative-to-dap"]),
  ("ROnQwnEP_G4", "2014-09-11", "PT1M22S", "Immunity organic fertilizer in cotton", ["/crops/cotton", "/products/immunity-cotton-special"]),
  ("O8MwXfORioU", "2024-11-15", "PT13M30S", "जीरे की खेती: भरत भाई का 0% DAP अनुभव", ["/crops/cumin", "/products/immunity-cumin-special", "/guides/farming-without-dap"]),
- ("Sq0sOc95q9A", "2024-11-15", "PT1M", "Cumin (જીરું, जीरा) with Immunity Cumin Special", ["/crops/cumin"]),
+ ("Sq0sOc95q9A", "2024-11-15", "PT1M", "Cumin (જીરું, जीरा) with Immunity Cumin Special", ["/crops/cumin", "/products/immunity-cumin-special"]),
  ("Dd1RSpsJb7M", "2026-05-31", "PT3M24S", "20 फीट दूर दो आम के बाग: एक में बंपर पैदावार, दूसरा फेल", ["/crops/mango"]),
  ("xl4WAGOVFLk", "2025-12-19", "PT3M43S", "આંબા માંદા હતા: હિતેશભાઈ કાપડીનો અનુભવ", ["/crops/mango", "/farmer-stories"]),
  ("NPztQRZo1M0", "2026-01-14", "PT4M46S", "આંબાની ખેતી: આંબામાં એટલો માલ કે ડાળીઓ બચાવવી મુશ્કેલ", ["/crop-problems/mango-alternate-bearing"]),
@@ -43,7 +43,7 @@ YT = [
  ("FCoqmDMicSE", "2024-10-08", "PT55S", "Immunity Onion Special organic fertilizer for onion", ["/products/immunity-onion-special"]),
  ("e9BM9km7Rrk", "2025-11-04", "PT31S", "Onion size and quality", ["/crops/onion"]),
  ("WU6XBvazK5k", "2026-09-21", "PT3M18S", "धान की बेहतर फसल के लिए कौन सा उर्वरक?", ["/products/immunity-paddy-special"]),
- ("8OFyCo49cAI", "2025-12-10", "PT3M48S", "એરંડા (અવની ૧૧) અને ઇમ્યુનિટી ગ્રેન્યુલ્સ: જીતેન્દ્રભાઈ પટેલ, વડનગર", ["/crops/castor", "/guides/free-locked-phosphorus-in-soil"]),
+ ("8OFyCo49cAI", "2025-12-10", "PT3M48S", "એરંડા (અવની ૧૧) અને ઇમ્યુનિટી ગ્રેન્યુલ્સ: જીતેન્દ્રભાઈ પટેલ, વડનગર", ["/crops/castor", "/guides/free-locked-phosphorus-in-soil", "/products/immunity-granules"]),
  ("HUSNRGNA3OE", "2025-12-09", "PT3M40S", "તમાકુ: શકીલભાઈ, દાંતા, બનાસકાંઠા", ["/crops/tobacco"]),
 ]
 VIDEOS = {}

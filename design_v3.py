@@ -109,7 +109,10 @@ def enhance(path, body):
               hs = hs.replace(f'src="/assets/media/{fn}"', f'src="/assets/media/side/{os.path.basename(out)}"', 1).replace(f'width="{w}" height="{h}"', f'width="{nw}" height="{nh}"', 1)
         body = body[:hm.start()] + hs + body[hm.end():]
     vb, extra = video_block(path)
-    if vb:
+    if vb and path.startswith("/products/") and 'id="buy"' in body and "pd-proof" in body:  # rebuilt product pages: farmer video right after the packs box, as on mango
+        j = body.find("</section>", body.find('id="buy"')) + len("</section>")
+        body = body[:j] + vb.replace('id="watch"', 'id="watch"', 1).replace("Watch: from the field", "In the farmer's own words", 1) + body[j:]
+    elif vb:
         j = body.rfind("<section")
         body = body[:j] + vb + body[j:] if j > 0 else body + vb
     return body, extra
