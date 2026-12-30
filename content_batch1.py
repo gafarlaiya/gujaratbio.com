@@ -12,6 +12,13 @@ B1 = {
    answer="Do not water mango trees before flowering. At flowering, mix Immunity Mango Special 40 ml + Immunity Gold 40 ml per 15-litre pump, about 3 spray rounds.",
    wa_label="WhatsApp an orchard photo", wa_msg="કેરી — ફૂલ આવ્યું છે",
    links=[("/products/immunity-mango-special", "Mango Special dose and price")],
+   stage_box=("What to spray at each flowering stage", [
+       "November to December, before panicles: usually no spray is needed.",
+       "Panicle emergence: protect from hoppers and powdery mildew.",
+       "Cloudy, humid or drizzly spell: protect panicles from blossom blight (anthracnose).",
+       "2 to 3 weeks later, before flowers open: a second round only if hoppers or mildew are present.",
+       "Full bloom: no sprays.",
+       "Pea stage: borax, as in the government IPM package, and water at regular intervals."]),
    price="500 ml pair Rs 1,400 + courier · 1 litre pair Rs 1,860, free delivery"),
  "/knowledge/potato-fertilizer-schedule": dict(
    answer="Give the basal dose at sowing, nitrogen at earthing up (25 to 30 days after planting), and potash at tuber initiation (35 to 50 days) and bulking (50 to 80 days). The calculator below turns your soil-test figures into bags per acre.",
@@ -59,8 +66,11 @@ def b1_apply(path, body, schemas):
     lead = f'<p class="lead b1-answer">{esc(c["answer"])}</p><div class="btns b1-cta">{btn_wa(c["wa_msg"], c["wa_label"])}</div>{links}<!--b1end-->'
     body = _re1.sub(r'<p class="lead">.*?</p>', lambda m: lead, body, count=1, flags=_re1.S)
     top = ""
+    if c.get("stage_box"):
+        h, items = c["stage_box"]
+        top += f'<h2>{esc(h)}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
     if c.get("top_h2"):
-        top = f'<h2>{esc(c["top_h2"])}</h2><p>{esc(c["top_p"])}</p>'
+        top += f'<h2>{esc(c["top_h2"])}</h2><p>{esc(c["top_p"])}</p>'
     if c.get("move_watch"):
         m = _re1.search(r'<section class="sec" id="watch">.*?</section>', body, _re1.S)
         if m:

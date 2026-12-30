@@ -119,7 +119,7 @@ SEASON_GUIDES = [
            ["Full bloom", "Pollination", "No sprays."],
            ["Pea stage", "Hold fruit, prevent black tip", "Borax at pea stage, as in the IPM package; water at regular intervals. Ask your KVK before any fruit-drop growth regulator."]],
            ["Stage", "Job", "Options listed for mango"]) +
-          '<p class="note">We do not print doses on this page. The right dose depends on the product\'s strength, its formulation and the size of the tree, and doses copied from the internet are often wrong. Use the dose on the label of the product you buy, registered for mango, or your state agricultural university\'s recommendation.</p>'),
+          '<p class="note">We do not print doses for the sprays in this table. The right dose depends on the product\'s strength, its formulation and the size of the tree, and doses copied from the internet are often wrong. Use the dose on the label of the product you buy, registered for mango, or your state agricultural university\'s recommendation.</p>'),
          "Spray in the early morning or evening, never in the midday heat.",
          "Mix at most one insecticide and one fungicide in a tank, and only if the labels say they mix.",
          "Rotate chemical groups between rounds so hoppers and mildew do not become resistant.",
