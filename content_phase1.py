@@ -108,5 +108,5 @@ P1_CSS = (".tbar{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wra
           ".wtb-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}"
           ".p1buy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}"
           "@media(max-width:820px){.wtb-grid,.p1buy{grid-template-columns:1fr}.ordrow{grid-template-columns:1fr}.qf{max-width:none}}"
-          "@media(max-width:720px){.tbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}.tbar::-webkit-scrollbar{display:none}.tbar li{font-size:.76rem;padding:2px 9px}"
+          "@media(max-width:720px){.mhero .hero-grid>div{width:100%;max-width:100%}.tbar{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}.tbar::-webkit-scrollbar{display:none}.tbar li{font-size:.76rem;padding:2px 9px}"
           ".hvalue{font-size:.86rem}.hcta{flex-direction:column;gap:8px;margin:10px 0 4px}.hcta .btn{width:100%;min-height:46px}}")
