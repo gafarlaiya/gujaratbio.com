@@ -198,3 +198,24 @@ P2_JS = (
  "try{new PerformanceObserver(function(l){l.getEntries().forEach(function(en){if(/google-analytics\\.com\\/g\\/collect|\\/g\\/collect\\?/.test(en.name)){var q=new URL(en.name).searchParams;ln('GA4 hit sent: '+(q.get('en')||'?')+' to '+(q.get('tid')||'')+(q.get('ep.form_name')?' form_name='+q.get('ep.form_name'):''))}})}).observe({type:'resource',buffered:true})}catch(x){}"
  "document.addEventListener('click',function(e){var a=e.target.closest('a[href^=\"tel:\"],a[href*=\"wa.me/\"]');if(a&&location.search.indexOf('gbo_debug=1')>-1){e.preventDefault();ln('Click captured (link not opened in test mode): '+a.getAttribute('href').slice(0,40))}},true)})();"
 )
+
+# ---- Every other YouTube block on the site ("Watch: from the field"): same click-to-load thumbnail
+def _yt_lang(t):
+    if re.search("[\u0A80-\u0AFF]", t): return "Gujarati video"
+    if re.search("[\u0900-\u097F]", t): return "Hindi video"
+    return ""
+def video_block(path):
+    vs = VIDEOS.get(path, [])[:2]
+    if not vs: return "", []
+    figs = ""
+    for v in vs:
+        lg = _yt_lang(v[3])
+        figs += (f'<figure class="yt"><button type="button" class="ytf" data-vid="{esc(v[0])}" data-t="{esc(v[3])}" aria-label="{esc(v[3])}">'
+                 f'<img src="https://i.ytimg.com/vi/{esc(v[0])}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="ytp" aria-hidden="true"></span></button>'
+                 f'<figcaption>{esc(v[3])}</figcaption>' + (f'<span class="lbadge">{lg}</span> ' if lg else "")
+                 + f'<a class="ytw" href="https://www.youtube.com/watch?v={esc(v[0])}" target="_blank" rel="noopener" data-ev="video_open">Watch on YouTube</a></figure>')
+    html = sec(f'<div class="vgrid">{figs}</div><p class="note">From our YouTube channel. Farmers describe their own fields; results differ with soil, weather and care.</p>', "Watch: from the field", id="watch")
+    ld = [{"@context": "https://schema.org", "@type": "VideoObject", "name": v[3][:100], "description": f"{v[3]}. A video from the Gujarat Bio Organics YouTube channel.",
+           "thumbnailUrl": f"https://i.ytimg.com/vi/{v[0]}/hqdefault.jpg", "uploadDate": v[1] + "T09:00:00+05:30", "duration": v[2],
+           "embedUrl": f"https://www.youtube.com/embed/{v[0]}", "publisher": {"@id": SITE + "/#org"}} for v in vs]
+    return html, ld

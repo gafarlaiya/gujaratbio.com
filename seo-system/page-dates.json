@@ -11,8 +11,8 @@
 ],
 "/about": [
 "2026-10-21",
-"2026-11-22",
-"62b89fa79555"
+"2026-12-31",
+"1aaace755ef7"
 ],
 "/articles": [
 "2026-10-21",
@@ -316,8 +316,8 @@
 ],
 "/crop-problems/apple-root-rot": [
 "2026-10-21",
-"2026-12-18",
-"2e4ac23f2907"
+"2026-12-31",
+"bd06d0274b24"
 ],
 "/crop-problems/citrus-dieback": [
 "2026-10-21",
@@ -327,22 +327,22 @@
 "/crop-problems/mango-alternate-bearing": [
 "2026-10-21",
 "2026-12-31",
-"f405f2815e55"
+"3812420e6c72"
 ],
 "/crop-problems/mango-fruit-drop": [
 "2026-10-21",
 "2026-12-31",
-"e666f7e70ade"
+"af946c606b65"
 ],
 "/crop-problems/potato-small-tubers": [
 "2026-10-21",
-"2026-12-27",
-"4d9d5179b73c"
+"2026-12-31",
+"7e64a75d88d9"
 ],
 "/crop-problems/sugarcane-poor-germination": [
 "2026-10-21",
 "2026-12-31",
-"c8e8114783c6"
+"3eff4f7aef9d"
 ],
 "/crops": [
 "2026-10-21",
@@ -351,8 +351,8 @@
 ],
 "/crops/apple": [
 "2026-10-21",
-"2026-12-18",
-"1a089679519d"
+"2026-12-31",
+"5897f27c63fd"
 ],
 "/crops/banana": [
 "2026-10-21",
@@ -361,8 +361,8 @@
 ],
 "/crops/castor": [
 "2026-11-21",
-"2026-12-24",
-"80da7d26085e"
+"2026-12-31",
+"2ee41382b7d3"
 ],
 "/crops/cereals": [
 "2026-10-21",
@@ -371,13 +371,13 @@
 ],
 "/crops/chilli": [
 "2026-10-21",
-"2026-12-27",
-"09379d936f59"
+"2026-12-31",
+"d82b3ec2556c"
 ],
 "/crops/citrus": [
 "2026-10-21",
-"2026-12-18",
-"e98295cee5f6"
+"2026-12-31",
+"98c8d7699344"
 ],
 "/crops/coconut": [
 "2026-10-21",
@@ -386,13 +386,13 @@
 ],
 "/crops/cotton": [
 "2026-10-21",
-"2026-12-19",
-"15973ddcbbd3"
+"2026-12-31",
+"6b34d6a57e64"
 ],
 "/crops/cumin": [
 "2026-10-21",
-"2026-12-24",
-"cacb96b92789"
+"2026-12-31",
+"b3f703d07715"
 ],
 "/crops/fruits": [
 "2026-10-21",
@@ -412,17 +412,17 @@
 "/crops/mango": [
 "2026-10-21",
 "2026-12-31",
-"843e564bd1c6"
+"1937f6b43f1a"
 ],
 "/crops/onion": [
 "2026-10-21",
-"2026-12-24",
-"ad969ba0f7a9"
+"2026-12-31",
+"77b43a30d39f"
 ],
 "/crops/paddy": [
 "2026-10-21",
-"2026-12-24",
-"439091dae995"
+"2026-12-31",
+"f8a06de7eb88"
 ],
 "/crops/pomegranate": [
 "2026-10-21",
@@ -431,8 +431,8 @@
 ],
 "/crops/potato": [
 "2026-10-21",
-"2026-12-24",
-"64ccc85ef42f"
+"2026-12-31",
+"2c03fa15bb05"
 ],
 "/crops/pulses": [
 "2026-10-21",
@@ -451,13 +451,13 @@
 ],
 "/crops/tobacco": [
 "2026-11-21",
-"2026-12-24",
-"a17b0dfe21c3"
+"2026-12-31",
+"93d646429d3d"
 ],
 "/crops/vegetables": [
 "2026-10-21",
-"2026-12-24",
-"ecde24da5b10"
+"2026-12-31",
+"f1fc220f068d"
 ],
 "/dealers": [
 "2026-10-21",
@@ -477,7 +477,7 @@
 "/farmer-stories": [
 "2026-10-21",
 "2026-12-31",
-"544e9c1e4488"
+"adb4056d3299"
 ],
 "/guides": [
 "2026-10-21",
@@ -557,7 +557,7 @@
 "/guides/dap-shortage-what-to-use-instead": [
 "2026-11-18",
 "2026-12-31",
-"be13d024fed8"
+"8d01aff8e435"
 ],
 "/guides/dap-token-booking-online": [
 "2026-11-22",
@@ -572,7 +572,7 @@
 "/guides/farming-without-dap": [
 "2026-11-22",
 "2026-12-31",
-"285bd60266ca"
+"3ad9b03905f9"
 ],
 "/guides/fertigation": [
 "2026-12-26",
@@ -612,7 +612,7 @@
 "/guides/flower-drop-before-fruit-set": [
 "2026-11-18",
 "2026-12-31",
-"820a6e89feec"
+"1256105873c0"
 ],
 "/guides/forest-vs-farm-nutrient-cycles": [
 "2026-11-30",
@@ -627,7 +627,7 @@
 "/guides/free-locked-phosphorus-in-soil": [
 "2026-11-22",
 "2026-12-31",
-"cc4c3a9c6234"
+"891780512d94"
 ],
 "/guides/fruit-tree-fertilizer-by-age": [
 "2026-12-26",
@@ -652,7 +652,7 @@
 "/guides/hard-compact-soil": [
 "2026-11-18",
 "2026-12-31",
-"8b4e8003dacf"
+"600217f796ec"
 ],
 "/guides/high-density-kesar-mango": [
 "2026-11-18",
@@ -682,7 +682,7 @@
 "/guides/how-to-increase-sugarcane-tillers": [
 "2026-11-18",
 "2026-12-31",
-"f6d7d48aeced"
+"08e5466ad60a"
 ],
 "/guides/how-to-start-composting": [
 "2026-11-14",
@@ -727,7 +727,7 @@
 "/guides/mango-flowering-care": [
 "2026-11-18",
 "2026-12-31",
-"221c6983c346"
+"e84b85b4bd8b"
 ],
 "/guides/mango-fruit-set-and-fruit-drop": [
 "2026-11-14",
@@ -772,7 +772,7 @@
 "/guides/organic-alternative-to-dap": [
 "2026-11-22",
 "2026-12-31",
-"b27a2655b5d2"
+"21b13d0320a0"
 ],
 "/guides/organic-certification-india-npop-pgs-jaivik-bharat": [
 "2026-11-30",
@@ -837,7 +837,7 @@
 "/guides/reduce-chemical-fertilizer-without-yield-loss": [
 "2026-11-18",
 "2026-12-31",
-"083f71c24982"
+"e660b54fa78f"
 ],
 "/guides/rhizobium-biofertilizer": [
 "2026-12-26",
@@ -882,7 +882,7 @@
 "/guides/soil-microbial-activity": [
 "2026-11-18",
 "2026-12-31",
-"45397ae7c37a"
+"5fbd43bf8271"
 ],
 "/guides/soil-moisture-and-soil-life": [
 "2026-11-30",
@@ -902,12 +902,12 @@
 "/guides/sugarcane-ratoon-management": [
 "2026-11-18",
 "2026-12-31",
-"925dba8bdc03"
+"1ed02a9be971"
 ],
 "/guides/urea-and-potash-alternatives": [
 "2026-11-22",
 "2026-12-31",
-"c4de3877bfce"
+"56628c8ee8e0"
 ],
 "/guides/vermicompost": [
 "2026-12-26",
@@ -1271,8 +1271,8 @@
 ],
 "/our-story": [
 "2026-10-21",
-"2026-12-24",
-"6bd671ef552a"
+"2026-12-31",
+"e02248c9935b"
 ],
 "/our-websites": [
 "2026-10-21",
@@ -1301,8 +1301,8 @@
 ],
 "/products/immunity-apple-special": [
 "2026-10-21",
-"2026-12-29",
-"eef7dca67511"
+"2026-12-31",
+"9d859f1e61d4"
 ],
 "/products/immunity-azospirillum": [
 "2026-10-21",
@@ -1321,13 +1321,13 @@
 ],
 "/products/immunity-chilli-special": [
 "2026-10-21",
-"2026-12-29",
-"03ec8a67593b"
+"2026-12-31",
+"447173fe3811"
 ],
 "/products/immunity-citrus-special": [
 "2026-10-21",
-"2026-12-29",
-"895d5e29e076"
+"2026-12-31",
+"292eda898ba2"
 ],
 "/products/immunity-coconut-special": [
 "2026-10-21",
@@ -1341,18 +1341,18 @@
 ],
 "/products/immunity-cotton-special": [
 "2026-10-21",
-"2026-12-29",
-"55ef04415b4a"
+"2026-12-31",
+"c22e98635da6"
 ],
 "/products/immunity-cumin-special": [
 "2026-10-21",
-"2026-12-29",
-"0faf15f4f410"
+"2026-12-31",
+"20dece9ee7f9"
 ],
 "/products/immunity-dhanya-special": [
 "2026-10-21",
-"2026-12-29",
-"71c7c1b0569b"
+"2026-12-31",
+"3af720b9762d"
 ],
 "/products/immunity-eleven": [
 "2026-10-21",
@@ -1377,7 +1377,7 @@
 "/products/immunity-granules": [
 "2026-10-21",
 "2026-12-31",
-"2b767c504980"
+"3cdd728229e1"
 ],
 "/products/immunity-kmb": [
 "2026-10-21",
@@ -1392,7 +1392,7 @@
 "/products/immunity-mango-special": [
 "2026-10-21",
 "2026-12-31",
-"73768e93e362"
+"5033d93377af"
 ],
 "/products/immunity-mungfali-special": [
 "2026-10-21",
@@ -1411,13 +1411,13 @@
 ],
 "/products/immunity-onion-special": [
 "2026-10-21",
-"2026-12-29",
-"84c9dd96b24e"
+"2026-12-31",
+"053893676b59"
 ],
 "/products/immunity-paddy-special": [
 "2026-10-21",
-"2026-12-29",
-"8be8496129eb"
+"2026-12-31",
+"a3f9a80bc7b2"
 ],
 "/products/immunity-pomegranate-special": [
 "2026-10-21",
@@ -1426,8 +1426,8 @@
 ],
 "/products/immunity-potato-special": [
 "2026-10-21",
-"2026-12-29",
-"93a81b0139ef"
+"2026-12-31",
+"4490316fdb10"
 ],
 "/products/immunity-psb": [
 "2026-10-21",
@@ -1466,8 +1466,8 @@
 ],
 "/products/immunity-vegetable-special": [
 "2026-10-21",
-"2026-12-29",
-"8233705dbdea"
+"2026-12-31",
+"5a228f221884"
 ],
 "/products/immunity-zsb": [
 "2026-10-21",
