@@ -386,6 +386,9 @@ def entity_refs(path, body):
         if p:  # Product (not Thing): brand and manufacturer are Product properties. Offers only where the owner published a price (Ahrefs AI audit, 31 Dec 2026)
             about = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME.get(p["group"], "")}
             if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): about["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
+            if p["slug"] == "immunity-sugarcane-special":  # owner-published prices: the offers sit on this same Product, so Google sees one complete item
+                _so = sc_offer_ld()
+                if _so: about["offers"] = _so[0]["offers"]
     ment = [e for e in (_crop_ent(x) for x in crops[:6]) if e and (not about or e["@id"] != about.get("@id"))]
     ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
     ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
@@ -839,7 +842,7 @@ for p in PRODUCTS:
     _xld = []
     if p["slug"] == "immunity-sugarcane-special":
         _pd = "Immunity Sugarcane Special: 500 ml per vigha near the roots 3 times, 50 ml + 50 ml Gold per pump. 1 L Rs 940 (MRP Rs 1,440), 5 L Rs 4,350 (MRP Rs 6,700)."
-        pfaq = pfaq + SC_FAQ; _xld = sc_video_ld() + sc_offer_ld()
+        pfaq = pfaq + SC_FAQ; _xld = sc_video_ld()  # offers now ride on the ItemPage's Product (entity_refs)
     render(path, t, _pd, body, [faq_ld(pfaq), _ip] + _xld, [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
 
 # ---------------------------------------------------------------- farmer stories
