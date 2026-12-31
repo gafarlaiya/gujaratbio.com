@@ -81,6 +81,7 @@ def mg_label_facts():
     p = PBY["immunity-mango-special"]
     return sec('<table class="packs ptab"><tbody>'
                f'<tr><td>Form</td><td>{esc(p["form"])}</td></tr><tr><td>Packs</td><td>500 ml, 1 L, 5 L</td></tr>'
+               + (f'<tr><td>MRP</td><td>{mrp_text("immunity-mango-special")}</td></tr>' if mrp_text("immunity-mango-special") else "") +
                f'<tr><td>Category</td><td>{esc(P2_GRADE.get("immunity-mango-special") or "Biostimulant under the Fertiliser Control Order; the Schedule VI grade is printed on the pack label")}</td></tr>'
                '<tr><td>Batch, expiry, storage</td><td>Read the label on your pack before use</td></tr>'
                f'<tr><td>Made by</td><td>{esc(NAME)}, Shihor, Bhavnagar, Gujarat</td></tr>'

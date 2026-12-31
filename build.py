@@ -389,6 +389,7 @@ def entity_refs(path, body):
             if p["slug"] == "immunity-sugarcane-special":  # owner-published prices: the offers sit on this same Product, so Google sees one complete item
                 _so = sc_offer_ld()
                 if _so: about["offers"] = _so[0]["offers"]
+            elif offers_for(p["slug"], SITE + path): about["offers"] = offers_for(p["slug"], SITE + path)
     ment = [e for e in (_crop_ent(x) for x in crops[:6]) if e and (not about or e["@id"] != about.get("@id"))]
     ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
     ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
@@ -581,6 +582,7 @@ def card(href, title, text, meta="", more="Read the full guide"):
     m = f'<div class="meta">{esc(meta)}</div>' if meta else ""
     return f'<article class="card">{m}<h3><a href="{href}">{esc(title)}</a></h3><p>{esc(text)}</p><a class="more" href="{href}">{esc(more)}</a></article>'
 def pcard(p): return f'<a class="pcard" href="/products/{p["slug"]}">{pimg(p, "thumb")}<span><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p><p class="note" style="margin-top:6px">Price on enquiry &middot; Where to buy</p></span></a>'
+exec(open(os.path.join(ROOT, "content_prices.py"), encoding="utf-8").read())  # MRP per pack from the owner's price list (31 Dec 2026)
 exec(open(os.path.join(ROOT, "content_phase2.py"), encoding="utf-8").read())  # Phase 2 upgrade: prices, pack tiles, video facades, language cards, mango layout, NOC PDF (31 Dec 2026)
 JS += P2_JS; CSS += P2_CSS
 def enquiry_box(crop="", product="", title="Send us your enquiry", topic=""):
@@ -789,7 +791,7 @@ for p in PRODUCTS:
         body = sc_hero(path, "product") + p2_lang_card(path) + xl(sc_product_first()) + xl(sc_dose_section("product")) + xl(sc_proof_section()) + xl(sc_label_facts())
     else:
       body = pd_hero(p) if (p["slug"] in PD or p["slug"] in PD_LIGHT) else hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
-      body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
+      body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>{price_lines(p["slug"])}
 <p><b>Price:</b> send an enquiry or call us for the price.</p>
 <div class="btns">{btn_enq("Send enquiry for price", q)}{btn_call("Call for price")}{btn_wa(f"Hello Gujarat Bio Organics, please send the price of {p['name']}. Pack size: / Location:", "Ask price on WhatsApp")}<a class="btn btn-line" href="/where-to-buy">Where to buy</a></div></div></div>''', id="buy")
     left = f'<div><h3>{"Made for" if p["group"] != "bio" else "Suits"}</h3>{ul(p["made_for"])}</div>' if p["made_for"] else ""
@@ -1510,7 +1512,7 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 - Factory: {FACTORY}
 - Phone / WhatsApp: {PHONE}; email: {MAIL}
 - Approvals: NOCs from the Directorate of Agriculture, Government of Gujarat for 36 Schedule VI biostimulant grades and 11 biofertilizer types.
-- Published prices: Immunity Sugarcane Special and Immunity Granules (in the sugarcane section below), and the mango pair of Immunity Mango Special + Immunity Gold starting from Rs 1,400 + courier. Other products: price on enquiry or on WhatsApp.
+- Published prices: MRP per pack on each product page (from the owner's price list); our prices for Immunity Sugarcane Special and Immunity Granules (in the sugarcane section below); the mango pair of Immunity Mango Special + Immunity Gold starting from Rs 1,400 + courier. Selling prices, and biofertilizers other than Mycorrhiza: on enquiry or on WhatsApp.
 - Founder and main author of the guides: Gafar Laiya (https://www.gujaratbio.com/about).
 - Farmer results quoted on this site are individual farmers' own experiences, not promises; results vary with soil, water, weather and management.
 - {OWNER_LINE}
