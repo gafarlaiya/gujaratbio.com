@@ -341,9 +341,11 @@ def video_ld(body):
         poster, src, desc = g("poster"), g("src"), H.unescape(g("aria-label") or "")
         if not (src and src.endswith(".mp4") and desc): continue
         if src in [o["contentUrl"].replace(SITE, "") for o in out] or not poster: continue
+        if src not in _VDATE and isinstance(DATES.get("video:" + src), str):   # kept in the ledger so a shallow clone can't change it (31 Dec 2026)
+            _VDATE[src] = DATES["video:" + src]
         if src not in _VDATE:
             d = subprocess.run(["git", "log", "--diff-filter=A", "--format=%cI", "--", src.lstrip("/")], cwd=ROOT, capture_output=True, text=True).stdout.strip().split("\n")[-1]
-            _VDATE[src] = d or "2026-11-01T00:00:00+05:30"
+            _VDATE[src] = DATES["video:" + src] = d or "2026-11-01T00:00:00+05:30"
         out.append({"@context": "https://schema.org", "@type": "VideoObject", "name": desc[:100], "description": desc,
                     "thumbnailUrl": SITE + poster, "contentUrl": SITE + src, "uploadDate": _VDATE[src],
                     "publisher": {"@id": SITE + "/#org"}})
@@ -397,7 +399,7 @@ def entity_refs(path, body):
     return {"about": about, "mentions": ment}
 # Hub pages (lists of guides, crops, problems): CollectionPage + ItemList + dates, so AI engines read them as
 # collections, not as articles without markup (Ahrefs AI discoverability audit, 31 Dec 2026).
-HUBS = {"/crops", "/crop-problems", "/farmer-stories", "/knowledge", "/our-impact", "/articles", "/guides"}
+HUBS = {"/crops", "/crop-problems", "/farmer-stories", "/knowledge", "/our-impact", "/articles", "/guides", "/plant-science-series"}
 _GENERIC = ("read", "more", "see", "visit", "open", "watch")
 def hub_ld(path, title, desc, body, pub, mod):
     seen, items = set(), []
@@ -414,9 +416,13 @@ def hub_ld(path, title, desc, body, pub, mod):
          "datePublished": pub, "dateModified": mod, "inLanguage": "en-IN", "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"}}
     if items: o["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}
     return o
+# Titles with the Hindi words people type in English letters (Ahrefs: these English pages rank for them), 31 Dec 2026
+R2T = {"/crops/tobacco": "Tobacco Farming (Tambaku Ki Kheti): Stages, Problems & Care",
+       "/crops/potato": "Potato Farming (Aloo Ki Kheti): Stages, Problems & Care | GBO"}
 def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang="en", og=None):
     if path in SEO: title, desc = SEO[path]
     if path in B1T: title = B1T[path]
+    if path in R2T: title = R2T[path]
     if path in B1D: desc = B1D[path]
     body, _vld = enhance(path, body)
     if path in DEEP and 'class="hook"' not in body:  # deeper content for pages that were thin (content_deepen.py)
@@ -442,7 +448,7 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
         if _im: og = _im[0]
     for x in ld:
         if x.get("@type") == "Article" and og and str(x.get("image", "")).endswith("/gbo-logo.png"): x["image"] = SITE + og
-    if path in HUBS and not any(x.get("@type") in ("CollectionPage", "ItemList") for x in ld):
+    if path in HUBS and not any(x.get("@type") == "CollectionPage" for x in ld):
         ld.append(hub_ld(path, title, desc, body, _pub, _mod))
     _ents = entity_refs(path, body)
     for x in ld:
@@ -1156,7 +1162,7 @@ st += sec('<div class="grid">' + media("story-video-20-years.mp4", "Video: 20 ye
 st += sec(gallery(GAL_F[8:] + GAL_E[:8]), "From the field and farmer fairs")
 st += enquiry_box(title="Talk to us")
 render("/our-story", "Our Story Since 2006 | Gujarat Bio Organics", "Gujarat Bio Organics' journey since 2006: from field work with sugarcane, apple, potato, mango and banana growers to the Immunity range for 20 crops.",
-       st, None, [("About", "/about"), ("Our story", None)], "0.7")
+       st, [article_ld("/our-story", "Our Story Since 2006 | Gujarat Bio Organics", "Gujarat Bio Organics' journey since 2006: from field work with sugarcane, apple, potato, mango and banana growers to the Immunity range for 20 crops.")], [("About", "/about"), ("Our story", None)], "0.7")
 
 REACH_TBL = T(["Region", "Crops we serve"], [
     ["Gujarat and Madhya Pradesh", "Cotton, groundnut, castor, cumin, coriander, mustard, wheat, paddy, sugarcane, potato, onion, garlic, chilli, vegetables, elephant foot yam (suran), mango, sapota (chikoo), guava, lemon and coconut"],
