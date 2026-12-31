@@ -171,7 +171,7 @@ P2_CSS = (".ptile{width:96px;height:160px;border-radius:10px;background:linear-g
           ".ytf img{width:100%;height:100%;object-fit:cover;display:block}.ytp{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:#e00}"
           ".ytp:after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}"
           ".ytf:focus-visible{outline:3px solid var(--leafd)}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block}"
-          ".ytw{font-size:.82rem;font-weight:700;margin-left:8px;color:var(--leafd)}.lbadge{display:inline-block;background:var(--turl);color:var(--leafd);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin:8px 0 0}"
+          ".ytw{font-size:.82rem;font-weight:700;margin-left:8px;color:var(--leafd)}.lbadge{display:inline-block;width:fit-content;justify-self:start;align-self:flex-start;background:var(--turl);color:var(--leafd);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;margin:8px 0 0}"
           ".card .lbadge{margin:0 0 6px}.card .ensub{font-size:.9rem;color:var(--ink2);margin:-4px 0 6px}"
           ".lsec{padding:14px 0}.lh{font-weight:700;margin:0 0 8px}.lcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"
           ".lcard{display:block;border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);background:#fff}"
