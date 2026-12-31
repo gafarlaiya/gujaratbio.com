@@ -7,7 +7,7 @@ _WA = '<a href="https://wa.me/919978791167">WhatsApp +91 99787 91167</a>'
 
 DAP_GUIDES = [
  dict(slug="dap-token-booking-online", date="2026-11-22",
-      title="DAP Token and Booking App 2026: Book DAP and Urea Online",
+      title="DAP e-Token and Booking App 2026: Book DAP and Urea Online",
       h1="DAP token and fertilizer booking app: how to book DAP and urea online in 2026",
       desc="How the new fertilizer token systems work: the FFS app, MP e-Token, Rajasthan's 48-hour token and Haryana's portal rule. Documents, steps, price rules, and what to do if your token comes too late.",
       answer="Many states now sell subsidised DAP, urea and other fertilizers only against a token linked to your Farmer ID or Aadhaar and your land record. You book on the state's app or portal, or at a CSC or e-Mitra centre, choose a sale centre and date, and collect the bags within the token's time limit after OTP or thumb verification. The printed price still applies: ₹1,350 for a 50 kg bag of DAP.",

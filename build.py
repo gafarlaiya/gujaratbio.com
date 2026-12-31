@@ -1568,3 +1568,4 @@ open(os.path.join(ROOT, "agent-kb.txt"), "w", encoding="utf8").write("\n".join(_
 print(f"built {len(PAGES)} pages, {len(seen)} media slots")
 # Gujarati and Hindi versions (built from the English pages above with i18n/<lang>.json)
 import runpy; runpy.run_path(os.path.join(ROOT, "i18n", "build_lang.py"))
+runpy.run_path(os.path.join(ROOT, "i18n", "linkify.py"))  # first-mention internal links, after translation (31 Dec 2026)
