@@ -97,7 +97,7 @@ P1_CSS = (".tbar{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wra
           ".ordrow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:12px 0}"
           ".qf{background:#fff;color:var(--ink);border:2px solid var(--leaf);border-radius:var(--r);padding:16px 18px;max-width:460px}"
           ".qf .qf-h{font:800 1.3rem 'Baloo 2',sans-serif;color:var(--leafd);margin:0}.qf .qf-s{margin:2px 0 10px;color:var(--ink2);font-size:.93rem}"
-          ".qform{display:grid;gap:9px}.qform label{font-weight:700;display:block;margin-bottom:3px;font-size:.95rem}"
+          ".qform{display:grid;gap:9px}.qform[hidden]{display:none}.qform label{font-weight:700;display:block;margin-bottom:3px;font-size:.95rem}"
           ".qform input{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d3bf;border-radius:10px;background:#fff}"
           ".qform .btn{width:100%}.qf-err{color:#b3261e;font-weight:700;margin:0;min-height:0}.qf-err:empty{display:none}"
           ".qf-or{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.qf-or p{margin:0;font-weight:700;font-size:.92rem;color:var(--ink2)}.qf-or .btns{margin:6px 0 0}.qf-or .btn{flex:1}"
