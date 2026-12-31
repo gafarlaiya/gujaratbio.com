@@ -182,6 +182,7 @@ MANGO_FAQ = [("How much Immunity Mango Special and Gold do I mix?", "In a 15 lit
              ("My trees are under 1 year old. What should I use?", "For trees under 1 year we do not suggest a quantity or price automatically. Send a photo on WhatsApp and our mango expert will advise.")]
 
 exec(open(os.path.join(ROOT, "content_sugarcane.py"), encoding="utf-8").read())  # sugarcane funnel blocks (27 Dec 2026)
+exec(open(os.path.join(ROOT, "content_phase1.py"), encoding="utf-8").read())  # Phase 1 upgrade: trust bar, quick form, district check (31 Dec 2026)
 exec(open(os.path.join(ROOT, "content_product_deep.py"), encoding="utf-8").read())  # thin product pages rebuilt in the mango pattern (29 Dec 2026)
 
 GAL_F = [(f"field-{i:02d}", "Field visit with sugarcane growers") for i in range(1, 17)] + [
@@ -243,7 +244,7 @@ def footer():
 <p><a href="{SOCIAL[0]}" rel="noopener">Facebook</a> &middot; <a href="{SOCIAL[1]}" rel="noopener">YouTube</a></p></div>
 <div><h2>Crops</h2><ul>{crops}<li><a href="/crops">All crops</a></li></ul></div>
 <div><h2>Immunity</h2><ul>{"".join(f'<li><a href="/products#{g}">{t}</a></li>' for g, t, _ in GROUPS)}<li><a href="/where-to-buy">Where to buy</a></li><li><a href="/enquiry">Send enquiry</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="/about">About us</a></li><li><a href="/our-story">Our story</a></li><li><a href="/our-impact">Our impact</a></li><li><a href="/quality">Quality and approvals</a></li><li><a href="/farmer-stories">Farmer stories</a></li><li><a href="/knowledge">Knowledge</a></li><li><a href="/micronutrients">Micronutrients</a></li><li><a href="/plant-science-series">Plant science series</a></li><li><a href="/dealers">Dealers</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy-policy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/shipping-and-returns">Shipping and returns</a></li><li><a href="{OLD_SITE}" rel="nofollow">Old website</a></li></ul><h2>Our websites</h2><ul><li><a href="{GANNA}/" rel="noopener">ganna.in: sugarcane (Gujarati)</a></li><li><a href="{MANGO}/" rel="noopener">mangofarming.in: mango (Gujarati, Hindi, English)</a></li><li><a href="{B2B}/">b2b.gujaratbio.com: bulk, OEM, export</a></li><li><a href="/our-websites">All our websites</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about">About us</a></li><li><a href="/our-story">Our story</a></li><li><a href="/our-impact">Our impact</a></li><li><a href="/quality">Quality and approvals</a></li><li><a href="/farmer-stories">Farmer stories</a></li><li><a href="/knowledge">Knowledge</a></li><li><a href="/micronutrients">Micronutrients</a></li><li><a href="/plant-science-series">Plant science series</a></li><li><a href="/dealers">Dealers</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy-policy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/shipping-and-returns">Shipping and returns</a></li></ul><h2>Our websites</h2><ul><li><a href="{GANNA}/" rel="noopener">ganna.in: sugarcane (Gujarati)</a></li><li><a href="{MANGO}/" rel="noopener">mangofarming.in: mango (Gujarati, Hindi, English)</a></li><li><a href="{B2B}/">b2b.gujaratbio.com: bulk, OEM, export</a></li><li><a href="/our-websites">All our websites</a></li></ul></div>
 </div><p class="note" style="color:#bfb3a5;margin-top:20px">{RESULTS}</p><p class="note" style="color:#bfb3a5">{OWNER_LINE} &copy; 2026 Gujarat Bio Organics Private Limited. All rights reserved. Immunity is a brand of {SHORT}. <a href="/about#this-website">About this website</a> &middot; <a href="/our-websites">Our websites</a></p></div></footer>
 <nav class="bar" aria-label="Quick contact"><a class="c" href="tel:{TEL}" data-ev="click_phone">Call</a><a class="w" href="{wa("Hello Gujarat Bio Organics, I need help with my crop.")}" data-ev="click_whatsapp">WhatsApp</a></nav>'''
 
@@ -304,8 +305,8 @@ JS = ("document.querySelector('.menu-btn')?.addEventListener('click',function(){
       "var lg=document.documentElement.lang,U={gu:'યુરિયા',hi:'यूरिया'}[lg]||'Urea',B=function(n,s){return lg==='gu'?s+' kgની '+n+' થેલી':lg==='hi'?s+' kg के '+n+' बोरे':n+' bags of '+s+' kg'};"
       "if(src==='dap'){var dap=P/0.46,urea=Math.max(0,N-dap*0.18)/0.46;o=[['DAP (18-46-0)',dap,50],[U+' (46% N)',urea,45]]}else{o=[['SSP (16% P2O5)',P/0.16,50],[U+' (46% N)',N/0.46,45]]}"
       "o.push(['MOP (60% K2O)',K/0.6,50]);document.getElementById('cout').innerHTML=o.map(function(x){var kg=x[1]*A;return '<tr><td>'+x[0]+'</td><td>'+kg.toFixed(1)+' kg</td><td>'+B((kg/x[2]).toFixed(1),x[2])+'</td></tr>'}).join('')}")
-JS += CALC_JS + SC_JS
-CSS += SC_CSS
+JS += CALC_JS + SC_JS + P1_JS
+CSS += SC_CSS + P1_CSS
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": NAME, "legalName": "Gujarat Bio Organics Private Limited", "alternateName": ["Gujarat Bio Organics", "GBO"], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": CIN},
        "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2006", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
@@ -610,6 +611,7 @@ home_faq = [("Who is Gujarat Bio Organics?", f"{NAME} makes biostimulants, biofe
             ("Can you tell me what to use on my crop?", "Yes. Send a photo, your location and the problem. Our team replies with what to check and a programme for your field.")]
 specials = [p for p in PRODUCTS if p["group"] == "specials"]
 home = hero("What do you grow?", f"Pick your crop. See its stages, the problems farmers face, what has worked for them and the Immunity formula made for it. From {SHORT}, a bio fertilizer, biostimulant and organic fertilizer manufacturer in Bhavnagar, Gujarat, working with farmers since 2006.")
+home = home.replace("<h1>", p1_trust_bar() + f'<p class="hvalue">{P1_VALUE}</p><h1>', 1).replace("</h1>", "</h1>" + p1_home_ctas(), 1)
 home = home.replace("</p></div></section>", f"</p>{picker()}</div></section>", 1)
 home += sec(f'<div class="hero-grid"><div class="prose"><p>{SHORT} started in 2006 in Bhavnagar, Gujarat. For nearly 20 years we have worked on real farms: sugarcane in South Gujarat, potato in Punjab and Haryana, apple in Himachal Pradesh and Jammu and Kashmir, banana in Central Gujarat and mango across India.</p>'
             f'<p>Every Immunity formula came from a problem farmers brought to us. We make them at our own factory in Shihor, with biostimulants as our main line.</p><div class="btns"><a class="btn btn-leaf" href="/our-story">Read our story</a>{btn_enq()}</div></div>'
@@ -1265,6 +1267,7 @@ render("/oem-private-label", "OEM and Private Label Fertilizer Manufacturing | G
 
 start("/where-to-buy")
 wb = hero("Where to buy Immunity", "Ask us for the nearest dealer, or order direct. We deliver across India.", [("Dealers & Bulk", "/dealers"), ("Where to buy", None)], light=True)
+wb = wb.replace('<div class="wrap">', '<div class="wrap"><div class="wtb-grid"><div>', 1).replace("</p></div></section>", f"</p>{p1_district_check()}</div><div>{p1_quick_form('where-to-buy')}</div></div></div></section>", 1)
 wb += sec(f'''<ol class="stages"><li><h3>Tell us your location and crop</h3><p>Send an enquiry, WhatsApp or call with your village, district, crop and the product you want.</p></li>
 <li><h3>We point you to a dealer near you</h3><p>If there is an Immunity dealer near you, we share their details.</p></li>
 <li><h3>Or order direct</h3><p>Where there is no dealer, we supply direct and deliver by courier or transport.</p></li></ol>

@@ -90,6 +90,7 @@ def sc_hero(path, kind):
     v = SC_PROOF[0]
     return (f'<section class="hero mhero schero"><div class="wrap"><div class="hero-grid"><div>{crumbs}' +
             (f'<div class="scthumb">{pimg(PBY["immunity-sugarcane-special"])}</div>' if kind != "crop" else "") +
+            (p1_trust_bar() if kind != "crop" else "") +
             f'<p class="kick">Immunity Sugarcane Programme: Sugarcane Special + Granules + Gold</p><h1>{esc(h1)}</h1><p class="lead"></p>'
             '<ul class="scdose"><li><b>1 bag (8 kg)</b><span>Granules per vigha with every fertilizer dose</span></li>'
             '<li><b>500 ml</b><span>Sugarcane Special per vigha near the roots, 3 times</span></li>'
@@ -112,7 +113,7 @@ def sc_stage_chips():
     return ('<p class="scq2">What stage is your sugarcane at? One tap opens WhatsApp with your stage typed in.</p><div class="chips scchips">'
             + "".join(sc_wa("sc_" + k, n, "chip") for k, n in SC_STAGES) + "</div>")
 
-def sc_price_block():
+def sc_price_block(kind="crop"):
     rows = ""
     for pk in SC_PACKS:
         if SC_PRICE.get(pk):
@@ -130,10 +131,11 @@ def sc_price_block():
     return ('<h3>Packs and price</h3><div class="tablewrap"><table class="packs ptab"><thead><tr><th>Pack</th><th>MRP</th><th>Our price</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>{prog}'
             '<p>Available at most co-operative societies (mandali) in Surat and Navsari districts. WhatsApp us your village for the nearest one.</p>'
-            f'{deliv}{pay}<div class="btns">{buy}{sc_wa("sc_order", "Order on WhatsApp")}{btn_call()}</div>')
+            f'{deliv}{pay}<div class="p1buy"><div><div class="btns">{buy}{sc_wa("sc_order", "Order on WhatsApp")}{btn_call()}</div>' + (p1_ship_strip() if kind == "crop" else "") + '</div>'
+            + (f'<div>{p1_quick_form("crops-sugarcane", "Get your sugarcane dose")}</div>' if kind == "crop" else "") + '</div>')
 
 def sc_dose_section(kind):
-    return sec(sc_answer_box() + sc_dose_table() + sc_stage_chips() + sc_price_block() + f'<p class="note">{RESULTS}</p>',
+    return sec(sc_answer_box() + sc_dose_table() + sc_stage_chips() + sc_price_block(kind) + f'<p class="note">{RESULTS}</p>',
                "Dose per acre, stage by stage, and price", id="dose")
 
 def sc_yt(v):
@@ -181,7 +183,8 @@ def sc_product_first():
                '<p><b>Coverage:</b> 1 litre is enough for one root-zone application on 1 acre (500 ml per vigha). '
                'One acre needs 3 litres for the 3 root-zone applications in a season, so a 5 litre pack covers them with 2 litres left for sprays at 50 ml per pump.</p>'
                + (f"<p><b>Delivery:</b> {esc(SC_DELIVERY)}</p>" if SC_DELIVERY else '<p><b>Where to get it:</b> most co-operative societies (mandali) in Surat and Navsari districts, or order on WhatsApp.</p>')
-               + f'<div class="btns">{sc_wa("sc_order", "Order on WhatsApp")}<a class="btn btn-line" href="#dose">Dose table</a></div>')
+               + f'<div class="p1buy"><div><div class="btns">{sc_wa("sc_order", "Order on WhatsApp")}{btn_call()}<a class="btn btn-line" href="#dose">Dose table</a></div>{p1_ship_strip()}</div>'
+               f'<div>{p1_quick_form("products-sugarcane-special", "Get a call back")}</div></div>')
 
 def sc_label_facts():
     p = PBY["immunity-sugarcane-special"]
