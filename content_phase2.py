@@ -177,7 +177,7 @@ P2_CSS = (".ptile{width:96px;height:160px;border-radius:10px;background:linear-g
           ".lcard b{display:block;font-size:1.1rem}.lcard span{font-size:.85rem;color:var(--ink2)}.lcard.on{border-color:var(--leaf);background:var(--turl)}a.lcard:hover{border-color:var(--leafd)}"
           "details.noc{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}details.noc summary{cursor:pointer;font-weight:700}"
           "#gbo-dbg{position:fixed;left:8px;right:8px;bottom:70px;z-index:9999;max-height:45vh;overflow:auto;background:#111;color:#0f0;font:12px/1.35 monospace;padding:8px;border-radius:8px;opacity:.95}"
-          "@media(max-width:720px){.lcards{grid-template-columns:1fr}.lcard{padding:8px 10px}}")
+          "@media(max-width:720px){.lsec{padding:10px 0}.lcards{gap:6px}.lcard{padding:6px 8px;border-radius:10px}.lcard b{font-size:.98rem}.lcard span{font-size:.7rem;line-height:1.2;display:block}}")
 
 P2_JS = (
  # YouTube facade: load the player only when the farmer taps
