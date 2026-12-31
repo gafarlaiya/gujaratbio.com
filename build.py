@@ -95,7 +95,7 @@ SITES = [("https://www.gujaratbio.com/", "www.gujaratbio.com", "Main company web
 GANNA = "https://ganna.in"
 def ganna_box():
     u = "?utm_source=gujaratbio_farmer_site&amp;utm_medium=referral&amp;utm_campaign=sugarcane"
-    return sec(f'''<div class="grid two"><div class="prose"><h3>Sugarcane grower? Visit ganna.in</h3><p>ganna.in is our sugarcane website in Gujarati: the stage-wise Immunity Sugarcane Program, a vigha and acre dose schedule, the sugarcane knowledge centre, and results from growers in Surat and Navsari.</p>
+    return sec(f'''<div class="grid two"><div class="prose"><span class="lbadge">Gujarati website</span><h3>Sugarcane grower? Visit ganna.in</h3><p>ganna.in is our sugarcane website in Gujarati: the stage-wise Immunity Sugarcane Program, a vigha and acre dose schedule, the sugarcane knowledge centre, and results from growers in Surat and Navsari.</p>
 <div class="btns"><a class="btn btn-leaf" href="{GANNA}/sugarcane-program/{u}" rel="noopener">Sugarcane Program</a><a class="btn btn-line" href="{GANNA}/sugarcane-dosage-schedule/{u}" rel="noopener">Dose schedule</a><a class="btn btn-line" href="{GANNA}/farmer-results/{u}" rel="noopener">Farmer results</a></div></div>
 <div>{media("ganna-in-farmers-gallery.webp", "Farmers with Immunity products in a sugarcane field (from ganna.in)")}</div></div>''', tint=True)
 MANGO = "https://mangofarming.in"
@@ -550,6 +550,8 @@ def card(href, title, text, meta="", more="Read the full guide"):
     m = f'<div class="meta">{esc(meta)}</div>' if meta else ""
     return f'<article class="card">{m}<h3><a href="{href}">{esc(title)}</a></h3><p>{esc(text)}</p><a class="more" href="{href}">{esc(more)}</a></article>'
 def pcard(p): return f'<a class="pcard" href="/products/{p["slug"]}">{pimg(p, "thumb")}<span><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p><p class="note" style="margin-top:6px">Price on enquiry &middot; Where to buy</p></span></a>'
+exec(open(os.path.join(ROOT, "content_phase2.py"), encoding="utf-8").read())  # Phase 2 upgrade: prices, pack tiles, video facades, language cards, mango layout, NOC PDF (31 Dec 2026)
+JS += P2_JS; CSS += P2_CSS
 def enquiry_box(crop="", product="", title="Send us your enquiry", topic=""):
     q = "?" + "&".join(f"{k}={quote(v)}" for k, v in (("crop", crop), ("product", product)) if v) if (crop or product) else ""
     what = product or (f"my {crop.lower()} crop" if crop else "my crop")
@@ -670,8 +672,8 @@ for c in CROPS:
     probs = [x for x in PROBLEMS if x["crop"] == c["slug"]]
     stages = '<ol class="stages">' + "".join(f'<li><h3>{esc(n)}</h3><div class="when">{esc(w)}</div><p>{esc(t)}</p></li>' for n, w, t in c["stages"]) + "</ol>"
     if c["slug"] == "sugarcane":  # sales funnel: dose, price and proof first; calculator after them (27 Dec 2026)
-        body = sc_hero(path, "crop") + xl(sc_dose_section("crop")) + xl(sc_proof_section()) + "<!--calc-->"
-    elif c["slug"] == "mango": body = mango_hero(path, "crop") + mango_proof()
+        body = sc_hero(path, "crop") + p2_lang_card(path) + xl(sc_dose_section("crop")) + xl(sc_proof_section()) + "<!--calc-->"
+    elif c["slug"] == "mango": body = mango_hero(path, "crop") + p2_lang_card(path) + mango_proof()
     else: body = hero(f"{c['name']} farming guide", c["hook"], [("Crops", "/crops"), (c["name"], None)],
                 side=media(f"crop-{c['slug']}-hero.webp", f"Wide photo of a healthy {c['name'].lower()} crop in the field, ideally with the farmer, in {c['where'].split(',')[0]}"))
     body += sec(answer(c["intro"]) + f'<p class="prose">Main growing areas: {esc(c["where"])}.</p>' + stages, f"{c['name']} stage by stage")
@@ -697,7 +699,7 @@ for c in CROPS:
     carts = [a for a in ARTICLES if a["crop"] == c["slug"]]
     if c["slug"] == "potato": body += sec('<p class="prose">See the <a href="/knowledge/potato-fertilizer-schedule">potato fertilizer schedule</a>: what to apply at each stage.</p>')
     if carts:
-        body += sec('<div class="grid">' + "".join(card(f"/articles/{a['slug']}", a["h1"], (a["desc"] or "")[:140], "Hindi article" if a["lang"] == "hi" else "Article") for a in carts) + "</div>", f"Articles on {c['name'].lower()}")
+        body += sec('<div class="grid">' + "".join((card(f"/articles/{a['slug']}", a["h1"], (a["desc"] or "")[:140], "Hindi article" if a["lang"] == "hi" else "Article") if a["lang"] != "hi" or a["slug"] not in P2_EN_SUB else card(f"/articles/{a['slug']}", a["h1"], (a["desc"] or "")[:140], "Hindi article").replace('<div class="meta">Hindi article</div>', '<span class="lbadge" lang="en">Hindi article</span>').replace("</a></h3>", f'</a></h3><p class="ensub" data-only="en">{esc(P2_EN_SUB[a["slug"]])}</p>', 1)) for a in carts) + "</div>", f"Articles on {c['name'].lower()}")
     if c["slug"] == "sugarcane": body += ganna_box() + sec(gallery(GAL_F[:8]), "From sugarcane fields")
     if c["slug"] == "mango":
         body += sec('<div class="tablewrap"><table class="packs"><thead><tr><th>Month</th><th>What the tree is doing</th><th>What growers do</th></tr></thead><tbody>'
@@ -751,9 +753,9 @@ for p in PRODUCTS:
     crop_line = f'<p><b>Made for:</b> <a href="/crops/{c["slug"]}">{c["name"]}</a></p>' if c else f'<p><b>Range:</b> {esc(GNAME[p["group"]])}</p>'
     if p.get("also"): crop_line += f'<p><b>Also used on:</b> {esc(p["also"])}</p>'
     if p["slug"] == "immunity-mango-special":
-        body = mango_hero(path, "product") + mango_proof() + mango_pair("product") + mango_expert()
+        body = mg_hero(path) + p2_lang_card(path) + xl(mg_product_first()) + mango_pair("product") + mango_proof() + xl(mg_label_facts()) + mango_expert()
     elif p["slug"] == "immunity-sugarcane-special":  # sales funnel (27 Dec 2026)
-        body = sc_hero(path, "product") + xl(sc_product_first()) + xl(sc_dose_section("product")) + xl(sc_proof_section()) + xl(sc_label_facts())
+        body = sc_hero(path, "product") + p2_lang_card(path) + xl(sc_product_first()) + xl(sc_dose_section("product")) + xl(sc_proof_section()) + xl(sc_label_facts())
     else:
       body = pd_hero(p) if (p["slug"] in PD or p["slug"] in PD_LIGHT) else hero(p["name"], p["line"], [("Products", "/products"), (p["name"].replace("Immunity ", ""), None)])
       body += sec(f'''<div class="pbox"><div class="pshot">{pimg(p)}</div><div><p><b>Form:</b> {esc(p["form"])}</p>{crop_line}<p><b>Pack sizes:</b> {esc(packs)}</p>
@@ -1170,6 +1172,7 @@ quality += sec(f'''<div class="prose">{answer("The Directorate of Agriculture, G
 <h2>How we check quality</h2>{ul(["Raw materials chosen from nearly 20 years of field experience", "Made at our own factory in Shihor, Bhavnagar", "In-house quality control on every batch", "Third-party testing available for bulk buyers"])}
 {media("quality-lab-testing.webp", "Photo of our quality control lab with a technician testing a sample")}
 <p>Full grade lists and specifications are on our <a href="{B2B}/quality-compliance">business site</a>.</p></div>''')
+p2_make_noc_pdf(); quality += p2_noc_section()
 render("/quality", "Quality and Approvals | Gujarat Bio Organics", "Gujarat Bio Organics holds NOCs from the Directorate of Agriculture, Gujarat for 36 Schedule VI biostimulant grades and 11 biofertilizer types. How we check quality.",
        quality, None, [("About", "/about"), ("Quality", None)], "0.6")
 
@@ -1267,7 +1270,7 @@ render("/oem-private-label", "OEM and Private Label Fertilizer Manufacturing | G
 
 start("/where-to-buy")
 wb = hero("Where to buy Immunity", "Ask us for the nearest dealer, or order direct. We deliver across India.", [("Dealers & Bulk", "/dealers"), ("Where to buy", None)], light=True)
-wb = wb.replace('<div class="wrap">', '<div class="wrap"><div class="wtb-grid"><div>', 1).replace("</p></div></section>", f"</p>{p1_district_check()}</div><div>{p1_quick_form('where-to-buy')}</div></div></div></section>", 1)
+wb = wb.replace('<div class="wrap">', '<div class="wrap"><div class="wtb-grid"><div>', 1).replace("</p></div></section>", f"</p>{p1_district_check().replace(p1_ship_strip(), '', 1)}<div class=\"ordrow wtb-ord\">{btn_wa('Hello Gujarat Bio Organics, I want to order Immunity. District: / Village: / Crop: / Product and pack:', 'Order on WhatsApp')}{p1_ship_strip()}</div></div><div>{p1_quick_form('where-to-buy')}</div></div></div></section>", 1)
 wb += sec(f'''<ol class="stages"><li><h3>Tell us your location and crop</h3><p>Send an enquiry, WhatsApp or call with your village, district, crop and the product you want.</p></li>
 <li><h3>We point you to a dealer near you</h3><p>If there is an Immunity dealer near you, we share their details.</p></li>
 <li><h3>Or order direct</h3><p>Where there is no dealer, we supply direct and deliver by courier or transport.</p></li></ol>

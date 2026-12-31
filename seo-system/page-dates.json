@@ -2,7 +2,7 @@
 "/": [
 "2026-10-21",
 "2026-12-31",
-"ff1eb8af4efe"
+"03442c0d04e5"
 ],
 "/404": [
 "2026-11-13",
@@ -326,13 +326,13 @@
 ],
 "/crop-problems/mango-alternate-bearing": [
 "2026-10-21",
-"2026-12-24",
-"6c8e9ac3acb5"
+"2026-12-31",
+"f405f2815e55"
 ],
 "/crop-problems/mango-fruit-drop": [
 "2026-10-21",
-"2026-12-24",
-"410b0b6425fc"
+"2026-12-31",
+"e666f7e70ade"
 ],
 "/crop-problems/potato-small-tubers": [
 "2026-10-21",
@@ -341,8 +341,8 @@
 ],
 "/crop-problems/sugarcane-poor-germination": [
 "2026-10-21",
-"2026-12-27",
-"447920969b83"
+"2026-12-31",
+"8259a7d080e0"
 ],
 "/crops": [
 "2026-10-21",
@@ -411,8 +411,8 @@
 ],
 "/crops/mango": [
 "2026-10-21",
-"2026-12-26",
-"9bd7b2fabe4e"
+"2026-12-31",
+"843e564bd1c6"
 ],
 "/crops/onion": [
 "2026-10-21",
@@ -442,7 +442,7 @@
 "/crops/sugarcane": [
 "2026-10-21",
 "2026-12-31",
-"c27f73d87da5"
+"ac9a70588c4b"
 ],
 "/crops/tea": [
 "2026-10-21",
@@ -476,8 +476,8 @@
 ],
 "/farmer-stories": [
 "2026-10-21",
-"2026-12-27",
-"0b58a5ccc9c8"
+"2026-12-31",
+"544e9c1e4488"
 ],
 "/guides": [
 "2026-10-21",
@@ -486,188 +486,188 @@
 ],
 "/guides/amino-acid-fertilizer": [
 "2026-12-26",
-"2026-12-26",
-"b7888852f199"
+"2026-12-31",
+"05d3f6079beb"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
-"2026-12-18",
-"11f6b2337cb4"
+"2026-12-31",
+"01aed71e046f"
 ],
 "/guides/azotobacter-biofertilizer": [
 "2026-12-26",
-"2026-12-26",
-"2a844337a036"
+"2026-12-31",
+"60b91f521c67"
 ],
 "/guides/benefits-of-organic-farming": [
 "2026-12-26",
-"2026-12-26",
-"5fb17426b336"
+"2026-12-31",
+"b09fe981e636"
 ],
 "/guides/biofertilizers": [
 "2026-12-26",
-"2026-12-26",
-"c6eca8bd3066"
+"2026-12-31",
+"80c31e814f5f"
 ],
 "/guides/biofertilizers-what-they-can-and-cannot-do": [
 "2026-11-30",
-"2026-12-18",
-"13f1b0a05cb5"
+"2026-12-31",
+"9bfdcd216d58"
 ],
 "/guides/biological-pest-and-disease-control": [
 "2026-11-18",
-"2026-12-18",
-"b269c6bf8dc2"
+"2026-12-31",
+"36f1fc524a6e"
 ],
 "/guides/biostimulant-vs-plant-growth-regulator": [
 "2026-12-26",
-"2026-12-26",
-"34e0e251d6c1"
+"2026-12-31",
+"927edb57478b"
 ],
 "/guides/biostimulants-by-crop-stage": [
 "2026-12-26",
-"2026-12-26",
-"2d6df33e30ae"
+"2026-12-31",
+"8480a76aa184"
 ],
 "/guides/biostimulants-for-salinity-and-drought-stress": [
 "2026-10-30",
-"2026-12-18",
-"19ea92368a66"
+"2026-12-31",
+"576d04b46707"
 ],
 "/guides/can-farm-inputs-fix-zinc-boron-molybdenum": [
 "2026-11-30",
-"2026-12-18",
-"4d5910918d2e"
+"2026-12-31",
+"099a505d9cd4"
 ],
 "/guides/compost-and-humic-acid": [
 "2026-10-21",
-"2026-12-18",
-"b3b97508793b"
+"2026-12-31",
+"29826ed15aaf"
 ],
 "/guides/converting-to-organic-farming-transition-years": [
 "2026-11-30",
-"2026-12-18",
-"27abb811e14f"
+"2026-12-31",
+"ff284237fbe6"
 ],
 "/guides/crop-specific-fertilizers": [
 "2026-12-26",
-"2026-12-26",
-"796624654184"
+"2026-12-31",
+"454a4aad63c6"
 ],
 "/guides/dap-shortage-what-to-use-instead": [
 "2026-11-18",
-"2026-12-27",
-"e27ca20e4366"
+"2026-12-31",
+"be13d024fed8"
 ],
 "/guides/dap-token-booking-online": [
 "2026-11-22",
-"2026-12-24",
-"d3eaf637b1dc"
+"2026-12-31",
+"b0df9baadca2"
 ],
 "/guides/dragon-fruit-farming": [
 "2026-12-26",
-"2026-12-26",
-"4f2b50a52b1b"
+"2026-12-31",
+"08d44e6b4cb8"
 ],
 "/guides/farming-without-dap": [
 "2026-11-22",
-"2026-12-18",
-"a3a539733b4b"
+"2026-12-31",
+"285bd60266ca"
 ],
 "/guides/fertigation": [
 "2026-12-26",
-"2026-12-26",
-"a56cee38b2c8"
+"2026-12-31",
+"26ede6b710fe"
 ],
 "/guides/fertilizer-for-banana": [
 "2026-12-26",
-"2026-12-26",
-"b82eca3117c4"
+"2026-12-31",
+"6f49a3fdb8f4"
 ],
 "/guides/fertilizer-for-citrus": [
 "2026-12-26",
-"2026-12-26",
-"0b1241aedd71"
+"2026-12-31",
+"e2448cf8807b"
 ],
 "/guides/fertilizer-for-coconut-tree": [
 "2026-12-26",
-"2026-12-26",
-"c9bedd6e7d8c"
+"2026-12-31",
+"bf7cc3a22ce5"
 ],
 "/guides/fertilizer-for-mango-tree": [
 "2026-12-26",
-"2026-12-26",
-"63d62cde38f7"
+"2026-12-31",
+"ac8eeb32a002"
 ],
 "/guides/fertilizer-for-papaya": [
 "2026-12-26",
-"2026-12-26",
-"d8f8e4fbe175"
+"2026-12-31",
+"5d809358cc41"
 ],
 "/guides/fertilizer-for-tomato": [
 "2026-12-26",
-"2026-12-26",
-"9295d139fc32"
+"2026-12-31",
+"3869ccf77916"
 ],
 "/guides/flower-drop-before-fruit-set": [
 "2026-11-18",
-"2026-12-18",
-"88e676f9bf11"
+"2026-12-31",
+"820a6e89feec"
 ],
 "/guides/forest-vs-farm-nutrient-cycles": [
 "2026-11-30",
-"2026-12-18",
-"2be17193e283"
+"2026-12-31",
+"8ba1596199d6"
 ],
 "/guides/four-principles-of-organic-agriculture": [
 "2026-11-30",
-"2026-12-18",
-"a3e49d8cfd6f"
+"2026-12-31",
+"7e539134f2ee"
 ],
 "/guides/free-locked-phosphorus-in-soil": [
 "2026-11-22",
-"2026-12-18",
-"8c38061574ea"
+"2026-12-31",
+"cc4c3a9c6234"
 ],
 "/guides/fruit-tree-fertilizer-by-age": [
 "2026-12-26",
-"2026-12-26",
-"9e63a9b044e2"
+"2026-12-31",
+"0d1261e94b0e"
 ],
 "/guides/fulvic-acid-uses": [
 "2026-12-26",
-"2026-12-26",
-"e569a0a9ecca"
+"2026-12-31",
+"bd63d01115e0"
 ],
 "/guides/granular-fertilizer-and-soil-conditioner": [
 "2026-12-26",
-"2026-12-26",
-"07cd6e51d203"
+"2026-12-31",
+"40d1566094f9"
 ],
 "/guides/gravitropism-and-root-growth": [
 "2026-10-30",
-"2026-12-18",
-"472cdb5ec644"
+"2026-12-31",
+"f68ff53f42f0"
 ],
 "/guides/hard-compact-soil": [
 "2026-11-18",
-"2026-12-18",
-"6043c4807bc6"
+"2026-12-31",
+"8b4e8003dacf"
 ],
 "/guides/high-density-kesar-mango": [
 "2026-11-18",
-"2026-12-18",
-"8f879d65ce91"
+"2026-12-31",
+"3e6deb0dc2de"
 ],
 "/guides/high-density-planting": [
 "2026-12-26",
-"2026-12-26",
-"7dd0c18157d4"
+"2026-12-31",
+"556c710fdc7d"
 ],
 "/guides/high-ph-soil-alkaline-calcareous": [
 "2026-11-30",
-"2026-12-18",
-"94599087422d"
+"2026-12-31",
+"4a01b5c67737"
 ],
 "/guides/horticulture-in-india": [
 "2026-12-26",
@@ -676,58 +676,58 @@
 ],
 "/guides/how-much-do-crops-remove-nutrients-per-tonne": [
 "2026-11-30",
-"2026-12-18",
-"bb242cacc124"
+"2026-12-31",
+"c9fee0070c1a"
 ],
 "/guides/how-to-increase-sugarcane-tillers": [
 "2026-11-18",
-"2026-12-18",
-"0c66a8bd72ca"
+"2026-12-31",
+"f6d7d48aeced"
 ],
 "/guides/how-to-start-composting": [
 "2026-11-14",
-"2026-12-18",
-"5957bc948741"
+"2026-12-31",
+"ee48a589e80e"
 ],
 "/guides/how-to-take-a-soil-sample": [
 "2026-10-21",
-"2026-12-18",
-"9221fae37f7e"
+"2026-12-31",
+"00a7e8ea814b"
 ],
 "/guides/humic-acid-and-root-zone-development": [
 "2026-10-30",
-"2026-12-18",
-"1e7a0a536bff"
+"2026-12-31",
+"ba80e225cd63"
 ],
 "/guides/hybrid-and-high-yield-crops-nutrient-demand": [
 "2026-11-30",
-"2026-12-18",
-"74b2de462cc7"
+"2026-12-31",
+"e5dfddf04bcf"
 ],
 "/guides/jeevamrut": [
 "2026-12-26",
-"2026-12-26",
-"560bb69ebb03"
+"2026-12-31",
+"d80a0876fea0"
 ],
 "/guides/liquid-biofertilizer-and-how-to-apply": [
 "2026-12-26",
-"2026-12-26",
-"5b4937f43a7e"
+"2026-12-31",
+"ab92b9806e01"
 ],
 "/guides/mango-diseases-and-pests": [
 "2026-11-23",
-"2026-12-18",
-"4e7732c91e1a"
+"2026-12-31",
+"b35fc52ff0d3"
 ],
 "/guides/mango-farming-in-india": [
 "2026-11-23",
-"2026-12-18",
-"ff6a3d5e79c0"
+"2026-12-31",
+"3da1185749e2"
 ],
 "/guides/mango-flowering-care": [
 "2026-11-18",
-"2026-12-30",
-"d4e4c9e024f8"
+"2026-12-31",
+"221c6983c346"
 ],
 "/guides/mango-fruit-set-and-fruit-drop": [
 "2026-11-14",
@@ -741,78 +741,78 @@
 ],
 "/guides/mango-powdery-mildew": [
 "2026-11-23",
-"2026-12-18",
-"fae0454319b1"
+"2026-12-31",
+"5ec6ba7d36d6"
 ],
 "/guides/mango-uneven-flowering": [
 "2026-12-10",
-"2026-12-18",
-"86ec091cefa9"
+"2026-12-31",
+"46fd4ee15bec"
 ],
 "/guides/micronutrients-in-organic-farming": [
 "2026-11-30",
-"2026-12-18",
-"ced95d371122"
+"2026-12-31",
+"d478356cab78"
 ],
 "/guides/mycorrhiza-vam-biofertilizer": [
 "2026-12-26",
-"2026-12-26",
-"5c95d68af508"
+"2026-12-31",
+"44c2741bc265"
 ],
 "/guides/natural-farming": [
 "2026-12-26",
-"2026-12-26",
-"982edbca5cce"
+"2026-12-31",
+"9d4ae30e5e58"
 ],
 "/guides/npop-allowed-restricted-prohibited-inputs": [
 "2026-11-30",
-"2026-12-18",
-"ee275ae4a4fa"
+"2026-12-31",
+"0641d8aa39c8"
 ],
 "/guides/organic-alternative-to-dap": [
 "2026-11-22",
-"2026-12-27",
-"23ca19fc3415"
+"2026-12-31",
+"b27a2655b5d2"
 ],
 "/guides/organic-certification-india-npop-pgs-jaivik-bharat": [
 "2026-11-30",
-"2026-12-18",
-"eaf64962babc"
+"2026-12-31",
+"2e8b1d675f68"
 ],
 "/guides/organic-farming-myths": [
 "2026-11-30",
-"2026-12-18",
-"4fd5f7870466"
+"2026-12-31",
+"023afdfed73d"
 ],
 "/guides/organic-farming-schemes-india": [
 "2026-12-26",
-"2026-12-26",
-"21d1337c5ac8"
+"2026-12-31",
+"710193c677a5"
 ],
 "/guides/organic-fertilizer": [
 "2026-12-26",
-"2026-12-26",
-"e25095ba5f87"
+"2026-12-31",
+"8844f0e40036"
 ],
 "/guides/organic-food-labels-india-fssai-rules": [
 "2026-11-30",
-"2026-12-18",
-"883206686942"
+"2026-12-31",
+"c1d38f10d1cf"
 ],
 "/guides/organic-vs-conventional-yields-what-studies-find": [
 "2026-11-30",
-"2026-12-18",
-"599186b26cb4"
+"2026-12-31",
+"5bdb2fda38dd"
 ],
 "/guides/organic-vs-natural-farming": [
 "2026-11-18",
-"2026-12-18",
-"22c562606561"
+"2026-12-31",
+"6a46a57a2dd2"
 ],
 "/guides/polyhouse-farming": [
 "2026-12-26",
-"2026-12-26",
-"6cd3cb00aa43"
+"2026-12-31",
+"70426b3a5a7e"
 ],
 "/guides/potato-early-blight-vs-late-blight": [
 "2026-11-18",
@@ -821,133 +821,133 @@
 ],
 "/guides/prom-phosphate-rich-organic-manure": [
 "2026-12-26",
-"2026-12-26",
-"e9c2079466b3"
+"2026-12-31",
+"cb09c7ff32d5"
 ],
 "/guides/protein-hydrolysates-and-nutrient-use-efficiency": [
 "2026-10-30",
-"2026-12-18",
-"72336ed90194"
+"2026-12-31",
+"308f3b192bcb"
 ],
 "/guides/psb-kmb-zsb-biofertilizers": [
 "2026-12-26",
-"2026-12-26",
-"73609df9b78d"
+"2026-12-31",
+"4214180d62a9"
 ],
 "/guides/reduce-chemical-fertilizer-without-yield-loss": [
 "2026-11-18",
-"2026-12-18",
-"4212f583869c"
+"2026-12-31",
+"083f71c24982"
 ],
 "/guides/rhizobium-biofertilizer": [
 "2026-12-26",
-"2026-12-26",
-"b578c4d1c830"
+"2026-12-31",
+"d9dc103772da"
 ],
 "/guides/saline-soil-white-crust-salt-affected": [
 "2026-11-30",
-"2026-12-18",
-"8d80bd20630c"
+"2026-12-31",
+"b01a26b07692"
 ],
 "/guides/salty-borewell-water-for-crops": [
 "2026-11-18",
-"2026-12-18",
-"3041918cbc64"
+"2026-12-31",
+"631336ea1b18"
 ],
 "/guides/seaweed-extracts-and-plant-physiology": [
 "2026-10-30",
-"2026-12-18",
-"27fb600d00d1"
+"2026-12-31",
+"17ae24c13b86"
 ],
 "/guides/seaweed-fertilizer": [
 "2026-12-26",
-"2026-12-26",
-"4b3f03d30776"
+"2026-12-31",
+"2a3f60b08f29"
 ],
 "/guides/sodic-soil-gypsum-reclamation": [
 "2026-11-30",
-"2026-12-18",
-"72c82a6c08c9"
+"2026-12-31",
+"fde7a88fccab"
 ],
 "/guides/soil-degradation-in-india-how-much-and-what-kind": [
 "2026-11-30",
-"2026-12-18",
-"5fb26c69e836"
+"2026-12-31",
+"90392f0c8141"
 ],
 "/guides/soil-health-card-how-to-read": [
 "2026-11-30",
-"2026-12-18",
-"f059373c2806"
+"2026-12-31",
+"dddd27e0a652"
 ],
 "/guides/soil-microbial-activity": [
 "2026-11-18",
-"2026-12-18",
-"c663e9b2caa1"
+"2026-12-31",
+"45397ae7c37a"
 ],
 "/guides/soil-moisture-and-soil-life": [
 "2026-11-30",
-"2026-12-18",
-"81db3350510d"
+"2026-12-31",
+"a0dfde731027"
 ],
 "/guides/soil-organic-carbon-why-low-how-to-raise": [
 "2026-11-30",
-"2026-12-18",
-"56318c1606a1"
+"2026-12-31",
+"e7f612e8fa26"
 ],
 "/guides/soil-temperature-mulching": [
 "2026-11-30",
-"2026-12-18",
-"cf61ddda7126"
+"2026-12-31",
+"9d1f16026446"
 ],
 "/guides/sugarcane-ratoon-management": [
 "2026-11-18",
-"2026-12-18",
-"63d1b10aff21"
+"2026-12-31",
+"925dba8bdc03"
 ],
 "/guides/urea-and-potash-alternatives": [
 "2026-11-22",
-"2026-12-18",
-"3d64e22e0ee2"
+"2026-12-31",
+"c4de3877bfce"
 ],
 "/guides/vermicompost": [
 "2026-12-26",
-"2026-12-26",
-"993c157eb38a"
+"2026-12-31",
+"d7b846415404"
 ],
 "/guides/what-are-biostimulants": [
 "2026-10-21",
-"2026-12-19",
-"6e89787cfc79"
+"2026-12-31",
+"46e964957a41"
 ],
 "/guides/what-is-organic-farming": [
 "2026-11-30",
-"2026-12-18",
-"4ccdaad8d051"
+"2026-12-31",
+"cb234612c01f"
 ],
 "/guides/what-organic-manures-supply-fym-compost-vermicompost": [
 "2026-11-30",
-"2026-12-18",
-"17ab88ad3904"
+"2026-12-31",
+"71af0e48046a"
 ],
 "/guides/which-biofertilizers-to-use": [
 "2026-11-18",
-"2026-12-18",
-"0c567190050d"
+"2026-12-31",
+"4ad96713a993"
 ],
 "/guides/why-yields-fall-on-old-land": [
 "2026-10-21",
-"2026-12-18",
-"a7175f17cc13"
+"2026-12-31",
+"207ad69a2e29"
 ],
 "/guides/yellow-leaves-despite-fertilizer": [
 "2026-11-18",
-"2026-12-18",
-"7f01827607ad"
+"2026-12-31",
+"c7c8581d2de1"
 ],
 "/guides/zyme-granules": [
 "2026-12-26",
-"2026-12-26",
-"ccc903081bc1"
+"2026-12-31",
+"8f81dd05050a"
 ],
 "/knowledge": [
 "2026-10-21",
@@ -956,113 +956,113 @@
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
-"2026-12-27",
-"a6cfe07794c6"
+"2026-12-31",
+"a218fb1cd48b"
 ],
 "/knowledge/soil-fertility": [
 "2026-10-21",
-"2026-12-18",
-"7da576dd33f7"
+"2026-12-31",
+"c74116915576"
 ],
 "/knowledge/soil-health": [
 "2026-10-21",
-"2026-12-18",
-"a16d483b0aab"
+"2026-12-31",
+"59ee4d655f50"
 ],
 "/knowledge/sustainability": [
 "2026-10-21",
-"2026-12-19",
-"31123b913608"
+"2026-12-31",
+"d30938f0c8ef"
 ],
 "/micronutrients": [
 "2026-11-04",
-"2026-12-18",
-"671cd0739a21"
+"2026-12-31",
+"266bc5fe8688"
 ],
 "/micronutrients/boron": [
 "2026-11-04",
-"2026-12-18",
-"0bea78e4e383"
+"2026-12-31",
+"bf9c984bdde3"
 ],
 "/micronutrients/boron/boron-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"194a036c458c"
+"2026-12-31",
+"ebc77d630bdb"
 ],
 "/micronutrients/boron/boron-flowering-fruit-set": [
 "2026-11-04",
-"2026-12-18",
-"79bce524cbfd"
+"2026-12-31",
+"1e6c834f91e5"
 ],
 "/micronutrients/calcium": [
 "2026-11-04",
-"2026-12-18",
-"848dc276d976"
+"2026-12-31",
+"547242321e92"
 ],
 "/micronutrients/calcium/calcium-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"77004dc385f4"
+"2026-12-31",
+"be668fa065fd"
 ],
 "/micronutrients/calcium/calcium-disorders-when-soil-has-calcium": [
 "2026-11-04",
-"2026-12-18",
-"54d42ccb5da2"
+"2026-12-31",
+"96c325c08741"
 ],
 "/micronutrients/chlorine": [
 "2026-11-04",
-"2026-12-18",
-"89c975c54649"
+"2026-12-31",
+"d40a635b5d65"
 ],
 "/micronutrients/chlorine/chloride-deficiency-and-toxicity": [
 "2026-11-04",
-"2026-12-18",
-"8f2eec762eed"
+"2026-12-31",
+"fc9a17b9205e"
 ],
 "/micronutrients/chlorine/chloride-sensitive-crops-mop": [
 "2026-11-04",
-"2026-12-18",
-"3089bb1fa2f8"
+"2026-12-31",
+"05b8543a0d57"
 ],
 "/micronutrients/cobalt": [
 "2026-11-04",
-"2026-12-18",
-"a1e8cb52c74d"
+"2026-12-31",
+"b7224afcd13a"
 ],
 "/micronutrients/cobalt/cobalt-deficiency-legumes-fodder": [
 "2026-11-04",
-"2026-12-18",
-"55d0f11c7005"
+"2026-12-31",
+"675dca70ea63"
 ],
 "/micronutrients/cobalt/cobalt-rhizobium-nitrogen-fixation": [
 "2026-11-04",
-"2026-12-18",
-"7c1aa82aa781"
+"2026-12-31",
+"230241d977e6"
 ],
 "/micronutrients/consequences-of-micronutrient-deficiency": [
 "2026-11-04",
-"2026-12-18",
-"7c642a51fe87"
+"2026-12-31",
+"bfe7889078c3"
 ],
 "/micronutrients/copper": [
 "2026-11-04",
-"2026-12-18",
-"61676e94f7c0"
+"2026-12-31",
+"525a1558661f"
 ],
 "/micronutrients/copper/copper-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"6e4c8b9887e9"
+"2026-12-31",
+"68f18e2460e2"
 ],
 "/micronutrients/copper/copper-too-little-too-much": [
 "2026-11-04",
-"2026-12-18",
-"311f1825a655"
+"2026-12-31",
+"9babbaa7e64d"
 ],
 "/micronutrients/deficiency-symptoms": [
 "2026-11-04",
-"2026-12-18",
-"371548557e29"
+"2026-12-31",
+"1fd6dbe4bf38"
 ],
 "/micronutrients/guides": [
 "2026-11-04",
@@ -1071,158 +1071,158 @@
 ],
 "/micronutrients/guides/micronutrients-for-fruit-size-quality-brix": [
 "2026-11-04",
-"2026-12-18",
-"55886216907d"
+"2026-12-31",
+"6277926f91b3"
 ],
 "/micronutrients/guides/micronutrients-soil-health-sustainable-farming": [
 "2026-11-04",
-"2026-12-18",
-"716ee2dc35c4"
+"2026-12-31",
+"0913dbfa2121"
 ],
 "/micronutrients/guides/types-of-micronutrient-fertilizers": [
 "2026-11-04",
-"2026-12-18",
-"09713162ec7c"
+"2026-12-31",
+"616105612abf"
 ],
 "/micronutrients/guides/why-more-urea-does-not-fix-yellow-leaves": [
 "2026-11-04",
-"2026-12-18",
-"ce5776863fb9"
+"2026-12-31",
+"bcb92cc3fcf7"
 ],
 "/micronutrients/guides/why-pesticide-spray-wont-fix-a-nutrient-problem": [
 "2026-11-04",
-"2026-12-18",
-"38c564249964"
+"2026-12-31",
+"5b953a0840e6"
 ],
 "/micronutrients/how-to-diagnose-and-correct": [
 "2026-11-04",
-"2026-12-18",
-"914d911a5f1b"
+"2026-12-31",
+"da1193638e49"
 ],
 "/micronutrients/iron": [
 "2026-11-04",
-"2026-12-18",
-"d342478df024"
+"2026-12-31",
+"8e9a38ace10e"
 ],
 "/micronutrients/iron/iron-chlorosis-calcareous-soil": [
 "2026-11-04",
-"2026-12-18",
-"2675136d9c7b"
+"2026-12-31",
+"9fc17ec4178f"
 ],
 "/micronutrients/iron/iron-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"50b165aaa417"
+"2026-12-31",
+"ac6b5184d03f"
 ],
 "/micronutrients/magnesium": [
 "2026-11-04",
-"2026-12-18",
-"890fdea2fe7c"
+"2026-12-31",
+"cb6b42a3b84f"
 ],
 "/micronutrients/magnesium/magnesium-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"6916e3b2e974"
+"2026-12-31",
+"56102e922953"
 ],
 "/micronutrients/magnesium/potash-magnesium-calcium-balance": [
 "2026-11-04",
-"2026-12-18",
-"4a966389e356"
+"2026-12-31",
+"34e0f8461a27"
 ],
 "/micronutrients/manganese": [
 "2026-11-04",
-"2026-12-18",
-"5011b63f52e2"
+"2026-12-31",
+"604532128684"
 ],
 "/micronutrients/manganese/manganese-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"bb47f974adea"
+"2026-12-31",
+"658d7f4c3c77"
 ],
 "/micronutrients/manganese/manganese-deficiency-wheat-after-paddy": [
 "2026-11-04",
-"2026-12-18",
-"d8d86d95ee42"
+"2026-12-31",
+"c92084dc2619"
 ],
 "/micronutrients/molybdenum": [
 "2026-11-04",
-"2026-12-18",
-"f16304a16a6b"
+"2026-12-31",
+"d1d2953077ec"
 ],
 "/micronutrients/molybdenum/molybdenum-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"3872dc69d7c3"
+"2026-12-31",
+"db584d88cff4"
 ],
 "/micronutrients/molybdenum/molybdenum-legumes-nodules": [
 "2026-11-04",
-"2026-12-18",
-"0de59504a208"
+"2026-12-31",
+"4126fd9e5556"
 ],
 "/micronutrients/nickel": [
 "2026-11-04",
-"2026-12-18",
-"46d894fa845f"
+"2026-12-31",
+"5cc5019a0a56"
 ],
 "/micronutrients/nickel/nickel-and-urea": [
 "2026-11-04",
-"2026-12-18",
-"cd7f058a74a3"
+"2026-12-31",
+"e5d0cd3e664e"
 ],
 "/micronutrients/nickel/nickel-deficiency-symptoms": [
 "2026-11-04",
-"2026-12-18",
-"4d93cea8d990"
+"2026-12-31",
+"ef6c716a66c8"
 ],
 "/micronutrients/nutrient-interactions": [
 "2026-11-04",
-"2026-12-18",
-"ca62331fdf7b"
+"2026-12-31",
+"0704419c4ca8"
 ],
 "/micronutrients/silicon": [
 "2026-11-04",
-"2026-12-18",
-"442d9db9c8fb"
+"2026-12-31",
+"c4ed3c4f81a3"
 ],
 "/micronutrients/silicon/silicon-deficiency-signs": [
 "2026-11-04",
-"2026-12-18",
-"c335e264b893"
+"2026-12-31",
+"1e268456c467"
 ],
 "/micronutrients/silicon/silicon-rice-sugarcane": [
 "2026-11-04",
-"2026-12-18",
-"84b82e259cd7"
+"2026-12-31",
+"7eed866b7979"
 ],
 "/micronutrients/sulphur": [
 "2026-11-04",
-"2026-12-18",
-"29b29b040150"
+"2026-12-31",
+"f1cae994c5b5"
 ],
 "/micronutrients/sulphur/sulphur-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"ff3abdf8f0ac"
+"2026-12-31",
+"422f38a53656"
 ],
 "/micronutrients/sulphur/sulphur-oilseeds-pulses": [
 "2026-11-04",
-"2026-12-18",
-"6068c1c02a91"
+"2026-12-31",
+"b75940eecef3"
 ],
 "/micronutrients/zinc": [
 "2026-11-04",
-"2026-12-18",
-"fe81807e1ca8"
+"2026-12-31",
+"61721ca40517"
 ],
 "/micronutrients/zinc/zinc-and-phosphorus-dap": [
 "2026-11-04",
-"2026-12-18",
-"7f8894b0f1f1"
+"2026-12-31",
+"eea0188c9012"
 ],
 "/micronutrients/zinc/zinc-deficiency-symptoms-in-crops": [
 "2026-11-04",
-"2026-12-18",
-"6b7e2efee3aa"
+"2026-12-31",
+"ff71dd985e69"
 ],
 "/oem-private-label": [
 "2026-10-21",
@@ -1291,13 +1291,13 @@
 ],
 "/products": [
 "2026-10-21",
-"2026-11-21",
-"e33c7686b8dc"
+"2026-12-31",
+"95eddfccc02d"
 ],
 "/products/immunity-acetobacter": [
 "2026-10-21",
-"2026-12-29",
-"122ba390a628"
+"2026-12-31",
+"4b49e5194a08"
 ],
 "/products/immunity-apple-special": [
 "2026-10-21",
@@ -1306,13 +1306,13 @@
 ],
 "/products/immunity-azospirillum": [
 "2026-10-21",
-"2026-12-29",
-"36b194388c7e"
+"2026-12-31",
+"ab78c26430ae"
 ],
 "/products/immunity-azotobacter": [
 "2026-10-21",
-"2026-12-29",
-"9c9210fad9d2"
+"2026-12-31",
+"2826f6a84de4"
 ],
 "/products/immunity-banana-special": [
 "2026-10-21",
@@ -1336,8 +1336,8 @@
 ],
 "/products/immunity-consortia": [
 "2026-10-21",
-"2026-12-29",
-"87ad2383e858"
+"2026-12-31",
+"1d7af7826712"
 ],
 "/products/immunity-cotton-special": [
 "2026-10-21",
@@ -1356,13 +1356,13 @@
 ],
 "/products/immunity-eleven": [
 "2026-10-21",
-"2026-12-29",
-"0f4f6780412f"
+"2026-12-31",
+"40fd0d999fb1"
 ],
 "/products/immunity-finisher": [
 "2026-10-21",
-"2026-12-29",
-"b2842e8a2123"
+"2026-12-31",
+"f3c0c567279b"
 ],
 "/products/immunity-fruit-special": [
 "2026-10-21",
@@ -1371,18 +1371,18 @@
 ],
 "/products/immunity-gold": [
 "2026-10-21",
-"2026-12-29",
-"dd6cf1a147ed"
+"2026-12-31",
+"b7de6d73af69"
 ],
 "/products/immunity-granules": [
 "2026-10-21",
-"2026-12-29",
-"35f55ad6c5e7"
+"2026-12-31",
+"2b767c504980"
 ],
 "/products/immunity-kmb": [
 "2026-10-21",
-"2026-12-29",
-"5f0d9d59770d"
+"2026-12-31",
+"0816e763df42"
 ],
 "/products/immunity-maize-special": [
 "2026-10-21",
@@ -1391,8 +1391,8 @@
 ],
 "/products/immunity-mango-special": [
 "2026-10-21",
-"2026-12-24",
-"b8d79cbccd09"
+"2026-12-31",
+"73768e93e362"
 ],
 "/products/immunity-mungfali-special": [
 "2026-10-21",
@@ -1401,13 +1401,13 @@
 ],
 "/products/immunity-mycorrhiza": [
 "2026-10-21",
-"2026-12-29",
-"fe87c36289dd"
+"2026-12-31",
+"f62fdf3b43f8"
 ],
 "/products/immunity-npk-consortia": [
 "2026-10-21",
-"2026-12-29",
-"3c5fa8e517b2"
+"2026-12-31",
+"eb7a8b995887"
 ],
 "/products/immunity-onion-special": [
 "2026-10-21",
@@ -1431,13 +1431,13 @@
 ],
 "/products/immunity-psb": [
 "2026-10-21",
-"2026-12-29",
-"1b8c1c79d82c"
+"2026-12-31",
+"bdea933c088a"
 ],
 "/products/immunity-psf": [
 "2026-10-21",
-"2026-12-29",
-"38c1f7c5b756"
+"2026-12-31",
+"688135a38dae"
 ],
 "/products/immunity-pulses-special": [
 "2026-10-21",
@@ -1446,18 +1446,18 @@
 ],
 "/products/immunity-rhizobium": [
 "2026-10-21",
-"2026-12-29",
-"2f3161d1627b"
+"2026-12-31",
+"6ff7d98b5563"
 ],
 "/products/immunity-spices-mix": [
 "2026-10-21",
-"2026-12-29",
-"70e1c7bc1b91"
+"2026-12-31",
+"199bb432d39c"
 ],
 "/products/immunity-sugarcane-special": [
 "2026-10-21",
 "2026-12-31",
-"34fa75510a99"
+"c92922a12f23"
 ],
 "/products/immunity-tea-special": [
 "2026-10-21",
@@ -1471,13 +1471,13 @@
 ],
 "/products/immunity-zsb": [
 "2026-10-21",
-"2026-12-29",
-"a2997e0336bc"
+"2026-12-31",
+"69c30e4337db"
 ],
 "/quality": [
 "2026-10-21",
-"2026-11-12",
-"c3aacf860cea"
+"2026-12-31",
+"a1c329290681"
 ],
 "/shipping-and-returns": [
 "2026-10-21",
@@ -1532,6 +1532,6 @@
 "/where-to-buy": [
 "2026-10-21",
 "2026-12-31",
-"925d520ec940"
+"be27da7a0d9c"
 ]
 }

@@ -598,8 +598,8 @@ for _p in _g["PRODUCTS"]:
 GEN = {
  "immunity-gold": "Most crops, whatever they are, hit the same few stress points: establishment, the switch to flowering, fruit or grain filling, and spells of heat, cold or dry weather. A general formula is built for these moments, for growers who do not have a crop-specific one.",
  "immunity-eleven": "Not every field needs a crop-special formula. For many crops and mixed farms, one well-chosen formula used at the right stages is simpler and cheaper. Ask us which crops and stages it suits on your farm.",
- "immunity-spices-mix": "Spice crops such as cumin, coriander, fennel and fenugreek are short, delicate and easily set back by stress at flowering. Ask us which spice crops and stages this formula suits on your farm.",
- "immunity-finisher": "The last weeks of a crop decide how well grain, fruit or tubers fill, and how they look and store. Yet this is when many growers stop paying attention. Ask us when and how to use it on your crop.",
+ "immunity-spices-mix": "Spice crops such as cumin, coriander, fennel and fenugreek are short, delicate and easily set back by stress at flowering. Immunity Spices Mix is made for all spice crops and for medicinal plants.",
+ "immunity-finisher": "The last weeks of a crop decide how well grain, fruit or tubers fill, and how they look and store. Yet this is when many growers stop paying attention. Immunity Finisher goes in with the second-last and the last irrigation, by drip, drench or flood irrigation.",
  "immunity-granules": "Soil Health Card tests of about 1.3 crore samples found almost half of India's farm soils low in organic carbon. Soil-applied granules work where most problems start: in the soil, around the roots.",
 }
 for _s, _h in GEN.items():

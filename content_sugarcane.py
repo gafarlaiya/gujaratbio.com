@@ -90,7 +90,7 @@ def sc_hero(path, kind):
     v = SC_PROOF[0]
     return (f'<section class="hero mhero schero"><div class="wrap"><div class="hero-grid"><div>{crumbs}' +
             (f'<div class="scthumb">{pimg(PBY["immunity-sugarcane-special"])}</div>' if kind != "crop" else "") +
-            (p1_trust_bar() if kind != "crop" else "") +
+            p1_trust_bar() +
             f'<p class="kick">Immunity Sugarcane Programme: Sugarcane Special + Granules + Gold</p><h1>{esc(h1)}</h1><p class="lead"></p>'
             '<ul class="scdose"><li><b>1 bag (8 kg)</b><span>Granules per vigha with every fertilizer dose</span></li>'
             '<li><b>500 ml</b><span>Sugarcane Special per vigha near the roots, 3 times</span></li>'
@@ -132,7 +132,7 @@ def sc_price_block(kind="crop"):
             f'<tbody>{rows}</tbody></table></div>{prog}'
             '<p>Available at most co-operative societies (mandali) in Surat and Navsari districts. WhatsApp us your village for the nearest one.</p>'
             f'{deliv}{pay}<div class="p1buy"><div><div class="btns">{buy}{sc_wa("sc_order", "Order on WhatsApp")}{btn_call()}</div>' + (p1_ship_strip() if kind == "crop" else "") + '</div>'
-            + (f'<div>{p1_quick_form("crops-sugarcane", "Get your sugarcane dose")}</div>' if kind == "crop" else "") + '</div>')
+            + (f'<div>{p1_quick_form("crops-sugarcane", "Get a call back")}</div>' if kind == "crop" else "") + '</div>')
 
 def sc_dose_section(kind):
     return sec(sc_answer_box() + sc_dose_table() + sc_stage_chips() + sc_price_block(kind) + f'<p class="note">{RESULTS}</p>',
@@ -190,11 +190,11 @@ def sc_label_facts():
     p = PBY["immunity-sugarcane-special"]
     return sec('<table class="packs ptab"><tbody>'
                f'<tr><td>Form</td><td>{esc(p["form"])}</td></tr><tr><td>Packs</td><td>{esc(", ".join(p["packs"]))}</td></tr>'
-               '<tr><td>Composition</td><td>As printed on the pack label</td></tr>'
+               f'<tr><td>Category</td><td>{esc(P2_GRADE.get("immunity-sugarcane-special") or "Biostimulant under the Fertiliser Control Order; the Schedule VI grade is printed on the pack label")}</td></tr>'
                '<tr><td>Batch, expiry, storage</td><td>Read the label on your pack before use</td></tr>'
                f'<tr><td>Made by</td><td>{esc(NAME)}, Shihor, Bhavnagar, Gujarat</td></tr>'
                '<tr><td>Used with</td><td><a href="/products/immunity-granules">Immunity Granules</a> and <a href="/products/immunity-gold">Immunity Gold</a></td></tr>'
-               '</tbody></table>', "Label facts", tint=True)
+               '</tbody></table><p class="note">Designed to support germination, root growth and even crop growth in sugarcane. It is not a pesticide and does not cure disease. No result is guaranteed.</p>', "Label facts", tint=True)
 
 SC_JS = ("(function(){var lg=document.documentElement.lang||'en';lg=(lg==='gu'||lg==='hi')?lg:'en';"
          "var S={plant:['Planting pending','રોપણી બાકી','रोपाई बाकी'],planted:['Planting done','રોપણી થઈ ગઈ','रोपाई हो गई'],ratoon:['Ratoon: cut and first irrigation done','ખૂંટ: કાપણી અને પ્રથમ પિયત થઈ ગયું','पेड़ी: कटाई और पहली सिंचाई हो गई'],"

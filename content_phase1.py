@@ -9,7 +9,7 @@ P1_TRUST = ["Since 2006", "Shihor own factory", "36 FCO Schedule VI grades", "11
 P1_SHIP = [("Dispatch", "1 to 7 working days after order confirmation"),
            ("Delivery", "Courier or transport, across India from Bhavnagar"),
            ("Tracking", "Details shared on WhatsApp")]
-P1_PAY = None   # [OWNER CONFIRM] e.g. ("Payment", "Advance by UPI or QR; no COD")
+P1_PAY = ("Payment", "Advance by UPI or QR before dispatch")   # owner, 31 Dec 2026: no COD; COD is not mentioned on the strip
 
 # Gujarat districts (34, incl. Vav-Tharad, 2025). Surat and Navsari: local dealer / mandali contact; all others: direct dispatch.
 P1_LOCAL = ("Surat", "Navsari")
