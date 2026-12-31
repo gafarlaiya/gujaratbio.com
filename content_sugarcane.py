@@ -166,7 +166,7 @@ def sc_offer_ld():
     """Product + Offer markup for the packs that have an owner-given price."""
     if not sc_price_known(): return []
     p = PBY["immunity-sugarcane-special"]
-    return [{"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
+    return [{"@context": "https://schema.org", "@type": "Product", "@id": f"{SITE}/products/{p['slug']}#product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
              "manufacturer": {"@id": SITE + "/#org"}, "image": f"{SITE}/assets/img/products/{p['slug']}.webp",
              "offers": [{"@type": "Offer", "name": pk, "price": str(SC_PRICE[pk]), "priceCurrency": "INR", "availability": "https://schema.org/InStock",
                          "priceSpecification": [{"@type": "UnitPriceSpecification", "price": str(SC_PRICE[pk]), "priceCurrency": "INR"},

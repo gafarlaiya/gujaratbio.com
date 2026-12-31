@@ -32,6 +32,16 @@ def missing(soup, d):
         if v and re.search("[A-Za-z]{2}", v) and tr_text(d, v) is None: out.append(v)
     return out
 
+# Translated titles and descriptions run longer than the English ones; keep them inside what Google and SEO tools show
+# (title 65, description 160 characters). Only the brand suffix or the tail is cut; no wording changes (31 Dec 2026).
+def fit_title(t, n=65):
+    t = t.strip()
+    while len(t) > n and " | " in t: t = t.rsplit(" | ", 1)[0].strip()
+    return t
+def fit_desc(t, n=160):
+    t = t.strip()
+    if len(t) <= n: return t
+    return t[:n - 1].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
 def lpath(lang, p): return f"/{lang}" + ("" if p == "/" else p)
 
 def switcher(cur, p, avail):
@@ -121,10 +131,11 @@ for lg in LANGS:
             if el.get("alt"): el["alt"] = tr_text(d, el["alt"]) or el["alt"]
         for el in s.find_all(attrs={"aria-label": True}):
             el["aria-label"] = tr_text(d, el["aria-label"]) or el["aria-label"]
-        if s.title: s.title.string = tr_text(d, s.title.get_text()) or s.title.get_text()
+        if s.title: s.title.string = fit_title(tr_text(d, s.title.get_text()) or s.title.get_text())
         for m in s.find_all("meta"):
             if m.get("name") == "description" or m.get("property") in ("og:title", "og:description"):
                 m["content"] = tr_text(d, m["content"]) or m["content"]
+                m["content"] = fit_title(m["content"]) if m.get("property") == "og:title" else fit_desc(m["content"])
             if m.get("property") == "og:url": m["content"] = SITE + lpath(lg, p)
         for c in s.find_all("link", rel="canonical"): c["href"] = alt_url(lg, p)
         for sc in s.find_all("script", type="application/ld+json"):
@@ -163,7 +174,8 @@ for p in PAGES:
 sm_f = os.path.join(ROOT, "sitemap.xml")
 if os.path.exists(sm_f) and any(DONE.values()):
     sm = open(sm_f, encoding="utf-8").read()
-    add = "".join(f'<url><loc>{SITE}{lpath(lg, p)}</loc><priority>0.6</priority></url>\n' for lg in LANGS for p in sorted(DONE[lg]) if alt_url(lg, p).startswith(SITE))
+    _lm = dict(re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc><lastmod>([^<]+)</lastmod>", sm))  # translated page = its English page's last change
+    add = "".join(f'<url><loc>{SITE}{lpath(lg, p)}</loc>' + (f'<lastmod>{_lm[p or "/"]}</lastmod>' if _lm.get(p or "/") else "") + '<priority>0.6</priority></url>\n' for lg in LANGS for p in sorted(DONE[lg]) if alt_url(lg, p).startswith(SITE))
     sm = sm.replace("</urlset>", add + "</urlset>")
     open(sm_f, "w", encoding="utf-8").write(sm)
 print("languages:", {lg: len(DONE[lg]) for lg in LANGS}, "incomplete:", {lg: len(v) for lg, v in REPORT.items()})

@@ -33,6 +33,33 @@ function send(res, code, file, extra, req) {
       fs.createReadStream(file).pipe(res);
     });
   }
+  if (path.extname(file) === '.html') {   // HTML: serve the patched + gzipped page from memory while the file is unchanged (faster first byte)
+    return fs.stat(file, (se, st) => {
+      const c = !se && HTMLC.get(file);
+      if (c && c.m === st.mtimeMs && c.s === st.size) return sendHtml(res, code, c, extra, req);
+      readHtml(res, code, file, extra, req, st);
+    });
+  }
+  readAny(res, code, file, extra, req);
+}
+const HTMLC = new Map();   // file -> {m: mtime, s: size, raw: patched buffer, gz: gzipped buffer}
+function htmlHeaders(extra) {
+  return Object.assign({'Content-Type': MIME['.html'], 'X-Content-Type-Options': 'nosniff', 'Vary': 'Accept-Encoding', 'Strict-Transport-Security': 'max-age=31536000', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'}, extra || {}, {'Cache-Control': 'public, max-age=300'});
+}
+function sendHtml(res, code, c, extra, req) {
+  const h = htmlHeaders(extra);
+  if (req && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { h['Content-Encoding'] = 'gzip'; res.writeHead(code, h); return res.end(c.gz); }
+  res.writeHead(code, h); res.end(c.raw);
+}
+function readHtml(res, code, file, extra, req, st) {
+  fs.readFile(file, (e, buf) => {
+    if (e) return readAny(res, code, file, extra, req);   // keeps the retry and 503 handling below
+    const raw = patchHtml(buf), c = {m: st ? st.mtimeMs : 0, s: st ? st.size : -1, raw, gz: zlib.gzipSync(raw, {level: 9})};
+    if (st) { HTMLC.set(file, c); if (HTMLC.size > 4000) HTMLC.clear(); }
+    sendHtml(res, code, c, extra, req);
+  });
+}
+function readAny(res, code, file, extra, req) {
   fs.readFile(file, (e, buf) => {
     if (e && !(req && req._retried)) { if (req) req._retried = true; return setTimeout(() => send(res, code, file, extra, req), 150); }  // one quick retry (files can be mid-deploy)
     if (e) { res.writeHead(503, {'Retry-After': '120', 'Cache-Control': 'no-store'}); return res.end('Temporarily unavailable'); }  // 503 = "try later" to Google, not a permanent error

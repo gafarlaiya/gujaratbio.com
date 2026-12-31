@@ -383,12 +383,33 @@ def entity_refs(path, body):
     if path.startswith("/crops/"): about = _crop_ent(path.split("/")[2])
     elif path.startswith("/products/"):
         p = PBY.get(path.split("/")[2])
-        if p: about = {"@type": "Thing", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}}
+        if p:  # Product (not Thing): brand and manufacturer are Product properties. Offers only where the owner published a price (Ahrefs AI audit, 31 Dec 2026)
+            about = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME.get(p["group"], "")}
+            if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): about["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
     ment = [e for e in (_crop_ent(x) for x in crops[:6]) if e and (not about or e["@id"] != about.get("@id"))]
     ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
     ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
     if about is None and len(crops) == 1: about = _crop_ent(crops[0])
     return {"about": about, "mentions": ment}
+# Hub pages (lists of guides, crops, problems): CollectionPage + ItemList + dates, so AI engines read them as
+# collections, not as articles without markup (Ahrefs AI discoverability audit, 31 Dec 2026).
+HUBS = {"/crops", "/crop-problems", "/farmer-stories", "/knowledge", "/our-impact", "/articles", "/guides"}
+_GENERIC = ("read", "more", "see", "visit", "open", "watch")
+def hub_ld(path, title, desc, body, pub, mod):
+    seen, items = set(), []
+    links = re.findall(r'<a [^>]*href="(/[a-z0-9][a-z0-9/-]*)"[^>]*>(.*?)</a>', body, re.S)
+    kids = [(u, t) for u, t in links if u.startswith(path + "/")]
+    for u, t in (kids or [(u, t) for u, t in links if u.split("/")[1] in ("articles", "guides", "crops", "crop-problems", "products", "knowledge", "our-impact")]):
+        n = H.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+        if u in seen or not n or n.lower().startswith(_GENERIC): continue
+        seen.add(u); items.append({"@type": "ListItem", "position": len(items) + 1, "url": SITE + u, "name": n[:110]})
+        if len(items) >= 100: break
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    o = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + path + "#page", "url": SITE + path,
+         "name": H.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else title, "description": desc,
+         "datePublished": pub, "dateModified": mod, "inLanguage": "en-IN", "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"}}
+    if items: o["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}
+    return o
 def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang="en", og=None):
     if path in SEO: title, desc = SEO[path]
     if path in B1T: title = B1T[path]
@@ -412,6 +433,13 @@ def render(path, title, desc, body, schemas=None, crumbs=None, prio="0.6", lang=
         if x.get("@type") == "Article" and "datePublished" not in x:
             x["datePublished"], x["dateModified"] = _pub, _mod  # SEO_AUDIT.md H3
     ld += video_ld(body) + _vld
+    if not og:  # page picture for previews and AI answers: the first real photo on the page instead of the logo (Ahrefs audit, 31 Dec 2026)
+        _im = [u for u in re.findall(r'<img[^>]*src="(/assets/[^"]+)"', body) if "logo" not in u and not u.endswith(".svg")]
+        if _im: og = _im[0]
+    for x in ld:
+        if x.get("@type") == "Article" and og and str(x.get("image", "")).endswith("/gbo-logo.png"): x["image"] = SITE + og
+    if path in HUBS and not any(x.get("@type") in ("CollectionPage", "ItemList") for x in ld):
+        ld.append(hub_ld(path, title, desc, body, _pub, _mod))
     _ents = entity_refs(path, body)
     for x in ld:
         if x.get("@type") in ("Article", "ItemPage"):
@@ -789,6 +817,10 @@ for p in PRODUCTS:
     _pr = [x for x in PROBLEMS if c and x["crop"] == c["slug"]]
     if _pr: body += sec('<div class="grid">' + "".join(card(f"/crop-problems/{x['slug']}", cap(x["h1"]), x["desc"], CBY[x["crop"]]["name"]) for x in _pr) + "</div>", "Crop problems", tint=True)
     body += sec(faq_html(pfaq), "Questions") + enquiry_box(c["name"] if c else "", p["name"])
+    _sib = [x for x in PRODUCTS if x["group"] == p["group"] and x["slug"] != p["slug"]]
+    if _sib:  # other products in the same group: every product page gets links from its siblings (Ahrefs audit, 31 Dec 2026)
+        _sh = {"specials": "Other crop Specials", "allcrops": "Other formulas for all crops", "bio": "Other biofertilizers"}.get(p["group"], "Other Immunity products")
+        body += xl(sec('<p class="prose">' + " &middot; ".join(f'<a href="/products/{x["slug"]}">{esc(x["name"])}</a>' for x in _sib) + "</p>", _sh))
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
                "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME[p["group"]]}
     if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): prod_ld["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
@@ -1061,16 +1093,27 @@ def _art_body(a):
     if not a.get("product_box"): return md_html(a["body"]) + _stories_html(a["crop"] if a.get("answer") else "")
     main, _, last = a["body"].rstrip().rpartition("\n\n")   # the last block is the piece's one call to action, so the box goes just above it
     return md_html(main) + _product_box(a) + _stories_html(a["product_box"].get("story_crop") or a["crop"]) + md_html(last)
+# "In short" answers for the busiest articles that had none, restating only what each article itself says (31 Dec 2026).
+# Kept apart from the article's "answer" field so no other block (such as farmer stories) switches on.
+IN_SHORT = {
+    "mastering-neem-optimal-dosage-timing-and-application-techniques-for": "Neem works mainly through azadirachtin, which stops pests from feeding and disrupts their growth and breeding. It is used as a foliar spray or a soil drench. Spraying in the morning lets it dry on the leaves; in hot areas, evening spraying keeps it from evaporating fast.",
+    "traditional-wisdom-meets-modern-science-rediscovering-ancient-organic-practices": "Traditional Indian farming kept soil fertile with crop rotation, intercropping (such as legumes with cereals) and organic matter like compost and green manure. Modern agronomy research is now studying why these practices work.",
+    "maximizing-potato-tuber-production-understanding-causes-and-solutions": "How many tubers a potato plant sets depends on its health: a balanced supply of nitrogen, phosphorus, potassium and micronutrients, enough water, and pest control. Too much fertilizer can also upset the nutrient balance, and mulching helps keep soil moisture and temperature right for tubers.",
+}
 for a in ARTICLES:
     path = f"/articles/{a['slug']}"; start(path)
-    rel = [x for x in ARTICLES if x["cat"] == a["cat"] and x["slug"] != a["slug"]][:3]
+    # Read next: the next 3 articles in the same topic, wrapping round, so every article
+    # gets links from its neighbours and none is left with a single link (Ahrefs audit, 31 Dec 2026).
+    _same = [x for x in ARTICLES if x["cat"] == a["cat"]]
+    _i = _same.index(a); _ring = _same[_i + 1:] + _same[:_i]
+    rel = _ring[:3]
     if a["crop"] and a["crop"] in CBY:
         _c = CBY[a["crop"]]; _p = PBY[_c["product"]]
         see = f'<p class="answer">See also: <a href="/crops/{_c["slug"]}">{_c["name"]} guide</a> and <a href="/products/{_p["slug"]}">{esc(_p["name"])}</a>.</p>'
     else:
         _u, _t = CAT_PAGE[a["cat"]]; see = f'<p class="answer">See also: <a href="{_u}">{_t}</a> and <a href="/products">the Immunity range</a>.</p>'
     body = hero(a["h1"], a["desc"] or "", [("Articles", "/articles"), (_cr(a["h1"]), None)], light=True)
-    _ans = f'<p class="answer">{esc(a["answer"])}</p>' if a.get("answer") else ""
+    _ans = f'<p class="answer">{esc(a["answer"])}</p>' if a.get("answer") else (f'<p class="answer"><b>In short:</b> {esc(IN_SHORT[a["slug"]])}</p>' if a["slug"] in IN_SHORT else "")
     _dt = f'<p class="note">Updated {esc(a["date"])}</p>' if a.get("date") else ""
     _src = ('<h2>Sources</h2><ul>' + "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in a["sources"]) + "</ul>") if a.get("sources") else ""
     _fig = (f'<figure class="art-fig"><img src="{esc(a["image"])}" alt="{esc(a.get("image_alt") or a["h1"])}" width="1200" height="675" loading="eager"><figcaption>Illustration</figcaption></figure>') if a.get("image") else ""
@@ -1464,7 +1507,7 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 - Factory: {FACTORY}
 - Phone / WhatsApp: {PHONE}; email: {MAIL}
 - Approvals: NOCs from the Directorate of Agriculture, Government of Gujarat for 36 Schedule VI biostimulant grades and 11 biofertilizer types.
-- Prices are shared on enquiry.
+- Published prices: Immunity Sugarcane Special and Immunity Granules (in the sugarcane section below), and the mango pair of Immunity Mango Special + Immunity Gold starting from Rs 1,400 + courier. Other products: price on enquiry or on WhatsApp.
 - Founder and main author of the guides: Gafar Laiya (https://www.gujaratbio.com/about).
 - Farmer results quoted on this site are individual farmers' own experiences, not promises; results vary with soil, water, weather and management.
 - {OWNER_LINE}
@@ -1473,13 +1516,15 @@ open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
 
 ## Sugarcane: Immunity Sugarcane Programme (owner-confirmed 27 Dec 2026, South and Central Gujarat)
 - Programme: Immunity Sugarcane Special + Immunity Granules + Immunity Gold. Pages: {SITE}/crops/sugarcane#dose and {SITE}/products/immunity-sugarcane-special
-""" + "".join(f"- {st}: {pr}, {va} per vigha, {ac} per acre; {me}; {ti}.\n" for st, pr, va, ac, me, ti in SC_DOSE) + f"- {SC_HERB}\n- {SC_TOTAL}\n- Prices: Immunity Sugarcane Special {sc_price_line()}; Immunity Granules 8 kg bag MRP Rs 1,240, our price Rs 940, offer Rs 790 while stock lasts; 250 ml and 500 ml packs and Immunity Gold: price on WhatsApp {PHONE}. Available at most co-operative societies in Surat and Navsari districts.\n" + f"- Farmer experiences (their own words, not promises): " + "; ".join(f"{v['name']}, {v['place']}, variety {v['variety']}: {v['short']}" for v in SC_PROOF) + "\n" + """
+""" + "".join(f"- {st}: {pr}, {va} per vigha" + (f", {ac} per acre" if ac else "") + f"; {me}; " + ("4 bags per vigha in a season, one bag with each of the 4 fertilizer doses" if ti.startswith("Each of the 4 fertilizer doses") else ti) + ".\n" for st, pr, va, ac, me, ti in SC_DOSE) + f"- {SC_HERB}\n- {SC_TOTAL}\n- Prices: Immunity Sugarcane Special {sc_price_line()}; Immunity Granules 8 kg bag MRP Rs 1,240, our price Rs 940, offer Rs 790 while stock lasts; 250 ml and 500 ml packs and Immunity Gold: price on WhatsApp {PHONE}. Available at most co-operative societies in Surat and Navsari districts.\n" + f"- Farmer experiences (their own words, not promises): " + "; ".join(f"{v['name']}, {v['place']}, variety {v['variety']}: {v['short']}" for v in SC_PROOF) + "\n" + """
 ## Immunity products
 """ + "".join(f"- [{p['name']}]({SITE}/products/{p['slug']}): {p['line']}\n" for p in PRODUCTS) + "\n## Crop guides\n" +
     "".join(f"- [{c['name']}]({SITE}/crops/{c['slug']}): {c['hook']}\n" for c in CRP) + "\n## Knowledge\n" +
     "".join(f"- [{k['h1']}]({SITE}/knowledge/{k['slug']})\n" for k in KNOW) +
     "".join(f"- [{x['title']}]({SITE}/crop-problems/{x['slug']})\n" for x in PROBLEMS) +
-    "".join(f"- [{g['title']}]({SITE}/guides/{g['slug']})\n" for g in GUIDES))
+    "".join(f"- [{g['title']}]({SITE}/guides/{g['slug']})\n" for g in GUIDES) +
+    f"\n## Key pages\n- [Where to buy Immunity]({SITE}/where-to-buy): district check, dealers and direct dispatch\n- [Quality and approvals]({SITE}/quality): NOC grade list and how batches are checked\n- [Products and published prices]({SITE}/products)\n- [Farmer stories]({SITE}/farmer-stories)\n- [Articles]({SITE}/articles)\n" +
+    "".join(f"- [{u.strip('/').split('/')[-1].replace('-', ' ').capitalize()} topic hub]({SITE}{u})\n" for u in sorted(p for p, _ in PAGES if p.startswith("/topics/") and p.count("/") == 2)))
 
 seen = set()
 with open(os.path.join(ROOT, "MEDIA_LIST.csv"), "w", newline="", encoding="utf-8") as fh:
