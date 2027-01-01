@@ -386,7 +386,7 @@ def entity_refs(path, body):
     elif path.startswith("/products/"):
         p = PBY.get(path.split("/")[2])
         if p:  # Product (not Thing): brand and manufacturer are Product properties. Offers only where the owner published a price (Ahrefs AI audit, 31 Dec 2026)
-            about = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME.get(p["group"], "")}
+            about = {"@type": "Product", "@id": f"{SITE}{path}#product", "name": p["name"], "url": SITE + path, "description": p["line"], "brand": {"@id": SITE + "/#brand-immunity"}, "manufacturer": {"@id": SITE + "/#org"}, "category": "Home & Garden > Lawn & Garden > Gardening > Fertilizers"}  # Google product taxonomy (2962); group names were flagged "Invalid value in field category" in Search Console, 1 Jan 2027
             if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): about["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
             if p["slug"] == "immunity-sugarcane-special":  # owner-published prices: the offers sit on this same Product, so Google sees one complete item
                 _so = sc_offer_ld()
@@ -833,7 +833,7 @@ for p in PRODUCTS:
         _sh = {"specials": "Other crop Specials", "allcrops": "Other formulas for all crops", "bio": "Other biofertilizers"}.get(p["group"], "Other Immunity products")
         body += xl(sec('<p class="prose">' + " &middot; ".join(f'<a href="/products/{x["slug"]}">{esc(x["name"])}</a>' for x in _sib) + "</p>", _sh))
     prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["line"], "brand": {"@type": "Brand", "name": "Immunity"},
-               "manufacturer": {"@id": SITE + "/#org"}, "category": GNAME[p["group"]]}
+               "manufacturer": {"@id": SITE + "/#org"}, "category": "Home & Garden > Lawn & Garden > Gardening > Fertilizers"}
     if os.path.exists(os.path.join(ROOT, "assets", "img", "products", p["slug"] + ".webp")): prod_ld["image"] = f"{SITE}/assets/img/products/{p['slug']}.webp"
     kind = "Biofertilizer" if p["group"] == "bio" else "Organic Fertilizer"
     t = f"{p['name']} {kind} | Gujarat Bio Organics"

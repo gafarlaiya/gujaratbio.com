@@ -41,10 +41,10 @@ def price_lines(slug):
 def offers_for(slug, url):
     """Offer markup only for prices shown on the page itself."""
     if slug in MRP:
-        return [{"@type": "Offer", "name": pk, "price": str(v), "priceCurrency": "INR", "url": url, "seller": {"@id": SITE + "/#org"},
+        return [{"@type": "Offer", "name": pk, "price": str(v), "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": url, "seller": {"@id": SITE + "/#org"},
                  "priceSpecification": {"@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": str(v), "priceCurrency": "INR"}} for pk, v in MRP[slug].items()]
     if slug == "immunity-granules":
-        return [{"@type": "Offer", "name": "8 kg bag", "price": "940", "priceCurrency": "INR", "url": url, "seller": {"@id": SITE + "/#org"},
+        return [{"@type": "Offer", "name": "8 kg bag", "price": "940", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": url, "seller": {"@id": SITE + "/#org"},
                  "priceSpecification": [{"@type": "UnitPriceSpecification", "price": "940", "priceCurrency": "INR"},
                                         {"@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": "1240", "priceCurrency": "INR"}]}]
     return []
