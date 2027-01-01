@@ -582,9 +582,9 @@ function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o
     <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> to GBO by UPI:</p>
     <ol style="margin:0 0 10px;padding-left:20px"><li>Scan the QR code below, or copy the UPI ID and paste it in your UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank app).</li>
      <li>Enter <b>${inr(amt)}</b>.</li><li>Write <b>${k}</b> in the note, then pay.</li></ol>
-    <div class="qr" data-qr="${esc(PAY.upi_qr||upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px"></div>
+    ${PAY.upi_qr_img?`<img class="qrimg" src="${esc(PAY.upi_qr_img)}" alt="GBO UPI QR code" width="260" style="display:block;max-width:100%;height:auto;background:#fff;border-radius:10px">`:`<div class="qr" data-qr="${esc(PAY.upi_qr||upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px"></div>`}
     <p style="margin:10px 0 4px">UPI ID: <b>${esc(PAY.upi_id)}</b></p>
-    <div class="actions"><button class="btn" type="button" data-copyupi="${esc(PAY.upi_id)}">Copy UPI ID</button><button class="btn ghost" type="button" data-saveqr>Save QR image</button>${android?`<a class="btn ghost" href="${esc(upiLink(o))}">Open UPI app</a>`:''}</div>
+    <div class="actions"><button class="btn" type="button" data-copyupi="${esc(PAY.upi_id)}">Copy UPI ID</button>${PAY.upi_qr_img?`<a class="btn ghost" href="${esc(PAY.upi_qr_img)}" download="GBO-UPI-QR.png" target="_blank" rel="noopener">Save QR image</a>`:`<button class="btn ghost" type="button" data-saveqr>Save QR image</button>`}${android?`<a class="btn ghost" href="${esc(upiLink(o))}">Open UPI app</a>`:''}</div>
     <p class="note" style="margin:8px 0">Paying on this same phone? Save or screenshot the QR, then in your UPI app tap Scan and pick it from your gallery.</p>
     ${big?`<p class="note" style="margin:8px 0"><b>Note:</b> many UPI apps allow only up to ₹1,00,000 in one payment. For this order, bank transfer may be easier.</p>`:''}</div>`:'';
   const bank=PAY.bank?`<div data-pane="bank" ${PAY.upi_id?'hidden':''}>
