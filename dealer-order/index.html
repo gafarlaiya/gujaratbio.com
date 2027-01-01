@@ -571,14 +571,17 @@ async function loadPay(){try{PAY=await rpc('dealer_pay_info',{p_token:token})}ca
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function upiLink(o,scheme){const amt=Number(o.total_payable??o.total_net)||0;
   const q=`pa=${encodeURIComponent(PAY.upi_id).replace(/%40/g,"@")}&pn=${encodeURIComponent(PAY.upi_name||'Gujarat Bio Organics')}${PAY.upi_mc?'&mc='+encodeURIComponent(PAY.upi_mc):''}&tr=${encodeURIComponent(String(o.order_no).replace(/[^A-Za-z0-9]/g,''))}&tn=${encodeURIComponent('Order '+o.order_no)}&am=${amt.toFixed(2)}&cu=INR`;
-  return ({upi:'upi://pay?',gpay:'tez://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?'})[scheme||'upi']+q;}
+  const pre=({upi:'upi://pay?',gpay:'tez://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?'})[scheme||'upi'];
+  if(PAY.upi_qr&&/^upi:\/\/pay\?/.test(PAY.upi_qr))return pre+PAY.upi_qr.replace(/^upi:\/\/pay\?/,'');
+  return pre+q;}
 function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o.total_payable??o.total_net)||0,k=esc(o.order_no);
   const tabs=[PAY.upi_id&&['upi','UPI app'],PAY.bank&&['bank','Net banking / bank transfer'],PAY.gateway&&['online','Card or net banking online']].filter(Boolean);
   const big=amt>100000;
   const upi=PAY.upi_id?`<div data-pane="upi">
-    <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> to UPI ID <b>${esc(PAY.upi_id)}</b>. Choose your app:</p>
-    <div class="actions"><a class="btn" href="${esc(upiLink(o))}">Pay with any UPI app</a><a class="btn ghost" href="${esc(upiLink(o,'gpay'))}">Google Pay</a><a class="btn ghost" href="${esc(upiLink(o,'phonepe'))}">PhonePe</a><a class="btn ghost" href="${esc(upiLink(o,'paytm'))}">Paytm</a></div>
-    <p class="note" style="margin:8px 0">${PAY.upi_qr?`Or scan GBO's QR code with any UPI app, type <b>${inr(amt)}</b> and write <b>${k}</b> in the note.`:'Or scan this QR with your phone. It fills in the amount and order number.'}</p>
+    <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> to UPI ID <b>${esc(PAY.upi_id)}</b>${PAY.upi_qr?`. Your app opens with GBO's account. Type <b>${inr(amt)}</b> and write <b>${k}</b> in the note`:''}. Choose your app:</p>
+    <div class="actions"><a class="btn" href="${esc(upiLink(o))}">Pay with any UPI app</a><a class="btn ghost" href="${esc(upiLink(o,'gpay'))}">Google Pay</a><a class="btn ghost" href="${esc(upiLink(o,'phonepe'))}">PhonePe</a><a class="btn ghost" href="${esc(upiLink(o,'paytm'))}">Paytm</a><button class="btn ghost" type="button" data-copyupi="${esc(PAY.upi_id)}">Copy UPI ID</button></div>
+    <p class="note" style="margin:8px 0">If the app won't open the payment, copy the UPI ID and pay to it from your app, or take a screenshot of the QR below and scan it from your gallery.</p>
+    <p class="note" style="margin:8px 0">${PAY.upi_qr?`Scan GBO's QR code with any UPI app, type <b>${inr(amt)}</b> and write <b>${k}</b> in the note.`:'Or scan this QR with your phone. It fills in the amount and order number.'}</p>
     <div class="qr" data-qr="${esc(PAY.upi_qr||upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px"></div>
     ${big?`<p class="note" style="margin:8px 0"><b>Note:</b> many UPI apps allow only up to ₹1,00,000 in one payment. For this order, bank transfer may be easier.</p>`:''}</div>`:'';
   const bank=PAY.bank?`<div data-pane="bank" ${PAY.upi_id?'hidden':''}>
@@ -599,6 +602,8 @@ function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o
    ${upi}${bank}${online}${rep}</div>`;}
 document.addEventListener('click',async e=>{const g=e.target.closest('[data-gateway]');if(!g)return;g.disabled=true;
   try{const r=await rpc('dealer_pay_online',{p_token:token,p_order_no:g.dataset.gateway});if(r&&r.url)location.href=r.url}catch(err){g.insertAdjacentHTML('afterend',`<p class="err">${esc(err.message)}</p>`);g.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copyupi]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copyupi);b.textContent='UPI ID copied'}catch(err){b.textContent=b.dataset.copyupi}});
 function drawQR(){for(const el of document.querySelectorAll('.qr[data-qr]:empty')){if(window.QRCode)new QRCode(el,{text:el.dataset.qr,width:180,height:180});else el.textContent='QR code could not load. Use the app buttons above.'}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;const box=t.closest('.paybox');
   box.querySelectorAll('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',String(b===t)));
