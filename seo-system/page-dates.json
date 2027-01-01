@@ -1,8 +1,8 @@
 {
 "/": [
 "2026-10-21",
-"2026-12-31",
-"03442c0d04e5"
+"2027-01-01",
+"98526ceb3ec8"
 ],
 "/404": [
 "2026-11-13",
@@ -481,13 +481,13 @@
 ],
 "/guides": [
 "2026-10-21",
-"2026-12-26",
-"01b1b7b04044"
+"2027-01-01",
+"590831e309a9"
 ],
 "/guides/amino-acid-fertilizer": [
 "2026-12-26",
-"2026-12-31",
-"05d3f6079beb"
+"2027-01-01",
+"3f520c069679"
 ],
 "/guides/auxin-master-regulator-of-growth": [
 "2026-10-30",
@@ -521,13 +521,13 @@
 ],
 "/guides/biostimulant-vs-plant-growth-regulator": [
 "2026-12-26",
-"2026-12-31",
-"927edb57478b"
+"2027-01-01",
+"83a73004d4f3"
 ],
 "/guides/biostimulants-by-crop-stage": [
 "2026-12-26",
-"2026-12-31",
-"8480a76aa184"
+"2027-01-01",
+"41e66ab46147"
 ],
 "/guides/biostimulants-for-salinity-and-drought-stress": [
 "2026-10-30",
@@ -541,8 +541,8 @@
 ],
 "/guides/compost-and-humic-acid": [
 "2026-10-21",
-"2026-12-31",
-"29826ed15aaf"
+"2027-01-01",
+"c7fab2d5298e"
 ],
 "/guides/converting-to-organic-farming-transition-years": [
 "2026-11-30",
@@ -636,8 +636,8 @@
 ],
 "/guides/fulvic-acid-uses": [
 "2026-12-26",
-"2026-12-31",
-"bd63d01115e0"
+"2027-01-01",
+"6f4974d49001"
 ],
 "/guides/granular-fertilizer-and-soil-conditioner": [
 "2026-12-26",
@@ -694,10 +694,15 @@
 "2026-12-31",
 "00a7e8ea814b"
 ],
+"/guides/humic-acid": [
+"2027-01-01",
+"2027-01-01",
+"42b782dbd453"
+],
 "/guides/humic-acid-and-root-zone-development": [
 "2026-10-30",
-"2026-12-31",
-"ba80e225cd63"
+"2027-01-01",
+"308b32358f78"
 ],
 "/guides/hybrid-and-high-yield-crops-nutrient-demand": [
 "2026-11-30",
@@ -861,8 +866,8 @@
 ],
 "/guides/seaweed-fertilizer": [
 "2026-12-26",
-"2026-12-31",
-"2a3f60b08f29"
+"2027-01-01",
+"adc0d37baa58"
 ],
 "/guides/sodic-soil-gypsum-reclamation": [
 "2026-11-30",
@@ -951,8 +956,8 @@
 ],
 "/knowledge": [
 "2026-10-21",
-"2026-12-26",
-"acab434c7959"
+"2027-01-01",
+"9b6c8ce2ce0e"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
@@ -1506,8 +1511,8 @@
 ],
 "/topics/biostimulants": [
 "2026-12-26",
-"2026-12-26",
-"c92f7f05e0bb"
+"2027-01-01",
+"6c8d65424c0a"
 ],
 "/topics/crop-nutrition": [
 "2026-12-26",

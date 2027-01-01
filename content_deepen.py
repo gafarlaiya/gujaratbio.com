@@ -889,3 +889,7 @@ DEEP.update({
   sources=[("ICAR-National Centre for Integrated Pest Management", "https://ncipm.icar.gov.in/"),
            ("Central Insecticides Board and Registration Committee", "https://ppqs.gov.in/")]),
 })
+
+# 1 Jan 2027: point the older humic guides to the new main humic acid guide.
+for _hp in ("/guides/compost-and-humic-acid", "/guides/humic-acid-and-root-zone-development"):
+    DEEP.setdefault(_hp, {}).setdefault("add", []).append(("Start here: humic acid explained", [("html", "<p>New to humic acid? Read <a href=\"/guides/humic-acid\">humic acid for plants: what it is, the types, what 98% means and why sodium matters</a>.</p>")]))

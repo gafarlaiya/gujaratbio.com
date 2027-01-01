@@ -892,7 +892,7 @@ def article_page(path, basename, baseurl, x, crop=None, hero_media=None):
     if path in _MCTA: inner += mango_cta(path, "top")
     if dp.get("stats"): inner += '<div class="stats">' + "".join(f'<div class="stat"><b>{esc(n)}</b><span>{esc(l)}</span></div>' for n, l in dp["stats"]) + "</div>"
     _topic = _cr(x["h1"].split(":")[0], 80).lower()
-    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_topic, x.get("prods") or strip_products(x["slug"], crop), crop or "")
+    body += sec(f'<div class="prose">{inner}</div>') + help_strip(_topic, x["prods"] if x.get("prods") is not None else strip_products(x["slug"], crop), crop or "")
     inner = ""
     if x["slug"] in SERIES and path.startswith("/guides/"):
         _n = SERIES.index(x["slug"]) + 1

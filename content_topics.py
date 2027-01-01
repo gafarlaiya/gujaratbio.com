@@ -1,9 +1,9 @@
 # Topical authority hubs (Dec 2026): eight topics Gafar wants GBO to own.
 # Wave 1 guides are in content_topics_bio/_bst/_org/_hort.py. Hub pages are built by topics_build.py at /topics/<slug>.
 # Organic farming keeps its existing hub at /articles/topic/organic; natural farming is added to its "Start here" list in build.py.
-for _f in ("content_topics_bio.py", "content_topics_bst.py", "content_topics_org.py", "content_topics_hort.py", "content_topics_w2.py"):
+for _f in ("content_topics_bio.py", "content_topics_bst.py", "content_topics_org.py", "content_topics_hort.py", "content_topics_w2.py", "content_topics_humic.py"):
     exec(open(os.path.join(ROOT, _f), encoding="utf-8").read())
-TOPIC_GUIDES = TOPIC_BIO + TOPIC_BST + TOPIC_ORG + TOPIC_CROP + TOPIC_HORT + TOPIC_W2
+TOPIC_GUIDES = TOPIC_BIO + TOPIC_BST + TOPIC_ORG + TOPIC_CROP + TOPIC_HORT + TOPIC_W2 + TOPIC_HUMIC
 
 # hub slug -> (name in a sentence, hub page data). "start" = (url, title, text) cards, in reading order.
 TOPICS = {
@@ -30,6 +30,7 @@ TOPICS = {
    intro_h="What this section covers",
    intro="A biostimulant is not a fertilizer and not a pesticide. Seaweed extracts, humic and fulvic acids, amino acids and other biostimulants support roots, flowering, fruit set and stress tolerance, and in India they are regulated under Schedule VI of the Fertiliser (Control) Order. These guides explain each type in plain words, how they differ from plant growth regulators, and the plant science behind them in our six-part Plant Science Series.",
    start=[("/guides/what-are-biostimulants", "Biostimulants for crops", "How to use them, the types and the rules in India."),
+          ("/guides/humic-acid", "Humic acid", "What it does, the types, what 98% means and why sodium matters."),
           ("/guides/seaweed-fertilizer", "Seaweed fertilizer", "What seaweed extract does, the types, and when to apply."),
           ("/guides/fulvic-acid-uses", "Fulvic acid uses", "Carrying micronutrients, foliar and drip, and how it differs from humic acid."),
           ("/guides/amino-acid-fertilizer", "Amino acid fertilizer", "Plant vs animal source, and when to spray."),
