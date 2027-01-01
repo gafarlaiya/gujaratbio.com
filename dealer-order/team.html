@@ -229,6 +229,7 @@ function card(o){
    ${o.items.map(i=>`<tr><td data-l="Product">${esc(i.name)} ${esc(i.pack)}${i.scheme?`<br><small>${esc(i.scheme)}</small>`:''}</td><td class="num" data-l="Qty">${i.unit==='case'?`${i.n} case (${i.qty})`:i.qty}${i.free?` + ${i.free} free`:''}</td><td class="num" data-l="MRP amt">${inr(i.amt_mrp??i.mrp*i.qty)}</td><td class="num" data-l="SP amt">${inr(i.amt_sp??i.sp*i.qty)}</td><td class="num" data-l="Scheme / margin">${inr(i.amt_scheme??i.amount)}</td><td class="num" data-l="DP rate">${inr(i.net)}</td><td class="num" data-l="Final DP">${inr(i.amount)}</td><td class="num" data-l="GST">${inr(ig(i))} <small>(${igp(i)}%)</small></td><td class="num" data-l="With GST">${inr(i.amount_gst??r2(Number(i.amount)+ig(i)))}</td></tr>`).join('')}
    <tr class="tot"><td>Total</td><td class="num">${qty}${free(o)?` + ${free(o)} free`:''}</td><td class="num">${inr(o.total_mrp)}</td><td class="num">${inr(o.total_sp)}</td><td class="num">${inr(o.total_scheme??o.total_net)}</td><td></td><td class="num">${inr(o.total_net)}</td><td class="num">${inr(ogst(o))}</td><td class="num">${inr(opay(o))}</td></tr></tbody></table>
    <p class="note" style="margin:4px 0">GST: ${o.gst_mode==='inter'?'IGST (outside Gujarat)':'CGST + SGST (within Gujarat)'}${o.state?', state '+esc(o.state):''}.</p>
+   ${o.dealer_pay_ref?`<p><b>Dealer says paid:</b> UTR ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)} on ${esc(o.dealer_pay_date||'')}. Check it in the bank statement before you approve.</p>`:''}
    ${o.payment_ref||o.payment_amount?`<p>Payment: ${esc(o.payment_ref||'')} ${o.payment_amount?inr(o.payment_amount):''} ${o.payment_date?'on '+esc(o.payment_date):''}</p>`:''}
    ${o.lr_no?`<p>Dispatch: ${esc(o.transporter)}, LR ${esc(o.lr_no)} ${o.lr_date?'dated '+esc(o.lr_date):''}${o.invoice_no?', invoice '+esc(o.invoice_no):''}${o.cases?', '+o.cases+' cases':''}</p>`:''}
    ${o.close_note?`<p>Closing note: ${esc(o.close_note)}</p>`:''}
@@ -265,8 +266,8 @@ function tallyPoll(){clearTimeout(window._tq);if(orders.some(o=>o.tally_status==
 function actions(o,cases){
   const s=o.status;let h='';
   if((s==='placed'||s==='hold')&&may('admin','sales','accounts'))h+=`<form class="act" data-a="approve"><h4>Accounts: confirm payment and approve</h4>
-    <div><label>Payment ref / UTR / cheque</label><input name="payment_ref"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${opay(o)}"></div>
-    <div><label>Payment date</label><input name="payment_date" type="date" value="${today()}"></div><button class="btn g">Approve order</button></form>`;
+    <div><label>Payment ref / UTR / cheque</label><input name="payment_ref" value="${esc(o.dealer_pay_ref||'')}"></div><div><label>Amount received</label><input name="payment_amount" inputmode="decimal" value="${o.dealer_pay_amount??opay(o)}"></div>
+    <div><label>Payment date</label><input name="payment_date" type="date" value="${esc(o.dealer_pay_date||today())}"></div><button class="btn g">Approve order</button></form>`;
   if((s==='placed'||s==='hold')&&may('admin','accounts'))h+=`<form class="act" data-a="reprice"><h4>Correct margin or CD before approval</h4>
     <div><label>Margin %</label><input name="margin_pct" inputmode="decimal" value="${+o.margin_pct}"></div><div><label>CD %</label><input name="cd_pct" inputmode="decimal" value="${+o.cd_pct}"></div>
     <div><label>Reason</label><input name="note"></div><button class="btn ghost">Recalculate prices</button></form>`;
@@ -394,7 +395,8 @@ async function prices(){
       <div style="grid-column:1/-1"><label>Address</label><textarea name="address" rows="2" maxlength="800">${esc(INV.address||SELLER.address)}</textarea></div>
       <div><label>Phone</label><input name="phone" maxlength="800" value="${esc(INV.phone||'')}"></div>
       <div><label>Email</label><input name="email" maxlength="800" value="${esc(INV.email||'')}"></div>
-      <div style="grid-column:1/-1"><label>Bank details (name, account, IFSC)</label><textarea name="bank" rows="3" maxlength="800">${esc(INV.bank||'')}</textarea></div>
+      <div style="grid-column:1/-1"><label>Bank details (name, account, IFSC)</label><textarea name="bank" rows="3" maxlength="800">${esc(INV.bank||'')}</textarea><small class="note">Dealers see this after they place an order, to pay by bank transfer.</small></div>
+      <div style="grid-column:1/-1"><label>UPI ID for dealer payments</label><input name="upi" maxlength="80" value="${esc(INV.upi||'')}" placeholder="name@bank"><small class="note">Dealers get UPI app buttons and a QR for this ID. Leave empty to hide UPI.</small></div>
       <button class="btn g">Save invoice details</button></form>
      ${TLY?tallyBox():''}
      ${cur?`<form class="act" id="dtf" style="margin-top:20px"><h4 style="grid-column:1/-1">Dealer terms</h4>
