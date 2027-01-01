@@ -124,6 +124,7 @@ details summary{cursor:pointer;color:var(--g2);font-weight:600}
 }
 @media print{header,.tabs,.tools,.bar,.ctl,.actions,.who{display:none!important}.sheet{position:static;background:none;padding:0}.panel{max-width:none}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <header>
@@ -568,18 +569,40 @@ async function placeOrder(e){e.preventDefault();$('#oErr').textContent='';
 let PAY=null;
 async function loadPay(){try{PAY=await rpc('dealer_pay_info',{p_token:token})}catch(e){PAY=null}return PAY}
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function payBox(o){if(!PAY||!PAY.bank)return '';const amt=o.total_payable??o.total_net;
+function upiLink(o,scheme){const amt=Number(o.total_payable??o.total_net)||0;
+  const q=`pa=${encodeURIComponent(PAY.upi_id)}&pn=${encodeURIComponent(PAY.upi_name||'Gujarat Bio Organics Pvt Ltd')}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+o.order_no)}`;
+  return ({upi:'upi://pay?',gpay:'tez://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?'})[scheme||'upi']+q;}
+function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o.total_payable??o.total_net)||0,k=esc(o.order_no);
+  const tabs=[PAY.upi_id&&['upi','UPI app'],PAY.bank&&['bank','Net banking / bank transfer'],PAY.gateway&&['online','Card or net banking online']].filter(Boolean);
+  const big=amt>100000;
+  const upi=PAY.upi_id?`<div data-pane="upi">
+    <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> to UPI ID <b>${esc(PAY.upi_id)}</b>. Choose your app:</p>
+    <div class="actions"><a class="btn" href="${esc(upiLink(o))}">Pay with any UPI app</a><a class="btn ghost" href="${esc(upiLink(o,'gpay'))}">Google Pay</a><a class="btn ghost" href="${esc(upiLink(o,'phonepe'))}">PhonePe</a><a class="btn ghost" href="${esc(upiLink(o,'paytm'))}">Paytm</a></div>
+    <p class="note" style="margin:8px 0">On a computer, scan this QR with your phone. It fills in the amount and order number.</p>
+    <div class="qr" data-qr="${esc(upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px"></div>
+    ${big?`<p class="note" style="margin:8px 0"><b>Note:</b> many UPI apps allow only up to ₹1,00,000 in one payment. For this order, bank transfer may be easier.</p>`:''}</div>`:'';
+  const bank=PAY.bank?`<div data-pane="bank" ${PAY.upi_id?'hidden':''}>
+    <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> from your bank app or net banking by NEFT, RTGS or IMPS. Write <b>${k}</b> in the remark.</p>
+    <div class="bank" style="white-space:pre-line;background:#0000000a;border-radius:10px;padding:10px 12px;font-weight:600">${esc(PAY.bank)}</div>
+    <div class="actions" style="margin-top:8px"><button class="btn small ghost" type="button" data-copybank="${k}" data-amt="${amt}">Copy bank details</button></div></div>`:'';
+  const online=PAY.gateway?`<div data-pane="online" hidden><p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> by debit or credit card, net banking or UPI on a secure payment page. The order is marked paid by itself.</p>
+    <button class="btn" type="button" data-gateway="${k}">Pay online</button></div>`:'';
   const rep=o.dealer_pay_ref?`<p class="ok-line"><b>Payment reported:</b> ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)} on ${fmtD(o.dealer_pay_date)}. Our accounts team will check it and confirm.</p>`:
-   `<form class="form payform" data-pay="${esc(o.order_no)}"><h4 class="full" style="margin:6px 0 0">Already paid? Tell us</h4>
-     <div><label for="pr-${esc(o.order_no)}">UTR / reference no.</label><input id="pr-${esc(o.order_no)}" name="ref" required maxlength="40" autocomplete="off"></div>
-     <div><label for="pa-${esc(o.order_no)}">Amount paid ₹</label><input id="pa-${esc(o.order_no)}" name="amount" inputmode="decimal" required value="${Number(amt)||''}"></div>
-     <div><label for="pd-${esc(o.order_no)}">Date paid</label><input id="pd-${esc(o.order_no)}" name="date" type="date" required value="${todayISO()}" max="${todayISO()}"></div>
+   `<form class="form payform" data-pay="${k}"><h4 class="full" style="margin:6px 0 0">Already paid by UPI or bank? Tell us</h4>
+     <div><label for="pr-${k}">UTR / UPI reference no.</label><input id="pr-${k}" name="ref" required maxlength="40" autocomplete="off"></div>
+     <div><label for="pa-${k}">Amount paid ₹</label><input id="pa-${k}" name="amount" inputmode="decimal" required value="${amt||''}"></div>
+     <div><label for="pd-${k}">Date paid</label><input id="pd-${k}" name="date" type="date" required value="${todayISO()}" max="${todayISO()}"></div>
      <p class="err full" role="alert"></p><div class="full actions"><button class="btn" type="submit">Send payment details</button></div></form>`;
-  return `<div class="card paybox"><h3 style="margin:0 0 6px">Pay for order ${esc(o.order_no)}</h3>
-   <p style="margin:0 0 8px">Please pay <b>${inr(amt)}</b> by bank transfer (NEFT, RTGS or IMPS). Write <b>${esc(o.order_no)}</b> in the payment remark.</p>
-   <div class="bank" style="white-space:pre-line;background:#0000000a;border-radius:10px;padding:10px 12px;font-weight:600">${esc(PAY.bank)}</div>
-   <div class="actions" style="margin-top:8px"><button class="btn small ghost" type="button" data-copybank="${esc(o.order_no)}" data-amt="${Number(amt)||0}">Copy bank details</button></div>
-   ${rep}</div>`;}
+  setTimeout(drawQR,0);
+  return `<div class="card paybox"><h3 style="margin:0 0 8px">Pay for order ${k}</h3>
+   ${tabs.length>1?`<div class="tabs" role="tablist" style="margin-bottom:10px">${tabs.map(([t,l],i)=>`<button class="chip" type="button" role="tab" data-ptab="${t}" aria-selected="${i===0}">${l}</button>`).join('')}</div>`:''}
+   ${upi}${bank}${online}${rep}</div>`;}
+document.addEventListener('click',async e=>{const g=e.target.closest('[data-gateway]');if(!g)return;g.disabled=true;
+  try{const r=await rpc('dealer_pay_online',{p_token:token,p_order_no:g.dataset.gateway});if(r&&r.url)location.href=r.url}catch(err){g.insertAdjacentHTML('afterend',`<p class="err">${esc(err.message)}</p>`);g.disabled=false}});
+function drawQR(){for(const el of document.querySelectorAll('.qr[data-qr]:empty')){if(window.QRCode)new QRCode(el,{text:el.dataset.qr,width:180,height:180});else el.textContent='QR code could not load. Use the app buttons above.'}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(!t)return;const box=t.closest('.paybox');
+  box.querySelectorAll('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',String(b===t)));
+  box.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.ptab);});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copybank]');if(!b)return;
   const t=`${PAY.bank}\nAmount: ${inr(b.dataset.amt)}\nRemark: ${b.dataset.copybank}`;
   try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){b.textContent='Select and copy the details above'}});
@@ -599,8 +622,8 @@ async function loadOrders(){const box=$('#ordersBox');
        ${idx>=0?`<div class="steps">${STAGES.map((s,j)=>`<span class="${j<=idx?'done':''}">${s[1]}</span>`).join('')}</div>`:`<div class="steps"><span class="pill">${LABEL[o.status]||esc(o.status)}</span></div>`}
        <p class="note" style="margin:6px 0">${o.items.map(it=>`${esc(it.name)} ${esc(it.pack)} × ${it.unit==='case'?it.n+' case':it.qty+' packs'}`).join(', ')}</p>
        ${o.lr_no?`<p class="note" style="margin:4px 0">Sent by ${esc(o.transporter)} · LR ${esc(o.lr_no)}${o.lr_date?' · '+fmtD(o.lr_date):''}${o.invoice_no?' · Invoice '+esc(o.invoice_no):''}${o.cases?' · '+o.cases+' cases':''}</p>`:''}
-       ${PAY&&PAY.bank&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref?(o.dealer_pay_ref?`<p class="note" style="margin:4px 0">Payment reported: ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)}. Being checked.</p>`:`<p class="note" style="margin:4px 0"><b>Payment due: ${inr(o.total_payable??o.total_net)}</b></p>`):''}${o.payment_ref?`<p class="note" style="margin:4px 0">Payment confirmed by GBO${o.payment_amount?': '+inr(o.payment_amount):''}</p>`:''}
-       <div class="actions" style="margin-top:6px">${PAY&&PAY.bank&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref&&!o.dealer_pay_ref?`<button class="btn small" data-pay-o="${i}">Pay now</button>`:''}<button class="btn small ghost" data-view="${i}">View</button><button class="btn small" data-again="${i}">Order again</button></div></div>`}).join('')}
+       ${PAY&&(PAY.bank||PAY.upi_id)&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref?(o.dealer_pay_ref?`<p class="note" style="margin:4px 0">Payment reported: ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)}. Being checked.</p>`:`<p class="note" style="margin:4px 0"><b>Payment due: ${inr(o.total_payable??o.total_net)}</b></p>`):''}${o.payment_ref?`<p class="note" style="margin:4px 0">Payment confirmed by GBO${o.payment_amount?': '+inr(o.payment_amount):''}</p>`:''}
+       <div class="actions" style="margin-top:6px">${PAY&&(PAY.bank||PAY.upi_id)&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref&&!o.dealer_pay_ref?`<button class="btn small" data-pay-o="${i}">Pay now</button>`:''}<button class="btn small ghost" data-view="${i}">View</button><button class="btn small" data-again="${i}">Order again</button></div></div>`}).join('')}
   catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
 $('#ordersBox').addEventListener('click',e=>{
   const pn=e.target.closest('[data-pay-o]');if(pn){const o=myOrders[pn.dataset.payO];openSheet(`<h2 id="sheetH">Pay for your order</h2>${payBox(o)}<div class="actions"><button class="btn ghost" type="button" data-close>Close</button></div>`);return}
