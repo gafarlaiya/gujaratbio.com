@@ -309,7 +309,7 @@ JS += CALC_JS + SC_JS + P1_JS
 CSS += SC_CSS + P1_CSS
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": NAME, "legalName": "Gujarat Bio Organics Private Limited", "alternateName": ["Gujarat Bio Organics", "GBO"], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": CIN},
-       "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2006", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
+       "url": SITE + "/", "logo": SITE + "/assets/img/brand/gbo-logo.png", "foundingDate": "2009", "description": "Working with farmers since 2006; Gujarat Bio Organics Pvt. Ltd. registered 2009. Makes biostimulants, biofertilizers and organic fertilizers under the Immunity brand at its own factory in Shihor, Bhavnagar, Gujarat.", "email": MAIL, "telephone": TEL, "sameAs": SOCIAL + [B2B + "/", "https://ganna.in/", "https://mangofarming.in/"],
        "address": {"@type": "PostalAddress", "streetAddress": "Plot No. 321, GIDC 2, Ghanghali Road, Shihor", "addressLocality": "Bhavnagar", "addressRegion": "Gujarat", "postalCode": "364240", "addressCountry": "IN"},
        "brand": {"@type": "Brand", "@id": SITE + "/#brand-immunity", "name": "Immunity", "logo": SITE + "/assets/img/brand/immunity-logo.webp"}}
 
@@ -1513,7 +1513,7 @@ json.dump(DATES, open(DATES_FILE, "w", encoding="utf-8"), ensure_ascii=False, in
 BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Applebot-Extended", "CCBot"]
 open(os.path.join(ROOT, "robots.txt"), "w").write("".join(f"User-agent: {b}\nDisallow: /api/\nAllow: /\n\n" for b in BOTS) + f"User-agent: *\nDisallow: /api/\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(f"""# {NAME}
-> Farmer website of {NAME}, Bhavnagar, Gujarat, India. Working with farmers since 2006. Makes biostimulants (main line), biofertilizers and organic fertilizers; sells the Immunity range (Specials for 20 crops, formulas for all crops, 11 biofertilizers, soil granules). Business buyers: {B2B}
+> Farmer website of {NAME}, Bhavnagar, Gujarat, India. Working with farmers since 2006; Gujarat Bio Organics Pvt. Ltd. registered 2009. Makes biostimulants (main line), biofertilizers and organic fertilizers; sells the Immunity range (Specials for 20 crops, formulas for all crops, 11 biofertilizers, soil granules). Business buyers: {B2B}
 
 - Factory: {FACTORY}
 - Phone / WhatsApp: {PHONE}; email: {MAIL}
