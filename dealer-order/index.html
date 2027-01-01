@@ -479,7 +479,7 @@ function render(pricesOnly){
     for(const p of ps){const c=cart[p.id],unit=c?c.unit:(store.get('unit_'+p.id,'case'));
       h+=`<div class="row${c?' on':''}" data-id="${p.id}">
        <div class="pk">${esc(p.pack)}<small>${p.per_case} per case</small></div>
-       <div><span class="mrp">MRP ${inr(p.mrp)}</span>${p.own_price!=null?'<span class="badge">Your fixed price, GST extra</span>':`<span class="sp">SP ${inr(p.sp)}</span>`}${p.scheme_till?`<span class="badge">${schemeText(p)}</span>`:''}</div>
+       <div><span class="mrp">MRP ${inr(p.mrp)}</span>${p.own_price!=null?'<span class="badge">Final price after discount, CD and Super CD. GST extra</span>':`<span class="sp">SP ${inr(p.sp)}</span>`}${p.scheme_till?`<span class="badge">${schemeText(p)}</span>`:''}</div>
        <div class="num"><span class="lab">Your price / pack</span><span class="net">${inr(line(p,'pack',1).net)}</span></div>
        <div class="ctl"><div class="unit" role="group" aria-label="Order by"><button type="button" data-u="case" aria-pressed="${unit==='case'}">Case</button><button type="button" data-u="pack" aria-pressed="${unit==='pack'}">Pack</button></div>
         <div class="qty"><button type="button" data-d="-1" aria-label="Less ${esc(p.name+' '+p.pack)}">−</button><input inputmode="numeric" value="${c?c.n:''}" placeholder="0" aria-label="${esc(p.name+' '+p.pack)} quantity in ${unit}s"><button type="button" data-d="1" aria-label="More ${esc(p.name+' '+p.pack)}">+</button></div></div>
@@ -532,7 +532,7 @@ $('#review').onclick=()=>{
   const ls=cartLines(),t=sums(ls);if(!ls.length)return;
   const rows=ls.map(({p,c,l})=>({name:p.name,pack:p.pack,unit:c.unit,n:c.n,qty:l.q,free:l.free,scheme:p.scheme_till?(p.scheme_name||'Scheme'):'',amt_mrp:l.amt_mrp,amt_sp:l.amt_sp,amt_scheme:l.amt_sch,amount:l.amount,net:l.net,gp:l.gp,gst:l.gst,amt_gst:l.amt_gst}));
   openSheet(`<h2 id="sheetH">Check your order</h2>
-   <p class="note">${esc(me.firm)} · ${ownOnly?'Your fixed prices':`Margin ${M()}% · CD ${CD()}%`} · GST as ${gstWords()}. Prices are checked again by our system when you send.</p>
+   <p class="note">${esc(me.firm)} · ${ownOnly?'Final prices after discount, CD and Super CD':`Margin ${M()}% · CD ${CD()}%`} · GST as ${gstWords()}. Prices are checked again by our system when you send.</p>
    ${itemsTable(rows,t)}
    <form class="form" id="placeForm">
     <div class="full"><label for="oDel">Deliver to</label><textarea id="oDel">${esc(me.delivery_address||me.address||'')}</textarea></div>
