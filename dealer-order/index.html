@@ -580,12 +580,15 @@ function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o
   const android=/Android/i.test(navigator.userAgent);
   const upi=PAY.upi_id?`<div data-pane="upi">
     <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> to GBO by UPI:</p>
-    <ol style="margin:0 0 10px;padding-left:20px"><li>Scan the QR code below, or copy the UPI ID and paste it in your UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank app).</li>
-     <li>Enter <b>${inr(amt)}</b>.</li><li>Write <b>${k}</b> in the note, then pay.</li></ol>
-    ${PAY.upi_qr_img?`<img class="qrimg" src="${esc(PAY.upi_qr_img)}" alt="GBO UPI QR code" width="260" style="display:block;max-width:100%;height:auto;background:#fff;border-radius:10px">`:`<div class="qr" data-qr="${esc(PAY.upi_qr||upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px"></div>`}
-    <p style="margin:10px 0 4px">UPI ID: <b>${esc(PAY.upi_id)}</b></p>
-    <div class="actions"><button class="btn" type="button" data-copyupi="${esc(PAY.upi_id)}">Copy UPI ID</button>${PAY.upi_qr_img?`<a class="btn ghost" href="${esc(PAY.upi_qr_img)}" download="GBO-UPI-QR.png" target="_blank" rel="noopener">Save QR image</a>`:`<button class="btn ghost" type="button" data-saveqr>Save QR image</button>`}${android?`<a class="btn ghost" href="${esc(upiLink(o))}">Open UPI app</a>`:''}</div>
-    <p class="note" style="margin:8px 0">Paying on this same phone? Save or screenshot the QR, then in your UPI app tap Scan and pick it from your gallery.</p>
+    <ol style="margin:0 0 10px;padding-left:20px"><li>Tap <b>Copy UPI ID</b>.</li>
+     <li>Open your UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank app) and choose <b>Pay to UPI ID</b>.</li>
+     <li>Paste the UPI ID and check the name shows <b>${esc(PAY.upi_name||'Gujarat Bio Organics')}</b>.</li>
+     <li>Enter <b>${inr(amt)}</b>, write <b>${k}</b> in the note, and pay.</li></ol>
+    <p style="margin:0 0 6px">UPI ID: <b>${esc(PAY.upi_id)}</b></p>
+    <div class="actions"><button class="btn" type="button" data-copyupi="${esc(PAY.upi_id)}">Copy UPI ID</button>${android?`<a class="btn ghost" href="${esc(upiLink(o))}">Open UPI app</a>`:''}</div>
+    <details style="margin-top:10px"><summary>Paying from another phone? Scan the QR code</summary>
+    ${PAY.upi_qr_img?`<img class="qrimg" src="${esc(PAY.upi_qr_img)}" alt="GBO UPI QR code" width="240" style="display:block;max-width:100%;height:auto;background:#fff;border-radius:10px;margin-top:8px">`:`<div class="qr" data-qr="${esc(PAY.upi_qr||upiLink(o))}" style="background:#fff;padding:10px;width:max-content;border-radius:10px;margin-top:8px"></div>`}
+    <p class="note" style="margin:6px 0">Scan it with the camera of the phone you pay from, then enter the amount and order number.</p></details>
     ${big?`<p class="note" style="margin:8px 0"><b>Note:</b> many UPI apps allow only up to ₹1,00,000 in one payment. For this order, bank transfer may be easier.</p>`:''}</div>`:'';
   const bank=PAY.bank?`<div data-pane="bank" ${PAY.upi_id?'hidden':''}>
     <p style="margin:0 0 8px">Pay <b>${inr(amt)}</b> from your bank app or net banking by NEFT, RTGS or IMPS. Write <b>${k}</b> in the remark.</p>
