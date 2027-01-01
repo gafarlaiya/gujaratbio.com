@@ -570,7 +570,7 @@ let PAY=null;
 async function loadPay(){try{PAY=await rpc('dealer_pay_info',{p_token:token})}catch(e){PAY=null}return PAY}
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function upiLink(o,scheme){const amt=Number(o.total_payable??o.total_net)||0;
-  const q=`pa=${encodeURIComponent(PAY.upi_id)}&pn=${encodeURIComponent(PAY.upi_name||'Gujarat Bio Organics Pvt Ltd')}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+o.order_no)}`;
+  const q=`pa=${encodeURIComponent(PAY.upi_id).replace(/%40/g,"@")}&pn=${encodeURIComponent(PAY.upi_name||'Gujarat Bio Organics Pvt Ltd')}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+o.order_no)}`;
   return ({upi:'upi://pay?',gpay:'tez://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?'})[scheme||'upi']+q;}
 function payBox(o){if(!PAY||!(PAY.bank||PAY.upi_id))return '';const amt=Number(o.total_payable??o.total_net)||0,k=esc(o.order_no);
   const tabs=[PAY.upi_id&&['upi','UPI app'],PAY.bank&&['bank','Net banking / bank transfer'],PAY.gateway&&['online','Card or net banking online']].filter(Boolean);
