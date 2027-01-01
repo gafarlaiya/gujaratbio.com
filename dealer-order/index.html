@@ -343,7 +343,7 @@ $$('#app [data-t]').forEach(b=>b.onclick=()=>appTab(b.dataset.t));
 
 function signOut(msg){
   if(token)rpc('dealer_logout',{p_token:token}).catch(()=>{});
-  token=null;me=null;cat=[];ownOnly=false;store.del('tok');authTab('login');show('auth');
+  token=null;me=null;cat=[];ownOnly=false;PAY=null;store.del('tok');authTab('login');show('auth');
   if(msg)$('#lErr').textContent=msg;
 }
 $('#logout').onclick=()=>signOut();
@@ -369,7 +369,7 @@ async function afterLogin(acc){
   if(acc.must_change_pin){show('setpin');return}
   if(!DT)await loadDT();
   if(DT&&acc.terms_version!==DT.version){openDT(acc.terms_version?'GBO has updated its dealer terms. Please read them and accept to continue.':'Please read the GBO dealer terms and accept them to continue.');return}
-  setupTerms();show('app');appTab('order');if(!cat.length)loadCat();else render();
+  setupTerms();show('app');appTab('order');if(!cat.length)loadCat();else render();loadPay();
 }
 
 /* ---------- auth forms ---------- */
@@ -557,13 +557,39 @@ async function placeOrder(e){e.preventDefault();$('#oErr').textContent='';
     cart={};store.set('cart2',cart);render();
     const txt=`Immunity order ${r.order_no}\n${me.firm}\n`+r.items.map(i=>`${i.name} ${i.pack} × ${i.unit==='case'?i.n+' case ('+i.qty+' packs)':i.qty+' packs'}${i.free?' + '+i.free+' free':''} = ${inr(i.amount)}`).join('\n')+`\nTotal DP ${inr(r.total_net)}, GST ${inr(r.total_gst)}, total with GST ${inr(r.total_pay)}`;
     $('#panel').innerHTML=`<div class="ok"><h2 id="sheetH" tabindex="-1">Order sent</h2><b>${esc(r.order_no)}</b>
-      <p>Total at final DP: <strong>${inr(r.total_net)}</strong>, with GST <strong>${inr(r.total_pay)}</strong>. Our team will check it and confirm. You can follow it under My orders.</p></div>
+      <p>Total at final DP: <strong>${inr(r.total_net)}</strong>, with GST <strong>${inr(r.total_pay)}</strong>. Our team will check it and confirm. You can follow it under My orders.</p></div>${payBox({order_no:r.order_no,total_payable:r.total_pay})}
       <div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button class="btn ghost" type="button" id="prt">Print</button><button class="btn ghost" type="button" data-close>Done</button></div>`;
     $('#prt').onclick=()=>window.print();$('#panel h2').focus()}
   catch(err){if(/updated/i.test(err.message)){await loadDT();$('#oAcc').checked=false;$('#oTerms').hidden=false}$('#oErr').textContent=err.message;b.disabled=false}}
 
 /* ---------- my orders ---------- */
+/* ---------- payment ---------- */
+let PAY=null;
+async function loadPay(){try{PAY=await rpc('dealer_pay_info',{p_token:token})}catch(e){PAY=null}return PAY}
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function payBox(o){if(!PAY||!PAY.bank)return '';const amt=o.total_payable??o.total_net;
+  const rep=o.dealer_pay_ref?`<p class="ok-line"><b>Payment reported:</b> ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)} on ${fmtD(o.dealer_pay_date)}. Our accounts team will check it and confirm.</p>`:
+   `<form class="form payform" data-pay="${esc(o.order_no)}"><h4 class="full" style="margin:6px 0 0">Already paid? Tell us</h4>
+     <div><label for="pr-${esc(o.order_no)}">UTR / reference no.</label><input id="pr-${esc(o.order_no)}" name="ref" required maxlength="40" autocomplete="off"></div>
+     <div><label for="pa-${esc(o.order_no)}">Amount paid ₹</label><input id="pa-${esc(o.order_no)}" name="amount" inputmode="decimal" required value="${Number(amt)||''}"></div>
+     <div><label for="pd-${esc(o.order_no)}">Date paid</label><input id="pd-${esc(o.order_no)}" name="date" type="date" required value="${todayISO()}" max="${todayISO()}"></div>
+     <p class="err full" role="alert"></p><div class="full actions"><button class="btn" type="submit">Send payment details</button></div></form>`;
+  return `<div class="card paybox"><h3 style="margin:0 0 6px">Pay for order ${esc(o.order_no)}</h3>
+   <p style="margin:0 0 8px">Please pay <b>${inr(amt)}</b> by bank transfer (NEFT, RTGS or IMPS). Write <b>${esc(o.order_no)}</b> in the payment remark.</p>
+   <div class="bank" style="white-space:pre-line;background:#0000000a;border-radius:10px;padding:10px 12px;font-weight:600">${esc(PAY.bank)}</div>
+   <div class="actions" style="margin-top:8px"><button class="btn small ghost" type="button" data-copybank="${esc(o.order_no)}" data-amt="${Number(amt)||0}">Copy bank details</button></div>
+   ${rep}</div>`;}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copybank]');if(!b)return;
+  const t=`${PAY.bank}\nAmount: ${inr(b.dataset.amt)}\nRemark: ${b.dataset.copybank}`;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){b.textContent='Select and copy the details above'}});
+document.addEventListener('submit',async e=>{const f=e.target.closest('.payform');if(!f)return;e.preventDefault();
+  const er=f.querySelector('.err');er.textContent='';const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+  try{const o=await rpc('dealer_report_payment',{p_token:token,p_order_no:f.dataset.pay,p:{ref:f.elements.ref.value,amount:f.elements.amount.value,date:f.elements.date.value}});
+    const i=myOrders.findIndex(x=>x.order_no===o.order_no);if(i>=0)myOrders[i]={...myOrders[i],...o};
+    f.outerHTML=`<p class="ok-line"><b>Thank you.</b> Payment ${esc(o.dealer_pay_ref)} of ${inr(o.dealer_pay_amount)} is sent to our accounts team. They will check it and confirm.</p>`;
+    if(!$('#t-orders').hidden)loadOrders();}
+  catch(err){er.textContent=err.message;btn.disabled=false}});
 let myOrders=[];
 async function loadOrders(){const box=$('#ordersBox');
   try{myOrders=await rpc('dealer_my_orders',{p_token:token});
@@ -573,9 +599,11 @@ async function loadOrders(){const box=$('#ordersBox');
        ${idx>=0?`<div class="steps">${STAGES.map((s,j)=>`<span class="${j<=idx?'done':''}">${s[1]}</span>`).join('')}</div>`:`<div class="steps"><span class="pill">${LABEL[o.status]||esc(o.status)}</span></div>`}
        <p class="note" style="margin:6px 0">${o.items.map(it=>`${esc(it.name)} ${esc(it.pack)} × ${it.unit==='case'?it.n+' case':it.qty+' packs'}`).join(', ')}</p>
        ${o.lr_no?`<p class="note" style="margin:4px 0">Sent by ${esc(o.transporter)} · LR ${esc(o.lr_no)}${o.lr_date?' · '+fmtD(o.lr_date):''}${o.invoice_no?' · Invoice '+esc(o.invoice_no):''}${o.cases?' · '+o.cases+' cases':''}</p>`:''}
-       <div class="actions" style="margin-top:6px"><button class="btn small ghost" data-view="${i}">View</button><button class="btn small" data-again="${i}">Order again</button></div></div>`}).join('')}
+       ${PAY&&PAY.bank&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref?(o.dealer_pay_ref?`<p class="note" style="margin:4px 0">Payment reported: ${esc(o.dealer_pay_ref)}, ${inr(o.dealer_pay_amount)}. Being checked.</p>`:`<p class="note" style="margin:4px 0"><b>Payment due: ${inr(o.total_payable??o.total_net)}</b></p>`):''}${o.payment_ref?`<p class="note" style="margin:4px 0">Payment confirmed by GBO${o.payment_amount?': '+inr(o.payment_amount):''}</p>`:''}
+       <div class="actions" style="margin-top:6px">${PAY&&PAY.bank&&!['cancelled','closed'].includes(o.status)&&!o.payment_ref&&!o.dealer_pay_ref?`<button class="btn small" data-pay-o="${i}">Pay now</button>`:''}<button class="btn small ghost" data-view="${i}">View</button><button class="btn small" data-again="${i}">Order again</button></div></div>`}).join('')}
   catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
 $('#ordersBox').addEventListener('click',e=>{
+  const pn=e.target.closest('[data-pay-o]');if(pn){const o=myOrders[pn.dataset.payO];openSheet(`<h2 id="sheetH">Pay for your order</h2>${payBox(o)}<div class="actions"><button class="btn ghost" type="button" data-close>Close</button></div>`);return}
   const a=e.target.closest('[data-again]'),v=e.target.closest('[data-view]');
   if(a){const o=myOrders[a.dataset.again];let miss=0;cart={};
     for(const it of o.items){if(cat.some(p=>p.id===it.id))cart[it.id]={unit:it.unit==='case'?'case':'pack',n:it.unit==='case'?it.n:it.qty};else miss++}
