@@ -402,7 +402,12 @@ def entity_refs(path, body):
 def _wk(n, w): return {"@type": "Thing", "name": n, "sameAs": f"https://en.wikipedia.org/wiki/{w}"}
 SEM_ENT = {"/guides/humic-acid": (_wk("Humic acid", "Humic_substance"),
     [_wk(n, w) for n, w in [("Fulvic acid", "Fulvic_acid"), ("Humus", "Humus"), ("Leonardite", "Leonardite"), ("Lignite", "Lignite"),
-     ("Cation exchange capacity", "Cation-exchange_capacity"), ("Chelation", "Chelation"), ("Soil organic matter", "Soil_organic_matter")]])}
+     ("Cation exchange capacity", "Cation-exchange_capacity"), ("Chelation", "Chelation"), ("Soil organic matter", "Soil_organic_matter")]]),
+    "/guides/humus-in-soil": (_wk("Humus", "Humus"), [_wk("Humic acid", "Humic_substance"), _wk("Compost", "Compost"), _wk("Soil organic matter", "Soil_organic_matter")]),
+    "/guides/how-to-check-humic-acid-quality": (_wk("Humic acid", "Humic_substance"), [_wk("Leonardite", "Leonardite"), _wk("Lignite", "Lignite")]),
+    "/guides/humic-acid-for-problem-soils": (_wk("Humic acid", "Humic_substance"), [_wk("Soil salinity", "Soil_salinity"), _wk("Alkali soil", "Alkali_soil"), _wk("Gypsum", "Gypsum")]),
+    "/guides/how-to-use-humic-acid": (_wk("Humic acid", "Humic_substance"), [_wk("Fertigation", "Fertigation"), _wk("Foliar feeding", "Foliar_feeding")]),
+    "/guides/humic-acid-by-crop": (_wk("Humic acid", "Humic_substance"), [])}
 # Hub pages (lists of guides, crops, problems): CollectionPage + ItemList + dates, so AI engines read them as
 # collections, not as articles without markup (Ahrefs AI discoverability audit, 31 Dec 2026).
 HUBS = {"/crops", "/crop-problems", "/farmer-stories", "/knowledge", "/our-impact", "/articles", "/guides", "/plant-science-series"}

@@ -124,6 +124,9 @@ TOPICS["horticulture"]["start"][5:5] = [("/guides/fruit-tree-fertilizer-by-age",
     ("/guides/high-density-planting", "High-density planting", "More trees per acre, pruning and drip."),
     ("/guides/polyhouse-farming", "Polyhouse farming", "Types, crops, fertigation and the 2025 subsidy norms.")]
 TOPICS["biostimulants"]["start"][5:5] = [("/guides/biostimulants-by-crop-stage", "Biostimulants by crop stage", "Which type helps at sowing, flowering, fruit set and stress.")]
+# Humic acid spoke guides (2 Jan 2027) join the biostimulants hub; humus also joins the organic fertilizer hub.
+TOPICS["biostimulants"]["more"] = [(u, n) for u, n in _HG[1:]] + TOPICS["biostimulants"]["more"]
+TOPICS["organic-fertilizer"]["more"] = [("/guides/humus-in-soil", "Humus in soil: what it is and how to build it")] + TOPICS["organic-fertilizer"]["more"]
 
 
 SEASON_GUIDES = TOPIC_GUIDES + SEASON_GUIDES

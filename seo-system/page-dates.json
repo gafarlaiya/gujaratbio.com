@@ -1,8 +1,8 @@
 {
 "/": [
 "2026-10-21",
-"2027-01-01",
-"98526ceb3ec8"
+"2027-01-02",
+"b2c1ce969ec3"
 ],
 "/404": [
 "2026-11-13",
@@ -481,8 +481,8 @@
 ],
 "/guides": [
 "2026-10-21",
-"2027-01-01",
-"590831e309a9"
+"2027-01-02",
+"3120b1858815"
 ],
 "/guides/amino-acid-fertilizer": [
 "2026-12-26",
@@ -679,6 +679,11 @@
 "2026-12-31",
 "c9fee0070c1a"
 ],
+"/guides/how-to-check-humic-acid-quality": [
+"2027-01-02",
+"2027-01-02",
+"8b7274c6d2a0"
+],
 "/guides/how-to-increase-sugarcane-tillers": [
 "2026-11-18",
 "2026-12-31",
@@ -694,15 +699,35 @@
 "2026-12-31",
 "00a7e8ea814b"
 ],
+"/guides/how-to-use-humic-acid": [
+"2027-01-02",
+"2027-01-02",
+"f6ca91e20306"
+],
 "/guides/humic-acid": [
 "2027-01-01",
 "2027-01-02",
-"cbc660871ae0"
+"733c483735ed"
 ],
 "/guides/humic-acid-and-root-zone-development": [
 "2026-10-30",
 "2027-01-01",
 "308b32358f78"
+],
+"/guides/humic-acid-by-crop": [
+"2027-01-02",
+"2027-01-02",
+"4b31a9f12b65"
+],
+"/guides/humic-acid-for-problem-soils": [
+"2027-01-02",
+"2027-01-02",
+"ef672ee8180c"
+],
+"/guides/humus-in-soil": [
+"2027-01-02",
+"2027-01-02",
+"70e81153d854"
 ],
 "/guides/hybrid-and-high-yield-crops-nutrient-demand": [
 "2026-11-30",
@@ -956,8 +981,8 @@
 ],
 "/knowledge": [
 "2026-10-21",
-"2027-01-01",
-"9b6c8ce2ce0e"
+"2027-01-02",
+"9062afef4ea2"
 ],
 "/knowledge/potato-fertilizer-schedule": [
 "2026-10-21",
@@ -1511,8 +1536,8 @@
 ],
 "/topics/biostimulants": [
 "2026-12-26",
-"2027-01-01",
-"6c8d65424c0a"
+"2027-01-02",
+"1bcea98aeaac"
 ],
 "/topics/crop-nutrition": [
 "2026-12-26",
@@ -1531,8 +1556,8 @@
 ],
 "/topics/organic-fertilizer": [
 "2026-12-26",
-"2026-12-26",
-"256f05504014"
+"2027-01-02",
+"f33a702ec86f"
 ],
 "/where-to-buy": [
 "2026-10-21",
