@@ -8,6 +8,10 @@ def hw(w): return re.compile(rf"(?<![{DV}]){w}(?![{DV}])")
 MN, MO = hw("मैंगनीज़?"), hw("मोलिब्डेनम")
 SEB, FASAL, LAV = hw("सेब"), hw("फ़सल"), hw("लवणीय")
 CHEM, CITRUS = re.compile(r"\bchemical farming\b", re.I), re.compile(r"\bcitrus dieback\b", re.I)
+# Humic acid cluster (2 Jan 2027, owner's yes): every page that talks about humic acid links its first plain mention to the main guide.
+GV = "\u0A80-\u0AFF"
+HUMIC_EN, HUMIC_HI, HUMIC_GU = re.compile(r"\bhumic (?:acids?|substances)\b", re.I), hw("ह्यूमिक (?:एसिड|पदार्थ)"), re.compile(rf"(?<![{GV}])હ્યુમિક (?:એસિડ|પદાર્થ)")
+HUMIC_SKIP = {"/guides/humic-acid"}
 APPLE_SRC = {"/crop-problems/apple-root-rot", "/products/immunity-apple-special", "/gu/crop-problems/apple-root-rot", "/gu/products/immunity-apple-special"}
 CHEM_SRC = {"/articles/the-failings-of-organic-policy-a-closer-look-at", "/articles/organic-inputs-vs-chemicals-insights-from-5-years-of", "/guides/natural-farming"}
 def rules(p):
@@ -18,6 +22,11 @@ def rules(p):
     if p == "/articles/soil-detox-slow-poison-hindi": r.append((FASAL, "/hi/crops"))
     if p in CHEM_SRC: r.append((CHEM, "/articles/the-cost-of-yield-how-chemical-farming-is-bankrupting"))
     if p == "/guides": r.append((CITRUS, "/crop-problems/citrus-dieback"))
+    base = re.sub(r"^/(hi|gu)(?=/|$)", "", p) or "/"
+    if base not in HUMIC_SKIP:
+        if p.startswith("/hi/"): r.append((HUMIC_HI, "/hi/guides/humic-acid"))
+        elif p.startswith("/gu/"): r.append((HUMIC_GU, "/gu/guides/humic-acid"))
+        elif p not in ("/hi", "/gu"): r.append((HUMIC_EN, "/guides/humic-acid"))
     return r
 SKIP = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "script", "style", "button", "label", "title", "option", "summary", "nav", "svg"}
 def ok(node):

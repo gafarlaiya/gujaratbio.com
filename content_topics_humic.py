@@ -22,6 +22,12 @@ TOPIC_HUMIC = [
          "<strong>Root growth:</strong> it supports early root development at sowing and transplanting. More in <a href=\"/guides/humic-acid-and-root-zone-development\">humic acid and root-zone development</a>.",
          "<strong>Soil life:</strong> it gives soil microbes a better home, especially with compost. See <a href=\"/guides/compost-and-humic-acid\">compost and humic acid</a>.",
          ("html", "<p>Results depend on your soil, crop, water and practice. Humic acid does not replace NPK or organic manure. It helps the plant get more from them.</p>")]),
+       ("How humic acid works in the soil", [
+         ("html", "<p>Four things happen around the roots. None of them is magic, and all of them work best in soil that has organic matter, moisture and living microbes.</p>"),
+         "<strong>It holds nutrients (CEC):</strong> humic acid carries many negative charges. They hold potassium, calcium, magnesium and ammonium, so less of them washes below the roots. Soil scientists call this cation exchange capacity, or CEC.",
+         "<strong>It keeps micronutrients available (chelation):</strong> it forms soft bonds with zinc, iron and manganese, so they stay in a form roots can take up instead of locking up in high-pH soil.",
+         "<strong>It builds soil crumbs:</strong> it helps fine clay and silt stick together into crumbs, which leaves spaces for air, water and roots.",
+         "<strong>It helps soil life:</strong> it improves the conditions soil microbes live in, especially when compost or manure gives them food. See <a href=\"/guides/soil-microbial-activity\">why soil microbes don't grow</a>."]),
        ("Types of humic acid: which form to use", [
          ("html", '<div class="tablewrap"><table class="packs"><thead><tr><th>Form</th><th>Best for</th><th>Note</th></tr></thead><tbody>'
                   "<tr><td>Granules</td><td>Mixing with basal fertilizer, broadcasting</td><td>Slow and easy to handle</td></tr>"
@@ -52,6 +58,19 @@ TOPIC_HUMIC = [
          "<strong>Through drip or as a foliar spray:</strong> soluble powder or liquid during active growth.",
          "<strong>On tired, hard or low-organic-matter soils:</strong> every season, along with compost or organic manure.",
          ("html", "<p>Follow the label dose for the grade you buy. The right amount depends on the crop, stage, soil and method.</p>")]),
+       ("Humic acid in different soils", [
+         "<strong>Saline soil (white crust, salty water):</strong> humic acid can help roots cope, but it does not remove salt. Salt leaves only with good water and drainage. See <a href=\"/guides/saline-soil-white-crust-salt-affected\">saline soil</a> and <a href=\"/guides/salty-borewell-water-for-crops\">salty borewell water</a>.",
+         "<strong>Sodic soil (hard, sticky, pH above 8.5):</strong> the problem is sodium, and gypsum is what replaces it. Humic acid does not. Never use sodium humate on such soil. See <a href=\"/guides/sodic-soil-gypsum-reclamation\">sodic soil and gypsum</a>.",
+         "<strong>Sandy soil:</strong> water and nutrients drain through fast. Humic acid with compost helps the soil hold more of both near the roots.",
+         "<strong>Heavy clay or hard soil:</strong> it helps clay form crumbs so water and roots can go in. Organic manure, and not ploughing wet soil, matter just as much. See <a href=\"/guides/hard-compact-soil\">hard, compact soil</a>.",
+         "<strong>High pH and calcareous soil:</strong> zinc and iron get locked up. Humic acid helps keep them available; a soil test shows what is short. See <a href=\"/guides/high-ph-soil-alkaline-calcareous\">high pH soil</a>.",
+         "<strong>Low organic carbon:</strong> humic acid does not replace compost, manure or crop residue. Those are what raise organic carbon over the years. See <a href=\"/guides/soil-organic-carbon-why-low-how-to-raise\">soil organic carbon</a>.",
+         ("html", "<p>Not sure what your soil needs? Start with a soil test: <a href=\"/guides/how-to-take-a-soil-sample\">how to take a soil sample</a> and <a href=\"/guides/soil-health-card-how-to-read\">how to read a soil health card</a>.</p>")]),
+       ("Seed, nursery and kitchen garden", [
+         "<strong>Seed and seedlings:</strong> some labels allow a seed soak or a root dip before transplanting. Use only a grade whose label gives this use, at the dilution on that label.",
+         "<strong>Nursery and pots:</strong> mix granules into the potting mix, or give a dissolved grade as a drench after transplanting.",
+         "<strong>Kitchen and terrace garden:</strong> the same forms work in pots and beds. Small packs of liquid or soluble powder are the easiest to measure.",
+         ("html", "<p>Whatever the use, follow the label dose for the grade you buy.</p>")]),
        ("Can humic acid be mixed with NPK, urea or fungicide?", [
          "<strong>NPK (including 19:19:19), urea, micronutrients and seaweed:</strong> yes. Dissolve the humic acid first, then the fertilizer.",
          "<strong>Calcium nitrate and high-calcium solutions:</strong> use caution. They can make humic acid clump. Do a jar test or apply them separately.",
@@ -66,6 +85,12 @@ TOPIC_HUMIC = [
                   "<tr><td>Best given</td><td>Soil, drip, basal</td><td>Foliar spray and drip</td><td>Foliar spray and drip</td></tr>"
                   "</tbody></table></div>"
                   "<p>Many farmers use them together. See <a href=\"/guides/seaweed-fertilizer\">seaweed fertilizer</a>.</p>")]),
+       ("How to store humic acid", [
+         "Keep bags and cans closed, in the shade and off the floor.",
+         "Powder and granules take up moisture from the air and can cake, so close the bag after each use.",
+         "Liquid can settle; shake the can before use. Keep it out of hot sun and away from frost.",
+         "Check the batch number and the expiry date on the label.",
+         "Keep it away from children, animals and food."]),
        ("Immunity Humic Acid", [
          ("html", "<p><strong>Immunity Humic Acid</strong> comes in our FCO-approved grades (Schedule VI, under our Gujarat NOC), as liquid, granules and powder.</p>"
                   '<div class="tablewrap"><table class="packs"><thead><tr><th>Form</th><th>Grades</th><th>Use</th></tr></thead><tbody>'
@@ -78,6 +103,13 @@ TOPIC_HUMIC = [
        ("Where our humic acid comes from", [
          ("html", "<p>Gujarat Bio Organics has worked with farmers since 2006; the company was registered in 2009. We make humic products at our own plant in Shihor, Bhavnagar, from leonardite, with potassium, by a mild process without harsh chemicals, very high pH or heat. Our eight humic and fulvic grades are Schedule VI grades under our Gujarat NOC.</p>"
                   f"<p>Buying in bulk, for your brand or for export? See our <a href=\"{_B}/humic-acid-manufacturer-india\">humic acid manufacturer</a> page.</p>")]),
+       ("All our humic acid guides", [
+         "<a href=\"/guides/humic-acid-and-root-zone-development\">Humic acid and root-zone development</a>",
+         "<a href=\"/guides/compost-and-humic-acid\">Compost and humic acid: why they work better together</a>",
+         "<a href=\"/guides/fulvic-acid-uses\">Fulvic acid uses</a>",
+         "<a href=\"/guides/soil-organic-carbon-why-low-how-to-raise\">Soil organic carbon: why it is low and how to raise it</a>",
+         "<a href=\"https://b2b.gujaratbio.com/resources/can-humic-acid-be-mixed-with-fertilizers-and-pesticides\">Can humic acid be mixed with fertilizers and pesticides?</a>",
+         "<a href=\"https://b2b.gujaratbio.com/resources/potassium-humate-vs-humic-acid\">Potassium humate vs humic acid</a>"]),
       ],
       faq=[("What is humic acid used for in agriculture?", "To improve soil structure, hold nutrients near the roots, make micronutrients easier to take up and support root growth. It helps fertilizer work better; it does not replace it."),
            ("Is humic acid a fertilizer?", "Not by itself. It is a soil conditioner and biostimulant. Potassium humate adds a small amount of potassium."),
@@ -85,5 +117,8 @@ TOPIC_HUMIC = [
            ("Is humic acid good for all crops?", "It is used on field crops, vegetables, fruit trees and plantation crops. It helps most on hard, over-cropped or low-organic-matter soils."),
            ("Can I use humic acid with NPK 19:19:19?", "Yes. Dissolve the humic acid first, then the NPK."),
            ("Does humic acid have side effects?", "Used at the label dose, it is a soil helper. The main risk is sodium humate sold as humic acid, which adds sodium to the soil over time."),
+           ("Does humic acid remove salt from soil?", "No. It can help roots cope with salt, but salt leaves the soil only with good water and drainage. Sodic soil needs gypsum."),
+           ("Can humic acid be used for seed treatment?", "Only if the label of the grade you buy gives that use. Follow the dilution on the label."),
+           ("How should humic acid be stored?", "Closed, in the shade and off the floor. Close powder and granule bags after each use so they don't cake, and shake liquid before use."),
            ("Is humic acid organic?", "It comes from natural deposits. Whether a product is allowed in certified organic farming depends on the product and the certifier, so check the certificate.")]),
 ]

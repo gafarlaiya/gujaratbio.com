@@ -396,7 +396,13 @@ def entity_refs(path, body):
     ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
     ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
     if about is None and len(crops) == 1: about = _crop_ent(crops[0])
+    if path in SEM_ENT: about, ment = SEM_ENT[path][0], SEM_ENT[path][1] + ment
     return {"about": about, "mentions": ment}
+# Topic entities for cluster pillars (humic acid cluster, 2 Jan 2027): what the page is about, with Wikipedia as the shared reference.
+def _wk(n, w): return {"@type": "Thing", "name": n, "sameAs": f"https://en.wikipedia.org/wiki/{w}"}
+SEM_ENT = {"/guides/humic-acid": (_wk("Humic acid", "Humic_substance"),
+    [_wk(n, w) for n, w in [("Fulvic acid", "Fulvic_acid"), ("Humus", "Humus"), ("Leonardite", "Leonardite"), ("Lignite", "Lignite"),
+     ("Cation exchange capacity", "Cation-exchange_capacity"), ("Chelation", "Chelation"), ("Soil organic matter", "Soil_organic_matter")]])}
 # Hub pages (lists of guides, crops, problems): CollectionPage + ItemList + dates, so AI engines read them as
 # collections, not as articles without markup (Ahrefs AI discoverability audit, 31 Dec 2026).
 HUBS = {"/crops", "/crop-problems", "/farmer-stories", "/knowledge", "/our-impact", "/articles", "/guides", "/plant-science-series"}

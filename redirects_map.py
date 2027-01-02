@@ -72,4 +72,6 @@ OLD["/product"] = "/products"  # was the potato product page; /products is the r
 # Thin 330-word bio stimulant article merged into the full biostimulant guide (19 Dec 2026): one page for the topic.
 OLD["/articles/unlocking-plant-potential-the-role-of-bio-stimulants-in"] = "/guides/what-are-biostimulants"
 OLD["/blog-bio-stimulants-potential"] = "/guides/what-are-biostimulants"
+# Duplicate compost + humic acid article merged into the compost and humic acid guide (2 Jan 2027, owner's yes): one page for the topic.
+OLD["/articles/unlocking-profitability-the-power-of-compost-and-humic-acid"] = "/guides/compost-and-humic-acid"
 json.dump(OLD, open(os.path.join(ROOT, "redirects-at-launch.json"), "w"), indent=0)
