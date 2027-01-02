@@ -30,6 +30,7 @@ HUMIC_FAQ = [
     ("Which form should I choose: liquid, granules or powder?", "Granules go in the soil with your basal fertilizer. Liquid and powder go through drip, as a soil drench or as a foliar spray. Our guide on how to use humic acid explains each way."),
     ("Is Immunity Humic Acid approved?", "Our humic and fulvic grades are Schedule VI grades under the Fertiliser Control Order, covered by our Gujarat NOC."),
     ("Is humic acid a fertilizer?", "No. Humic acid is a soil helper. It does not replace NPK or organic manure, but it helps the plant get more from the fertilizer you already give."),
+    ("Which is the best humic acid brand in India?", "We do not rank other brands. On any bag, check the FCO grade, whether it is potassium or sodium, and who made it. Immunity Humic Acid is made by us, with potassium, in FCO Schedule VI grades."),
     ("Is Immunity Humic Acid potassium humate or sodium humate?", "We make it with potassium, not sodium, so it does not add sodium to your soil."),
     ("What is the difference between humic acid and fulvic acid?", "Both come from humus. Humic acid has large molecules and works mostly in the soil. Fulvic acid has smaller molecules, dissolves at any pH and moves into the leaf more easily, so it suits foliar spray."),
     ("Do you deliver humic acid to my village?", "Yes. We dispatch across India from Bhavnagar by courier or transport, in 1 to 7 working days after you confirm the order, and share the tracking on WhatsApp."),
@@ -63,6 +64,17 @@ def humic_product_page():
                 '<p>The real question is how much sodium is in it. Humic acid made with caustic soda is sodium humate: it is cheaper to make, and repeated use adds sodium to your soil. We make Immunity Humic Acid with potassium, not sodium.</p>'
                 '<p>When you compare any two bags, ask for the FCO grade on the label, the potassium and sodium figures, and the test method. Our guide on <a href="/guides/how-to-check-humic-acid-quality">how to check humic acid quality</a> gives seven simple checks, including one you can do with a glass of water at home.</p></div>',
                 "Humic acid 98%: what to compare instead", tint=True)
+    body += sec('<div class="prose"><p>Many brands sell humic acid in India, and many of them do not make it themselves. They buy humic acid in bulk and pack it under their own name. So the name on the bag tells you less than where the humic acid came from and how it was made.</p>'
+                '<p>Most humic acid in the market comes from one of two sources:</p><ul>'
+                '<li><strong>Cheap imported flakes and powder</strong>, often from China. Much of it is sodium humate, made with caustic soda, and it is often sold with a big number such as 98% on the bag.</li>'
+                '<li><strong>Potassium-based grades made in India</strong> under FCO Schedule VI. The label names the grade, for example potassium humate 49% powder.</li>'
+                '</ul><p>Whatever the brand, check these on the bag before you buy:</p><ul>'
+                '<li>The FCO Schedule VI grade printed on the label.</li>'
+                '<li>Potassium or sodium: ask for the potassium (K2O) and sodium (Na) figures.</li>'
+                '<li>Who made it: "manufactured by" with a factory address, or only "marketed by". If it only says marketed by, ask who makes it.</li>'
+                '<li>A batch number and an expiry date.</li>'
+                f'</ul><p>Gujarat Bio Organics also makes humic acid in bulk for other companies to pack under their own brand. If you are a brand or a dealer, see our <a href="{_HB}/humic-acid-manufacturer-india">bulk humic acid</a> page.</p></div>',
+                "Comparing humic acid brands in the market")
     body += sec('<div class="prose"><ul>'
                 '<li><strong>Soil structure:</strong> it helps soil particles form crumbs, so hard or over-cropped soil lets in more air and water.</li>'
                 '<li><strong>Nutrients near the roots:</strong> it holds nutrients so less is washed away, and the fertilizer you already apply goes further.</li>'
