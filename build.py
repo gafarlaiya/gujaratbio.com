@@ -604,6 +604,7 @@ def card(href, title, text, meta="", more="Read the full guide"):
 def pcard(p): return f'<a class="pcard" href="/products/{p["slug"]}">{pimg(p, "thumb")}<span><h3>{esc(p["name"])}</h3><p>{esc(p["line"])}</p><p class="note" style="margin-top:6px">Price on enquiry &middot; Where to buy</p></span></a>'
 exec(open(os.path.join(ROOT, "content_prices.py"), encoding="utf-8").read())  # MRP per pack from the owner's price list (31 Dec 2026)
 exec(open(os.path.join(ROOT, "content_phase2.py"), encoding="utf-8").read())  # Phase 2 upgrade: prices, pack tiles, video facades, language cards, mango layout, NOC PDF (31 Dec 2026)
+exec(open(os.path.join(ROOT, "content_product_humic.py"), encoding="utf-8").read())  # Immunity Humic Acid product page, price on WhatsApp (owner, 2 Jan 2027)
 JS += P2_JS; CSS += P2_CSS
 def enquiry_box(crop="", product="", title="Send us your enquiry", topic=""):
     q = "?" + "&".join(f"{k}={quote(v)}" for k, v in (("crop", crop), ("product", product)) if v) if (crop or product) else ""
@@ -790,7 +791,7 @@ pb = hero("Immunity products", "36 products: Specials for 20 crops, formulas for
           side=f'<img src="/assets/img/brand/immunity-logo.webp" alt="Immunity brand logo" style="max-width:320px;background:#fff;border-radius:16px;padding:12px">')
 pb += sec('<div class="chips">' + "".join(f'<a href="#{g}">{esc(t)}</a>' for g, t, _ in GROUPS) + "</div>")
 for i, (g, t, d) in enumerate(GROUPS):
-    pb += sec('<div class="pgrid">' + "".join(pcard(p) for p in PRODUCTS if p["group"] == g) + "</div>", t, d, tint=bool(i % 2 == 0), id=g)
+    pb += sec('<div class="pgrid">' + "".join(pcard(p) for p in PRODUCTS if p["group"] == g) + (pcard(HUMIC_P) if g == "soil" else "") + "</div>", t, d, tint=bool(i % 2 == 0), id=g)
 pb += enquiry_box()
 render("/products", "Immunity Products: 36 Crop Formulas & Biofertilizers | GBO",
        "All Immunity products: Specials for 20 crops, Immunity Gold for all crops, Finisher, 11 biofertilizers and Immunity Granules. Pack sizes and enquiry.",
@@ -866,6 +867,8 @@ for p in PRODUCTS:
         _pd = "Immunity Sugarcane Special: 500 ml per vigha near the roots 3 times, 50 ml + 50 ml Gold per pump. 1 L Rs 940 (MRP Rs 1,440), 5 L Rs 4,350 (MRP Rs 6,700)."
         pfaq = pfaq + SC_FAQ; _xld = sc_video_ld()  # offers now ride on the ItemPage's Product (entity_refs)
     render(path, t, _pd, body, [faq_ld(pfaq), _ip] + _xld, [("Products", "/products"), (p["name"], None)], "0.8", og=_og)
+
+humic_product_page()
 
 # ---------------------------------------------------------------- farmer stories
 start("/farmer-stories")

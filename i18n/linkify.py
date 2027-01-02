@@ -12,6 +12,8 @@ CHEM, CITRUS = re.compile(r"\bchemical farming\b", re.I), re.compile(r"\bcitrus 
 GV = "\u0A80-\u0AFF"
 HUMIC_EN, HUMIC_HI, HUMIC_GU = re.compile(r"\bhumic (?:acids?|substances)\b", re.I), hw("ह्यूमिक (?:एसिड|पदार्थ)"), re.compile(rf"(?<![{GV}])હ્યુમિક (?:એસિડ|પદાર્થ)")
 HUMIC_SKIP = {"/guides/humic-acid"}
+# Immunity Humic Acid product page (2 Jan 2027): the brand name links to its own product page before the humic acid rule runs.
+IHA_EN, IHA_HI, IHA_GU = re.compile(r"\bImmunity Humic Acid\b"), hw("इम्युनिटी ह्यूमिक एसिड"), re.compile(rf"(?<![{GV}])ઇમ્યુનિટી હ્યુમિક એસિડ(?![{GV}])")
 APPLE_SRC = {"/crop-problems/apple-root-rot", "/products/immunity-apple-special", "/gu/crop-problems/apple-root-rot", "/gu/products/immunity-apple-special"}
 CHEM_SRC = {"/articles/the-failings-of-organic-policy-a-closer-look-at", "/articles/organic-inputs-vs-chemicals-insights-from-5-years-of", "/guides/natural-farming"}
 def rules(p):
@@ -23,6 +25,10 @@ def rules(p):
     if p in CHEM_SRC: r.append((CHEM, "/articles/the-cost-of-yield-how-chemical-farming-is-bankrupting"))
     if p == "/guides": r.append((CITRUS, "/crop-problems/citrus-dieback"))
     base = re.sub(r"^/(hi|gu)(?=/|$)", "", p) or "/"
+    if base != "/products/immunity-humic-acid":
+        if p.startswith("/hi/"): r.append((IHA_HI, "/hi/products/immunity-humic-acid"))
+        elif p.startswith("/gu/"): r.append((IHA_GU, "/gu/products/immunity-humic-acid"))
+        elif p not in ("/hi", "/gu"): r.append((IHA_EN, "/products/immunity-humic-acid"))
     if base not in HUMIC_SKIP:
         if p.startswith("/hi/"): r.append((HUMIC_HI, "/hi/guides/humic-acid"))
         elif p.startswith("/gu/"): r.append((HUMIC_GU, "/gu/guides/humic-acid"))

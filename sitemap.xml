@@ -24,7 +24,7 @@
 <url><loc>https://www.gujaratbio.com/crops/fruits</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/castor</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/crops/tobacco</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.gujaratbio.com/products</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+<url><loc>https://www.gujaratbio.com/products</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority></url>
 <url><loc>https://www.gujaratbio.com/products/immunity-sugarcane-special</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/products/immunity-potato-special</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/products/immunity-mango-special</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
@@ -61,6 +61,7 @@
 <url><loc>https://www.gujaratbio.com/products/immunity-mycorrhiza</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/products/immunity-npk-consortia</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/products/immunity-consortia</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.gujaratbio.com/products/immunity-humic-acid</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/farmer-stories</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/knowledge</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.gujaratbio.com/knowledge/soil-health</loc><lastmod>2026-12-31</lastmod><priority>0.7</priority></url>
@@ -507,7 +508,7 @@
 <url><loc>https://www.gujaratbio.com/gu/our-websites</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/plant-science-series</loc><lastmod>2026-11-12</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/privacy-policy</loc><lastmod>2026-11-12</lastmod><priority>0.6</priority></url>
-<url><loc>https://www.gujaratbio.com/gu/products</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/gu/products</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-acetobacter</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-apple-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-azospirillum</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -525,6 +526,7 @@
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-fruit-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-gold</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-granules</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/gu/products/immunity-humic-acid</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-kmb</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-maize-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/gu/products/immunity-mango-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -756,7 +758,7 @@
 <url><loc>https://www.gujaratbio.com/hi/our-websites</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/plant-science-series</loc><lastmod>2026-11-12</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/privacy-policy</loc><lastmod>2026-11-12</lastmod><priority>0.6</priority></url>
-<url><loc>https://www.gujaratbio.com/hi/products</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/hi/products</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-acetobacter</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-apple-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-azospirillum</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -774,6 +776,7 @@
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-fruit-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-gold</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-granules</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+<url><loc>https://www.gujaratbio.com/hi/products/immunity-humic-acid</loc><lastmod>2027-01-02</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-kmb</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-maize-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
 <url><loc>https://www.gujaratbio.com/hi/products/immunity-mango-special</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
