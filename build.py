@@ -392,6 +392,9 @@ def entity_refs(path, body):
                 _so = sc_offer_ld()
                 if _so: about["offers"] = _so[0]["offers"]
             elif offers_for(p["slug"], SITE + path): about["offers"] = offers_for(p["slug"], SITE + path)
+            if "offers" not in about:  # no owner-published price: Google treats a Product without offers/review/rating as a critical error (Search Console, 2 Jan 2027), so describe it as a plain Thing
+                about = {k: v for k, v in about.items() if k not in ("brand", "manufacturer", "category")}
+                about["@type"] = "Thing"
     ment = [e for e in (_crop_ent(x) for x in crops[:6]) if e and (not about or e["@id"] != about.get("@id"))]
     ment += [{"@type": "Thing", "@id": f"{SITE}/products/{x}#product", "name": PBY[x]["name"], "url": f"{SITE}/products/{x}"} for x in prods[:6] if x in PBY]
     ment += [{"@type": "Thing", "name": x.replace("-", " "), "url": f"{SITE}/crop-problems/{x}"} for x in probs[:4]]
